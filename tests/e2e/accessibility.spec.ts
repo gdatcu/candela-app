@@ -16,8 +16,10 @@ test.describe('Layer 3 — Accessibility & Elderly UX Checks', () => {
     );
     expect(lightSevere, JSON.stringify(lightSevere, null, 2)).toEqual([]);
 
-    // Switch to Nocturn (Dark)
+    // Switch to Nocturn (Dark) and allow CSS color transition (150ms) to settle
     await page.getByRole('button', { name: /Comută la tema/i }).click();
+    await expect(page.locator('html')).toHaveClass(/dark/);
+    await page.waitForTimeout(300);
     const darkScan = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa'])
       .analyze();

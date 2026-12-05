@@ -173,25 +173,7 @@ jobs:
           target: google_apis
           arch: x86_64
           profile: pixel_6
-          script: |
-            appium --port 4723 --allow-insecure uiautomator2:chromedriver_autodownload >/tmp/appium.log 2>&1 &
-            APPIUM_PID=$!
-            for i in $(seq 1 30); do
-              if curl -sf http://127.0.0.1:4723/status >/dev/null; then
-                break
-              fi
-              sleep 1
-            done
-            set +e
-            npm run test:appium
-            TEST_EXIT=$?
-            set -e
-            kill "$APPIUM_PID" >/dev/null 2>&1 || true
-            if [ "$TEST_EXIT" -ne 0 ]; then
-              echo "=== APPIUM LOGS ==="
-              tail -n 100 /tmp/appium.log || true
-            fi
-            exit "$TEST_EXIT"
+          script: bash scripts/run-appium-ci.sh
 
       - name: Prepare single latest APK release directory
         run: |
