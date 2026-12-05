@@ -8,22 +8,27 @@
     {
       "id": "seara",
       "label": "Seară",
-      "description": "Rugăciuni de mulțumire, Psalmul 50 și rugăciuni înainte de somn"
+      "description": "Psalmul 50, Lumină lină și rugăciuni de mulțumire înainte de somn"
     },
     {
       "id": "impartasanie",
       "label": "Împărtășanie",
-      "description": "Rugăciuni pregătitoare și de mulțumire după Sfânta Împărtășanie"
+      "description": "Rânduiala pregătirii, spovedania și mulțumirea după Sfânta Împărtășanie"
     },
     {
       "id": "acatiste",
       "label": "Acatiste",
-      "description": "Rugăciuni de laudă și cerere către Mântuitorul, Maica Domnului și Sfinți"
+      "description": "Cântări de laudă către Mântuitorul, Maica Domnului și Sfinți"
     },
     {
       "id": "paraclise",
       "label": "Paraclise",
-      "description": "Rugăciuni de mângâiere și ajutor la vreme de necaz și boală"
+      "description": "Rugăciuni de mângâiere și grabnic ajutor la vreme de necaz și boală"
+    },
+    {
+      "id": "diverse",
+      "label": "Liturghie & Diverse",
+      "description": "Sfânta Liturghie, Rugăciunea lui Iisus, masă, călătorie, familie și adormiți"
     }
   ],
   "prayers": [
@@ -56,6 +61,34 @@
       "keywords": ["dimineata", "inceputul zilei", "lucru", "binecuvantare"]
     },
     {
+      "id": "rugaciunea-sf-macarie-dimineata",
+      "title": "Rugăciunea Sfântului Macarie cel Mare (dimineața)",
+      "category": "dimineata",
+      "subtitle": "Rugăciunea întâi a dimineții, spre curățirea sufletului",
+      "keywords": ["macarie", "dimineata", "somn", "ocrotire"]
+    },
+    {
+      "id": "rugaciunea-sf-vasile-dimineata",
+      "title": "Rugăciunea Sfântului Vasile cel Mare (la trezire)",
+      "category": "dimineata",
+      "subtitle": "Mulțumire pentru odihna nopții și luminarea minții",
+      "keywords": ["vasile cel mare", "trezire", "dimineata", "multumire"]
+    },
+    {
+      "id": "rugaciunea-catre-ingerul-pazitor",
+      "title": "Rugăciune către Sfântul Înger Păzitor",
+      "category": "dimineata",
+      "subtitle": "Cerere de ocrotire și călăuzire pe parcursul zilei",
+      "keywords": ["inger pazitor", "dimineata", "ocrotire", "paza"]
+    },
+    {
+      "id": "rugaciunea-catre-maica-domnului-dimineata",
+      "title": "Rugăciune către Preasfânta Născătoare de Dumnezeu",
+      "category": "dimineata",
+      "subtitle": "Încredințarea zilei sub acoperământul Maicii Domnului",
+      "keywords": ["maica domnului", "nascatoare de dumnezeu", "dimineata"]
+    },
+    {
       "id": "psalmul-50",
       "title": "Psalmul 50 (al pocăinței)",
       "category": "seara",
@@ -77,11 +110,46 @@
       "keywords": ["seara", "somn", "noapte", "inger pazitor", "multumire"]
     },
     {
+      "id": "rugaciunea-sf-macarie-seara",
+      "title": "Rugăciunea întâi de seară (Sfântul Macarie cel Mare)",
+      "category": "seara",
+      "subtitle": "Către Dumnezeu Tatăl, pentru iertarea păcatelor zilei",
+      "keywords": ["macarie", "seara", "iertare", "somn"]
+    },
+    {
+      "id": "rugaciunea-sf-ioan-gura-de-aur-seara",
+      "title": "Rugăciunea Sfântului Ioan Gură de Aur (seara)",
+      "category": "seara",
+      "subtitle": "Cereri scurte de seară după numărul ceasurilor zilei și ale nopții",
+      "keywords": ["ioan gura de aur", "seara", "24 cereri", "pocainta"]
+    },
+    {
+      "id": "rugaciunea-sfintei-cruci-seara",
+      "title": "Rugăciunea Cinstitei Cruci (înainte de culcare)",
+      "category": "seara",
+      "subtitle": "Să învie Dumnezeu — însemnarea cu semnul Sfintei Cruci",
+      "keywords": ["sfanta cruce", "sa invie dumnezeu", "seara", "culcare"]
+    },
+    {
+      "id": "lumina-lina",
+      "title": "Lumină lină și Învrednicește-ne, Doamne",
+      "category": "seara",
+      "subtitle": "Vechea cântare de seară a Bisericii Ortodoxe",
+      "keywords": ["lumina lina", "vecernie", "seara", "invredniceste-ne"]
+    },
+    {
       "id": "inainte-de-impartasanie",
       "title": "Rugăciune înainte de Sfânta Împărtășanie",
       "category": "impartasanie",
       "subtitle": "Mărturisire cu smerenie înainte de apropierea de Sfântul Potir",
       "keywords": ["impartasanie", "potir", "euharistie", "cina cea de taina"]
+    },
+    {
+      "id": "randuiala-sfintei-impartasanii",
+      "title": "Rânduiala pregătirii pentru Sfânta Împărtășanie",
+      "category": "impartasanie",
+      "subtitle": "Rugăciunile Sf. Vasile cel Mare, Sf. Ioan Gură de Aur și Sf. Simeon Noul Teolog",
+      "keywords": ["randuiala", "impartasanie", "vasile", "ioan gura de aur", "simeon"]
     },
     {
       "id": "multumire-dupa-impartasanie",
@@ -91,6 +159,20 @@
       "keywords": ["multumire", "impartasanie", "sfintele taine"]
     },
     {
+      "id": "rugaciunea-sf-vasile-dupa-impartasanie",
+      "title": "Rugăciunea Sfântului Vasile cel Mare după Împărtășanie",
+      "category": "impartasanie",
+      "subtitle": "Cerere de pază a harului primit",
+      "keywords": ["vasile cel mare", "dupa impartasanie", "multumire"]
+    },
+    {
+      "id": "rugaciune-inainte-de-spovedanie",
+      "title": "Rugăciune înainte de Taina Sfintei Spovedanii",
+      "category": "impartasanie",
+      "subtitle": "Pentru sinceritate, zdrobire de inimă și curaj la mărturisire",
+      "keywords": ["spovedanie", "marturisire", "duhovnic", "pocainta"]
+    },
+    {
       "id": "acatist-buna-vestire-scurt",
       "title": "Rugăciune din Acatistul Bunei Vestiri",
       "category": "acatiste",
@@ -98,11 +180,109 @@
       "keywords": ["acatist", "maica domnului", "buna vestire", "aparatoare doamna"]
     },
     {
+      "id": "acatistul-maicii-domnului-buna-vestire",
+      "title": "Acatistul Bunei Vestiri (Rânduială de rugăciune)",
+      "category": "acatiste",
+      "subtitle": "Cel mai vechi acatist al Bisericii Ortodoxe, în cinstea Maicii Domnului",
+      "keywords": ["acatist", "buna vestire", "maica domnului", "condac", "icos"]
+    },
+    {
+      "id": "acatistul-domnului-iisus-hristos",
+      "title": "Acatistul Domnului nostru Iisus Hristos",
+      "category": "acatiste",
+      "subtitle": "Cântare de laudă și dragoste către Mântuitorul lumii",
+      "keywords": ["acatist", "iisus hristos", "mantuitorul", "miluieste-ma"]
+    },
+    {
+      "id": "acatistul-sfantului-nicolae",
+      "title": "Acatistul Sfântului Ierarh Nicolae",
+      "category": "acatiste",
+      "subtitle": "Către grabnicul ajutător și făcătorul de minuni din Mira Lichiei",
+      "keywords": ["acatist", "sfantul nicolae", "mira lichiei", "ajutor"]
+    },
+    {
       "id": "paraclis-maica-domnului-scurt",
       "title": "Rugăciune din Paraclisul Maicii Domnului",
       "category": "paraclise",
       "subtitle": "Cerere de grabnic ajutor și mângâiere la vreme de încercare",
       "keywords": ["paraclis", "maica domnului", "necaz", "boala", "mangaiere"]
+    },
+    {
+      "id": "paraclisul-maicii-domnului",
+      "title": "Paraclisul Preasfintei Născătoare de Dumnezeu",
+      "category": "paraclise",
+      "subtitle": "Rânduială de mângâiere și grabnic ajutor în necazuri",
+      "keywords": ["paraclis", "maica domnului", "canon", "cuvine-se cu adevarat"]
+    },
+    {
+      "id": "paraclisul-sfantului-nectarie",
+      "title": "Rugăciune și Paraclis către Sfântul Nectarie din Eghina",
+      "category": "paraclise",
+      "subtitle": "Mare vindecător de boli grele și mângâietor al celor suferinzi",
+      "keywords": ["nectarie", "eghina", "boala", "vindecare", "paraclis"]
+    },
+    {
+      "id": "paraclisul-sfintei-parascheva",
+      "title": "Rugăciune către Sfânta Cuvioasă Parascheva de la Iași",
+      "category": "paraclise",
+      "subtitle": "Ocrotitoarea Moldovei și mult-folositoarea celor aflați în nevoi",
+      "keywords": ["parascheva", "iasi", "moldova", "mijlocire"]
+    },
+    {
+      "id": "sfanta-liturghie-sf-ioan",
+      "title": "Răspunsurile și Rânduiala Sfintei Liturghii",
+      "category": "diverse",
+      "subtitle": "Sfânta Liturghie a Sfântului Ioan Gură de Aur — ghid pentru biserică",
+      "keywords": ["sfanta liturghie", "heruvic", "axion", "fericiri", "biserica", "ioan gura de aur"]
+    },
+    {
+      "id": "rugaciunea-lui-iisus",
+      "title": "Rugăciunea lui Iisus (Rugăciunea inimii)",
+      "category": "diverse",
+      "subtitle": "Doamne Iisuse Hristoase, Fiul lui Dumnezeu, miluiește-mă!",
+      "keywords": ["rugaciunea lui iisus", "inimii", "isihasm", "miluieste-ma"]
+    },
+    {
+      "id": "rugaciune-inainte-de-masa",
+      "title": "Rugăciuni înainte și după masă",
+      "category": "diverse",
+      "subtitle": "Binecuvântarea hranei și mulțumirea după masă",
+      "keywords": ["masa", "mancare", "binecuvantare", "multumire"]
+    },
+    {
+      "id": "rugaciune-calatorie",
+      "title": "Rugăciune înainte de călătorie",
+      "category": "diverse",
+      "subtitle": "Cerere de pază și drum bun",
+      "keywords": ["calatorie", "drum", "masina", "avion", "paza"]
+    },
+    {
+      "id": "rugaciune-pentru-bolnavi",
+      "title": "Rugăciune pentru cel bolnav",
+      "category": "diverse",
+      "subtitle": "La vreme de boală și suferință trupească sau sufletească",
+      "keywords": ["bolnav", "boala", "sanatate", "vindecare", "doctor"]
+    },
+    {
+      "id": "rugaciune-pentru-familie",
+      "title": "Rugăciune pentru părinți, copii și familie",
+      "category": "diverse",
+      "subtitle": "Pentru pacea, ocrotirea și unitatea casei",
+      "keywords": ["familie", "parinti", "copii", "casa", "pace"]
+    },
+    {
+      "id": "rugaciune-pentru-adormiti",
+      "title": "Rugăciune pentru cei adormiți",
+      "category": "diverse",
+      "subtitle": "Pomenirea celor trecuți la Domnul",
+      "keywords": ["adormiti", "morti", "parastas", "pomenire", "pomelnic"]
+    },
+    {
+      "id": "rugaciune-la-inceputul-lucrului",
+      "title": "Rugăciune înainte și după lucru sau învățătură",
+      "category": "diverse",
+      "subtitle": "Binecuvântarea muncii și a studiului",
+      "keywords": ["lucru", "munca", "invatatura", "scoala", "examen"]
     }
   ]
 }

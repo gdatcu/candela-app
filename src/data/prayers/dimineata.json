@@ -89,5 +89,62 @@
         ]
       }
     ]
+  },
+  {
+    "id": "rugaciunea-sf-macarie-dimineata",
+    "title": "Rugăciunea Sfântului Macarie cel Mare (dimineața)",
+    "category": "dimineata",
+    "subtitle": "Rugăciunea întâi a dimineții, spre curățirea sufletului",
+    "sections": [
+      {
+        "paragraphs": [
+          "Către Tine, Stăpâne, iubitorule de oameni, din somn sculându-mă, alerg, și spre lucrurile Tale mă nevoiesc cu milostivirea Ta, și mă rog Ție: Ajută-mi în toată vremea și în tot lucrul, și mă izbăvește de toate lucrurile cele rele ale lumii și de sporirea diavolească, și mă mântuiește, și mă du întru Împărăția Ta cea veșnică.",
+          "Că Tu ești Făcătorul meu și Purtătorul de grijă și Dătătorul a tot binele, și întru Tine este toată nădejdea mea și Ție slavă Îți înalț, acum și pururea și în vecii vecilor. Amin."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rugaciunea-sf-vasile-dimineata",
+    "title": "Rugăciunea Sfântului Vasile cel Mare (la trezire)",
+    "category": "dimineata",
+    "subtitle": "Mulțumire pentru odihna nopții și luminarea minții",
+    "sections": [
+      {
+        "paragraphs": [
+          "Pe Tine Te binecuvântăm, Dumnezeule Preaînalte și Doamne al milelor, Cel ce faci pururea cu noi lucruri mari și cu anevoie de urmat, slăvite și prea minunate, care nu au număr; Cel ce ne-ai dat nouă somn spre odihna neputinței noastre și spre repaus de ostenelile trupului cel mult ostenitor.",
+          "Mulțumim Ție că nu ne-ai pierdut pe noi cu fărădelegile noastre, ci după obicei Te-ai arătat iubitor de oameni și ne-ai ridicat pe noi a mâneca și a slăvi stăpânirea Ta.",
+          "Luminează ochii gândului nostru și ridică mintea noastră din somnul cel greu al lenevirii; deschide gura noastră și o umple de lauda Ta, ca să putem neîncetat a cânta și a ne mărturisi Ție, Dumnezeului celui slăvit întru toți și de toți. Amin."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rugaciunea-catre-ingerul-pazitor",
+    "title": "Rugăciune către Sfântul Înger Păzitor",
+    "category": "dimineata",
+    "subtitle": "Cerere de ocrotire și călăuzire pe parcursul zilei",
+    "sections": [
+      {
+        "paragraphs": [
+          "Sfinte Îngere, cel ce stai înaintea pătimașului meu suflet și a vieții mele celei ticăloase, nu mă lăsa pe mine, păcătosul, nici nu te depărta de la mine pentru neînfrânarea mea. Nu da loc diavolului celui viclean, ca să-mi stăpânească cu silnicie acest trup muritor.",
+          "Întărește mâna mea cea slabă și neputincioasă și mă îndreptează pe calea mântuirii. Așa, Sfinte Îngere al lui Dumnezeu, păzitorul și acoperitorul sufletului și al trupului meu celui ticălos, iartă-mi toate cu câte te-am mâhnit în toate zilele vieții mele, păzește-mă în ziua de astăzi și fii mie povățuitor spre viața cea veșnică. Amin."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rugaciunea-catre-maica-domnului-dimineata",
+    "title": "Rugăciune către Preasfânta Născătoare de Dumnezeu",
+    "category": "dimineata",
+    "subtitle": "Încredințarea zilei sub acoperământul Maicii Domnului",
+    "sections": [
+      {
+        "paragraphs": [
+          "Preasfântă Stăpâna mea de Dumnezeu Născătoare, cu sfintele și preaputernicele tale rugăciuni izgonește de la mine, smeritul și ticălosul robul tău, deznădăjduirea, uitarea, necunoștința, lenevirea și toate gândurile cele întinate, rele și hulitoare de la ticăloasa mea inimă și de la întunecata mea minte.",
+          "Stinge văpaia patimilor mele, că sărac sunt și ticălos, și mă izbăvește de multe rele și aduceri-aminte și năravuri, și de toate faptele cele rele mă slobozește. Că binecuvântată ești de toate neamurile și preaslăvit este numele tău în vecii vecilor. Amin."
+        ]
+      }
+    ]
   }
 ]

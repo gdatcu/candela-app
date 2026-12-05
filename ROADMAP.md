@@ -17,7 +17,7 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 ## v1.0 — Complete Offline Core & Branding
 - [x] **Step 0:** 5-Layer Test Suite & CI Quality Gates
 - [x] **Step 1:** Full 366-day Orthodox Calendar (`src/data/calendar-fixed.json`) + 60+ Patristic Quotes + automated data-integrity tests
-- [ ] **Step 2:** Complete Prayer Book (all 6 categories incl. `diverse`, full *Acatiste*, *Paraclise*, *Rânduiala Sfintei Împărtășanii*, and *Sfânta Liturghie*)
+- [x] **Step 2:** Complete Prayer Book (all 6 categories incl. `diverse`, full *Acatiste*, *Paraclise*, *Rânduiala Sfintei Împărtășanii*, and *Sfânta Liturghie*)
 - [ ] **Step 3:** Full Romanian Orthodox Bible (compact lazy-loaded per-book JSON + **Psaltirea pe 20 Catisme** + 1-tap Offline Pack Manager in Settings)
 - [ ] **Step 4:** Refined Candela Icons (`icon.svg`, `192x192`, `512x512` maskable, `apple-touch-icon.png`)
 

@@ -11,6 +11,7 @@ import type {
   FixedCalendarEntry,
   MovableCalendarEntry,
   PatristicQuote,
+  Prayer,
 } from '../types/orthodox';
 
 const VALID_CROSS: Set<CrossLevel> = new Set(['red', 'black', 'blue', 'none']);
@@ -102,16 +103,48 @@ describe('Dataset integrity & Romanian diacritics validation', () => {
     }
   });
 
-  it('prayers-index.json and bible/index.json have valid structures and diacritics', () => {
+  it('prayers-index.json and all 6 prayer category JSON files match 1-to-1 with valid diacritics', async () => {
     const prayersIndex = prayersIndexRaw as {
       categories: { id: string; label: string; description: string }[];
       prayers: { id: string; title: string; category: string }[];
     };
-    expect(prayersIndex.categories.length).toBeGreaterThanOrEqual(5);
-    expect(prayersIndex.prayers.length).toBeGreaterThan(0);
+    expect(prayersIndex.categories).toHaveLength(6);
+    expect(prayersIndex.prayers.length).toBeGreaterThanOrEqual(36);
+
+    const categoryFiles = await Promise.all([
+      import('./prayers/dimineata.json'),
+      import('./prayers/seara.json'),
+      import('./prayers/impartasanie.json'),
+      import('./prayers/acatiste.json'),
+      import('./prayers/paraclise.json'),
+      import('./prayers/diverse.json'),
+    ]);
+
+    const prayersById = new Map<string, Prayer>();
+
+    for (const mod of categoryFiles) {
+      for (const prayer of mod.default as Prayer[]) {
+        expect(prayersById.has(prayer.id), `Duplicate prayer id ${prayer.id}`).toBe(false);
+        prayersById.set(prayer.id, prayer);
+        expect(prayer.title).not.toMatch(CEDILLA_REGEX);
+        expect(prayer.sections.length, `Empty sections in ${prayer.id}`).toBeGreaterThan(0);
+        for (const section of prayer.sections) {
+          if (section.heading) expect(section.heading).not.toMatch(CEDILLA_REGEX);
+          if (section.rubric) expect(section.rubric).not.toMatch(CEDILLA_REGEX);
+          expect(section.paragraphs.length, `Empty paragraphs in ${prayer.id}`).toBeGreaterThan(0);
+          for (const para of section.paragraphs) {
+            expect(para.trim().length).toBeGreaterThan(0);
+            expect(para).not.toMatch(CEDILLA_REGEX);
+          }
+        }
+      }
+    }
 
     for (const p of prayersIndex.prayers) {
       expect(p.title).not.toMatch(CEDILLA_REGEX);
+      const found = prayersById.get(p.id);
+      expect(found, `Indexed prayer ${p.id} missing from ${p.category}.json`).toBeDefined();
+      expect(found?.category).toBe(p.category);
     }
 
     const bibleIndex = bibleIndexRaw as BibleBookMeta[];

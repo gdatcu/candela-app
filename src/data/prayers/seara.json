@@ -9,9 +9,11 @@
         "rubric": "Psalmul lui David, rostit cu inimă smerită:",
         "paragraphs": [
           "Miluiește-mă, Dumnezeule, după mare mila Ta, și după mulțimea îndurărilor Tale șterge fărădelegea mea. Mai vârtos mă spală de fărădelegea mea și de păcatul meu mă curățește.",
-          "Că fărădelegea mea eu o cunosc și păcatul meu înaintea mea este pururea. Ție unuia am greșit și rău înaintea Ta am făcut.",
-          "Inimă curată zidește întru mine, Dumnezeule, și duh drept înnoiește întru cele dinlăuntru ale mele. Nu mă lepăda de la fața Ta și Duhul Tău cel Sfânt nu-L lua de la mine.",
-          "Dă-mi iarăși bucuria mântuirii Tale și cu duh stăpânitor mă întărește. Jertfa lui Dumnezeu este duhul umilit; inima înfrântă și smerită Dumnezeu nu o va urgisi. Amin."
+          "Că fărădelegea mea eu o cunosc și păcatul meu înaintea mea este pururea. Ție unuia am greșit și rău înaintea Ta am făcut, așa încât drept ești Tu întru cuvintele Tale și biruitor când vei judeca Tu.",
+          "Că iată întru fărădelegi m-am zămislit și în păcate m-a născut maica mea. Că iată adevărul ai iubit; cele nearătate și cele ascunse ale înțelepciunii Tale mi-ai arătat mie. Stropi-mă-vei cu isop și mă voi curăți; spăla-mă-vei și mai vârtos decât zăpada mă voi albi.",
+          "Auzului meu vei da bucurie și veselie; bucura-se-vor oasele cele smerite. Întoarce fața Ta de la păcatele mele și toate fărădelegile mele șterge-le.",
+          "Inimă curată zidește întru mine, Dumnezeule, și duh drept înnoiește întru cele dinlăuntru ale mele. Nu mă lepăda de la fața Ta și Duhul Tău cel Sfânt nu-L lua de la mine. Dă-mi iarăși bucuria mântuirii Tale și cu duh stăpânitor mă întărește.",
+          "Învăța-voi pe cei fără de lege căile Tale și cei necredincioși la Tine se vor întoarce. Doamne, buzele mele vei deschide și gura mea va vesti lauda Ta. Că de ai fi voit jertfă, Ți-aș fi dat; arderile de tot nu le vei binevoi. Jertfa lui Dumnezeu este duhul umilit; inima înfrântă și smerită Dumnezeu nu o va urgisi. Amin."
         ]
       }
     ]
@@ -49,6 +51,80 @@
         "heading": "Către Îngerul Păzitor",
         "paragraphs": [
           "Sfinte Îngere, păzitorul vieții mele, fii lângă mine și în noaptea aceasta; acoperă-mă cu aripile bunătății tale și mă ridică dimineața spre slava și mulțumirea lui Dumnezeu. Amin."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rugaciunea-sf-macarie-seara",
+    "title": "Rugăciunea întâi de seară (Sfântul Macarie cel Mare)",
+    "category": "seara",
+    "subtitle": "Către Dumnezeu Tatăl, pentru iertarea păcatelor zilei",
+    "sections": [
+      {
+        "paragraphs": [
+          "Dumnezeule veșnice și Împărate a toată făptura, Cel ce m-ai învrednicit a ajunge până în acest ceas, iartă-mi păcatele ce am făcut în această zi cu fapta, cu cuvântul și cu gândul, și curățește, Doamne, smeritul meu suflet de toată întinăciunea trupului și a duhului.",
+          "Și-mi dă, Doamne, în această noapte, a trece somnul în pace, ca sculându-mă din ticălosul meu așternut, bine să plac preasfântului Tău nume, în toate zilele vieții mele, și să calc pe vrăjmașii cei ce se luptă cu mine, pe cei trupești și pe cei fără de trup.",
+          "Și mă izbăvește, Doamne, de gândurile cele deșarte, care mă întinează, și de poftele cele rele. Că a Ta este împărăția, puterea și slava, a Tatălui și a Fiului și a Sfântului Duh, acum și pururea și în vecii vecilor. Amin."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rugaciunea-sf-ioan-gura-de-aur-seara",
+    "title": "Rugăciunea Sfântului Ioan Gură de Aur (seara)",
+    "category": "seara",
+    "subtitle": "Cereri scurte de seară după numărul ceasurilor zilei și ale nopții",
+    "sections": [
+      {
+        "heading": "Pentru ceasurile zilei",
+        "paragraphs": [
+          "Doamne, nu mă lipsi pe mine de binele Tău cel ceresc. Doamne, izbăvește-mă de chinurile cele veșnice. Doamne, de am greșit cu mintea sau cu gândul, cu cuvântul sau cu fapta, iartă-mă.",
+          "Doamne, izbăvește-mă de toată neștiința și uitarea, de neîndrăznirea și de nesimțirea cea împietrită. Doamne, izbăvește-mă de toată ispitirea. Doamne, luminează-mi inima, pe care a întunecat-o pofta cea rea."
+        ]
+      },
+      {
+        "heading": "Pentru ceasurile nopții",
+        "paragraphs": [
+          "Doamne, primește-mă întru pocăință. Doamne, nu mă lăsa pe mine. Doamne, nu mă duce pe mine în ispită. Doamne, dă-mi cuget bun. Doamne, dă-mi lacrimi și aducere-aminte de moarte și umilință.",
+          "Doamne, dă-mi cuget să-mi mărturisesc toate păcatele mele. Doamne, dă-mi smerenie, curăție și ascultare. Doamne, dă-mi răbdare, voie nebiruită și blândețe. Doamne, sădește în mine rădăcina bunătăților și frica Ta în inima mea. Amin."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rugaciunea-sfintei-cruci-seara",
+    "title": "Rugăciunea Cinstitei Cruci (înainte de culcare)",
+    "category": "seara",
+    "subtitle": "Însemnarea așternutului cu semnul Sfintei Cruci",
+    "sections": [
+      {
+        "rubric": "Însemnându-te cu semnul Sfintei Cruci înainte de a te culca, rostește:",
+        "paragraphs": [
+          "Să învie Dumnezeu și să se risipească vrăjmașii Lui, și să fugă de la fața Lui cei ce-L urăsc pe Dânsul. Să piară cum piere fumul; cum se topește ceara de la fața focului, așa să piară demonii de la fața celor ce iubesc pe Dumnezeu și se însemnează cu semnul Crucii.",
+          "Bucură-te, preacinstită și de viață făcătoare Crucea Domnului, care alungi pe demoni cu puterea Celui ce S-a răstignit pe tine, a Domnului nostru Iisus Hristos. Îngrădește-mă, Doamne, cu puterea Cinstitei și de viață făcătoarei Tale Cruci și mă păzește de tot răul. Amin."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lumina-lina",
+    "title": "Lumină lină și Învrednicește-ne, Doamne",
+    "category": "seara",
+    "subtitle": "Vechea cântare de seară a Bisericii Ortodoxe",
+    "sections": [
+      {
+        "heading": "Lumină lină",
+        "paragraphs": [
+          "Lumină lină a sfintei slave a Tatălui ceresc, Celui fără de moarte, a Sfântului, Fericitului, Iisuse Hristoase, venind la apusul soarelui, văzând lumina cea de seară, lăudăm pe Tatăl, pe Fiul și pe Sfântul Duh, Dumnezeu.",
+          "Vrednic ești în toată vremea a fi lăudat de glasuri cuvioase, Fiul lui Dumnezeu, Cel ce dai viață; pentru aceasta lumea Te slăvește."
+        ]
+      },
+      {
+        "heading": "Învrednicește-ne, Doamne",
+        "paragraphs": [
+          "Învrednicește-ne, Doamne, în seara aceasta fără de păcat să ne păzim noi. Binecuvântat ești, Doamne, Dumnezeul părinților noștri, și lăudat și preaslăvit este numele Tău în veci. Amin.",
+          "Fie, Doamne, mila Ta spre noi, precum am nădăjduit și noi întru Tine. Doamne, scăpare Te-ai făcut nouă din neam în neam. Învață-mă să fac voia Ta, că Tu ești Dumnezeul meu. Amin."
         ]
       }
     ]

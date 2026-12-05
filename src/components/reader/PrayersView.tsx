@@ -32,7 +32,7 @@ const categoryLoaders: Record<PrayerCategory, () => Promise<{ default: Prayer[] 
   paraclise: () =>
     import('../../data/prayers/paraclise.json') as Promise<{ default: Prayer[] }>,
   diverse: () =>
-    import('../../data/prayers/dimineata.json') as Promise<{ default: Prayer[] }>,
+    import('../../data/prayers/diverse.json') as Promise<{ default: Prayer[] }>,
 };
 
 interface PrayersViewProps {
