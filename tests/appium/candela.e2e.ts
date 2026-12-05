@@ -53,16 +53,25 @@ describe('Layer 5 — Candela Android APK (Appium + Capacitor WebView)', () => {
     const savedEntry = await $("//*[contains(text(), 'Vasile')]");
     await savedEntry.waitForDisplayed({ timeout: 10_000 });
 
+    // Allow Android WebView to flush localStorage to disk before force-stopping
+    await browser.pause(1000);
+
     // Terminate and relaunch app to verify on-device persistence
     await browser.switchContext('NATIVE_APP');
     await browser.terminateApp('eu.qualiadept.candela');
     await browser.activateApp('eu.qualiadept.candela');
     await switchToCapacitorWebView();
 
-    await $('button=Mai multe').click();
-    await $('button*=Pomelnic').click();
+    const moreAfter = await $('button=Mai multe');
+    await moreAfter.waitForDisplayed({ timeout: 15_000 });
+    await moreAfter.click();
+
+    const pomelnicAfter = await $('button*=Pomelnic');
+    await pomelnicAfter.waitForDisplayed({ timeout: 15_000 });
+    await pomelnicAfter.click();
+
     const persistedEntry = await $("//*[contains(text(), 'Vasile')]");
-    await persistedEntry.waitForDisplayed({ timeout: 10_000 });
+    await persistedEntry.waitForDisplayed({ timeout: 15_000 });
     assert.equal(await persistedEntry.isDisplayed(), true);
   });
 });
