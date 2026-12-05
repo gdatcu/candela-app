@@ -1,0 +1,268 @@
+name: Candela Release Pipeline (5-Layer Quality Gate -> Hostico Web/PWA + APK)
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: candela-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit-integration-security:
+    name: Layers 1, 2 & 4 — Unit, Data Integrity, Integration & Static Security
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run Vitest suite with coverage
+        run: npm run test:coverage
+
+      - name: Production dependency security audit
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: TypeScript & Production Build (with version metadata)
+        run: |
+          APP_VER=$(node -p "require('./package.json').version")
+          VITE_APP_VERSION="$APP_VER" VITE_BUILD_NUMBER="${{ github.run_number }}" npm run build
+
+      - name: Upload dist/ build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: candela-web-dist
+          path: dist/
+          retention-days: 7
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: vitest-coverage
+          path: coverage/
+          retention-days: 14
+
+  playwright-e2e-offline-a11y-security:
+    name: Layers 3 & 4 — Playwright E2E, Offline PWA, A11y & Runtime Security
+    runs-on: ubuntu-latest
+    needs: unit-integration-security
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download built dist/
+        uses: actions/download-artifact@v4
+        with:
+          name: candela-web-dist
+          path: dist/
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright E2E, Offline PWA, Accessibility & Security tests
+        run: npm run test:e2e
+
+      - name: Upload Playwright report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14
+
+  android-apk-and-appium-e2e:
+    name: Layer 5 — Android APK Build (Signed) & Appium Emulator E2E
+    runs-on: ubuntu-latest
+    needs: unit-integration-security
+    timeout-minutes: 25
+
+    steps:
+      - name: Enable KVM group perms
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download built dist/
+        uses: actions/download-artifact@v4
+        with:
+          name: candela-web-dist
+          path: dist/
+
+      - name: Add Android platform & sync Capacitor
+        run: |
+          npx cap add android
+          npx cap sync android
+
+      - name: Build Debug APK (for Appium WebView E2E) & Signed Release APK (for Hostico)
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            KEYSTORE_FILE="$(pwd)/app/release.keystore"
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_FILE"
+            ./gradlew assembleRelease \
+              -Pandroid.injected.signing.store.file="$KEYSTORE_FILE" \
+              -Pandroid.injected.signing.store.password="$ANDROID_KEYSTORE_PASSWORD" \
+              -Pandroid.injected.signing.key.alias="$ANDROID_KEY_ALIAS" \
+              -Pandroid.injected.signing.key.password="$ANDROID_KEY_PASSWORD"
+            cp app/build/outputs/apk/release/app-release.apk ../candela-built.apk
+            rm -f "$KEYSTORE_FILE"
+          else
+            cp app/build/outputs/apk/debug/app-debug.apk ../candela-built.apk
+          fi
+
+      - name: Install Appium & UiAutomator2 driver
+        run: |
+          npm install -g appium
+          appium driver install uiautomator2
+
+      - name: Run Appium E2E tests on Android Emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          script: |
+            appium --port 4723 --allow-insecure uiautomator2:chromedriver_autodownload >/tmp/appium.log 2>&1 &
+            APPIUM_PID=$!
+            for i in $(seq 1 30); do
+              if curl -sf http://127.0.0.1:4723/status >/dev/null; then
+                break
+              fi
+              sleep 1
+            done
+            set +e
+            npm run test:appium
+            TEST_EXIT=$?
+            set -e
+            kill "$APPIUM_PID" >/dev/null 2>&1 || true
+            if [ "$TEST_EXIT" -ne 0 ]; then
+              echo "=== APPIUM LOGS ==="
+              tail -n 100 /tmp/appium.log || true
+            fi
+            exit "$TEST_EXIT"
+
+      - name: Prepare single latest APK release directory
+        run: |
+          mkdir -p apk-release
+          cp candela-built.apk apk-release/candela-latest.apk
+          SHA256=$(sha256sum apk-release/candela-latest.apk | awk '{print $1}')
+          APP_VER=$(node -p "require('./package.json').version")
+          RELEASED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+          cat <<EOF > apk-release/version.json
+          {
+            "version": "${APP_VER}",
+            "buildNumber": ${{ github.run_number }},
+            "sha256": "${SHA256}",
+            "apkUrl": "https://candela.qualiadept.eu/downloads/candela-latest.apk",
+            "releasedAt": "${RELEASED_AT}",
+            "notes": "Cea mai nouă versiune Candela"
+          }
+          EOF
+          cat apk-release/version.json
+
+      - name: Upload Candela APK release artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: candela-apk-release
+          path: apk-release/
+          retention-days: 14
+
+  deploy-hostico:
+    name: Deploy Web/PWA & Latest Signed APK to Hostico (Only After All 5 Test Layers Pass)
+    runs-on: ubuntu-latest
+    needs:
+      - playwright-e2e-offline-a11y-security
+      - android-apk-and-appium-e2e
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+
+    steps:
+      - name: Download built dist/
+        uses: actions/download-artifact@v4
+        with:
+          name: candela-web-dist
+          path: dist/
+
+      - name: Download signed APK release
+        uses: actions/download-artifact@v4
+        with:
+          name: candela-apk-release
+          path: apk-release/
+
+      - name: Deploy Web/PWA dist/ to Hostico (preserving downloads/)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git*
+            **/.git*/**
+            downloads/**
+            downloads/
+
+      - name: Publish latest signed APK & version.json to Hostico downloads/ (removes old APKs)
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./apk-release/
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}downloads/
+          dangerous-clean-slate: true
