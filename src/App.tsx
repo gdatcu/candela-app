@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Calendar, CalendarDays } from 'lucide-react';
+import { Calendar, CalendarDays, Download, X } from 'lucide-react';
 import { MonthGrid } from './components/calendar/MonthGrid';
 import { TodayCard } from './components/calendar/TodayCard';
 import { BottomNav } from './components/layout/BottomNav';
@@ -7,6 +7,12 @@ import { Header } from './components/layout/Header';
 import { BibleView } from './components/reader/BibleView';
 import { PrayersView } from './components/reader/PrayersView';
 import { MoreView } from './components/tools/MoreView';
+import {
+  checkForAppUpdate,
+  isNativeAndroid,
+  openApkDownload,
+  type RemoteApkManifest,
+} from './services/appUpdater';
 import {
   clampFontSize,
   loadBookmarks,
@@ -48,6 +54,7 @@ export function App() {
   const [selectedDate, setSelectedDate] = useState<Date>(() => new Date());
   const [gridYear, setGridYear] = useState<number>(() => new Date().getFullYear());
   const [gridMonth, setGridMonth] = useState<number>(() => new Date().getMonth());
+  const [availableUpdate, setAvailableUpdate] = useState<RemoteApkManifest | null>(null);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -58,6 +65,19 @@ export function App() {
     }
     savePreferences(preferences);
   }, [preferences]);
+
+  useEffect(() => {
+    if (!isNativeAndroid()) return;
+    let active = true;
+    void checkForAppUpdate().then((result) => {
+      if (active && result.status === 'available' && result.manifest) {
+        setAvailableUpdate(result.manifest);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const currentCalendarDay = useMemo(
     () => getCalendarDay(selectedDate),
@@ -168,6 +188,40 @@ export function App() {
       />
 
       <main className="mx-auto max-w-2xl px-4 pb-24 pt-4">
+        {availableUpdate && (
+          <div
+            role="status"
+            className="mb-4 flex items-center justify-between gap-3 rounded-2xl border border-pergament-gold/50 bg-pergament-card p-3.5 shadow-sm dark:border-nocturn-gold/40 dark:bg-nocturn-card"
+          >
+            <div className="min-w-0 flex-1">
+              <p className="text-sm font-semibold text-pergament-text dark:text-nocturn-text">
+                Actualizare Candela disponibilă (v{availableUpdate.version})
+              </p>
+              <p className="mt-0.5 text-xs text-pergament-muted dark:text-nocturn-muted">
+                Descarcă și instalează cea mai nouă versiune Android (build #{availableUpdate.buildNumber}).
+              </p>
+            </div>
+            <div className="flex shrink-0 items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => openApkDownload(availableUpdate.apkUrl)}
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-pergament-accent px-3.5 text-xs font-semibold text-white transition-colors hover:bg-pergament-accent/90 dark:bg-nocturn-accent"
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                <span>Actualizează</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setAvailableUpdate(null)}
+                aria-label="Închide notificarea de actualizare"
+                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-pergament-muted hover:bg-pergament-surface dark:text-nocturn-muted dark:hover:bg-nocturn-elevated"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        )}
+
         {activeTab === 'azi' && (
           <div className="space-y-4">
             <div

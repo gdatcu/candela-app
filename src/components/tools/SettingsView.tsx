@@ -6,10 +6,19 @@ import {
   Download,
   Flame,
   Moon,
+  RefreshCw,
   ShieldCheck,
+  Smartphone,
   Sun,
   Upload,
 } from 'lucide-react';
+import {
+  APK_LATEST_URL,
+  APP_BUILD_NUMBER,
+  APP_VERSION,
+  checkForAppUpdate,
+  openApkDownload,
+} from '../../services/appUpdater';
 import {
   exportAllCandelaData,
   importAllCandelaData,
@@ -49,7 +58,19 @@ export function SettingsView({
   const isNative = isNativeNotificationSupported();
   const [notifStatus, setNotifStatus] = useState<string | null>(null);
   const [backupStatus, setBackupStatus] = useState<string | null>(null);
+  const [updateStatus, setUpdateStatus] = useState<string | null>(null);
+  const [checkingUpdate, setCheckingUpdate] = useState(false);
+  const [updateApkUrl, setUpdateApkUrl] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const handleCheckUpdates = async () => {
+    setCheckingUpdate(true);
+    setUpdateStatus(null);
+    const result = await checkForAppUpdate();
+    setUpdateStatus(result.message);
+    setUpdateApkUrl(result.status === 'available' ? result.manifest?.apkUrl ?? APK_LATEST_URL : null);
+    setCheckingUpdate(false);
+  };
 
   const handleToggleNotifications = async () => {
     const nextEnabled = !preferences.dailyNotificationEnabled;
@@ -389,6 +410,55 @@ export function SettingsView({
         )}
       </section>
 
+      {/* Android APK Updates */}
+      <section className="space-y-3 rounded-2xl border border-pergament-border bg-pergament-card p-5 shadow-sm dark:border-nocturn-border dark:bg-nocturn-card">
+        <div className="flex items-center gap-2.5">
+          <Smartphone
+            className="h-5 w-5 text-pergament-accent dark:text-nocturn-gold"
+            aria-hidden="true"
+          />
+          <h2 className="font-display text-lg font-semibold text-pergament-text dark:text-nocturn-text">
+            Aplicația Android (APK)
+          </h2>
+        </div>
+        <p className="text-xs leading-relaxed text-pergament-muted dark:text-nocturn-muted">
+          Versiune curentă: v{APP_VERSION}
+          {APP_BUILD_NUMBER > 0 ? ` (build #${APP_BUILD_NUMBER})` : ''}. Aplicația
+          Android verifică automat la pornire dacă există o versiune mai nouă pe
+          candela.qualiadept.eu.
+        </p>
+
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => void handleCheckUpdates()}
+            disabled={checkingUpdate}
+            className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl border border-pergament-border bg-pergament-surface px-4 text-sm font-semibold text-pergament-text hover:bg-pergament-border/50 disabled:opacity-60 dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-text"
+          >
+            <RefreshCw
+              className={`h-4 w-4 ${checkingUpdate ? 'animate-spin' : ''}`}
+              aria-hidden="true"
+            />
+            <span>{checkingUpdate ? 'Se verifică...' : 'Verifică actualizări'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => openApkDownload(updateApkUrl ?? APK_LATEST_URL)}
+            className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-pergament-accent px-4 text-sm font-semibold text-white transition-colors hover:bg-pergament-accent/90 dark:bg-nocturn-accent"
+          >
+            <Download className="h-4 w-4" aria-hidden="true" />
+            <span>{updateApkUrl ? 'Instalează actualizarea' : 'Descarcă ultimul APK'}</span>
+          </button>
+        </div>
+
+        {updateStatus && (
+          <p className="rounded-xl bg-pergament-surface px-3.5 py-2.5 text-xs font-medium text-pergament-text dark:bg-nocturn-elevated dark:text-nocturn-text">
+            {updateStatus}
+          </p>
+        )}
+      </section>
+
       {/* About Candela */}
       <section className="rounded-2xl border border-pergament-gold/35 bg-pergament-surface/65 p-5 dark:border-nocturn-gold/25 dark:bg-nocturn-card">
         <div className="flex items-center gap-2.5">
@@ -408,7 +478,7 @@ export function SettingsView({
         </p>
         <div className="mt-3 flex items-center gap-2 text-xs text-pergament-muted dark:text-nocturn-muted">
           <ShieldCheck className="h-4 w-4 text-pergament-gold dark:text-nocturn-gold" />
-          <span>Versiunea 1.0 • Toate datele tale rămân exclusiv pe dispozitiv.</span>
+          <span>Versiunea {APP_VERSION} • Toate datele tale rămân exclusiv pe dispozitiv.</span>
         </div>
       </section>
     </div>
