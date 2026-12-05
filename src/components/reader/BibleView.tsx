@@ -1,0 +1,648 @@
+import { useMemo, useState } from 'react';
+import {
+  ArrowLeft,
+  Bookmark,
+  BookMarked,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Copy,
+  Loader2,
+  NotebookPen,
+  Trash2,
+} from 'lucide-react';
+import bibleIndexRaw from '../../data/bible/index.json';
+import { matchesRomanianQuery } from '../../services/textSearch';
+import type {
+  BibleBook,
+  BibleBookMeta,
+  BibleVerse,
+  ReadingProgress,
+  Testament,
+  UserPreferences,
+  VerseBookmark,
+} from '../../types/orthodox';
+import { BookmarkModal } from './BookmarkModal';
+import { SearchBar } from './SearchBar';
+import { TextReader } from './TextReader';
+
+const bibleIndex = bibleIndexRaw as BibleBookMeta[];
+
+// Dynamic import map so Vite splits each Bible book into its own lazy chunk
+const bookLoaders: Record<string, () => Promise<{ default: BibleBook }>> = {
+  matei: () =>
+    import('../../data/bible/nt/matei.json') as Promise<{ default: BibleBook }>,
+  ioan: () =>
+    import('../../data/bible/nt/ioan.json') as Promise<{ default: BibleBook }>,
+  psalmi: () =>
+    import('../../data/bible/vt/psalmi.json') as Promise<{ default: BibleBook }>,
+};
+
+const AVAILABLE_BOOK_IDS = new Set(Object.keys(bookLoaders));
+
+type BibleScreen = 'books' | 'chapters' | 'reader' | 'bookmarks';
+
+interface BibleViewProps {
+  preferences: UserPreferences;
+  bookmarks: VerseBookmark[];
+  readingProgress: ReadingProgress | null;
+  onChangeFontSize: (delta: number) => void;
+  onToggleReadingFont: () => void;
+  onToggleTheme: () => void;
+  onSaveProgress: (progress: ReadingProgress) => void;
+  onUpsertBookmark: (bookmark: Omit<VerseBookmark, 'id' | 'createdAt'>) => void;
+  onRemoveBookmark: (bookmarkId: string) => void;
+}
+
+export function BibleView({
+  preferences,
+  bookmarks,
+  readingProgress,
+  onChangeFontSize,
+  onToggleReadingFont,
+  onToggleTheme,
+  onSaveProgress,
+  onUpsertBookmark,
+  onRemoveBookmark,
+}: BibleViewProps) {
+  const [screen, setScreen] = useState<BibleScreen>('books');
+  const [testament, setTestament] = useState<Testament>('NT');
+  const [bookQuery, setBookQuery] = useState('');
+
+  const [selectedBookMeta, setSelectedBookMeta] = useState<BibleBookMeta | null>(
+    null
+  );
+  const [loadedBook, setLoadedBook] = useState<BibleBook | null>(null);
+  const [loadingBook, setLoadingBook] = useState(false);
+  const [selectedChapterNum, setSelectedChapterNum] = useState<number>(1);
+
+  const [selectedVerseNum, setSelectedVerseNum] = useState<number | null>(null);
+  const [copiedVerseKey, setCopiedVerseKey] = useState<string | null>(null);
+  const [noteModalVerse, setNoteModalVerse] = useState<BibleVerse | null>(null);
+
+  const bookmarkMap = useMemo(
+    () => new Map<string, VerseBookmark>(bookmarks.map((b) => [b.id, b])),
+    [bookmarks]
+  );
+
+  const filteredBooks = useMemo(() => {
+    return bibleIndex.filter((book) => {
+      if (!bookQuery.trim() && book.testament !== testament) {
+        return false;
+      }
+      if (bookQuery.trim()) {
+        return matchesRomanianQuery(`${book.name} ${book.shortName}`, bookQuery);
+      }
+      return true;
+    });
+  }, [testament, bookQuery]);
+
+  const loadBookData = async (meta: BibleBookMeta): Promise<BibleBook | null> => {
+    const loader = bookLoaders[meta.id];
+    if (!loader) {
+      setLoadedBook(null);
+      return null;
+    }
+    setLoadingBook(true);
+    try {
+      const mod = await loader();
+      setLoadedBook(mod.default);
+      return mod.default;
+    } catch {
+      setLoadedBook(null);
+      return null;
+    } finally {
+      setLoadingBook(false);
+    }
+  };
+
+  const handleOpenBook = async (meta: BibleBookMeta) => {
+    setSelectedBookMeta(meta);
+    setSelectedVerseNum(null);
+    await loadBookData(meta);
+    setScreen('chapters');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenChapter = (meta: BibleBookMeta, chapterNum: number) => {
+    setSelectedBookMeta(meta);
+    setSelectedChapterNum(chapterNum);
+    setSelectedVerseNum(null);
+    onSaveProgress({
+      bookId: meta.id,
+      bookName: meta.name,
+      chapter: chapterNum,
+      updatedAt: new Date().toISOString(),
+    });
+    setScreen('reader');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleJumpToChapter = async (bookId: string, chapterNum: number) => {
+    const meta = bibleIndex.find((b) => b.id === bookId);
+    if (!meta) return;
+    setSelectedBookMeta(meta);
+    await loadBookData(meta);
+    handleOpenChapter(meta, chapterNum);
+  };
+
+  const handleCopyVerse = async (reference: string, text: string, key: string) => {
+    const formatted = `${text} (${reference})`;
+    try {
+      await navigator.clipboard.writeText(formatted);
+      setCopiedVerseKey(key);
+      window.setTimeout(() => setCopiedVerseKey(null), 1800);
+    } catch {
+      // Fallback if clipboard API is unavailable
+    }
+  };
+
+  // --- SCREEN 4: BOOKMARKS & NOTES ---
+  if (screen === 'bookmarks') {
+    return (
+      <div className="space-y-4">
+        <div className="flex items-center justify-between gap-2 rounded-2xl border border-pergament-border bg-pergament-card p-2 shadow-sm dark:border-nocturn-border dark:bg-nocturn-card">
+          <button
+            type="button"
+            onClick={() => setScreen('books')}
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-3 text-sm font-semibold text-pergament-text hover:bg-pergament-surface dark:text-nocturn-text dark:hover:bg-nocturn-elevated"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <span>Înapoi la Biblie</span>
+          </button>
+          <span className="pr-3 text-xs font-semibold text-pergament-muted dark:text-nocturn-muted">
+            {bookmarks.length} salvate
+          </span>
+        </div>
+
+        <h2 className="px-1 font-display text-xl font-semibold text-pergament-text dark:text-nocturn-text">
+          Semne de carte și Notițe
+        </h2>
+
+        {bookmarks.length === 0 ? (
+          <div className="rounded-2xl border border-pergament-border bg-pergament-card p-6 text-center text-sm text-pergament-muted dark:border-nocturn-border dark:bg-nocturn-card dark:text-nocturn-muted">
+            Nu ai salvat încă niciun verset. În timpul lecturii, atinge orice verset
+            pentru a-l salva la favorite sau pentru a adăuga o notiță personală.
+          </div>
+        ) : (
+          <div className="space-y-3">
+            {bookmarks.map((bm) => {
+              const ref = `${bm.bookName} ${bm.chapter}:${bm.verse}`;
+              return (
+                <article
+                  key={bm.id}
+                  className="rounded-2xl border border-pergament-border bg-pergament-card p-4 shadow-sm dark:border-nocturn-border dark:bg-nocturn-card"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <button
+                      type="button"
+                      onClick={() => handleJumpToChapter(bm.bookId, bm.chapter)}
+                      className="text-left font-display text-base font-semibold text-pergament-accent hover:underline dark:text-nocturn-gold"
+                    >
+                      {ref}
+                    </button>
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => handleCopyVerse(ref, bm.text, bm.id)}
+                        aria-label={`Copiază ${ref}`}
+                        className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl text-pergament-muted hover:bg-pergament-surface hover:text-pergament-text dark:text-nocturn-muted dark:hover:bg-nocturn-elevated dark:hover:text-nocturn-text"
+                      >
+                        {copiedVerseKey === bm.id ? (
+                          <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
+                        ) : (
+                          <Copy className="h-4 w-4" />
+                        )}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onRemoveBookmark(bm.id)}
+                        aria-label={`Șterge ${ref}`}
+                        className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl text-pergament-muted hover:bg-pergament-accent/10 hover:text-pergament-accent dark:text-nocturn-muted dark:hover:bg-nocturn-accent/15 dark:hover:text-nocturn-accent"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <p className="mt-2 font-serif text-base leading-relaxed text-pergament-text dark:text-nocturn-text">
+                    „{bm.text}”
+                  </p>
+
+                  {bm.note && (
+                    <div className="mt-3 rounded-xl bg-pergament-surface/75 px-3.5 py-2.5 text-sm text-pergament-text/90 dark:bg-nocturn-elevated/80 dark:text-nocturn-text/90">
+                      <span className="font-semibold text-pergament-gold dark:text-nocturn-gold">
+                        Notiță:{' '}
+                      </span>
+                      {bm.note}
+                    </div>
+                  )}
+                </article>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  // --- SCREEN 3: CHAPTER VERSE READER ---
+  if (screen === 'reader' && selectedBookMeta) {
+    const chapterData = loadedBook?.chapters.find(
+      (c) => c.number === selectedChapterNum
+    );
+    const hasPrev = selectedChapterNum > 1;
+    const hasNext = selectedChapterNum < selectedBookMeta.chaptersCount;
+
+    return (
+      <>
+        <TextReader
+          title={`${selectedBookMeta.name}`}
+          subtitle={`Capitolul ${selectedChapterNum}`}
+          preferences={preferences}
+          onBack={() => setScreen('chapters')}
+          onChangeFontSize={onChangeFontSize}
+          onToggleReadingFont={onToggleReadingFont}
+          onToggleTheme={onToggleTheme}
+          footer={
+            <div className="flex items-center justify-between gap-2">
+              <button
+                type="button"
+                disabled={!hasPrev}
+                onClick={() =>
+                  handleOpenChapter(selectedBookMeta, selectedChapterNum - 1)
+                }
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-pergament-border px-3.5 text-sm font-semibold text-pergament-text transition-colors hover:bg-pergament-surface disabled:opacity-35 dark:border-nocturn-border dark:text-nocturn-text dark:hover:bg-nocturn-elevated"
+              >
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                <span>Cap. {selectedChapterNum - 1}</span>
+              </button>
+
+              <button
+                type="button"
+                disabled={!hasNext}
+                onClick={() =>
+                  handleOpenChapter(selectedBookMeta, selectedChapterNum + 1)
+                }
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-pergament-border px-3.5 text-sm font-semibold text-pergament-text transition-colors hover:bg-pergament-surface disabled:opacity-35 dark:border-nocturn-border dark:text-nocturn-text dark:hover:bg-nocturn-elevated"
+              >
+                <span>Cap. {selectedChapterNum + 1}</span>
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          }
+        >
+          {!chapterData ? (
+            <div className="rounded-xl bg-pergament-surface/75 p-5 text-center font-sans text-sm leading-relaxed text-pergament-muted dark:bg-nocturn-elevated/70 dark:text-nocturn-muted">
+              <p className="font-semibold text-pergament-text dark:text-nocturn-text">
+                Capitolul {selectedChapterNum} nu a fost importat încă în ediția offline.
+              </p>
+              <p className="mt-2">
+                În această versiune sunt disponibile pentru lectură imediată capitolele:
+                <strong className="text-pergament-text dark:text-nocturn-text">
+                  {' '}
+                  Matei 5–7, Ioan 1 și Psalmii 1, 22, 50, 90
+                </strong>
+                . Structura JSON este pregătită pentru importul complet al Bibliei.
+              </p>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              <p className="font-sans text-xs text-pergament-muted dark:text-nocturn-muted">
+                Atinge orice verset pentru a-l copia, salva la favorite sau adăuga o notiță.
+              </p>
+
+              {chapterData.verses.map((verse) => {
+                const verseId = `${selectedBookMeta.id}:${selectedChapterNum}:${verse.number}`;
+                const existingBookmark = bookmarkMap.get(verseId);
+                const isSelected = selectedVerseNum === verse.number;
+                const refLabel = `${selectedBookMeta.shortName} ${selectedChapterNum}:${verse.number}`;
+
+                return (
+                  <div
+                    key={verse.number}
+                    className={`rounded-xl px-2.5 py-2 transition-colors ${
+                      isSelected
+                        ? 'bg-pergament-gold/15 ring-1 ring-pergament-gold/50 dark:bg-nocturn-gold/15 dark:ring-nocturn-gold/40'
+                        : existingBookmark
+                          ? 'bg-pergament-surface/70 dark:bg-nocturn-elevated/50'
+                          : 'hover:bg-pergament-surface/40 dark:hover:bg-nocturn-elevated/35'
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setSelectedVerseNum((prev) =>
+                          prev === verse.number ? null : verse.number
+                        )
+                      }
+                      className="w-full text-left"
+                    >
+                      <sup className="mr-1.5 font-sans text-[0.68em] font-bold text-pergament-accent dark:text-nocturn-gold">
+                        {verse.number}
+                      </sup>
+                      <span>{verse.text}</span>
+                      {existingBookmark && (
+                        <Bookmark
+                          className="ml-1.5 inline h-3.5 w-3.5 fill-pergament-gold text-pergament-gold dark:fill-nocturn-gold dark:text-nocturn-gold"
+                          aria-label="Verset salvat"
+                        />
+                      )}
+                    </button>
+
+                    {existingBookmark?.note && (
+                      <p className="mt-1.5 font-sans text-xs italic text-pergament-muted dark:text-nocturn-muted">
+                        Notiță: {existingBookmark.note}
+                      </p>
+                    )}
+
+                    {/* Subtle Inline Verse Action Bar */}
+                    {isSelected && (
+                      <div className="mt-2.5 flex flex-wrap items-center gap-1.5 border-t border-pergament-border/70 pt-2.5 font-sans dark:border-nocturn-border/70">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            handleCopyVerse(refLabel, verse.text, verseId)
+                          }
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-pergament-card px-3 text-xs font-semibold text-pergament-text shadow-sm hover:bg-pergament-surface dark:bg-nocturn-elevated dark:text-nocturn-text dark:hover:bg-nocturn-border"
+                        >
+                          {copiedVerseKey === verseId ? (
+                            <>
+                              <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                              <span>Copiat!</span>
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="h-3.5 w-3.5" />
+                              <span>Copiază versetul</span>
+                            </>
+                          )}
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (existingBookmark) {
+                              onRemoveBookmark(verseId);
+                            } else {
+                              onUpsertBookmark({
+                                bookId: selectedBookMeta.id,
+                                bookName: selectedBookMeta.name,
+                                chapter: selectedChapterNum,
+                                verse: verse.number,
+                                text: verse.text,
+                              });
+                            }
+                          }}
+                          className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3 text-xs font-semibold shadow-sm transition-colors ${
+                            existingBookmark
+                              ? 'bg-pergament-accent text-white dark:bg-nocturn-accent dark:text-white'
+                              : 'bg-pergament-card text-pergament-text hover:bg-pergament-surface dark:bg-nocturn-elevated dark:text-nocturn-text dark:hover:bg-nocturn-border'
+                          }`}
+                        >
+                          <Bookmark
+                            className={`h-3.5 w-3.5 ${
+                              existingBookmark ? 'fill-current' : ''
+                            }`}
+                          />
+                          <span>
+                            {existingBookmark ? 'Salvat' : 'Salvează la favorite'}
+                          </span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => setNoteModalVerse(verse)}
+                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-pergament-card px-3 text-xs font-semibold text-pergament-text shadow-sm hover:bg-pergament-surface dark:bg-nocturn-elevated dark:text-nocturn-text dark:hover:bg-nocturn-border"
+                        >
+                          <NotebookPen className="h-3.5 w-3.5" />
+                          <span>
+                            {existingBookmark?.note
+                              ? 'Editează notița'
+                              : 'Adaugă notiță'}
+                          </span>
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </TextReader>
+
+        {noteModalVerse && (
+          <BookmarkModal
+            reference={`${selectedBookMeta.shortName} ${selectedChapterNum}:${noteModalVerse.number}`}
+            verseText={noteModalVerse.text}
+            initialNote={
+              bookmarkMap.get(
+                `${selectedBookMeta.id}:${selectedChapterNum}:${noteModalVerse.number}`
+              )?.note
+            }
+            onSave={(note) => {
+              onUpsertBookmark({
+                bookId: selectedBookMeta.id,
+                bookName: selectedBookMeta.name,
+                chapter: selectedChapterNum,
+                verse: noteModalVerse.number,
+                text: noteModalVerse.text,
+                note: note || undefined,
+              });
+              setNoteModalVerse(null);
+            }}
+            onClose={() => setNoteModalVerse(null)}
+          />
+        )}
+      </>
+    );
+  }
+
+  // --- SCREEN 2: CHAPTER GRID ---
+  if (screen === 'chapters' && selectedBookMeta) {
+    const importedChapterNums = new Set(
+      loadedBook?.chapters.map((c) => c.number) ?? []
+    );
+
+    return (
+      <div className="space-y-4">
+        <div className="flex items-center justify-between gap-2 rounded-2xl border border-pergament-border bg-pergament-card p-2 shadow-sm dark:border-nocturn-border dark:bg-nocturn-card">
+          <button
+            type="button"
+            onClick={() => setScreen('books')}
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-3 text-sm font-semibold text-pergament-text hover:bg-pergament-surface dark:text-nocturn-text dark:hover:bg-nocturn-elevated"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <span>Cărți</span>
+          </button>
+          <span className="pr-3 text-xs font-medium text-pergament-muted dark:text-nocturn-muted">
+            {selectedBookMeta.chaptersCount} capitole
+          </span>
+        </div>
+
+        <div className="rounded-2xl border border-pergament-border bg-pergament-card p-5 shadow-sm dark:border-nocturn-border dark:bg-nocturn-card">
+          <h2 className="font-display text-xl font-semibold text-pergament-text dark:text-nocturn-text">
+            {selectedBookMeta.name}
+          </h2>
+          <p className="mt-1 text-xs text-pergament-muted dark:text-nocturn-muted">
+            {importedChapterNums.size > 0
+              ? `Capitole evidențiate sunt disponibile integral offline (${Array.from(importedChapterNums).join(', ')}).`
+              : 'Alege un capitol. Textul acestei cărți va fi importat în pachetul complet offline.'}
+          </p>
+
+          {loadingBook ? (
+            <div className="flex items-center justify-center py-10 text-pergament-muted dark:text-nocturn-muted">
+              <Loader2 className="h-6 w-6 animate-spin" />
+            </div>
+          ) : (
+            <div className="mt-4 grid grid-cols-5 gap-2 sm:grid-cols-7">
+              {Array.from(
+                { length: selectedBookMeta.chaptersCount },
+                (_, i) => i + 1
+              ).map((chNum) => {
+                const isImported = importedChapterNums.has(chNum);
+                return (
+                  <button
+                    key={chNum}
+                    type="button"
+                    onClick={() => handleOpenChapter(selectedBookMeta, chNum)}
+                    className={`flex min-h-[46px] items-center justify-center rounded-xl border text-sm font-semibold transition-colors ${
+                      isImported
+                        ? 'border-pergament-gold bg-pergament-gold/15 text-pergament-accent hover:bg-pergament-gold/25 dark:border-nocturn-gold/70 dark:bg-nocturn-gold/15 dark:text-nocturn-gold dark:hover:bg-nocturn-gold/25'
+                        : 'border-pergament-border/70 bg-pergament-surface/50 text-pergament-muted hover:bg-pergament-surface hover:text-pergament-text dark:border-nocturn-border/70 dark:bg-nocturn-elevated/40 dark:text-nocturn-muted dark:hover:bg-nocturn-elevated dark:hover:text-nocturn-text'
+                    }`}
+                  >
+                    {chNum}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  // --- SCREEN 1: BOOKS DIRECTORY ---
+  return (
+    <div className="space-y-4">
+      {/* Top Action Row: Bookmarks Drawer Button */}
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="font-display text-lg font-semibold text-pergament-text dark:text-nocturn-text">
+          Sfânta Scriptură
+        </h2>
+        <button
+          type="button"
+          onClick={() => setScreen('bookmarks')}
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-pergament-border bg-pergament-card px-3.5 text-xs font-semibold text-pergament-text shadow-sm transition-colors hover:bg-pergament-surface dark:border-nocturn-border dark:bg-nocturn-card dark:text-nocturn-text dark:hover:bg-nocturn-elevated"
+        >
+          <Bookmark className="h-4 w-4 text-pergament-gold dark:text-nocturn-gold" />
+          <span>Semne de carte ({bookmarks.length})</span>
+        </button>
+      </div>
+
+      {/* Continue Reading Card */}
+      {readingProgress && (
+        <button
+          type="button"
+          onClick={() =>
+            handleJumpToChapter(readingProgress.bookId, readingProgress.chapter)
+          }
+          className="flex w-full items-center justify-between gap-3 rounded-2xl border border-pergament-gold/50 bg-pergament-surface/80 p-4 text-left shadow-sm transition-colors hover:bg-pergament-surface dark:border-nocturn-gold/35 dark:bg-nocturn-card dark:hover:bg-nocturn-elevated"
+        >
+          <div className="flex items-center gap-3">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-pergament-accent/10 text-pergament-accent dark:bg-nocturn-gold/15 dark:text-nocturn-gold">
+              <BookMarked className="h-5 w-5" aria-hidden="true" />
+            </div>
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-pergament-gold dark:text-nocturn-gold">
+                Continuă lectura
+              </p>
+              <p className="font-display text-base font-semibold text-pergament-text dark:text-nocturn-text">
+                {readingProgress.bookName}, Capitolul {readingProgress.chapter}
+              </p>
+            </div>
+          </div>
+          <ChevronRight className="h-5 w-5 shrink-0 text-pergament-muted dark:text-nocturn-muted" />
+        </button>
+      )}
+
+      {/* Search Book */}
+      <SearchBar
+        value={bookQuery}
+        onChange={setBookQuery}
+        placeholder="Caută o carte (ex: Psalmi, Matei, Ioan, Facerea)..."
+        ariaLabel="Caută cărțile Bibliei"
+      />
+
+      {/* Testament Switcher */}
+      {!bookQuery.trim() && (
+        <div
+          role="tablist"
+          aria-label="Testament"
+          className="grid grid-cols-2 rounded-2xl border border-pergament-border bg-pergament-surface/80 p-1 dark:border-nocturn-border dark:bg-nocturn-card"
+        >
+          <button
+            type="button"
+            role="tab"
+            aria-selected={testament === 'VT'}
+            onClick={() => setTestament('VT')}
+            className={`min-h-[44px] rounded-xl text-sm font-semibold transition-colors ${
+              testament === 'VT'
+                ? 'bg-pergament-card text-pergament-accent shadow-sm dark:bg-nocturn-elevated dark:text-nocturn-gold'
+                : 'text-pergament-muted hover:text-pergament-text dark:text-nocturn-muted dark:hover:text-nocturn-text'
+            }`}
+          >
+            Vechiul Testament
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={testament === 'NT'}
+            onClick={() => setTestament('NT')}
+            className={`min-h-[44px] rounded-xl text-sm font-semibold transition-colors ${
+              testament === 'NT'
+                ? 'bg-pergament-card text-pergament-accent shadow-sm dark:bg-nocturn-elevated dark:text-nocturn-gold'
+                : 'text-pergament-muted hover:text-pergament-text dark:text-nocturn-muted dark:hover:text-nocturn-text'
+            }`}
+          >
+            Noul Testament
+          </button>
+        </div>
+      )}
+
+      {/* Books List */}
+      <div className="space-y-2">
+        {filteredBooks.map((book) => {
+          const hasText = AVAILABLE_BOOK_IDS.has(book.id);
+          return (
+            <button
+              key={book.id}
+              type="button"
+              onClick={() => handleOpenBook(book)}
+              className="flex min-h-[56px] w-full items-center justify-between gap-3 rounded-2xl border border-pergament-border bg-pergament-card px-4 py-3 text-left shadow-sm transition-colors hover:border-pergament-gold/60 dark:border-nocturn-border dark:bg-nocturn-card dark:hover:border-nocturn-gold/40"
+            >
+              <div className="min-w-0">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-display text-base font-semibold text-pergament-text dark:text-nocturn-text">
+                    {book.name}
+                  </span>
+                  {hasText && (
+                    <span className="rounded-full bg-pergament-gold/20 px-2 py-0.5 text-[11px] font-semibold text-pergament-accent dark:bg-nocturn-gold/20 dark:text-nocturn-gold">
+                      Disponibil
+                    </span>
+                  )}
+                </div>
+                <p className="text-xs text-pergament-muted dark:text-nocturn-muted">
+                  {book.chaptersCount}{' '}
+                  {book.chaptersCount === 1 ? 'capitol' : 'capitole'}
+                </p>
+              </div>
+              <ChevronRight className="h-5 w-5 shrink-0 text-pergament-muted dark:text-nocturn-muted" />
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

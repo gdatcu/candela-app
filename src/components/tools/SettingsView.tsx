@@ -1,0 +1,416 @@
+import { useRef, useState } from 'react';
+import {
+  ArrowLeft,
+  Bell,
+  BellOff,
+  Download,
+  Flame,
+  Moon,
+  ShieldCheck,
+  Sun,
+  Upload,
+} from 'lucide-react';
+import {
+  exportAllCandelaData,
+  importAllCandelaData,
+  MAX_FONT_SIZE,
+  MIN_FONT_SIZE,
+} from '../../services/localStore';
+import {
+  cancelDailyOrthodoxReminders,
+  isNativeNotificationSupported,
+  scheduleDailyOrthodoxReminders,
+} from '../../services/notifications';
+import type {
+  PomelnicEntry,
+  ReadingProgress,
+  UserPreferences,
+  VerseBookmark,
+} from '../../types/orthodox';
+
+interface SettingsViewProps {
+  preferences: UserPreferences;
+  onUpdatePreferences: (updater: (prev: UserPreferences) => UserPreferences) => void;
+  onRestoreBackup: (restored: {
+    preferences?: UserPreferences;
+    bookmarks?: VerseBookmark[];
+    readingProgress?: ReadingProgress | null;
+    pomelnic?: PomelnicEntry[];
+  }) => void;
+  onBack: () => void;
+}
+
+export function SettingsView({
+  preferences,
+  onUpdatePreferences,
+  onRestoreBackup,
+  onBack,
+}: SettingsViewProps) {
+  const isNative = isNativeNotificationSupported();
+  const [notifStatus, setNotifStatus] = useState<string | null>(null);
+  const [backupStatus, setBackupStatus] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  const handleToggleNotifications = async () => {
+    const nextEnabled = !preferences.dailyNotificationEnabled;
+    if (!isNative) {
+      setNotifStatus(
+        'Notificările zilnice programate offline sunt disponibile în aplicația Android (APK). Pe web/PWA poți folosi aplicația integral offline fără notificări programate.'
+      );
+      return;
+    }
+
+    if (nextEnabled) {
+      const result = await scheduleDailyOrthodoxReminders(
+        preferences.dailyNotificationTime
+      );
+      setNotifStatus(result.message);
+      if (result.ok) {
+        onUpdatePreferences((prev) => ({
+          ...prev,
+          dailyNotificationEnabled: true,
+        }));
+      }
+    } else {
+      const result = await cancelDailyOrthodoxReminders();
+      setNotifStatus(result.message);
+      onUpdatePreferences((prev) => ({
+        ...prev,
+        dailyNotificationEnabled: false,
+      }));
+    }
+  };
+
+  const handleChangeNotificationTime = async (newTime: string) => {
+    onUpdatePreferences((prev) => ({
+      ...prev,
+      dailyNotificationTime: newTime,
+    }));
+    if (isNative && preferences.dailyNotificationEnabled) {
+      const result = await scheduleDailyOrthodoxReminders(newTime);
+      setNotifStatus(result.message);
+    }
+  };
+
+  const handleExportAll = () => {
+    const json = exportAllCandelaData();
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `candela-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    link.click();
+    URL.revokeObjectURL(url);
+    setBackupStatus('Copia de siguranță a fost descărcată.');
+  };
+
+  const handleImportAll = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = () => {
+      const result = importAllCandelaData(String(reader.result));
+      setBackupStatus(result.message);
+      if (result.ok) {
+        onRestoreBackup({
+          preferences: result.preferences,
+          bookmarks: result.bookmarks,
+          readingProgress: result.readingProgress,
+          pomelnic: result.pomelnic,
+        });
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  };
+
+  const previewFontClass =
+    preferences.readingFont === 'serif' ? 'font-serif' : 'font-sans';
+
+  return (
+    <div className="space-y-4">
+      {/* Header */}
+      <div className="flex items-center justify-between rounded-2xl border border-pergament-border bg-pergament-card p-2 shadow-sm dark:border-nocturn-border dark:bg-nocturn-card">
+        <button
+          type="button"
+          onClick={onBack}
+          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-3 text-sm font-semibold text-pergament-text hover:bg-pergament-surface dark:text-nocturn-text dark:hover:bg-nocturn-elevated"
+        >
+          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+          <span>Mai multe</span>
+        </button>
+        <span className="pr-3 font-display text-base font-semibold text-pergament-text dark:text-nocturn-text">
+          Setări
+        </span>
+      </div>
+
+      {/* Appearance & Reading Preferences */}
+      <section className="space-y-4 rounded-2xl border border-pergament-border bg-pergament-card p-5 shadow-sm dark:border-nocturn-border dark:bg-nocturn-card">
+        <h2 className="font-display text-lg font-semibold text-pergament-text dark:text-nocturn-text">
+          Aspect și Lectură
+        </h2>
+
+        {/* Theme Switcher */}
+        <div>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-pergament-muted dark:text-nocturn-muted">
+            Temă vizuală
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() =>
+                onUpdatePreferences((prev) => ({ ...prev, theme: 'pergament' }))
+              }
+              aria-pressed={preferences.theme === 'pergament'}
+              className={`flex min-h-[48px] items-center justify-center gap-2 rounded-xl border text-sm font-semibold transition-colors ${
+                preferences.theme === 'pergament'
+                  ? 'border-pergament-accent bg-pergament-accent/10 text-pergament-accent dark:border-nocturn-gold dark:bg-nocturn-gold/15 dark:text-nocturn-gold'
+                  : 'border-pergament-border bg-pergament-surface/60 text-pergament-muted dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-muted'
+              }`}
+            >
+              <Sun className="h-4 w-4" aria-hidden="true" />
+              <span>Pergament</span>
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                onUpdatePreferences((prev) => ({ ...prev, theme: 'nocturn' }))
+              }
+              aria-pressed={preferences.theme === 'nocturn'}
+              className={`flex min-h-[48px] items-center justify-center gap-2 rounded-xl border text-sm font-semibold transition-colors ${
+                preferences.theme === 'nocturn'
+                  ? 'border-pergament-accent bg-pergament-accent/10 text-pergament-accent dark:border-nocturn-gold dark:bg-nocturn-gold/15 dark:text-nocturn-gold'
+                  : 'border-pergament-border bg-pergament-surface/60 text-pergament-muted dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-muted'
+              }`}
+            >
+              <Moon className="h-4 w-4" aria-hidden="true" />
+              <span>Nocturn</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Reading Font Family */}
+        <div>
+          <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-pergament-muted dark:text-nocturn-muted">
+            Font de lectură
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() =>
+                onUpdatePreferences((prev) => ({ ...prev, readingFont: 'serif' }))
+              }
+              aria-pressed={preferences.readingFont === 'serif'}
+              className={`min-h-[46px] rounded-xl border font-serif text-sm font-semibold transition-colors ${
+                preferences.readingFont === 'serif'
+                  ? 'border-pergament-gold bg-pergament-gold/15 text-pergament-text dark:border-nocturn-gold dark:bg-nocturn-gold/15 dark:text-nocturn-gold'
+                  : 'border-pergament-border bg-pergament-surface/60 text-pergament-muted dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-muted'
+              }`}
+            >
+              Lora (Serif)
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                onUpdatePreferences((prev) => ({ ...prev, readingFont: 'sans' }))
+              }
+              aria-pressed={preferences.readingFont === 'sans'}
+              className={`min-h-[46px] rounded-xl border font-sans text-sm font-semibold transition-colors ${
+                preferences.readingFont === 'sans'
+                  ? 'border-pergament-gold bg-pergament-gold/15 text-pergament-text dark:border-nocturn-gold dark:bg-nocturn-gold/15 dark:text-nocturn-gold'
+                  : 'border-pergament-border bg-pergament-surface/60 text-pergament-muted dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-muted'
+              }`}
+            >
+              Inter (Sans)
+            </button>
+          </div>
+        </div>
+
+        {/* Font Size Control + Preview */}
+        <div>
+          <div className="mb-2 flex items-center justify-between">
+            <span className="text-xs font-semibold uppercase tracking-wider text-pergament-muted dark:text-nocturn-muted">
+              Mărimea textului ({preferences.fontSize}px)
+            </span>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                disabled={preferences.fontSize <= MIN_FONT_SIZE}
+                onClick={() =>
+                  onUpdatePreferences((prev) => ({
+                    ...prev,
+                    fontSize: Math.max(MIN_FONT_SIZE, prev.fontSize - 2),
+                  }))
+                }
+                aria-label="Micșorează textul"
+                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-pergament-border bg-pergament-surface text-sm font-semibold text-pergament-text disabled:opacity-35 dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-text"
+              >
+                A-
+              </button>
+              <button
+                type="button"
+                disabled={preferences.fontSize >= MAX_FONT_SIZE}
+                onClick={() =>
+                  onUpdatePreferences((prev) => ({
+                    ...prev,
+                    fontSize: Math.min(MAX_FONT_SIZE, prev.fontSize + 2),
+                  }))
+                }
+                aria-label="Mărește textul"
+                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-pergament-border bg-pergament-surface text-base font-semibold text-pergament-text disabled:opacity-35 dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-text"
+              >
+                A+
+              </button>
+            </div>
+          </div>
+
+          <div
+            className={`${previewFontClass} rounded-xl border border-pergament-border/80 bg-pergament-bg p-4 text-pergament-text dark:border-nocturn-border dark:bg-nocturn-bg dark:text-nocturn-text`}
+            style={{
+              fontSize: `${preferences.fontSize}px`,
+              lineHeight: preferences.lineHeight,
+            }}
+          >
+            Doamne Iisuse Hristoase, Fiul lui Dumnezeu, miluiește-mă pe mine,
+            păcătosul.
+          </div>
+        </div>
+      </section>
+
+      {/* Offline Daily Notifications */}
+      <section className="space-y-3 rounded-2xl border border-pergament-border bg-pergament-card p-5 shadow-sm dark:border-nocturn-border dark:bg-nocturn-card">
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <h2 className="font-display text-lg font-semibold text-pergament-text dark:text-nocturn-text">
+              Notificare zilnică offline
+            </h2>
+            <p className="mt-1 text-xs leading-relaxed text-pergament-muted dark:text-nocturn-muted">
+              Primește în fiecare dimineață sfântul zilei și rânduiala postului,
+              calculate 100% local, fără internet sau server.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleToggleNotifications}
+            aria-pressed={preferences.dailyNotificationEnabled}
+            className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-xl px-3.5 text-xs font-semibold transition-colors ${
+              preferences.dailyNotificationEnabled && isNative
+                ? 'bg-pergament-accent text-white dark:bg-nocturn-gold dark:text-nocturn-bg'
+                : 'border border-pergament-border bg-pergament-surface text-pergament-text dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-text'
+            }`}
+          >
+            {preferences.dailyNotificationEnabled && isNative ? (
+              <>
+                <Bell className="h-4 w-4" />
+                <span>Activat</span>
+              </>
+            ) : (
+              <>
+                <BellOff className="h-4 w-4" />
+                <span>{isNative ? 'Oprit' : 'Doar APK'}</span>
+              </>
+            )}
+          </button>
+        </div>
+
+        <div className="flex items-center justify-between gap-3 rounded-xl bg-pergament-surface/65 px-3.5 py-2.5 dark:bg-nocturn-elevated/70">
+          <label
+            htmlFor="daily-notif-time"
+            className="text-sm font-medium text-pergament-text dark:text-nocturn-text"
+          >
+            Ora notificării
+          </label>
+          <input
+            id="daily-notif-time"
+            type="time"
+            value={preferences.dailyNotificationTime}
+            onChange={(e) => handleChangeNotificationTime(e.target.value)}
+            className="min-h-[40px] rounded-lg border border-pergament-border bg-pergament-card px-2.5 text-sm font-semibold text-pergament-text dark:border-nocturn-border dark:bg-nocturn-card dark:text-nocturn-text"
+          />
+        </div>
+
+        {!isNative && !notifStatus && (
+          <p className="text-xs text-pergament-muted dark:text-nocturn-muted">
+            Pe web/PWA, browserul nu permite programarea notificărilor complet
+            offline. Această funcție este disponibilă automat în aplicația
+            Android (APK).
+          </p>
+        )}
+
+        {notifStatus && (
+          <p className="rounded-xl bg-pergament-surface px-3.5 py-2.5 text-xs font-medium text-pergament-text dark:bg-nocturn-elevated dark:text-nocturn-text">
+            {notifStatus}
+          </p>
+        )}
+      </section>
+
+      {/* Local Backup & Restore */}
+      <section className="space-y-3 rounded-2xl border border-pergament-border bg-pergament-card p-5 shadow-sm dark:border-nocturn-border dark:bg-nocturn-card">
+        <h2 className="font-display text-lg font-semibold text-pergament-text dark:text-nocturn-text">
+          Copie de siguranță locală
+        </h2>
+        <p className="text-xs leading-relaxed text-pergament-muted dark:text-nocturn-muted">
+          Salvează sau restaurează preferințele, pomelnicul și semnele de carte
+          biblice într-un fișier JSON (Ghidul de Spovedanie nu este inclus pentru
+          confidențialitate).
+        </p>
+
+        <div className="flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={handleExportAll}
+            className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl border border-pergament-border bg-pergament-surface px-4 text-sm font-semibold text-pergament-text hover:bg-pergament-border/50 dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-text"
+          >
+            <Download className="h-4 w-4" aria-hidden="true" />
+            <span>Exportă datele</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl border border-pergament-border bg-pergament-surface px-4 text-sm font-semibold text-pergament-text hover:bg-pergament-border/50 dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-text"
+          >
+            <Upload className="h-4 w-4" aria-hidden="true" />
+            <span>Importă datele</span>
+          </button>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="application/json"
+            onChange={handleImportAll}
+            className="hidden"
+          />
+        </div>
+
+        {backupStatus && (
+          <p className="rounded-xl bg-pergament-surface px-3.5 py-2.5 text-xs font-medium text-pergament-text dark:bg-nocturn-elevated dark:text-nocturn-text">
+            {backupStatus}
+          </p>
+        )}
+      </section>
+
+      {/* About Candela */}
+      <section className="rounded-2xl border border-pergament-gold/35 bg-pergament-surface/65 p-5 dark:border-nocturn-gold/25 dark:bg-nocturn-card">
+        <div className="flex items-center gap-2.5">
+          <Flame
+            className="h-5 w-5 text-pergament-accent dark:text-nocturn-gold"
+            aria-hidden="true"
+          />
+          <h2 className="font-display text-lg font-semibold text-pergament-text dark:text-nocturn-text">
+            Despre Candela
+          </h2>
+        </div>
+        <p className="mt-2 font-serif text-sm leading-relaxed text-pergament-text/90 dark:text-nocturn-text/90">
+          Candela este o aplicație ortodoxă românească 100% gratuită, fără
+          reclame, fără conturi și fără colectare de date. Funcționează complet
+          offline — Calendar Ortodox, Carte de Rugăciuni, Sfânta Scriptură,
+          Pomelnic și Ghid de Spovedanie.
+        </p>
+        <div className="mt-3 flex items-center gap-2 text-xs text-pergament-muted dark:text-nocturn-muted">
+          <ShieldCheck className="h-4 w-4 text-pergament-gold dark:text-nocturn-gold" />
+          <span>Versiunea 1.0 • Toate datele tale rămân exclusiv pe dispozitiv.</span>
+        </div>
+      </section>
+    </div>
+  );
+}

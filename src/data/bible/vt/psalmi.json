@@ -1,0 +1,52 @@
+{
+  "id": "psalmi",
+  "name": "Psalmii",
+  "testament": "VT",
+  "chapters": [
+    {
+      "number": 1,
+      "verses": [
+        { "number": 1, "text": "Fericit bărbatul care n-a umblat în sfatul necredincioșilor și în calea păcătoșilor n-a stat și pe scaunul hulitorilor n-a șezut." },
+        { "number": 2, "text": "Ci în legea Domnului e voia lui și la legea Lui va cugeta ziua și noaptea." },
+        { "number": 3, "text": "Și va fi ca un pom răsădit lângă izvoarele apelor, care rodul său va da la vremea sa și frunza lui nu va cădea și toate câte va face vor spori." },
+        { "number": 4, "text": "Nu sunt așa necredincioșii, nu sunt așa! Ci ca praful ce-l spulberă vântul de pe fața pământului." },
+        { "number": 5, "text": "De aceea nu se vor ridica necredincioșii la judecată, nici păcătoșii în sfatul drepților." },
+        { "number": 6, "text": "Că știe Domnul calea drepților, iar calea necredincioșilor va pieri." }
+      ]
+    },
+    {
+      "number": 22,
+      "verses": [
+        { "number": 1, "text": "Domnul mă paște și nimic nu-mi va lipsi." },
+        { "number": 2, "text": "La loc de pășune, acolo m-a sălășluit; la apa odihnei m-a hrănit." },
+        { "number": 3, "text": "Sufletul meu l-a întors, povățuitu-m-a pe căile dreptății, pentru numele Lui." },
+        { "number": 4, "text": "Că de voi și umbla în mijlocul morții, nu mă voi teme de rele; că Tu cu mine ești. Toiagul Tău și varga Ta, acestea m-au mângâiat." },
+        { "number": 5, "text": "Gătit-ai masă înaintea mea, împotriva celor ce mă necăjesc; uns-ai cu untdelemn capul meu și paharul Tău este adăpându-mă ca un puternic." },
+        { "number": 6, "text": "Și mila Ta mă va urma în toate zilele vieții mele, ca să locuiesc în casa Domnului, întru lungime de zile." }
+      ]
+    },
+    {
+      "number": 50,
+      "verses": [
+        { "number": 1, "text": "Miluiește-mă, Dumnezeule, după mare mila Ta," },
+        { "number": 2, "text": "Și după mulțimea îndurărilor Tale, șterge fărădelegea mea." },
+        { "number": 3, "text": "Mai vârtos mă spală de fărădelegea mea și de păcatul meu mă curățește." },
+        { "number": 4, "text": "Că fărădelegea mea eu o cunosc și păcatul meu înaintea mea este pururea." },
+        { "number": 11, "text": "Inimă curată zidește întru mine, Dumnezeule, și duh drept înnoiește întru cele dinlăuntru ale mele." },
+        { "number": 12, "text": "Nu mă lepăda de la fața Ta și Duhul Tău cel Sfânt nu-L lua de la mine." },
+        { "number": 13, "text": "Dă-mi mie bucuria mântuirii Tale și cu duh stăpânitor mă întărește." },
+        { "number": 18, "text": "Jertfa lui Dumnezeu: duhul umilit; inima înfrântă și smerită Dumnezeu nu o va urgisi." }
+      ]
+    },
+    {
+      "number": 90,
+      "verses": [
+        { "number": 1, "text": "Cel ce locuiește în ajutorul Celui Preaînalt, întru acoperământul Dumnezeului cerului se va sălășlui." },
+        { "number": 2, "text": "Va zice Domnului: «Sprijinitorul meu ești și scăparea mea; Dumnezeul meu, voi nădăjdui spre Dânsul»." },
+        { "number": 4, "text": "Cu spatele Te va umbri pe tine și sub aripile Lui vei nădăjdui; ca o armă te va înconjura adevărul Lui." },
+        { "number": 11, "text": "Că îngerilor Săi va porunci pentru tine ca să te păzească în toate căile tale." },
+        { "number": 15, "text": "Striga-va către Mine și-l voi auzi pe el; cu dânsul sunt în necaz și-l voi scoate pe el și-l voi slăvi." }
+      ]
+    }
+  ]
+}

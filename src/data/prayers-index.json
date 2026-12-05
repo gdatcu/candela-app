@@ -1,0 +1,108 @@
+{
+  "categories": [
+    {
+      "id": "dimineata",
+      "label": "Dimineață",
+      "description": "Rugăciunile începătoare, Tatăl Nostru, Crezul și rugăciuni la începutul zilei"
+    },
+    {
+      "id": "seara",
+      "label": "Seară",
+      "description": "Rugăciuni de mulțumire, Psalmul 50 și rugăciuni înainte de somn"
+    },
+    {
+      "id": "impartasanie",
+      "label": "Împărtășanie",
+      "description": "Rugăciuni pregătitoare și de mulțumire după Sfânta Împărtășanie"
+    },
+    {
+      "id": "acatiste",
+      "label": "Acatiste",
+      "description": "Rugăciuni de laudă și cerere către Mântuitorul, Maica Domnului și Sfinți"
+    },
+    {
+      "id": "paraclise",
+      "label": "Paraclise",
+      "description": "Rugăciuni de mângâiere și ajutor la vreme de necaz și boală"
+    }
+  ],
+  "prayers": [
+    {
+      "id": "rugaciunile-incepatoare",
+      "title": "Rugăciunile începătoare",
+      "category": "dimineata",
+      "subtitle": "Împărate Ceresc, Sfinte Dumnezeule, Preasfântă Treime și Tatăl Nostru",
+      "keywords": ["incepatoare", "imparate ceresc", "sfinte dumnezeule", "tatal nostru"]
+    },
+    {
+      "id": "tatal-nostru",
+      "title": "Rugăciunea Domnească (Tatăl Nostru)",
+      "category": "dimineata",
+      "subtitle": "Rugăciunea lăsată de Mântuitorul Iisus Hristos",
+      "keywords": ["tatal nostru", "domneasca", "dimineata", "seara"]
+    },
+    {
+      "id": "crezul",
+      "title": "Simbolul de Credință (Crezul)",
+      "category": "dimineata",
+      "subtitle": "Mărturisirea dreptei credințe de la Niceea și Constantinopol",
+      "keywords": ["crezul", "simbolul credintei", "niceea"]
+    },
+    {
+      "id": "rugaciune-dimineata-scurta",
+      "title": "Rugăciune la începutul zilei",
+      "category": "dimineata",
+      "subtitle": "Încredințarea zilei în purtarea de grijă a lui Dumnezeu",
+      "keywords": ["dimineata", "inceputul zilei", "lucru", "binecuvantare"]
+    },
+    {
+      "id": "psalmul-50",
+      "title": "Psalmul 50 (al pocăinței)",
+      "category": "seara",
+      "subtitle": "Rugăciune de pocăință și cerere a milei dumnezeiești",
+      "keywords": ["psalmul 50", "pocainta", "miluieste-ma", "david"]
+    },
+    {
+      "id": "rugaciunea-sf-efrem-sirul",
+      "title": "Rugăciunea Sfântului Efrem Sirul",
+      "category": "seara",
+      "subtitle": "Rugăciune de smerenie, răbdare și dragoste (cu metanii în Postul Mare)",
+      "keywords": ["efrem sirul", "postul mare", "smerenie", "rabdare", "metanii"]
+    },
+    {
+      "id": "rugaciune-seara-somn",
+      "title": "Rugăciune înainte de somn",
+      "category": "seara",
+      "subtitle": "Mulțumire pentru ziua încheiată și cerere de pază peste noapte",
+      "keywords": ["seara", "somn", "noapte", "inger pazitor", "multumire"]
+    },
+    {
+      "id": "inainte-de-impartasanie",
+      "title": "Rugăciune înainte de Sfânta Împărtășanie",
+      "category": "impartasanie",
+      "subtitle": "Mărturisire cu smerenie înainte de apropierea de Sfântul Potir",
+      "keywords": ["impartasanie", "potir", "euharistie", "cina cea de taina"]
+    },
+    {
+      "id": "multumire-dupa-impartasanie",
+      "title": "Rugăciune de mulțumire după Sfânta Împărtășanie",
+      "category": "impartasanie",
+      "subtitle": "Recunoștință pentru darul Sfintelor Taine",
+      "keywords": ["multumire", "impartasanie", "sfintele taine"]
+    },
+    {
+      "id": "acatist-buna-vestire-scurt",
+      "title": "Rugăciune din Acatistul Bunei Vestiri",
+      "category": "acatiste",
+      "subtitle": "Cântare de laudă către Preasfânta Născătoare de Dumnezeu",
+      "keywords": ["acatist", "maica domnului", "buna vestire", "aparatoare doamna"]
+    },
+    {
+      "id": "paraclis-maica-domnului-scurt",
+      "title": "Rugăciune din Paraclisul Maicii Domnului",
+      "category": "paraclise",
+      "subtitle": "Cerere de grabnic ajutor și mângâiere la vreme de încercare",
+      "keywords": ["paraclis", "maica domnului", "necaz", "boala", "mangaiere"]
+    }
+  ]
+}

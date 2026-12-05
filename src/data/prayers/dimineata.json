@@ -1,0 +1,93 @@
+[
+  {
+    "id": "rugaciunile-incepatoare",
+    "title": "Rugăciunile începătoare",
+    "category": "dimineata",
+    "subtitle": "Rânduiala de început a oricărei rugăciuni",
+    "sections": [
+      {
+        "rubric": "Însemnându-ne cu semnul Sfintei Cruci, zicem:",
+        "paragraphs": [
+          "În numele Tatălui și al Fiului și al Sfântului Duh. Amin.",
+          "Slavă Ție, Dumnezeul nostru, slavă Ție!"
+        ]
+      },
+      {
+        "heading": "Rugăciune către Duhul Sfânt",
+        "paragraphs": [
+          "Împărate ceresc, Mângâietorule, Duhul adevărului, Care pretutindenea ești și toate le plinești, Vistierul bunătăților și Dătătorule de viață, vino și Te sălășluiește întru noi, și ne curățește pe noi de toată întinăciunea și mântuiește, Bunule, sufletele noastre."
+        ]
+      },
+      {
+        "heading": "Trisaghionul",
+        "rubric": "De trei ori, cu închinăciuni:",
+        "paragraphs": [
+          "Sfinte Dumnezeule, Sfinte tare, Sfinte fără de moarte, miluiește-ne pe noi.",
+          "Slavă Tatălui și Fiului și Sfântului Duh. Și acum și pururea și în vecii vecilor. Amin."
+        ]
+      },
+      {
+        "heading": "Către Preasfânta Treime",
+        "paragraphs": [
+          "Preasfântă Treime, miluiește-ne pe noi. Doamne, curățește păcatele noastre. Stăpâne, iartă fărădelegile noastre. Sfinte, cercetează și vindecă neputințele noastre, pentru numele Tău.",
+          "Doamne miluiește (de 3 ori). Slavă Tatălui și Fiului și Sfântului Duh. Și acum și pururea și în vecii vecilor. Amin."
+        ]
+      },
+      {
+        "heading": "Tatăl Nostru",
+        "paragraphs": [
+          "Tatăl nostru, Care ești în ceruri, sfințească-se numele Tău, vie Împărăția Ta, facă-se voia Ta, precum în cer așa și pe pământ. Pâinea noastră cea de toate zilele dă-ne-o nouă astăzi, și ne iartă nouă greșelile noastre, precum și noi iertăm greșiților noștri. Și nu ne duce pe noi în ispită, ci ne izbăvește de cel viclean. Amin."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tatal-nostru",
+    "title": "Rugăciunea Domnească (Tatăl Nostru)",
+    "category": "dimineata",
+    "subtitle": "Rugăciunea lăsată ucenicilor de Mântuitorul Iisus Hristos",
+    "sections": [
+      {
+        "rubric": "Se rostește cu luare-aminte și inimă liniștită:",
+        "paragraphs": [
+          "Tatăl nostru, Care ești în ceruri, sfințească-se numele Tău, vie Împărăția Ta, facă-se voia Ta, precum în cer așa și pe pământ.",
+          "Pâinea noastră cea de toate zilele dă-ne-o nouă astăzi, și ne iartă nouă greșelile noastre, precum și noi iertăm greșiților noștri.",
+          "Și nu ne duce pe noi în ispită, ci ne izbăvește de cel viclean. Că a Ta este împărăția și puterea și slava, a Tatălui și a Fiului și a Sfântului Duh, acum și pururea și în vecii vecilor. Amin."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "crezul",
+    "title": "Simbolul de Credință (Crezul)",
+    "category": "dimineata",
+    "subtitle": "Mărturisirea credinței ortodoxe (Niceea 325 – Constantinopol 381)",
+    "sections": [
+      {
+        "paragraphs": [
+          "Cred întru unul Dumnezeu, Tatăl Atotțiitorul, Făcătorul cerului și al pământului, al tuturor celor văzute și nevăzute.",
+          "Și întru unul Domn Iisus Hristos, Fiul lui Dumnezeu, Unul-Născut, Care din Tatăl S-a născut mai înainte de toți vecii; Lumină din Lumină, Dumnezeu adevărat din Dumnezeu adevărat, născut, iar nu făcut, Cel de o ființă cu Tatăl, prin Care toate s-au făcut.",
+          "Care pentru noi oamenii și pentru a noastră mântuire S-a pogorât din ceruri și S-a întrupat de la Duhul Sfânt și din Fecioara Maria și S-a făcut om. Și S-a răstignit pentru noi în zilele lui Ponțiu Pilat, și a pătimit și S-a îngropat. Și a înviat a treia zi după Scripturi. Și S-a înălțat la ceruri și șade de-a dreapta Tatălui. Și iarăși va să vină cu slavă, să judece viii și morții, a Cărui Împărăție nu va avea sfârșit.",
+          "Și întru Duhul Sfânt, Domnul de viață Făcătorul, Care din Tatăl purcede, Cel ce împreună cu Tatăl și cu Fiul este închinat și slăvit, Care a grăit prin proroci.",
+          "Întru una, sfântă, sobornicească și apostolească Biserică. Mărturisesc un Botez spre iertarea păcatelor. Aștept învierea morților și viața veacului ce va să fie. Amin."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rugaciune-dimineata-scurta",
+    "title": "Rugăciune la începutul zilei",
+    "category": "dimineata",
+    "subtitle": "Pentru binecuvântarea zilei și a lucrului",
+    "sections": [
+      {
+        "rubric": "Sculându-te din somn, mulțumește lui Dumnezeu și roagă-te:",
+        "paragraphs": [
+          "Doamne, dă-mi să întâmpin cu liniște sufletească tot ce îmi va aduce ziua de astăzi. Dă-mi să mă las cu totul în voia Ta cea sfântă.",
+          "În fiecare ceas al acestei zile povățuiește-mă și întărește-mă. Orice vești aș primi în cursul zilei, învață-mă să le primesc cu suflet liniștit și cu credința tare că peste toate este voia Ta.",
+          "În toate cuvintele și faptele mele călăuzește-mi gândurile și simțămintele. Binecuvântează osteneala mea, ocrotește-i pe cei dragi ai mei și ajută-mă să nu întristez pe nimeni, ci tuturor să le fiu spre pace și folos. Amin."
+        ]
+      }
+    ]
+  }
+]

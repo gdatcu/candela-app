@@ -1,0 +1,251 @@
+[
+  {
+    "easterOffset": -70,
+    "title": "Duminica Vameșului și a Fariseului (Începutul Triodului)",
+    "cross": "none",
+    "synaxarion": "Începe perioada Triodului. Biserica ne pune înainte pilda Vameșului și a Fariseului, arătându-ne că smerenia înalță pe om înaintea lui Dumnezeu, iar mândria îl coboară. Săptămâna care urmează este săptămână cu Harți."
+  },
+  {
+    "easterOffset": -63,
+    "title": "Duminica Întoarcerii Fiului Risipitor",
+    "cross": "none",
+    "synaxarion": "Pilda Fiului Risipitor ne descoperă nemărginita iubire a Tatălui ceresc, care așteaptă cu brațele deschise întoarcerea fiecărui păcătos prin pocăință adevărată."
+  },
+  {
+    "easterOffset": -57,
+    "title": "Sâmbăta Morților — Moșii de iarnă",
+    "cross": "black",
+    "synaxarion": "Biserica face pomenirea generală a tuturor celor adormiți din veac, rugându-se lui Dumnezeu pentru odihna sufletelor lor în lăcașurile drepților."
+  },
+  {
+    "easterOffset": -56,
+    "title": "Duminica Înfricoșătoarei Judecăți (Lăsatul secului de carne)",
+    "cross": "none",
+    "synaxarion": "Duminica ne amintește că la Judecata de Apoi vom fi cercetați după faptele iubirii față de aproapele. Începe Săptămâna Albă (a brânzei)."
+  },
+  {
+    "easterOffset": -49,
+    "title": "Duminica Izgonirii lui Adam din Rai (Lăsatul secului de brânză)",
+    "cross": "none",
+    "synaxarion": "În ajunul Postului Mare, Biserica ne cheamă la iertarea reciprocă și la postirea cu inimă senină, spre redobândirea Raiului pierdut prin neascultare."
+  },
+  {
+    "easterOffset": -48,
+    "title": "Începutul Postului Sfintelor Paști (Lunea Curată)",
+    "cross": "none",
+    "fastingOverride": "fast",
+    "fastingNote": "Zi aliturgică — începutul Postului Mare"
+  },
+  {
+    "easterOffset": -43,
+    "title": "Sâmbăta Sfântului Teodor Tiron",
+    "cross": "black",
+    "fastingOverride": "oil_wine",
+    "synaxarion": "Pomenirea minunii colivei săvârșite de Sfântul Mare Mucenic Teodor Tiron, care a păzit creștinii de pângărirea bucatelor în vremea împăratului Iulian Apostatul."
+  },
+  {
+    "easterOffset": -42,
+    "title": "Duminica I din Post — a Ortodoxiei",
+    "cross": "none",
+    "fastingOverride": "oil_wine",
+    "synaxarion": "Prăznuim biruința dreptei credințe și restabilirea cinstirii Sfintelor Icoane la Sinodul din Constantinopol din anul 843."
+  },
+  {
+    "easterOffset": -35,
+    "title": "Duminica a II-a din Post — a Sfântului Grigorie Palama",
+    "cross": "none",
+    "fastingOverride": "oil_wine",
+    "synaxarion": "Cinstim pe Sfântul Ierarh Grigorie Palama, apărătorul învățăturii despre lumina necreată a harului dumnezeiesc și al rugăciunii inimii."
+  },
+  {
+    "easterOffset": -28,
+    "title": "Duminica a III-a din Post — a Sfintei Cruci",
+    "cross": "none",
+    "fastingOverride": "oil_wine",
+    "synaxarion": "La jumătatea Postului Mare, Sfânta Cruce este scoasă în mijlocul bisericii spre închinare și întărire duhovnicească a celor ce se nevoiesc."
+  },
+  {
+    "easterOffset": -21,
+    "title": "Duminica a IV-a din Post — a Sfântului Ioan Scărarul",
+    "cross": "none",
+    "fastingOverride": "oil_wine",
+    "synaxarion": "Pomenim pe Cuviosul Ioan Scărarul, egumenul Mănăstirii Sinai, autorul «Scării» — călăuză a urcușului duhovnicesc spre desăvârșire."
+  },
+  {
+    "easterOffset": -14,
+    "title": "Duminica a V-a din Post — a Sfintei Cuvioase Maria Egipteanca",
+    "cross": "none",
+    "fastingOverride": "oil_wine",
+    "synaxarion": "Sfânta Cuvioasă Maria Egipteanca este chipul desăvârșit al pocăinței care preschimbă viața păcătoasă într-o viață îngerească."
+  },
+  {
+    "easterOffset": -8,
+    "title": "Sâmbăta lui Lazăr",
+    "cross": "black",
+    "fastingOverride": "oil_wine",
+    "synaxarion": "Prăznuim învierea dreptului Lazăr cel a patra zi mort din Betania, arvună a învierii celei de obște și prevestire a Învierii Domnului."
+  },
+  {
+    "easterOffset": -7,
+    "title": "Intrarea Domnului în Ierusalim (Floriile)",
+    "saints": ["Intrarea Domnului în Ierusalim (Duminica Floriilor)"],
+    "cross": "red",
+    "fastingOverride": "fish",
+    "fastingNote": "Dezlegare la pește",
+    "synaxarion": "Mântuitorul Iisus Hristos intră cu smerenie în Ierusalim, întâmpinat de mulțimi și de prunci cu ramuri de finic și salcie, strigând: «Osana! Binecuvântat este Cel ce vine întru numele Domnului!»."
+  },
+  {
+    "easterOffset": -6,
+    "title": "Sfânta și Marea Luni",
+    "cross": "none",
+    "fastingOverride": "fast",
+    "fastingNote": "Săptămâna Patimilor — post aspru"
+  },
+  {
+    "easterOffset": -5,
+    "title": "Sfânta și Marea Marți",
+    "cross": "none",
+    "fastingOverride": "fast",
+    "fastingNote": "Săptămâna Patimilor — post aspru"
+  },
+  {
+    "easterOffset": -4,
+    "title": "Sfânta și Marea Miercuri",
+    "cross": "none",
+    "fastingOverride": "fast",
+    "fastingNote": "Săptămâna Patimilor — post aspru"
+  },
+  {
+    "easterOffset": -3,
+    "title": "Sfânta și Marea Joi (Cina cea de Taină)",
+    "cross": "black",
+    "fastingOverride": "fast",
+    "fastingNote": "Săptămâna Patimilor — post aspru",
+    "synaxarion": "Prăznuim spălarea picioarelor ucenicilor, Cina cea de Taină și instituirea Sfintei Euharistii, rugăciunea din Grădina Ghetsimani și vinderea Domnului."
+  },
+  {
+    "easterOffset": -2,
+    "title": "Sfânta și Marea Vineri (Ziua Sfintelor Patimi)",
+    "cross": "red",
+    "fastingOverride": "fast",
+    "fastingNote": "Post negru (zi aliturgică)",
+    "synaxarion": "Pomenim sfintele, mântuitoarele și înfricoșătoarele Patimi ale Domnului și Dumnezeului și Mântuitorului nostru Iisus Hristos: judecata, răstignirea, moartea pe Cruce și punerea în mormânt."
+  },
+  {
+    "easterOffset": -1,
+    "title": "Sfânta și Marea Sâmbătă (Prohodul și Pogorârea la iad)",
+    "cross": "black",
+    "fastingOverride": "fast",
+    "fastingNote": "Post aspru până la Înviere",
+    "synaxarion": "Prăznuim îngroparea cea cu trup a Domnului nostru Iisus Hristos și pogorârea Sa la iad, prin care neamul omenesc a fost ridicat din stricăciune la viața veșnică."
+  },
+  {
+    "easterOffset": 0,
+    "title": "Învierea Domnului — Sfintele Paști",
+    "saints": ["Învierea Domnului nostru Iisus Hristos (Sfintele Paști)"],
+    "cross": "red",
+    "fastingOverride": "harti",
+    "fastingNote": "Săptămâna Luminată — Harți",
+    "synaxarion": "Praznicul praznicelor și sărbătoarea sărbătorilor! Hristos a înviat din morți, cu moartea pe moarte călcând și celor din morminte viață dăruindu-le."
+  },
+  {
+    "easterOffset": 1,
+    "title": "Lunea Luminată — A doua zi de Paști",
+    "saints": ["Sfintele Paști (A doua zi)"],
+    "cross": "red",
+    "fastingOverride": "harti",
+    "fastingNote": "Săptămâna Luminată — Harți"
+  },
+  {
+    "easterOffset": 2,
+    "title": "Marțea Luminată — A treia zi de Paști",
+    "saints": ["Sfintele Paști (A treia zi)"],
+    "cross": "red",
+    "fastingOverride": "harti",
+    "fastingNote": "Săptămâna Luminată — Harți"
+  },
+  {
+    "easterOffset": 5,
+    "title": "Izvorul Tămăduirii (Vinerea Luminată)",
+    "saints": ["Izvorul Tămăduirii"],
+    "cross": "red",
+    "fastingOverride": "harti",
+    "fastingNote": "Săptămâna Luminată — Harți",
+    "synaxarion": "Prăznuim pe Preasfânta Născătoare de Dumnezeu ca izvor nesecat de vindecări trupești și sufletești, în amintirea minunii izvorului din Constantinopol."
+  },
+  {
+    "easterOffset": 7,
+    "title": "Duminica a II-a după Paști — a Sfântului Apostol Toma",
+    "cross": "none",
+    "synaxarion": "Sfântul Apostol Toma, atingând coasta Mântuitorului înviat, mărturisește dumnezeirea Lui: «Domnul meu și Dumnezeul meu!»."
+  },
+  {
+    "easterOffset": 14,
+    "title": "Duminica a III-a după Paști — a Mironosițelor",
+    "cross": "none",
+    "synaxarion": "Cinstim credința și curajul sfintelor femei mironosițe, cele dintâi vestitoare ale Învierii Domnului."
+  },
+  {
+    "easterOffset": 21,
+    "title": "Duminica a IV-a după Paști — a Slăbănogului",
+    "cross": "none"
+  },
+  {
+    "easterOffset": 24,
+    "title": "Înjumătățirea Praznicului Cincizecimii",
+    "cross": "black",
+    "fastingOverride": "fish",
+    "fastingNote": "Dezlegare la pește"
+  },
+  {
+    "easterOffset": 28,
+    "title": "Duminica a V-a după Paști — a Samarinencei",
+    "cross": "none"
+  },
+  {
+    "easterOffset": 35,
+    "title": "Duminica a VI-a după Paști — a Orbului din naștere",
+    "cross": "none"
+  },
+  {
+    "easterOffset": 39,
+    "title": "Înălțarea Domnului (Ziua Eroilor)",
+    "saints": ["Înălțarea Domnului nostru Iisus Hristos (Ispasul)"],
+    "cross": "red",
+    "synaxarion": "La 40 de zile după Înviere, Mântuitorul Iisus Hristos S-a înălțat cu trupul la cer din Muntele Măslinilor, șezând de-a dreapta Tatălui și făgăduind trimiterea Duhului Sfânt."
+  },
+  {
+    "easterOffset": 42,
+    "title": "Duminica a VII-a după Paști — a Sfinților Părinți de la Sinodul I Ecumenic",
+    "cross": "none"
+  },
+  {
+    "easterOffset": 48,
+    "title": "Sâmbăta Morților — Moșii de vară",
+    "cross": "black",
+    "synaxarion": "În ajunul Pogorârii Sfântului Duh, Biserica face pomenirea generală a tuturor celor adormiți în dreapta credință."
+  },
+  {
+    "easterOffset": 49,
+    "title": "Pogorârea Sfântului Duh — Rusaliile (Cincizecimea)",
+    "saints": ["Pogorârea Sfântului Duh (Rusaliile)"],
+    "cross": "red",
+    "fastingOverride": "harti",
+    "fastingNote": "Săptămâna după Rusalii — Harți",
+    "synaxarion": "La 50 de zile după Înviere, Duhul Sfânt S-a pogorât în chip de limbi de foc peste Sfinții Apostoli, întemeind în chip văzut Biserica lui Hristos."
+  },
+  {
+    "easterOffset": 50,
+    "title": "Sfânta Treime (Lunea după Rusalii)",
+    "saints": ["Praznicul Preasfintei Treimi"],
+    "cross": "red",
+    "fastingOverride": "harti",
+    "fastingNote": "Săptămâna după Rusalii — Harți"
+  },
+  {
+    "easterOffset": 56,
+    "title": "Duminica I după Rusalii — a Tuturor Sfinților",
+    "cross": "none",
+    "synaxarion": "Cinstim pe toți sfinții știuți și neștiuți care au bineplăcut lui Dumnezeu din toate veacurile. Seara se lasă sec pentru Postul Sfinților Apostoli Petru și Pavel."
+  }
+]

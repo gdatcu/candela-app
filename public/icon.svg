@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#FAF6EE" />
+  <rect x="24" y="24" width="464" height="464" rx="92" stroke="#B68D40" stroke-width="10" />
+  <!-- Warm candle/candela glow -->
+  <circle cx="256" cy="178" r="64" fill="#B68D40" fill-opacity="0.14" />
+  <!-- Lit flame -->
+  <path
+    d="M256 96C256 96 218 154 218 192C218 213 235 230 256 230C277 230 294 213 294 192C294 154 256 96 256 96Z"
+    fill="#B68D40"
+  />
+  <path
+    d="M256 138C256 138 238 170 238 190C238 200 246 208 256 208C266 208 274 200 274 190C274 170 256 138 256 138Z"
+    fill="#FAF6EE"
+  />
+  <!-- Orthodox Cross motif -->
+  <path d="M256 254V412" stroke="#8B1E24" stroke-width="24" stroke-linecap="round" />
+  <path d="M224 278H288" stroke="#8B1E24" stroke-width="16" stroke-linecap="round" />
+  <path d="M192 318H320" stroke="#8B1E24" stroke-width="24" stroke-linecap="round" />
+  <path d="M226 376L286 360" stroke="#8B1E24" stroke-width="14" stroke-linecap="round" />
+</svg>
