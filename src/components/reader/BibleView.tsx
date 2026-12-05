@@ -12,6 +12,8 @@ import {
   Trash2,
 } from 'lucide-react';
 import bibleIndexRaw from '../../data/bible/index.json';
+import catismeRaw from '../../data/bible/catisme.json';
+import { loadBibleBook } from '../../services/bibleLoader';
 import { matchesRomanianQuery } from '../../services/textSearch';
 import type {
   BibleBook,
@@ -26,21 +28,18 @@ import { BookmarkModal } from './BookmarkModal';
 import { SearchBar } from './SearchBar';
 import { TextReader } from './TextReader';
 
+interface CatismaEntry {
+  number: number;
+  title: string;
+  range: string;
+  stari: [number, number][];
+}
+
 const bibleIndex = bibleIndexRaw as BibleBookMeta[];
-
-// Dynamic import map so Vite splits each Bible book into its own lazy chunk
-const bookLoaders: Record<string, () => Promise<{ default: BibleBook }>> = {
-  matei: () =>
-    import('../../data/bible/nt/matei.json') as Promise<{ default: BibleBook }>,
-  ioan: () =>
-    import('../../data/bible/nt/ioan.json') as Promise<{ default: BibleBook }>,
-  psalmi: () =>
-    import('../../data/bible/vt/psalmi.json') as Promise<{ default: BibleBook }>,
-};
-
-const AVAILABLE_BOOK_IDS = new Set(Object.keys(bookLoaders));
+const catismeList = catismeRaw as CatismaEntry[];
 
 type BibleScreen = 'books' | 'chapters' | 'reader' | 'bookmarks';
+type BibleDirectoryTab = Testament | 'CATISME';
 
 interface BibleViewProps {
   preferences: UserPreferences;
@@ -66,8 +65,9 @@ export function BibleView({
   onRemoveBookmark,
 }: BibleViewProps) {
   const [screen, setScreen] = useState<BibleScreen>('books');
-  const [testament, setTestament] = useState<Testament>('NT');
+  const [directoryTab, setDirectoryTab] = useState<BibleDirectoryTab>('NT');
   const [bookQuery, setBookQuery] = useState('');
+  const [expandedCatisma, setExpandedCatisma] = useState<number | null>(1);
 
   const [selectedBookMeta, setSelectedBookMeta] = useState<BibleBookMeta | null>(
     null
@@ -87,7 +87,7 @@ export function BibleView({
 
   const filteredBooks = useMemo(() => {
     return bibleIndex.filter((book) => {
-      if (!bookQuery.trim() && book.testament !== testament) {
+      if (!bookQuery.trim() && directoryTab !== 'CATISME' && book.testament !== directoryTab) {
         return false;
       }
       if (bookQuery.trim()) {
@@ -95,19 +95,14 @@ export function BibleView({
       }
       return true;
     });
-  }, [testament, bookQuery]);
+  }, [directoryTab, bookQuery]);
 
   const loadBookData = async (meta: BibleBookMeta): Promise<BibleBook | null> => {
-    const loader = bookLoaders[meta.id];
-    if (!loader) {
-      setLoadedBook(null);
-      return null;
-    }
     setLoadingBook(true);
     try {
-      const mod = await loader();
-      setLoadedBook(mod.default);
-      return mod.default;
+      const book = await loadBibleBook(meta.id);
+      setLoadedBook(book);
+      return book;
     } catch {
       setLoadedBook(null);
       return null;
@@ -555,7 +550,7 @@ export function BibleView({
               <BookMarked className="h-5 w-5" aria-hidden="true" />
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-pergament-gold dark:text-nocturn-gold">
+              <p className="text-xs font-semibold uppercase tracking-wider text-pergament-accent dark:text-nocturn-gold">
                 Continuă lectura
               </p>
               <p className="font-display text-base font-semibold text-pergament-text dark:text-nocturn-text">
@@ -575,20 +570,20 @@ export function BibleView({
         ariaLabel="Caută cărțile Bibliei"
       />
 
-      {/* Testament Switcher */}
+      {/* Testament & Catisme Switcher */}
       {!bookQuery.trim() && (
         <div
           role="tablist"
-          aria-label="Testament"
-          className="grid grid-cols-2 rounded-2xl border border-pergament-border bg-pergament-surface/80 p-1 dark:border-nocturn-border dark:bg-nocturn-card"
+          aria-label="Secțiune Biblie"
+          className="grid grid-cols-3 rounded-2xl border border-pergament-border bg-pergament-surface/80 p-1 dark:border-nocturn-border dark:bg-nocturn-card"
         >
           <button
             type="button"
             role="tab"
-            aria-selected={testament === 'VT'}
-            onClick={() => setTestament('VT')}
-            className={`min-h-[44px] rounded-xl text-sm font-semibold transition-colors ${
-              testament === 'VT'
+            aria-selected={directoryTab === 'VT'}
+            onClick={() => setDirectoryTab('VT')}
+            className={`min-h-[44px] rounded-xl px-2 text-xs font-semibold transition-colors sm:text-sm ${
+              directoryTab === 'VT'
                 ? 'bg-pergament-card text-pergament-accent shadow-sm dark:bg-nocturn-elevated dark:text-nocturn-gold'
                 : 'text-pergament-muted hover:text-pergament-text dark:text-nocturn-muted dark:hover:text-nocturn-text'
             }`}
@@ -598,24 +593,105 @@ export function BibleView({
           <button
             type="button"
             role="tab"
-            aria-selected={testament === 'NT'}
-            onClick={() => setTestament('NT')}
-            className={`min-h-[44px] rounded-xl text-sm font-semibold transition-colors ${
-              testament === 'NT'
+            aria-selected={directoryTab === 'NT'}
+            onClick={() => setDirectoryTab('NT')}
+            className={`min-h-[44px] rounded-xl px-2 text-xs font-semibold transition-colors sm:text-sm ${
+              directoryTab === 'NT'
                 ? 'bg-pergament-card text-pergament-accent shadow-sm dark:bg-nocturn-elevated dark:text-nocturn-gold'
                 : 'text-pergament-muted hover:text-pergament-text dark:text-nocturn-muted dark:hover:text-nocturn-text'
             }`}
           >
             Noul Testament
           </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={directoryTab === 'CATISME'}
+            onClick={() => setDirectoryTab('CATISME')}
+            className={`min-h-[44px] rounded-xl px-2 text-xs font-semibold transition-colors sm:text-sm ${
+              directoryTab === 'CATISME'
+                ? 'bg-pergament-card text-pergament-accent shadow-sm dark:bg-nocturn-elevated dark:text-nocturn-gold'
+                : 'text-pergament-muted hover:text-pergament-text dark:text-nocturn-muted dark:hover:text-nocturn-text'
+            }`}
+          >
+            Psaltire (20 Catisme)
+          </button>
         </div>
       )}
 
-      {/* Books List */}
-      <div className="space-y-2">
-        {filteredBooks.map((book) => {
-          const hasText = AVAILABLE_BOOK_IDS.has(book.id);
-          return (
+      {/* Psaltirea pe 20 Catisme View */}
+      {!bookQuery.trim() && directoryTab === 'CATISME' ? (
+        <div className="space-y-2.5">
+          {catismeList.map((catisma) => {
+            const isOpen = expandedCatisma === catisma.number;
+            return (
+              <div
+                key={catisma.number}
+                className="overflow-hidden rounded-2xl border border-pergament-border bg-pergament-card shadow-sm dark:border-nocturn-border dark:bg-nocturn-card"
+              >
+                <button
+                  type="button"
+                  onClick={() =>
+                    setExpandedCatisma(isOpen ? null : catisma.number)
+                  }
+                  aria-expanded={isOpen}
+                  className="flex min-h-[56px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-pergament-surface/60 dark:hover:bg-nocturn-elevated/60"
+                >
+                  <div>
+                    <span className="font-display text-base font-semibold text-pergament-text dark:text-nocturn-text">
+                      {catisma.title}
+                    </span>
+                    <p className="text-xs text-pergament-muted dark:text-nocturn-muted">
+                      {catisma.range}
+                    </p>
+                  </div>
+                  <ChevronRight
+                    className={`h-5 w-5 shrink-0 text-pergament-muted transition-transform dark:text-nocturn-muted ${
+                      isOpen ? 'rotate-90' : ''
+                    }`}
+                  />
+                </button>
+
+                {isOpen && (
+                  <div className="space-y-3 border-t border-pergament-border/70 px-4 py-3.5 dark:border-nocturn-border/70">
+                    {catisma.stari.map(([start, end], stIdx) => {
+                      const psalms = Array.from(
+                        { length: end - start + 1 },
+                        (_, i) => start + i
+                      );
+                      return (
+                        <div key={`${catisma.number}-st-${stIdx}`} className="space-y-1.5">
+                          <p className="text-xs font-semibold text-pergament-muted dark:text-nocturn-muted">
+                            Starea {stIdx + 1}{' '}
+                            <span className="font-normal">
+                              (Slavă Tatălui... Și acum...)
+                            </span>
+                          </p>
+                          <div className="flex flex-wrap gap-1.5">
+                            {psalms.map((psNum) => (
+                              <button
+                                key={psNum}
+                                type="button"
+                                onClick={() => handleJumpToChapter('psalmi', psNum)}
+                                className="inline-flex min-h-[44px] min-w-[64px] items-center justify-center rounded-xl border border-pergament-border bg-pergament-surface px-3 text-xs font-semibold text-pergament-text transition-colors hover:border-pergament-gold hover:bg-pergament-card dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-text dark:hover:border-nocturn-gold"
+                              >
+                                Ps. {psNum}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      ) : (
+        /* Books List (All 80 Orthodox Bible books) */
+        <div className="space-y-2">
+          {filteredBooks.map((book) => (
             <button
               key={book.id}
               type="button"
@@ -623,16 +699,9 @@ export function BibleView({
               className="flex min-h-[56px] w-full items-center justify-between gap-3 rounded-2xl border border-pergament-border bg-pergament-card px-4 py-3 text-left shadow-sm transition-colors hover:border-pergament-gold/60 dark:border-nocturn-border dark:bg-nocturn-card dark:hover:border-nocturn-gold/40"
             >
               <div className="min-w-0">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-display text-base font-semibold text-pergament-text dark:text-nocturn-text">
-                    {book.name}
-                  </span>
-                  {hasText && (
-                    <span className="rounded-full bg-pergament-gold/20 px-2 py-0.5 text-[11px] font-semibold text-pergament-accent dark:bg-nocturn-gold/20 dark:text-nocturn-gold">
-                      Disponibil
-                    </span>
-                  )}
-                </div>
+                <span className="font-display text-base font-semibold text-pergament-text dark:text-nocturn-text">
+                  {book.name}
+                </span>
                 <p className="text-xs text-pergament-muted dark:text-nocturn-muted">
                   {book.chaptersCount}{' '}
                   {book.chaptersCount === 1 ? 'capitol' : 'capitole'}
@@ -640,9 +709,9 @@ export function BibleView({
               </div>
               <ChevronRight className="h-5 w-5 shrink-0 text-pergament-muted dark:text-nocturn-muted" />
             </button>
-          );
-        })}
-      </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

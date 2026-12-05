@@ -1,8 +1,9 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   Bell,
   BellOff,
+  BookMarked,
   Download,
   Flame,
   Moon,
@@ -10,8 +11,10 @@ import {
   ShieldCheck,
   Smartphone,
   Sun,
+  Trash2,
   Upload,
 } from 'lucide-react';
+import bibleIndexRaw from '../../data/bible/index.json';
 import {
   APK_LATEST_URL,
   APP_BUILD_NUMBER,
@@ -19,6 +22,12 @@ import {
   checkForAppUpdate,
   openApkDownload,
 } from '../../services/appUpdater';
+import {
+  clearOfflineBibleCache,
+  downloadAllBibleBooksOffline,
+  getOfflineBibleCacheStats,
+  type OfflineBibleStats,
+} from '../../services/bibleLoader';
 import {
   exportAllCandelaData,
   importAllCandelaData,
@@ -31,11 +40,14 @@ import {
   scheduleDailyOrthodoxReminders,
 } from '../../services/notifications';
 import type {
+  BibleBookMeta,
   PomelnicEntry,
   ReadingProgress,
   UserPreferences,
   VerseBookmark,
 } from '../../types/orthodox';
+
+const ALL_BIBLE_BOOK_IDS = (bibleIndexRaw as BibleBookMeta[]).map((b) => b.id);
 
 interface SettingsViewProps {
   preferences: UserPreferences;
@@ -61,7 +73,44 @@ export function SettingsView({
   const [updateStatus, setUpdateStatus] = useState<string | null>(null);
   const [checkingUpdate, setCheckingUpdate] = useState(false);
   const [updateApkUrl, setUpdateApkUrl] = useState<string | null>(null);
+  const [bibleStats, setBibleStats] = useState<OfflineBibleStats>({
+    cachedCount: 0,
+    totalCount: ALL_BIBLE_BOOK_IDS.length,
+    isBundledNative: isNative,
+  });
+  const [downloadingBible, setDownloadingBible] = useState(false);
+  const [bibleDownloadProgress, setBibleDownloadProgress] = useState(0);
+  const [biblePackStatus, setBiblePackStatus] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    void getOfflineBibleCacheStats(ALL_BIBLE_BOOK_IDS).then(setBibleStats);
+  }, []);
+
+  const handleDownloadAllBible = async () => {
+    setDownloadingBible(true);
+    setBiblePackStatus(null);
+    setBibleDownloadProgress(0);
+    const res = await downloadAllBibleBooksOffline(
+      ALL_BIBLE_BOOK_IDS,
+      (done, total) => setBibleDownloadProgress(Math.round((done / total) * 100))
+    );
+    const stats = await getOfflineBibleCacheStats(ALL_BIBLE_BOOK_IDS);
+    setBibleStats(stats);
+    setDownloadingBible(false);
+    setBiblePackStatus(
+      res.ok
+        ? `Toate cele ${res.total} de cărți ale Sfintei Scripturi sunt acum disponibile offline.`
+        : 'Descărcarea offline nu a putut fi finalizată. Verifică conexiunea la internet.'
+    );
+  };
+
+  const handleClearBibleCache = async () => {
+    await clearOfflineBibleCache();
+    const stats = await getOfflineBibleCacheStats(ALL_BIBLE_BOOK_IDS);
+    setBibleStats(stats);
+    setBiblePackStatus('Cache-ul offline al Bibliei a fost curățat.');
+  };
 
   const handleCheckUpdates = async () => {
     setCheckingUpdate(true);
@@ -406,6 +455,81 @@ export function SettingsView({
         {backupStatus && (
           <p className="rounded-xl bg-pergament-surface px-3.5 py-2.5 text-xs font-medium text-pergament-text dark:bg-nocturn-elevated dark:text-nocturn-text">
             {backupStatus}
+          </p>
+        )}
+      </section>
+
+      {/* Offline Bible Pack Manager */}
+      <section className="space-y-3 rounded-2xl border border-pergament-border bg-pergament-card p-5 shadow-sm dark:border-nocturn-border dark:bg-nocturn-card">
+        <div className="flex items-center gap-2.5">
+          <BookMarked
+            className="h-5 w-5 text-pergament-accent dark:text-nocturn-gold"
+            aria-hidden="true"
+          />
+          <h2 className="font-display text-lg font-semibold text-pergament-text dark:text-nocturn-text">
+            Biblia Offline ({bibleStats.cachedCount}/{bibleStats.totalCount} cărți)
+          </h2>
+        </div>
+
+        {bibleStats.isBundledNative ? (
+          <p className="text-xs leading-relaxed text-pergament-muted dark:text-nocturn-muted">
+            Toate cele {bibleStats.totalCount} de cărți ale Sfintei Scripturi sunt deja
+            integrate complet offline în aplicația Android.
+          </p>
+        ) : (
+          <>
+            <p className="text-xs leading-relaxed text-pergament-muted dark:text-nocturn-muted">
+              Fiecare carte deschisă se salvează automat offline. Poți descărca și
+              toată Biblia ortodoxă (~1,5 MB) dintr-o singură atingere.
+            </p>
+
+            {downloadingBible && (
+              <div className="space-y-1.5">
+                <div className="h-2 w-full overflow-hidden rounded-full bg-pergament-surface dark:bg-nocturn-elevated">
+                  <div
+                    className="h-full rounded-full bg-pergament-accent transition-all dark:bg-nocturn-gold"
+                    style={{ width: `${bibleDownloadProgress}%` }}
+                  />
+                </div>
+                <p className="text-xs text-pergament-muted dark:text-nocturn-muted">
+                  Se descarcă Biblia offline... {bibleDownloadProgress}%
+                </p>
+              </div>
+            )}
+
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => void handleDownloadAllBible()}
+                disabled={downloadingBible}
+                className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-pergament-accent px-4 text-sm font-semibold text-white transition-colors hover:bg-pergament-accent/90 disabled:opacity-60 dark:bg-nocturn-accent"
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                <span>
+                  {downloadingBible
+                    ? `Se descarcă (${bibleDownloadProgress}%)`
+                    : 'Descarcă toată Biblia offline'}
+                </span>
+              </button>
+
+              {bibleStats.cachedCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => void handleClearBibleCache()}
+                  disabled={downloadingBible}
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl border border-pergament-border bg-pergament-surface px-4 text-sm font-semibold text-pergament-text hover:bg-pergament-border/50 disabled:opacity-60 dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-text"
+                >
+                  <Trash2 className="h-4 w-4" aria-hidden="true" />
+                  <span>Curăță</span>
+                </button>
+              )}
+            </div>
+          </>
+        )}
+
+        {biblePackStatus && (
+          <p className="rounded-xl bg-pergament-surface px-3.5 py-2.5 text-xs font-medium text-pergament-text dark:bg-nocturn-elevated dark:text-nocturn-text">
+            {biblePackStatus}
           </p>
         )}
       </section>

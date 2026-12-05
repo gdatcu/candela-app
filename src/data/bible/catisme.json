@@ -1,0 +1,22 @@
+[
+  { "number": 1, "title": "Catisma 1", "range": "Psalmii 1–8", "stari": [[1, 3], [4, 6], [7, 8]] },
+  { "number": 2, "title": "Catisma 2", "range": "Psalmii 9–16", "stari": [[9, 10], [11, 13], [14, 16]] },
+  { "number": 3, "title": "Catisma 3", "range": "Psalmii 17–23", "stari": [[17, 17], [18, 20], [21, 23]] },
+  { "number": 4, "title": "Catisma 4", "range": "Psalmii 24–31", "stari": [[24, 26], [27, 29], [30, 31]] },
+  { "number": 5, "title": "Catisma 5", "range": "Psalmii 32–36", "stari": [[32, 33], [34, 35], [36, 36]] },
+  { "number": 6, "title": "Catisma 6", "range": "Psalmii 37–45", "stari": [[37, 39], [40, 42], [43, 45]] },
+  { "number": 7, "title": "Catisma 7", "range": "Psalmii 46–54", "stari": [[46, 48], [49, 50], [51, 54]] },
+  { "number": 8, "title": "Catisma 8", "range": "Psalmii 55–63", "stari": [[55, 57], [58, 60], [61, 63]] },
+  { "number": 9, "title": "Catisma 9", "range": "Psalmii 64–69", "stari": [[64, 66], [67, 67], [68, 69]] },
+  { "number": 10, "title": "Catisma 10", "range": "Psalmii 70–76", "stari": [[70, 71], [72, 73], [74, 76]] },
+  { "number": 11, "title": "Catisma 11", "range": "Psalmii 77–84", "stari": [[77, 77], [78, 80], [81, 84]] },
+  { "number": 12, "title": "Catisma 12", "range": "Psalmii 85–90", "stari": [[85, 87], [88, 88], [89, 90]] },
+  { "number": 13, "title": "Catisma 13", "range": "Psalmii 91–100", "stari": [[91, 93], [94, 96], [97, 100]] },
+  { "number": 14, "title": "Catisma 14", "range": "Psalmii 101–104", "stari": [[101, 102], [103, 103], [104, 104]] },
+  { "number": 15, "title": "Catisma 15", "range": "Psalmii 105–108", "stari": [[105, 105], [106, 106], [107, 108]] },
+  { "number": 16, "title": "Catisma 16", "range": "Psalmii 109–117", "stari": [[109, 111], [112, 114], [115, 117]] },
+  { "number": 17, "title": "Catisma 17", "range": "Psalmul 118", "stari": [[118, 118]] },
+  { "number": 18, "title": "Catisma 18", "range": "Psalmii 119–133", "stari": [[119, 123], [124, 128], [129, 133]] },
+  { "number": 19, "title": "Catisma 19", "range": "Psalmii 134–142", "stari": [[134, 136], [137, 139], [140, 142]] },
+  { "number": 20, "title": "Catisma 20", "range": "Psalmii 143–150", "stari": [[143, 144], [145, 147], [148, 150]] }
+]

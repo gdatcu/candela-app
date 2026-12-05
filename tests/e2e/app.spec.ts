@@ -25,15 +25,22 @@ test.describe('Layer 3 — Core E2E User Journeys', () => {
     await increaseFont.click();
   });
 
-  test('Bible: opens a book, reads a chapter, and saves a bookmark', async ({ page }) => {
+  test('Bible: opens a book, reads a chapter, and navigates Psaltirea (20 Catisme)', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('button', { name: 'Biblie' }).click();
 
     await page.getByRole('button', { name: /Ioan/i }).first().click();
     await page.getByRole('button', { name: /^1$/ }).first().click();
 
-    // Verify verses render
+    // Verify verses render from compact /data/bible/ioan.json
     await expect(page.getByText(/La început era Cuvântul/i)).toBeVisible();
+
+    // Go back and test Psaltirea (20 Catisme)
+    await page.getByRole('button', { name: /Înapoi/i }).click();
+    await page.getByRole('button', { name: 'Cărți', exact: true }).click();
+    await page.getByRole('tab', { name: /Psaltire/i }).click();
+    await page.getByRole('button', { name: 'Ps. 1', exact: true }).click();
+    await expect(page.getByText(/Fericit bărbatul/i)).toBeVisible();
   });
 
   test('More: Pomelnic CRUD persists across reload and Confession Guide opens cleanly', async ({

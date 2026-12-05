@@ -30,7 +30,22 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,json,woff2}'],
+        globIgnores: ['data/bible/**'],
         runtimeCaching: [
+          {
+            urlPattern: /\/data\/bible\/.*\.json$/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'candela-bible-v1',
+              expiration: {
+                maxEntries: 100,
+                maxAgeSeconds: 60 * 60 * 24 * 365,
+              },
+              cacheableResponse: {
+                statuses: [0, 200],
+              },
+            },
+          },
           {
             urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
             handler: 'CacheFirst',
