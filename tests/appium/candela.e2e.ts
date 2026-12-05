@@ -50,17 +50,18 @@ describe('Layer 5 — Candela Android APK (Appium + Capacitor WebView)', () => {
     const addBtn = await $('button*=Adaugă');
     await addBtn.click();
 
-    const savedEntry = await $('*=Vasile');
+    const savedEntry = await $("//*[contains(text(), 'Vasile')]");
     await savedEntry.waitForDisplayed({ timeout: 10_000 });
 
     // Terminate and relaunch app to verify on-device persistence
+    await browser.switchContext('NATIVE_APP');
     await browser.terminateApp('eu.qualiadept.candela');
     await browser.activateApp('eu.qualiadept.candela');
     await switchToCapacitorWebView();
 
     await $('button=Mai multe').click();
     await $('button*=Pomelnic').click();
-    const persistedEntry = await $('*=Vasile');
+    const persistedEntry = await $("//*[contains(text(), 'Vasile')]");
     await persistedEntry.waitForDisplayed({ timeout: 10_000 });
     assert.equal(await persistedEntry.isDisplayed(), true);
   });
