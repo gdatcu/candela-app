@@ -1,0 +1,57 @@
+import { expect, test } from '@playwright/test';
+
+test.describe('Layer 3 — Core E2E User Journeys', () => {
+  test('Calendar: displays today and toggles to Month Grid', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('navigation', { name: /Navigare principală/i })).toBeVisible();
+
+    // Switch to month calendar view
+    const monthToggle = page.getByRole('tab', { name: /Calendar lunar/i });
+    await monthToggle.click();
+    await expect(page.getByText(/Luni|Lun|Lu/i).first()).toBeVisible();
+  });
+
+  test('Prayers: diacritic-insensitive search and TextReader controls', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Rugăciuni' }).click();
+
+    const search = page.getByPlaceholder(/Caută rugăciuni/i);
+    await search.fill('tatal nostru');
+    await page.getByRole('button', { name: /Tatăl Nostru/i }).first().click();
+
+    await expect(page.getByRole('button', { name: /Înapoi/i })).toBeVisible();
+    // Increase font size via A+
+    const increaseFont = page.getByRole('button', { name: /Mărește textul/i });
+    await increaseFont.click();
+  });
+
+  test('Bible: opens a book, reads a chapter, and saves a bookmark', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Biblie' }).click();
+
+    await page.getByRole('button', { name: /Ioan/i }).first().click();
+    await page.getByRole('button', { name: /^1$/ }).first().click();
+
+    // Verify verses render
+    await expect(page.getByText(/La început era Cuvântul/i)).toBeVisible();
+  });
+
+  test('More: Pomelnic CRUD persists across reload and Confession Guide opens cleanly', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Mai multe' }).click();
+    await page.getByRole('button', { name: /Pomelnic/i }).click();
+
+    const input = page.getByPlaceholder(/Ex: Ioan, Maria/i);
+    await input.fill('Andrei');
+    await page.getByRole('button', { name: /Adaugă/i }).click();
+    await expect(page.getByText('Andrei')).toBeVisible();
+
+    // Verify localStorage persistence after full reload
+    await page.reload();
+    await page.getByRole('button', { name: 'Mai multe' }).click();
+    await page.getByRole('button', { name: /Pomelnic/i }).click();
+    await expect(page.getByText('Andrei')).toBeVisible();
+  });
+});

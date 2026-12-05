@@ -15,6 +15,20 @@
     ],
     "cross": "none"
   },
+  "01-03": {
+    "saints": [
+      "Sfântul Proroc Maleahi",
+      "Sfântul Mucenic Gordie"
+    ],
+    "cross": "none"
+  },
+  "01-04": {
+    "saints": [
+      "Soborul Sfinților 70 de Apostoli",
+      "Sfântul Cuvios Teoctist"
+    ],
+    "cross": "none"
+  },
   "01-05": {
     "saints": [
       "Ajunul Bobotezei",
@@ -39,6 +53,68 @@
     "cross": "red",
     "synaxarion": "A doua zi după Bobotează, Biserica cinstește pe Sfântul Ioan Botezătorul, cel mai mare între cei născuți din femei, care a pregătit calea Domnului și L-a botezat în râul Iordan."
   },
+  "01-08": {
+    "saints": [
+      "Sfântul Cuvios Gheorghe Hozevitul",
+      "Sfânta Cuvioasă Domnica"
+    ],
+    "cross": "none"
+  },
+  "01-09": {
+    "saints": [
+      "Sfântul Mucenic Polieuct",
+      "Sfântul Cuvios Eustratie"
+    ],
+    "cross": "none"
+  },
+  "01-10": {
+    "saints": [
+      "Sfântul Ierarh Grigorie, Episcopul Nyssei",
+      "Sfântul Cuvios Antipa de la Calapodești"
+    ],
+    "cross": "black"
+  },
+  "01-11": {
+    "saints": [
+      "Sfântul Cuvios Teodosie cel Mare, începătorul vieții de obște"
+    ],
+    "cross": "black"
+  },
+  "01-12": {
+    "saints": [
+      "Sfânta Muceniță Tatiana",
+      "Sfânta Muceniță Eutasia"
+    ],
+    "cross": "none"
+  },
+  "01-13": {
+    "saints": [
+      "Sfinții Mucenici Ermil și Stratonic",
+      "Sfântul Iacob din Nisibe"
+    ],
+    "cross": "none"
+  },
+  "01-14": {
+    "saints": [
+      "Sfinții Cuvioși Părinți uciși în Sinai și Rait",
+      "Sfânta Nina"
+    ],
+    "cross": "none"
+  },
+  "01-15": {
+    "saints": [
+      "Sfântul Cuvios Pavel Tebeul",
+      "Sfântul Cuvios Ioan Colibașul"
+    ],
+    "cross": "none"
+  },
+  "01-16": {
+    "saints": [
+      "Cinstirea lanțului Sfântului Apostol Petru",
+      "Sfinții Mucenici Pevsipp, Elasipp și Mesipp"
+    ],
+    "cross": "none"
+  },
   "01-17": {
     "saints": [
       "Sfântul Cuvios Antonie cel Mare",
@@ -53,10 +129,59 @@
     ],
     "cross": "black"
   },
+  "01-19": {
+    "saints": [
+      "Sfântul Cuvios Macarie cel Mare",
+      "Sfântul Ierarh Marcu Eugenicul"
+    ],
+    "cross": "none"
+  },
+  "01-20": {
+    "saints": [
+      "Sfântul Cuvios Eftimie cel Mare",
+      "Sfinții Mucenici In, Pin și Rim"
+    ],
+    "cross": "black"
+  },
+  "01-21": {
+    "saints": [
+      "Sfântul Cuvios Maxim Mărturisitorul",
+      "Sfântul Mucenic Neofit"
+    ],
+    "cross": "black"
+  },
+  "01-22": {
+    "saints": [
+      "Sfântul Apostol Timotei",
+      "Sfântul Cuvios Mucenic Anastasie Persul"
+    ],
+    "cross": "none"
+  },
+  "01-23": {
+    "saints": [
+      "Sfântul Sfințit Mucenic Clement, Episcopul Ancirei",
+      "Sfântul Mucenic Agatanghel"
+    ],
+    "cross": "none"
+  },
+  "01-24": {
+    "saints": [
+      "Sfânta Cuvioasă Xenia",
+      "Sfântul Mucenic Vavila"
+    ],
+    "cross": "none"
+  },
   "01-25": {
     "saints": [
       "Sfântul Ierarh Grigorie Teologul, Arhiepiscopul Constantinopolului",
       "Sfântul Ierarh Bretanion, Episcopul Tomisului"
+    ],
+    "cross": "black"
+  },
+  "01-26": {
+    "saints": [
+      "Sfântul Cuvios Xenofont, soția sa Maria și fiii lor Arcadie și Ioan",
+      "Sfântul Ierarh Iosif cel Milostiv, Mitropolitul Moldovei"
     ],
     "cross": "black"
   },
@@ -67,12 +192,39 @@
     ],
     "cross": "black"
   },
+  "01-28": {
+    "saints": [
+      "Sfântul Cuvios Efrem Sirul",
+      "Sfântul Cuvios Isaac Sirul",
+      "Sfântul Cuvios Paladie"
+    ],
+    "cross": "none"
+  },
+  "01-29": {
+    "saints": [
+      "Aducerea moaștelor Sfântului Sfințit Mucenic Ignatie Teoforul"
+    ],
+    "cross": "none"
+  },
   "01-30": {
     "saints": [
       "Sfinții Trei Ierarhi: Vasile cel Mare, Grigorie Teologul și Ioan Gură de Aur"
     ],
     "cross": "red",
     "synaxarion": "Sărbătoarea comună a celor trei mari dascăli ai lumii și ierarhi — Vasile cel Mare, Grigorie Teologul și Ioan Gură de Aur — a fost rânduită spre a arăta deplina lor egalitate în sfințenie și slujire înaintea lui Dumnezeu."
+  },
+  "01-31": {
+    "saints": [
+      "Sfinții Mucenici și doctori fără de arginți Chir și Ioan"
+    ],
+    "cross": "none"
+  },
+  "02-01": {
+    "saints": [
+      "Sfântul Mucenic Trifon",
+      "Sfânta Muceniță Perpetua"
+    ],
+    "cross": "none"
   },
   "02-02": {
     "saints": [
@@ -83,6 +235,55 @@
     "fastingNote": "Dezlegare la pește (dacă cade miercurea sau vinerea în afara Postului Mare)",
     "synaxarion": "La 40 de zile după Naștere, Pruncul Iisus a fost adus la Templul din Ierusalim și primit în brațe de Dreptul Simeon, care a rostit rugăciunea: «Acum slobozește pe robul Tău, Stăpâne, după cuvântul Tău, în pace»."
   },
+  "02-03": {
+    "saints": [
+      "Sfântul și Dreptul Simeon",
+      "Sfânta Prorociță Ana"
+    ],
+    "cross": "none"
+  },
+  "02-04": {
+    "saints": [
+      "Sfântul Cuvios Isidor Pelusiotul",
+      "Sfântul Sfințit Mucenic Avramie"
+    ],
+    "cross": "none"
+  },
+  "02-05": {
+    "saints": [
+      "Sfânta Muceniță Agata",
+      "Sfântul Mucenic Teodul"
+    ],
+    "cross": "none"
+  },
+  "02-06": {
+    "saints": [
+      "Sfântul Ierarh Fotie, Patriarhul Constantinopolului",
+      "Sfinții Cuvioși Varsanufie și Ioan"
+    ],
+    "cross": "none"
+  },
+  "02-07": {
+    "saints": [
+      "Sfântul Ierarh Partenie, Episcopul Lampsacului",
+      "Sfântul Cuvios Luca din Elada"
+    ],
+    "cross": "none"
+  },
+  "02-08": {
+    "saints": [
+      "Sfântul Mare Mucenic Teodor Stratilat",
+      "Sfântul Proroc Zaharia"
+    ],
+    "cross": "none"
+  },
+  "02-09": {
+    "saints": [
+      "Sfântul Mucenic Nichifor",
+      "Sfinții Mucenici Marcel și Pangratie"
+    ],
+    "cross": "none"
+  },
   "02-10": {
     "saints": [
       "Sfântul Sfințit Mucenic Haralambie"
@@ -90,11 +291,119 @@
     "cross": "black",
     "synaxarion": "Sfântul Haralambie, episcop al Magneziei, a primit cununa muceniciei la vârsta de 113 ani, fiind cinstit ca ocrotitor împotriva bolilor molipsitoare și a foametei."
   },
+  "02-11": {
+    "saints": [
+      "Sfântul Sfințit Mucenic Vlasie, Episcopul Sevastiei",
+      "Sfânta Împărăteasă Teodora"
+    ],
+    "cross": "none"
+  },
+  "02-12": {
+    "saints": [
+      "Sfântul Ierarh Meletie, Arhiepiscopul Antiohiei",
+      "Sfântul Mucenic Hristea"
+    ],
+    "cross": "none"
+  },
+  "02-13": {
+    "saints": [
+      "Sfântul Cuvios Martinian",
+      "Sfinții Apostoli Acvila și Priscila"
+    ],
+    "cross": "none"
+  },
+  "02-14": {
+    "saints": [
+      "Sfântul Cuvios Auxențiu",
+      "Sfântul Cuvios Maron"
+    ],
+    "cross": "none"
+  },
+  "02-15": {
+    "saints": [
+      "Sfântul Apostol Onisim",
+      "Sfântul Cuvios Eusebiu"
+    ],
+    "cross": "none"
+  },
+  "02-16": {
+    "saints": [
+      "Sfinții Mucenici Pamfil și Valentin",
+      "Sfântul Ierarh Flavian"
+    ],
+    "cross": "none"
+  },
+  "02-17": {
+    "saints": [
+      "Sfântul Mare Mucenic Teodor Tiron",
+      "Sfânta Mariamna"
+    ],
+    "cross": "none"
+  },
+  "02-18": {
+    "saints": [
+      "Sfântul Ierarh Leon, Episcopul Romei",
+      "Sfântul Agapit Mărturisitorul"
+    ],
+    "cross": "none"
+  },
+  "02-19": {
+    "saints": [
+      "Sfinții Apostoli Arhip, Filimon și Apfia"
+    ],
+    "cross": "none"
+  },
+  "02-20": {
+    "saints": [
+      "Sfântul Ierarh Leon, Episcopul Cataniei",
+      "Sfântul Cuvios Visarion"
+    ],
+    "cross": "none"
+  },
+  "02-21": {
+    "saints": [
+      "Sfântul Cuvios Timotei",
+      "Sfântul Ierarh Eustațiu al Antiohiei"
+    ],
+    "cross": "none"
+  },
+  "02-22": {
+    "saints": [
+      "Aflarea moaștelor Sfinților Mucenici din Evghenia"
+    ],
+    "cross": "none"
+  },
+  "02-23": {
+    "saints": [
+      "Sfântul Sfințit Mucenic Policarp, Episcopul Smirnei"
+    ],
+    "cross": "none"
+  },
   "02-24": {
     "saints": [
       "Întâia și a doua aflare a Capului Sfântului Proroc Ioan Botezătorul"
     ],
     "cross": "black"
+  },
+  "02-25": {
+    "saints": [
+      "Sfântul Ierarh Tarasie, Patriarhul Constantinopolului"
+    ],
+    "cross": "none"
+  },
+  "02-26": {
+    "saints": [
+      "Sfântul Ierarh Porfirie, Episcopul Gazei",
+      "Sfânta Muceniță Fotini"
+    ],
+    "cross": "none"
+  },
+  "02-27": {
+    "saints": [
+      "Sfântul Cuvios Procopie Decapolitul",
+      "Sfântul Cuvios Talaleu"
+    ],
+    "cross": "none"
   },
   "02-28": {
     "saints": [
@@ -102,6 +411,66 @@
       "Sfântul Cuvios Vasile Mărturisitorul"
     ],
     "cross": "black"
+  },
+  "02-29": {
+    "saints": [
+      "Sfântul Cuvios Ioan Casian Romanul",
+      "Sfântul Cuvios Gherman din Dobrogea"
+    ],
+    "cross": "black",
+    "synaxarion": "În anii bisecți, pe 29 februarie sunt pomeniți Sfinții Cuvioși Ioan Casian și Gherman, mari părinți duhovnicești născuți pe pământul Dobrogei (Scythia Minor)."
+  },
+  "03-01": {
+    "saints": [
+      "Sfânta Cuvioasă Muceniță Evdochia"
+    ],
+    "cross": "none"
+  },
+  "03-02": {
+    "saints": [
+      "Sfântul Sfințit Mucenic Teodot",
+      "Sfântul Mucenic Isihie"
+    ],
+    "cross": "none"
+  },
+  "03-03": {
+    "saints": [
+      "Sfinții Mucenici Eutropiu, Cleonic și Vasilisc"
+    ],
+    "cross": "none"
+  },
+  "03-04": {
+    "saints": [
+      "Sfântul Cuvios Gherasim de la Iordan",
+      "Sfinții Mucenici Pavel și Iuliana"
+    ],
+    "cross": "none"
+  },
+  "03-05": {
+    "saints": [
+      "Sfântul Mucenic Conon din Isauria",
+      "Sfânta Muceniță Iraida"
+    ],
+    "cross": "none"
+  },
+  "03-06": {
+    "saints": [
+      "Sfinții 42 de Mucenici din Amoreea",
+      "Aflarea Sfintei Cruci"
+    ],
+    "cross": "none"
+  },
+  "03-07": {
+    "saints": [
+      "Sfinții Sfințiți Mucenici Episcopi din Chersones: Efrem, Vasilevs, Evghenie, Agatodor, Elpidie, Eterie și Capiton"
+    ],
+    "cross": "none"
+  },
+  "03-08": {
+    "saints": [
+      "Sfântul Ierarh Teofilact Mărturisitorul, Episcopul Nicomidiei"
+    ],
+    "cross": "none"
   },
   "03-09": {
     "saints": [
@@ -111,6 +480,103 @@
     "fastingOverride": "oil_wine",
     "synaxarion": "Cei 40 de ostași creștini din Sevastia Armeniei au mărturisit pe Hristos în anul 320, îndurând înghețul iezerului din Sevastia pentru credința neclintită."
   },
+  "03-10": {
+    "saints": [
+      "Sfinții Mucenici Codrat, Ciprian, Dionisie, Anecton, Pavel și Crescent"
+    ],
+    "cross": "none"
+  },
+  "03-11": {
+    "saints": [
+      "Sfântul Ierarh Sofronie, Patriarhul Ierusalimului"
+    ],
+    "cross": "none"
+  },
+  "03-12": {
+    "saints": [
+      "Sfântul Cuvios Teofan Mărturisitorul",
+      "Sfântul Ierarh Grigorie Dialogul",
+      "Sfântul Simeon Noul Teolog"
+    ],
+    "cross": "none"
+  },
+  "03-13": {
+    "saints": [
+      "Aducerea moaștelor Sfântului Ierarh Nichifor, Patriarhul Constantinopolului"
+    ],
+    "cross": "none"
+  },
+  "03-14": {
+    "saints": [
+      "Sfântul Cuvios Benedict de Nursia"
+    ],
+    "cross": "none"
+  },
+  "03-15": {
+    "saints": [
+      "Sfântul Mucenic Agapie și cei șase împreună cu dânsul"
+    ],
+    "cross": "none"
+  },
+  "03-16": {
+    "saints": [
+      "Sfântul Mucenic Sabin Egipteanul",
+      "Sfântul Cuvios Hristodul"
+    ],
+    "cross": "none"
+  },
+  "03-17": {
+    "saints": [
+      "Sfântul Cuvios Alexie, omul lui Dumnezeu"
+    ],
+    "cross": "none"
+  },
+  "03-18": {
+    "saints": [
+      "Sfântul Ierarh Chiril, Arhiepiscopul Ierusalimului"
+    ],
+    "cross": "none"
+  },
+  "03-19": {
+    "saints": [
+      "Sfinții Mucenici Hrisant și Daria"
+    ],
+    "cross": "none"
+  },
+  "03-20": {
+    "saints": [
+      "Sfinții Cuvioși Mucenici uciși în Mănăstirea Sfântul Sava cel Sfințit"
+    ],
+    "cross": "none"
+  },
+  "03-21": {
+    "saints": [
+      "Sfântul Ierarh Iacob Mărturisitorul",
+      "Sfântul Ierarh Toma, Patriarhul Constantinopolului"
+    ],
+    "cross": "none"
+  },
+  "03-22": {
+    "saints": [
+      "Sfântul Sfințit Mucenic Vasile, preotul din Ancira",
+      "Sfânta Drosida"
+    ],
+    "cross": "none"
+  },
+  "03-23": {
+    "saints": [
+      "Sfântul Cuvios Mucenic Nicon și cei 199 de ucenici ai săi"
+    ],
+    "cross": "none"
+  },
+  "03-24": {
+    "saints": [
+      "Înainteprăznuirea Bunei Vestiri",
+      "Sfântul Cuvios Zaharia",
+      "Sfântul Ierarh Artemon"
+    ],
+    "cross": "none"
+  },
   "03-25": {
     "saints": [
       "Buna Vestire (Blagoveștenia)"
@@ -119,6 +585,116 @@
     "fastingOverride": "fish",
     "fastingNote": "Dezlegare la pește",
     "synaxarion": "Sfântul Arhanghel Gavriil vestește Fecioarei Maria din Nazaret că va naște pe Fiul lui Dumnezeu de la Duhul Sfânt: «Bucură-te, ceea ce ești plină de har, Domnul este cu tine!». Este începutul mântuirii noastre."
+  },
+  "03-26": {
+    "saints": [
+      "Soborul Sfântului Arhanghel Gavriil",
+      "Sfântul Mucenic Montanus preotul și soția sa Maxima"
+    ],
+    "cross": "none"
+  },
+  "03-27": {
+    "saints": [
+      "Sfânta Muceniță Matroana din Tesalonic",
+      "Sfântul Proroc Anania"
+    ],
+    "cross": "none"
+  },
+  "03-28": {
+    "saints": [
+      "Sfântul Cuvios Ilarion cel Nou",
+      "Sfântul Cuvios Ștefan Mărturisitorul"
+    ],
+    "cross": "none"
+  },
+  "03-29": {
+    "saints": [
+      "Sfântul Sfințit Mucenic Marcu, Episcopul Aretuselor",
+      "Sfântul Mucenic Chiril diaconul"
+    ],
+    "cross": "none"
+  },
+  "03-30": {
+    "saints": [
+      "Sfântul Cuvios Ioan Scărarul",
+      "Sfântul Proroc Ioad"
+    ],
+    "cross": "none"
+  },
+  "03-31": {
+    "saints": [
+      "Sfântul Sfințit Mucenic Ipatie, Episcopul Gangrei",
+      "Sfântul Ierarh Inochentie al Moscovei"
+    ],
+    "cross": "none"
+  },
+  "04-01": {
+    "saints": [
+      "Sfânta Cuvioasă Maria Egipteanca",
+      "Sfântul Mucenic Gherontie"
+    ],
+    "cross": "none"
+  },
+  "04-02": {
+    "saints": [
+      "Sfântul Cuvios Tit, făcătorul de minuni",
+      "Sfinții Mucenici Amfian și Edesie"
+    ],
+    "cross": "none"
+  },
+  "04-03": {
+    "saints": [
+      "Sfântul Cuvios Nichita Mărturisitorul",
+      "Sfântul Cuvios Ilie"
+    ],
+    "cross": "none"
+  },
+  "04-04": {
+    "saints": [
+      "Sfântul Cuvios Iosif Imnograful",
+      "Sfântul Cuvios Gheorghe de la Maleon"
+    ],
+    "cross": "none"
+  },
+  "04-05": {
+    "saints": [
+      "Sfinții Mucenici Teodul și Agatopod",
+      "Sfânta Cuvioasă Teodora din Tesalonic"
+    ],
+    "cross": "none"
+  },
+  "04-06": {
+    "saints": [
+      "Sfântul Ierarh Eutihie, Patriarhul Constantinopolului",
+      "Sfântul Cuvios Platonida"
+    ],
+    "cross": "none"
+  },
+  "04-07": {
+    "saints": [
+      "Sfântul Ierarh Gheorghe Mărturisitorul, Episcopul Mitilenei",
+      "Sfântul Mucenic Caliopie"
+    ],
+    "cross": "none"
+  },
+  "04-08": {
+    "saints": [
+      "Sfinții Apostoli Irodion, Agav, Ruf, Flegon, Asincrit și Ermis"
+    ],
+    "cross": "none"
+  },
+  "04-09": {
+    "saints": [
+      "Sfântul Mucenic Eupsihie din Cezareea Capadociei",
+      "Sfântul Cuvios Vadim"
+    ],
+    "cross": "none"
+  },
+  "04-10": {
+    "saints": [
+      "Sfinții Mucenici Terentie, Pompie, African, Maxim și cei 36 împreună cu dânșii"
+    ],
+    "cross": "none"
   },
   "04-11": {
     "saints": [
@@ -135,6 +711,13 @@
     ],
     "cross": "black"
   },
+  "04-13": {
+    "saints": [
+      "Sfântul Sfințit Mucenic Artemon",
+      "Sfânta Muceniță Tomaida"
+    ],
+    "cross": "none"
+  },
   "04-14": {
     "saints": [
       "Sfântul Ierarh Pahomie de la Gledin",
@@ -142,10 +725,57 @@
     ],
     "cross": "none"
   },
+  "04-15": {
+    "saints": [
+      "Sfinții Apostoli Aristarh, Pud și Trofim",
+      "Sfântul Mucenic Crescent"
+    ],
+    "cross": "none"
+  },
+  "04-16": {
+    "saints": [
+      "Sfintele Mucenițe Agapi, Irina și Hionia"
+    ],
+    "cross": "none"
+  },
+  "04-17": {
+    "saints": [
+      "Sfântul Sfințit Mucenic Simeon, Episcopul Persiei",
+      "Sfântul Cuvios Acachie"
+    ],
+    "cross": "none"
+  },
+  "04-18": {
+    "saints": [
+      "Sfântul Cuvios Ioan, ucenicul Sfântului Grigorie Decapolitul"
+    ],
+    "cross": "none"
+  },
+  "04-19": {
+    "saints": [
+      "Sfântul Cuvios Ioan de la Lavra Veche",
+      "Sfântul Sfințit Mucenic Pafnutie"
+    ],
+    "cross": "none"
+  },
   "04-20": {
     "saints": [
       "Sfântul Cuvios Teodor Trihina",
       "Sfântul Ierarh Teotim, Episcopul Tomisului"
+    ],
+    "cross": "none"
+  },
+  "04-21": {
+    "saints": [
+      "Sfântul Sfințit Mucenic Ianuarie",
+      "Sfântul Mucenic Teodor din Perga"
+    ],
+    "cross": "none"
+  },
+  "04-22": {
+    "saints": [
+      "Sfântul Cuvios Teodor Sicheotul",
+      "Sfântul Apostol Natanael"
     ],
     "cross": "none"
   },
@@ -170,10 +800,82 @@
     ],
     "cross": "black"
   },
+  "04-26": {
+    "saints": [
+      "Sfântul Sfințit Mucenic Vasile, Episcopul Amasiei",
+      "Sfânta Glafira"
+    ],
+    "cross": "none"
+  },
+  "04-27": {
+    "saints": [
+      "Sfântul Sfințit Mucenic Simeon, ruda Domnului"
+    ],
+    "cross": "none"
+  },
+  "04-28": {
+    "saints": [
+      "Sfinții Apostoli Iason și Sosipatru",
+      "Sfinții Mucenici Maxim, Dada și Cvintilian din Ozovia"
+    ],
+    "cross": "none"
+  },
+  "04-29": {
+    "saints": [
+      "Sfinții Nouă Mucenici din Cizic",
+      "Sfântul Cuvios Memnon"
+    ],
+    "cross": "none"
+  },
+  "04-30": {
+    "saints": [
+      "Sfântul Apostol Iacob, fiul lui Zevedeu"
+    ],
+    "cross": "none"
+  },
+  "05-01": {
+    "saints": [
+      "Sfântul Proroc Ieremia",
+      "Sfânta Cuvioasă Isidora"
+    ],
+    "cross": "none"
+  },
   "05-02": {
     "saints": [
       "Aducerea moaștelor Sfântului Ierarh Atanasie cel Mare",
       "Sfântul Cuvios Atanasie de la Niculițel"
+    ],
+    "cross": "none"
+  },
+  "05-03": {
+    "saints": [
+      "Sfinții Mucenici Timotei și Mavra",
+      "Sfântul Cuvios Irodion de la Lainici"
+    ],
+    "cross": "black"
+  },
+  "05-04": {
+    "saints": [
+      "Sfânta Cuvioasă Muceniță Pelaghia din Tars"
+    ],
+    "cross": "none"
+  },
+  "05-05": {
+    "saints": [
+      "Sfânta Mare Muceniță Irina"
+    ],
+    "cross": "none"
+  },
+  "05-06": {
+    "saints": [
+      "Sfântul și Dreptul Iov, mult-răbdătorul"
+    ],
+    "cross": "none"
+  },
+  "05-07": {
+    "saints": [
+      "Arătarea semnului Sfintei Cruci pe cer la Ierusalim",
+      "Sfântul Mucenic Acachie"
     ],
     "cross": "none"
   },
@@ -184,6 +886,28 @@
     ],
     "cross": "black"
   },
+  "05-09": {
+    "saints": [
+      "Sfântul Proroc Isaia",
+      "Sfântul Mucenic Hristofor",
+      "Aducerea moaștelor Sfântului Ierarh Nicolae la Bari"
+    ],
+    "cross": "none"
+  },
+  "05-10": {
+    "saints": [
+      "Sfântul Apostol Simon Zilotul",
+      "Sfânta Cuvioasă Isidora"
+    ],
+    "cross": "none"
+  },
+  "05-11": {
+    "saints": [
+      "Sfântul Sfințit Mucenic Mochie",
+      "Sfinții Metodie și Chiril, luminătorii slavilor"
+    ],
+    "cross": "none"
+  },
   "05-12": {
     "saints": [
       "Sfântul Mucenic Ioan Valahul",
@@ -191,12 +915,137 @@
     ],
     "cross": "black"
   },
+  "05-13": {
+    "saints": [
+      "Sfânta Muceniță Glicheria",
+      "Sfântul Cuvios Serghie Mărturisitorul"
+    ],
+    "cross": "none"
+  },
+  "05-14": {
+    "saints": [
+      "Sfântul Mucenic Isidor din Hios",
+      "Sfântul Cuvios Serapion"
+    ],
+    "cross": "none"
+  },
+  "05-15": {
+    "saints": [
+      "Sfântul Cuvios Pahomie cel Mare",
+      "Sfântul Ierarh Iacob Putneanul, Mitropolitul Moldovei"
+    ],
+    "cross": "black"
+  },
+  "05-16": {
+    "saints": [
+      "Sfântul Cuvios Teodor cel Sfințit",
+      "Sfinții Cuvioși Sila, Paisie și Natan de la Sihăstria Putnei"
+    ],
+    "cross": "black"
+  },
+  "05-17": {
+    "saints": [
+      "Sfântul Apostol Andronic și Sfânta Iunia"
+    ],
+    "cross": "none"
+  },
+  "05-18": {
+    "saints": [
+      "Sfinții Mucenici Teodot, Petru, Dionisie și Hristina"
+    ],
+    "cross": "none"
+  },
+  "05-19": {
+    "saints": [
+      "Sfântul Sfințit Mucenic Patrichie, Episcopul Prusei",
+      "Sfântul Cuvios Memnon"
+    ],
+    "cross": "none"
+  },
+  "05-20": {
+    "saints": [
+      "Sfântul Mucenic Talaleu",
+      "Sfânta Lidia"
+    ],
+    "cross": "none"
+  },
   "05-21": {
     "saints": [
       "Sfinții Mari Împărați și întocmai cu Apostolii Constantin și mama sa, Elena"
     ],
     "cross": "red",
     "synaxarion": "Sfântul Împărat Constantin cel Mare a dat libertate creștinismului prin Edictul de la Milan (313) și a convocat Sinodul I Ecumenic de la Niceea (325), iar mama sa, Sfânta Împărăteasă Elena, a aflat Cinstita Cruce a Domnului la Ierusalim."
+  },
+  "05-22": {
+    "saints": [
+      "Sfântul Mucenic Vasilisc",
+      "Sfântul Mucenic Marcel"
+    ],
+    "cross": "none"
+  },
+  "05-23": {
+    "saints": [
+      "Sfântul Ierarh Mihail Mărturisitorul, Episcopul Sinadei"
+    ],
+    "cross": "none"
+  },
+  "05-24": {
+    "saints": [
+      "Sfântul Cuvios Simeon din Muntele Minunat"
+    ],
+    "cross": "none"
+  },
+  "05-25": {
+    "saints": [
+      "A treia aflare a cinstitului cap al Sfântului Ioan Botezătorul"
+    ],
+    "cross": "none"
+  },
+  "05-26": {
+    "saints": [
+      "Sfinții Apostoli Carp și Alfeu",
+      "Sfântul Mucenic Averchie"
+    ],
+    "cross": "none"
+  },
+  "05-27": {
+    "saints": [
+      "Sfântul Ioan Rusul, mărturisitorul",
+      "Sfântul Sfințit Mucenic Terapont"
+    ],
+    "cross": "black"
+  },
+  "05-28": {
+    "saints": [
+      "Sfântul Cuvios Nichita Mărturisitorul, Episcopul Calcedonului"
+    ],
+    "cross": "none"
+  },
+  "05-29": {
+    "saints": [
+      "Sfânta Muceniță Teodosia din Tir"
+    ],
+    "cross": "none"
+  },
+  "05-30": {
+    "saints": [
+      "Sfântul Cuvios Isaachie Mărturisitorul",
+      "Sfântul Cuvios Varlaam"
+    ],
+    "cross": "none"
+  },
+  "05-31": {
+    "saints": [
+      "Sfântul Apostol Ermie",
+      "Sfântul Mucenic Ermei"
+    ],
+    "cross": "none"
+  },
+  "06-01": {
+    "saints": [
+      "Sfântul Mucenic Iustin Martirul și Filozoful"
+    ],
+    "cross": "none"
   },
   "06-02": {
     "saints": [
@@ -206,11 +1055,145 @@
     "cross": "black",
     "synaxarion": "Sfântul Mare Mucenic Ioan cel Nou de la Suceava, negustor din Trapezunt, a pătimit pentru Hristos la Cetatea Albă. Moaștele sale se află la Suceava din anul 1402, fiind ocrotitor al Moldovei."
   },
+  "06-03": {
+    "saints": [
+      "Sfinții Mucenici Luchilian, Claudie, Ipatie, Pavel, Dionisie și Paula"
+    ],
+    "cross": "none"
+  },
   "06-04": {
     "saints": [
       "Sfinții Mucenici Zotic, Atal, Camasie și Filip de la Niculițel"
     ],
     "cross": "black"
+  },
+  "06-05": {
+    "saints": [
+      "Sfântul Sfințit Mucenic Dorotei, Episcopul Tirului",
+      "Sfântul Mucenic Marcian"
+    ],
+    "cross": "none"
+  },
+  "06-06": {
+    "saints": [
+      "Sfântul Cuvios Visarion",
+      "Sfântul Cuvios Ilarion cel Nou"
+    ],
+    "cross": "none"
+  },
+  "06-07": {
+    "saints": [
+      "Sfântul Sfințit Mucenic Teodot, Episcopul Ancirei"
+    ],
+    "cross": "none"
+  },
+  "06-08": {
+    "saints": [
+      "Aducerea moaștelor Sfântului Mare Mucenic Teodor Stratilat",
+      "Sfinții Mucenici Nicandru și Marcian"
+    ],
+    "cross": "none"
+  },
+  "06-09": {
+    "saints": [
+      "Sfântul Ierarh Chiril, Arhiepiscopul Alexandriei"
+    ],
+    "cross": "none"
+  },
+  "06-10": {
+    "saints": [
+      "Sfântul Sfințit Mucenic Timotei, Episcopul Prusei",
+      "Sfinții Mucenici Alexandru și Antonina"
+    ],
+    "cross": "none"
+  },
+  "06-11": {
+    "saints": [
+      "Sfinții Apostoli Bartolomeu și Barnaba",
+      "Sfântul Ierarh Luca al Crimeii"
+    ],
+    "cross": "black"
+  },
+  "06-12": {
+    "saints": [
+      "Sfântul Cuvios Onufrie cel Mare",
+      "Sfântul Cuvios Petru Athonitul"
+    ],
+    "cross": "none"
+  },
+  "06-13": {
+    "saints": [
+      "Sfânta Muceniță Achilina",
+      "Sfântul Ierarh Trifilie"
+    ],
+    "cross": "none"
+  },
+  "06-14": {
+    "saints": [
+      "Sfântul Proroc Elisei",
+      "Sfântul Ierarh Metodie, Patriarhul Constantinopolului"
+    ],
+    "cross": "none"
+  },
+  "06-15": {
+    "saints": [
+      "Sfântul Proroc Amos",
+      "Fericitul Augustin",
+      "Fericitul Ieronim"
+    ],
+    "cross": "none"
+  },
+  "06-16": {
+    "saints": [
+      "Sfântul Ierarh Tihon, Episcopul Amatundei"
+    ],
+    "cross": "none"
+  },
+  "06-17": {
+    "saints": [
+      "Sfinții Mucenici Manuil, Savel și Ismail"
+    ],
+    "cross": "none"
+  },
+  "06-18": {
+    "saints": [
+      "Sfinții Mucenici Leontie, Ipatie și Teodul"
+    ],
+    "cross": "none"
+  },
+  "06-19": {
+    "saints": [
+      "Sfântul Apostol Iuda, ruda Domnului",
+      "Sfântul Cuvios Paisie cel Mare"
+    ],
+    "cross": "none"
+  },
+  "06-20": {
+    "saints": [
+      "Sfântul Sfințit Mucenic Metodie, Episcopul Patarelor",
+      "Sfântul Cuvios Calist"
+    ],
+    "cross": "none"
+  },
+  "06-21": {
+    "saints": [
+      "Sfântul Mucenic Iulian din Tars",
+      "Sfântul Mucenic Afrodisie"
+    ],
+    "cross": "none"
+  },
+  "06-22": {
+    "saints": [
+      "Sfântul Ierarh Grigorie Dascălul, Mitropolitul Țării Românești",
+      "Sfântul Sfințit Mucenic Eusebiu"
+    ],
+    "cross": "black"
+  },
+  "06-23": {
+    "saints": [
+      "Sfânta Muceniță Agripina"
+    ],
+    "cross": "none"
   },
   "06-24": {
     "saints": [
@@ -221,6 +1204,33 @@
     "fastingOverride": "fish",
     "fastingNote": "Dezlegare la pește",
     "synaxarion": "Prăznuim nașterea minunată a Sfântului Ioan Botezătorul din părinții bătrâni Zaharia și Elisabeta, vestită de Sfântul Arhanghel Gavriil."
+  },
+  "06-25": {
+    "saints": [
+      "Sfânta Mare Muceniță Fevronia",
+      "Sfântul Cuvios Dionisie"
+    ],
+    "cross": "none"
+  },
+  "06-26": {
+    "saints": [
+      "Sfântul Cuvios David din Tesalonic",
+      "Sfântul Ierarh Ioan, Episcopul Goției"
+    ],
+    "cross": "none"
+  },
+  "06-27": {
+    "saints": [
+      "Sfântul Cuvios Samson, primitorul de străini",
+      "Sfânta Ioana Mironosița"
+    ],
+    "cross": "none"
+  },
+  "06-28": {
+    "saints": [
+      "Aflarea moaștelor Sfinților Mucenici Chir și Ioan"
+    ],
+    "cross": "none"
   },
   "06-29": {
     "saints": [
@@ -238,6 +1248,13 @@
     ],
     "cross": "black"
   },
+  "07-01": {
+    "saints": [
+      "Sfântul Ierarh Leontie de la Rădăuți",
+      "Sfinții Mucenici și doctori fără de arginți Cosma și Damian din Roma"
+    ],
+    "cross": "black"
+  },
   "07-02": {
     "saints": [
       "Sfântul Voievod Ștefan cel Mare",
@@ -246,12 +1263,171 @@
     "cross": "black",
     "synaxarion": "Dreptcredinciosul Voievod Ștefan cel Mare și Sfânt (1457–1504), apărător al creștinătății și ctitor a peste 40 de biserici și mănăstiri, între care Putna, Voroneț și Neamț."
   },
+  "07-03": {
+    "saints": [
+      "Sfântul Mucenic Iachint",
+      "Sfântul Ierarh Anatolie, Patriarhul Constantinopolului"
+    ],
+    "cross": "none"
+  },
+  "07-04": {
+    "saints": [
+      "Sfântul Ierarh Andrei, Arhiepiscopul Cretei",
+      "Sfânta Cuvioasă Marta"
+    ],
+    "cross": "none"
+  },
+  "07-05": {
+    "saints": [
+      "Sfântul Cuvios Atanasie Athonitul",
+      "Sfântul Cuvios Lampadie"
+    ],
+    "cross": "black"
+  },
+  "07-06": {
+    "saints": [
+      "Sfântul Cuvios Sisoe cel Mare",
+      "Sfânta Muceniță Lucia"
+    ],
+    "cross": "none"
+  },
+  "07-07": {
+    "saints": [
+      "Sfânta Mare Muceniță Chiriachi",
+      "Sfântul Cuvios Toma din Maleon"
+    ],
+    "cross": "black"
+  },
+  "07-08": {
+    "saints": [
+      "Sfântul Mare Mucenic Procopie",
+      "Sfinții Mucenici Epictet și Astion"
+    ],
+    "cross": "black"
+  },
+  "07-09": {
+    "saints": [
+      "Sfântul Sfințit Mucenic Pangratie",
+      "Sfinții Mucenici Chiril, Andrei și Prov"
+    ],
+    "cross": "none"
+  },
+  "07-10": {
+    "saints": [
+      "Sfinții 45 de Mucenici din Nicopolea Armeniei",
+      "Sfântul Cuvios Antonie de la Lavra Peșterilor"
+    ],
+    "cross": "none"
+  },
+  "07-11": {
+    "saints": [
+      "Sfânta Mare Muceniță Eufimia",
+      "Sfânta Olga, Împărăteasa Rusiei"
+    ],
+    "cross": "none"
+  },
+  "07-12": {
+    "saints": [
+      "Sfinții Mucenici Proclu și Ilarie",
+      "Sfântul Cuvios Paisie Aghioritul",
+      "Cinstirea Sfintei Icoane Prodromița"
+    ],
+    "cross": "black"
+  },
+  "07-13": {
+    "saints": [
+      "Soborul Sfântului Arhanghel Gavriil",
+      "Sfântul Cuvios Ștefan Savaitul"
+    ],
+    "cross": "none"
+  },
+  "07-14": {
+    "saints": [
+      "Sfântul Apostol Acvila",
+      "Sfântul Cuvios Nicodim Aghioritul"
+    ],
+    "cross": "none"
+  },
+  "07-15": {
+    "saints": [
+      "Sfinții Mucenici Chiric și Iulita",
+      "Sfântul Vladimir, luminătorul Rusiei"
+    ],
+    "cross": "none"
+  },
+  "07-16": {
+    "saints": [
+      "Sfântul Sfințit Mucenic Atinoghen și cei 10 ucenici ai săi"
+    ],
+    "cross": "none"
+  },
+  "07-17": {
+    "saints": [
+      "Sfânta Mare Muceniță Marina",
+      "Sfântul Ierarh Eufrasie"
+    ],
+    "cross": "none"
+  },
+  "07-18": {
+    "saints": [
+      "Sfântul Mucenic Emilian de la Durostor",
+      "Sfântul Cuvios Pamvo"
+    ],
+    "cross": "black"
+  },
+  "07-19": {
+    "saints": [
+      "Sfânta Cuvioasă Macrina",
+      "Sfântul Cuvios Die"
+    ],
+    "cross": "none"
+  },
   "07-20": {
     "saints": [
       "Sfântul Slăvitul Proroc Ilie Tesviteanul"
     ],
     "cross": "red",
     "synaxarion": "Sfântul Proroc Ilie din Tesvi Galaadului a apărat cu râvnă credința în Dumnezeul cel viu și a fost ridicat la cer într-un car de foc."
+  },
+  "07-21": {
+    "saints": [
+      "Sfinții Cuvioși Simeon și Ioan",
+      "Sfântul Proroc Iezechiel"
+    ],
+    "cross": "none"
+  },
+  "07-22": {
+    "saints": [
+      "Sfânta Mironosiță și întocmai cu Apostolii Maria Magdalena"
+    ],
+    "cross": "black"
+  },
+  "07-23": {
+    "saints": [
+      "Aducerea moaștelor Sfântului Sfințit Mucenic Foca",
+      "Sfântul Proroc Iezechiel"
+    ],
+    "cross": "none"
+  },
+  "07-24": {
+    "saints": [
+      "Sfânta Mare Muceniță Hristina"
+    ],
+    "cross": "none"
+  },
+  "07-25": {
+    "saints": [
+      "Adormirea Sfintei Ana, mama Preasfintei Născătoare de Dumnezeu",
+      "Sfânta Cuvioasă Olimpiada"
+    ],
+    "cross": "none"
+  },
+  "07-26": {
+    "saints": [
+      "Sfântul Sfințit Mucenic Ermolae",
+      "Sfânta Cuvioasă Muceniță Paraschevi din Roma"
+    ],
+    "cross": "none"
   },
   "07-27": {
     "saints": [
@@ -260,12 +1436,58 @@
     "cross": "black",
     "synaxarion": "Sfântul Pantelimon, doctor fără de arginți din Nicomidia, a tămăduit mulțime de bolnavi prin harul lui Hristos și a primit cununa muceniciei în anul 305."
   },
+  "07-28": {
+    "saints": [
+      "Sfinții Apostoli și Diaconi Prohor, Nicanor, Timon și Parmena"
+    ],
+    "cross": "none"
+  },
+  "07-29": {
+    "saints": [
+      "Sfântul Mucenic Calinic",
+      "Sfânta Muceniță Teodota"
+    ],
+    "cross": "none"
+  },
+  "07-30": {
+    "saints": [
+      "Sfinții Apostoli Sila, Silvan, Crescent, Epenet și Andronic"
+    ],
+    "cross": "none"
+  },
+  "07-31": {
+    "saints": [
+      "Înainteprăznuirea scoaterii Sfintei Cruci",
+      "Sfântul și Dreptul Evdochim"
+    ],
+    "cross": "none"
+  },
   "08-01": {
     "saints": [
       "Scoaterea Sfintei Cruci (Începutul Postului Adormirii Maicii Domnului)",
       "Sfinții 7 Mucenici Macabei"
     ],
     "cross": "black"
+  },
+  "08-02": {
+    "saints": [
+      "Aducerea moaștelor Sfântului Întâi Mucenic și Arhidiacon Ștefan"
+    ],
+    "cross": "none"
+  },
+  "08-03": {
+    "saints": [
+      "Sfinții Cuvioși Isaachie, Dalmat și Faust",
+      "Sfânta Salomeea Mironosița"
+    ],
+    "cross": "none"
+  },
+  "08-04": {
+    "saints": [
+      "Sfinții Șapte Tineri din Efes",
+      "Aducerea moaștelor Sfintei Cuvioase Mucenițe Evdochia"
+    ],
+    "cross": "none"
   },
   "08-05": {
     "saints": [
@@ -290,6 +1512,54 @@
     ],
     "cross": "black"
   },
+  "08-08": {
+    "saints": [
+      "Sfântul Ierarh Emilian Mărturisitorul, Episcopul Cizicului",
+      "Sfântul Ierarh Miron"
+    ],
+    "cross": "none"
+  },
+  "08-09": {
+    "saints": [
+      "Sfântul Apostol Matia",
+      "Sfinții 10 Mucenici mărturisitori pentru icoana lui Hristos"
+    ],
+    "cross": "none"
+  },
+  "08-10": {
+    "saints": [
+      "Sfântul Mucenic și Arhidiacon Laurențiu",
+      "Sfântul Sfințit Mucenic Sixt"
+    ],
+    "cross": "none"
+  },
+  "08-11": {
+    "saints": [
+      "Sfântul Ierarh Nifon, Patriarhul Constantinopolului",
+      "Sfântul Mare Mucenic Euplu"
+    ],
+    "cross": "black"
+  },
+  "08-12": {
+    "saints": [
+      "Sfinții Mucenici Fotie și Anichit"
+    ],
+    "cross": "none"
+  },
+  "08-13": {
+    "saints": [
+      "Mutarea moaștelor Sfântului Cuvios Maxim Mărturisitorul",
+      "Sfântul Ierarh Tihon din Zadonsk"
+    ],
+    "cross": "none"
+  },
+  "08-14": {
+    "saints": [
+      "Înainteprăznuirea Adormirii Maicii Domnului",
+      "Sfântul Proroc Miheia"
+    ],
+    "cross": "none"
+  },
   "08-15": {
     "saints": [
       "Adormirea Maicii Domnului (Sfânta Maria Mare)"
@@ -306,6 +1576,88 @@
     "cross": "black",
     "synaxarion": "La 15 august 1714, la Constantinopol, domnitorul Constantin Brâncoveanu, cei patru fii ai săi și sfetnicul Ianache au ales moartea mucenicească decât lepădarea de credința creștină."
   },
+  "08-17": {
+    "saints": [
+      "Sfântul Sfințit Mucenic Miron",
+      "Sfântul Cuvios Gheorghe Pelerinul"
+    ],
+    "cross": "black"
+  },
+  "08-18": {
+    "saints": [
+      "Sfinții Mucenici Flor și Lavru"
+    ],
+    "cross": "none"
+  },
+  "08-19": {
+    "saints": [
+      "Sfântul Mare Mucenic Andrei Stratilat și cei 2593 de ostași"
+    ],
+    "cross": "none"
+  },
+  "08-20": {
+    "saints": [
+      "Sfântul Proroc Samuel",
+      "Sfinții Mucenici Sever și Iliodor"
+    ],
+    "cross": "none"
+  },
+  "08-21": {
+    "saints": [
+      "Sfântul Apostol Tadeu",
+      "Sfânta Muceniță Vasa",
+      "Sfinții Mucenici Donat, Romul, Silvan și Venust"
+    ],
+    "cross": "none"
+  },
+  "08-22": {
+    "saints": [
+      "Sfântul Mucenic Agatonic",
+      "Sfântul Ierarh Atanasie III Patelarie"
+    ],
+    "cross": "none"
+  },
+  "08-23": {
+    "saints": [
+      "Sfântul Mucenic Lup",
+      "Sfântul Sfințit Mucenic Irineu, Episcopul Lugdunului"
+    ],
+    "cross": "none"
+  },
+  "08-24": {
+    "saints": [
+      "Sfântul Sfințit Mucenic Eutihie",
+      "Sfântul Cosma Etolianul"
+    ],
+    "cross": "none"
+  },
+  "08-25": {
+    "saints": [
+      "Aducerea moaștelor Sfântului Apostol Bartolomeu",
+      "Sfântul Apostol Tit"
+    ],
+    "cross": "none"
+  },
+  "08-26": {
+    "saints": [
+      "Sfinții Mucenici Adrian și Natalia"
+    ],
+    "cross": "none"
+  },
+  "08-27": {
+    "saints": [
+      "Sfântul Cuvios Pimen cel Mare",
+      "Sfântul Mucenic Fanurie"
+    ],
+    "cross": "none"
+  },
+  "08-28": {
+    "saints": [
+      "Sfântul Cuvios Moise Etiopianul",
+      "Sfânta Ana Prorocița"
+    ],
+    "cross": "none"
+  },
   "08-29": {
     "saints": [
       "Tăierea Capului Sfântului Proroc Ioan Botezătorul"
@@ -315,11 +1667,66 @@
     "fastingNote": "Zi de post aspru",
     "synaxarion": "Pomenim moartea mucenicească a Sfântului Ioan Botezătorul, care a mustrat fără teamă fărădelegea regelui Irod Antipa. Biserica a rânduit această zi ca zi de post."
   },
+  "08-30": {
+    "saints": [
+      "Sfântul Ierarh Varlaam, Mitropolitul Moldovei",
+      "Sfântul Cuvios Ioan de la Râșca și Secu",
+      "Sfinții Ierarhi Alexandru, Ioan și Pavel cel Nou"
+    ],
+    "cross": "black"
+  },
+  "08-31": {
+    "saints": [
+      "Punerea în raclă a cinstitului brâu al Maicii Domnului"
+    ],
+    "cross": "none"
+  },
   "09-01": {
     "saints": [
       "Începutul Anului Bisericesc",
       "Sfântul Cuvios Simeon Stâlpnicul",
       "Sfântul Cuvios Dionisie Exiguul"
+    ],
+    "cross": "black"
+  },
+  "09-02": {
+    "saints": [
+      "Sfântul Mucenic Mamant",
+      "Sfântul Ierarh Ioan Postitorul"
+    ],
+    "cross": "none"
+  },
+  "09-03": {
+    "saints": [
+      "Sfântul Sfințit Mucenic Antim, Episcopul Nicomidiei",
+      "Sfântul Cuvios Teoctist"
+    ],
+    "cross": "none"
+  },
+  "09-04": {
+    "saints": [
+      "Sfântul Sfințit Mucenic Vavila",
+      "Sfântul Proroc Moise"
+    ],
+    "cross": "none"
+  },
+  "09-05": {
+    "saints": [
+      "Sfântul Proroc Zaharia și Dreapta Elisabeta, părinții Sfântului Ioan Botezătorul"
+    ],
+    "cross": "none"
+  },
+  "09-06": {
+    "saints": [
+      "Pomenirea minunii Sfântului Arhanghel Mihail în Colose"
+    ],
+    "cross": "none"
+  },
+  "09-07": {
+    "saints": [
+      "Înainteprăznuirea Nașterii Maicii Domnului",
+      "Sfântul Mucenic Sozont",
+      "Sfinții Cuvioși Simeon și Amfilohie de la Pângărați"
     ],
     "cross": "black"
   },
@@ -331,6 +1738,40 @@
     "fastingOverride": "fish",
     "fastingNote": "Dezlegare la pește (dacă cade miercurea sau vinerea)",
     "synaxarion": "Din drepții și bătrânii părinți Ioachim și Ana s-a născut Preasfânta Fecioară Maria, cea aleasă să fie Maica Mântuitorului lumii."
+  },
+  "09-09": {
+    "saints": [
+      "Sfinții și Drepții dumnezeiești Părinți Ioachim și Ana",
+      "Sfântul Cuvios Chiriac de la Tazlău"
+    ],
+    "cross": "black"
+  },
+  "09-10": {
+    "saints": [
+      "Sfintele Mucenițe Minodora, Mitrodora și Nimfodora"
+    ],
+    "cross": "none"
+  },
+  "09-11": {
+    "saints": [
+      "Sfânta Cuvioasă Teodora din Alexandria",
+      "Sfântul Cuvios Eufrosin"
+    ],
+    "cross": "none"
+  },
+  "09-12": {
+    "saints": [
+      "Sfântul Sfințit Mucenic Autonom"
+    ],
+    "cross": "none"
+  },
+  "09-13": {
+    "saints": [
+      "Târnosirea Bisericii Învierii din Ierusalim",
+      "Sfântul Cuvios Ioan de la Prislop",
+      "Sfântul Sfințit Mucenic Corneliu Sutașul"
+    ],
+    "cross": "black"
   },
   "09-14": {
     "saints": [
@@ -348,6 +1789,72 @@
     ],
     "cross": "black"
   },
+  "09-16": {
+    "saints": [
+      "Sfânta Mare Muceniță Eufimia",
+      "Sfânta Muceniță Meletina"
+    ],
+    "cross": "none"
+  },
+  "09-17": {
+    "saints": [
+      "Sfânta Muceniță Sofia și fiicele sale Pistis, Elpis și Agapis"
+    ],
+    "cross": "none"
+  },
+  "09-18": {
+    "saints": [
+      "Sfântul Ierarh Eumenie, Episcopul Gortinei",
+      "Sfânta Muceniță Ariadna"
+    ],
+    "cross": "none"
+  },
+  "09-19": {
+    "saints": [
+      "Sfinții Mucenici Trofim, Savatie și Dorimedont"
+    ],
+    "cross": "none"
+  },
+  "09-20": {
+    "saints": [
+      "Sfântul Mare Mucenic Eustatie și soția sa Teopista cu fiii Agapie și Teopist"
+    ],
+    "cross": "none"
+  },
+  "09-21": {
+    "saints": [
+      "Sfântul Apostol Codrat",
+      "Sfântul Proroc Iona"
+    ],
+    "cross": "none"
+  },
+  "09-22": {
+    "saints": [
+      "Sfântul Ierarh Mucenic Teodosie de la Mănăstirea Brazi",
+      "Sfântul Sfințit Mucenic Foca"
+    ],
+    "cross": "black"
+  },
+  "09-23": {
+    "saints": [
+      "Zămislirea Sfântului Proroc Ioan Botezătorul"
+    ],
+    "cross": "none"
+  },
+  "09-24": {
+    "saints": [
+      "Sfânta Întâia Muceniță și întocmai cu Apostolii Tecla",
+      "Sfântul Cuvios Siluan Athonitul"
+    ],
+    "cross": "none"
+  },
+  "09-25": {
+    "saints": [
+      "Sfânta Cuvioasă Eufrosina",
+      "Sfântul Cuvios Serghie de Radonej"
+    ],
+    "cross": "none"
+  },
   "09-26": {
     "saints": [
       "Mutarea la Domnul a Sfântului Apostol și Evanghelist Ioan",
@@ -361,12 +1868,109 @@
     ],
     "cross": "black"
   },
+  "09-28": {
+    "saints": [
+      "Sfântul Cuvios Hariton Mărturisitorul",
+      "Sfântul Proroc Baruh"
+    ],
+    "cross": "none"
+  },
+  "09-29": {
+    "saints": [
+      "Sfântul Cuvios Chiriac Sihastrul"
+    ],
+    "cross": "none"
+  },
+  "09-30": {
+    "saints": [
+      "Sfântul Sfințit Mucenic Grigorie Luminătorul, Arhiepiscopul Armeniei"
+    ],
+    "cross": "none"
+  },
   "10-01": {
     "saints": [
       "Acoperământul Maicii Domnului",
       "Sfântul Cuvios Roman Melodul"
     ],
     "cross": "black"
+  },
+  "10-02": {
+    "saints": [
+      "Sfântul Sfințit Mucenic Ciprian și Sfânta Muceniță Iustina"
+    ],
+    "cross": "none"
+  },
+  "10-03": {
+    "saints": [
+      "Sfântul Sfințit Mucenic Dionisie Areopagitul"
+    ],
+    "cross": "none"
+  },
+  "10-04": {
+    "saints": [
+      "Sfântul Sfințit Mucenic Ierotei, Episcopul Atenei"
+    ],
+    "cross": "none"
+  },
+  "10-05": {
+    "saints": [
+      "Sfânta Muceniță Haritina",
+      "Sfinții Cuvioși Misail și Daniil de la Turnu"
+    ],
+    "cross": "black"
+  },
+  "10-06": {
+    "saints": [
+      "Sfântul Apostol Toma"
+    ],
+    "cross": "none"
+  },
+  "10-07": {
+    "saints": [
+      "Sfinții Mari Mucenici Serghie și Vah"
+    ],
+    "cross": "none"
+  },
+  "10-08": {
+    "saints": [
+      "Sfânta Cuvioasă Pelaghia",
+      "Sfânta Taisia"
+    ],
+    "cross": "none"
+  },
+  "10-09": {
+    "saints": [
+      "Sfântul Apostol Iacob al lui Alfeu",
+      "Sfântul Cuvios Andronic și soția sa Atanasia"
+    ],
+    "cross": "none"
+  },
+  "10-10": {
+    "saints": [
+      "Sfinții Mucenici Eulampie și Eulampia"
+    ],
+    "cross": "none"
+  },
+  "10-11": {
+    "saints": [
+      "Sfântul Apostol Filip, unul din cei șapte diaconi",
+      "Sfântul Cuvios Teofan Mărturisitorul"
+    ],
+    "cross": "none"
+  },
+  "10-12": {
+    "saints": [
+      "Sfinții Mucenici Prov, Tarah și Andronic",
+      "Sfântul Cuvios Cosma de Maiuma"
+    ],
+    "cross": "none"
+  },
+  "10-13": {
+    "saints": [
+      "Sfinții Mucenici Carp, Papil, Agatodor și Agatonica",
+      "Aducerea moaștelor Sfântului Apostol Andrei la Iași"
+    ],
+    "cross": "none"
   },
   "10-14": {
     "saints": [
@@ -375,6 +1979,45 @@
     "cross": "red",
     "synaxarion": "Sfânta Cuvioasă Parascheva, născută în Epivat (secolul al XI-lea), a dus o viață de adâncă smerenie, milostenie și rugăciune. Moaștele sale se află la Catedrala Mitropolitană din Iași din 1641, fiind grabnic ajutătoare tuturor celor ce o cheamă cu credință."
   },
+  "10-15": {
+    "saints": [
+      "Sfântul Sfințit Mucenic Luchian al Antiohiei"
+    ],
+    "cross": "none"
+  },
+  "10-16": {
+    "saints": [
+      "Sfântul Mucenic Longhin Sutașul"
+    ],
+    "cross": "none"
+  },
+  "10-17": {
+    "saints": [
+      "Sfântul Proroc Oseea",
+      "Sfântul Cuvios Mucenic Andrei Criteanul"
+    ],
+    "cross": "none"
+  },
+  "10-18": {
+    "saints": [
+      "Sfântul Apostol și Evanghelist Luca"
+    ],
+    "cross": "black"
+  },
+  "10-19": {
+    "saints": [
+      "Sfântul Proroc Ioil",
+      "Sfântul Mucenic Uar"
+    ],
+    "cross": "none"
+  },
+  "10-20": {
+    "saints": [
+      "Sfântul Mare Mucenic Artemie",
+      "Sfântul Cuvios Gherasim din Chefalonia"
+    ],
+    "cross": "none"
+  },
   "10-21": {
     "saints": [
       "Sfinții Cuvioși Mărturisitori Visarion și Sofronie",
@@ -382,6 +2025,32 @@
       "Sfinții Preoți Mărturisitori Ioan din Galeș și Moise Măcinic din Sibiel"
     ],
     "cross": "black"
+  },
+  "10-22": {
+    "saints": [
+      "Sfântul Ierarh Averchie, Episcopul Ierapolei",
+      "Sfinții Șapte Tineri din Efes"
+    ],
+    "cross": "none"
+  },
+  "10-23": {
+    "saints": [
+      "Sfântul Apostol Iacob, ruda Domnului, întâiul Episcop al Ierusalimului"
+    ],
+    "cross": "none"
+  },
+  "10-24": {
+    "saints": [
+      "Sfântul Mare Mucenic Areta",
+      "Sfânta Muceniță Sevastiana"
+    ],
+    "cross": "none"
+  },
+  "10-25": {
+    "saints": [
+      "Sfinții Mucenici Marcian și Martirie"
+    ],
+    "cross": "none"
   },
   "10-26": {
     "saints": [
@@ -396,6 +2065,77 @@
     ],
     "cross": "red",
     "synaxarion": "Sfântul Cuvios Dimitrie cel Nou din Basarabi a trăit în smerenie și nevoință în secolul al XIII-lea. Din anul 1774 moaștele sale ocrotesc Capitala și întreaga Țară Românească."
+  },
+  "10-28": {
+    "saints": [
+      "Sfântul Ierarh Iachint, Mitropolitul Țării Românești",
+      "Sfinții Mucenici Terentie și Neonila"
+    ],
+    "cross": "black"
+  },
+  "10-29": {
+    "saints": [
+      "Sfânta Mare Muceniță Anastasia Romana",
+      "Sfântul Cuvios Avramie"
+    ],
+    "cross": "none"
+  },
+  "10-30": {
+    "saints": [
+      "Sfinții Mucenici Zenovie și Zenovia"
+    ],
+    "cross": "none"
+  },
+  "10-31": {
+    "saints": [
+      "Sfinții Apostoli Stahie, Amplie, Urban, Narcis, Apelie și Aristobul"
+    ],
+    "cross": "none"
+  },
+  "11-01": {
+    "saints": [
+      "Sfinții Doctori fără de arginți Cosma și Damian din Asia"
+    ],
+    "cross": "none"
+  },
+  "11-02": {
+    "saints": [
+      "Sfinții Mucenici Achindin, Pigasie, Aftonie, Elpidifor și Anempodist"
+    ],
+    "cross": "none"
+  },
+  "11-03": {
+    "saints": [
+      "Sfinții Mucenici Achepsima, Iosif și Aitala"
+    ],
+    "cross": "none"
+  },
+  "11-04": {
+    "saints": [
+      "Sfântul Cuvios Ioanichie cel Mare",
+      "Sfinții Sfințiți Mucenici Nicandru și Ermeu"
+    ],
+    "cross": "none"
+  },
+  "11-05": {
+    "saints": [
+      "Sfinții Mucenici Galaction și Epistimi"
+    ],
+    "cross": "none"
+  },
+  "11-06": {
+    "saints": [
+      "Sfântul Ierarh Pavel Mărturisitorul, Patriarhul Constantinopolului",
+      "Sfântul Cuvios Luca"
+    ],
+    "cross": "none"
+  },
+  "11-07": {
+    "saints": [
+      "Sfinții 33 de Mucenici din Melitina",
+      "Sfântul Cuvios Lazăr din Muntele Galision"
+    ],
+    "cross": "none"
   },
   "11-08": {
     "saints": [
@@ -412,10 +2152,25 @@
     "cross": "black",
     "synaxarion": "Sfântul Ierarh Nectarie Taumaturgul (1846–1920), Mitropolit de Pentapolis și ctitor al mănăstirii din insula Eghina, a răbdat cu blândețe nedreptățile și este chemat în rugăciune mai ales de cei bolnavi."
   },
+  "11-10": {
+    "saints": [
+      "Sfinții Apostoli Erast, Olimp, Rodion, Sosipatru, Cvart și Terțiu",
+      "Sfântul Mucenic Orest"
+    ],
+    "cross": "none"
+  },
   "11-11": {
     "saints": [
       "Sfântul Mare Mucenic Mina",
       "Sfinții Mucenici Victor, Vichentie și Ștefanida"
+    ],
+    "cross": "black"
+  },
+  "11-12": {
+    "saints": [
+      "Sfântul Ierarh Ioan cel Milostiv, Patriarhul Alexandriei",
+      "Sfântul Cuvios Nil Pustnicul",
+      "Sfântul Martir și Mărturisitor Atanasie Todoran din Bichigiu"
     ],
     "cross": "black"
   },
@@ -442,6 +2197,39 @@
     ],
     "cross": "black"
   },
+  "11-16": {
+    "saints": [
+      "Sfântul Apostol și Evanghelist Matei"
+    ],
+    "cross": "black"
+  },
+  "11-17": {
+    "saints": [
+      "Sfântul Ierarh Grigorie Taumaturgul, Episcopul Neocezareei",
+      "Sfântul Cuvios Lazăr Zugravul"
+    ],
+    "cross": "none"
+  },
+  "11-18": {
+    "saints": [
+      "Sfinții Mucenici Platon și Roman"
+    ],
+    "cross": "none"
+  },
+  "11-19": {
+    "saints": [
+      "Sfântul Proroc Avdie",
+      "Sfântul Mucenic Varlaam"
+    ],
+    "cross": "none"
+  },
+  "11-20": {
+    "saints": [
+      "Înainteprăznuirea Intrării în Biserică a Maicii Domnului",
+      "Sfântul Cuvios Grigorie Decapolitul"
+    ],
+    "cross": "black"
+  },
   "11-21": {
     "saints": [
       "Intrarea în Biserică a Maicii Domnului (Vovidenia)"
@@ -451,12 +2239,26 @@
     "fastingNote": "Dezlegare la pește",
     "synaxarion": "La vârsta de trei ani, Preasfânta Fecioară Maria a fost adusă de părinții ei Ioachim și Ana la Templul din Ierusalim, unde a fost primită de arhiereul Zaharia și dusă în Sfânta Sfintelor."
   },
+  "11-22": {
+    "saints": [
+      "Sfinții Apostoli Filimon, Onisim și Arhip",
+      "Sfânta Muceniță Cecilia"
+    ],
+    "cross": "none"
+  },
   "11-23": {
     "saints": [
       "Sfântul Cuvios Antonie de la Iezerul Vâlcii",
       "Sfântul Ierarh Amfilohie, Episcopul Iconiei"
     ],
     "cross": "black"
+  },
+  "11-24": {
+    "saints": [
+      "Sfântul Sfințit Mucenic Clement, Episcopul Romei",
+      "Sfântul Sfințit Mucenic Petru, Episcopul Alexandriei"
+    ],
+    "cross": "none"
   },
   "11-25": {
     "saints": [
@@ -465,6 +2267,34 @@
     ],
     "cross": "black",
     "fastingOverride": "oil_wine"
+  },
+  "11-26": {
+    "saints": [
+      "Sfântul Cuvios Alipie Stâlpnicul",
+      "Sfântul Cuvios Stelian Paflagonul",
+      "Sfântul Cuvios Nicon"
+    ],
+    "cross": "none"
+  },
+  "11-27": {
+    "saints": [
+      "Sfântul Mare Mucenic Iacob Persul",
+      "Sfântul Cuvios Natanael"
+    ],
+    "cross": "none"
+  },
+  "11-28": {
+    "saints": [
+      "Sfântul Cuvios Mucenic Ștefan cel Nou",
+      "Sfântul Mucenic Irinarh"
+    ],
+    "cross": "none"
+  },
+  "11-29": {
+    "saints": [
+      "Sfinții Mucenici Paramon și Filumen"
+    ],
+    "cross": "none"
   },
   "11-30": {
     "saints": [

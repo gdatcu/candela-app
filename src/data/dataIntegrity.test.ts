@@ -1,0 +1,125 @@
+import { describe, expect, it } from 'vitest';
+import calendarFixedRaw from './calendar-fixed.json';
+import calendarMovableRaw from './calendar-movable.json';
+import patristicQuotesRaw from './patristic-quotes.json';
+import prayersIndexRaw from './prayers-index.json';
+import bibleIndexRaw from './bible/index.json';
+import type {
+  BibleBookMeta,
+  CrossLevel,
+  FastingType,
+  FixedCalendarEntry,
+  MovableCalendarEntry,
+  PatristicQuote,
+} from '../types/orthodox';
+
+const VALID_CROSS: Set<CrossLevel> = new Set(['red', 'black', 'blue', 'none']);
+const VALID_FASTING: Set<FastingType> = new Set([
+  'fast',
+  'oil_wine',
+  'fish',
+  'dairy_eggs',
+  'harti',
+  'normal',
+]);
+const CEDILLA_REGEX = /[şţŞŢ]/;
+
+describe('Dataset integrity & Romanian diacritics validation', () => {
+  it('calendar-fixed.json covers all 366 days of the year (01-01 to 12-31 including 02-29)', () => {
+    const fixed = calendarFixedRaw as Record<string, FixedCalendarEntry>;
+    const daysInMonth = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    const expectedKeys: string[] = [];
+
+    for (let m = 1; m <= 12; m++) {
+      const mm = String(m).padStart(2, '0');
+      for (let d = 1; d <= daysInMonth[m - 1]; d++) {
+        expectedKeys.push(`${mm}-${String(d).padStart(2, '0')}`);
+      }
+    }
+
+    expect(expectedKeys).toHaveLength(366);
+    expect(Object.keys(fixed)).toHaveLength(366);
+
+    for (const key of expectedKeys) {
+      const entry = fixed[key];
+      expect(entry, `Missing calendar entry for ${key}`).toBeDefined();
+      expect(Array.isArray(entry.saints), `saints[] invalid for ${key}`).toBe(true);
+      expect(entry.saints.length, `saints[] empty for ${key}`).toBeGreaterThan(0);
+      expect(VALID_CROSS.has(entry.cross), `Invalid cross for ${key}: ${entry.cross}`).toBe(true);
+
+      if (entry.fastingOverride) {
+        expect(
+          VALID_FASTING.has(entry.fastingOverride),
+          `Invalid fastingOverride for ${key}`
+        ).toBe(true);
+      }
+
+      for (const saint of entry.saints) {
+        expect(saint.trim().length, `Empty saint string on ${key}`).toBeGreaterThan(0);
+        expect(saint, `Cedilla diacritic found on ${key}: ${saint}`).not.toMatch(CEDILLA_REGEX);
+      }
+      if (entry.synaxarion) {
+        expect(entry.synaxarion, `Cedilla diacritic in synaxarion on ${key}`).not.toMatch(
+          CEDILLA_REGEX
+        );
+      }
+    }
+  });
+
+  it('calendar-movable.json has valid entries and no cedilla diacritics', () => {
+    const movable = calendarMovableRaw as MovableCalendarEntry[];
+    expect(movable.length).toBeGreaterThanOrEqual(20);
+
+    const offsets = new Set<number>();
+    for (const entry of movable) {
+      expect(typeof entry.easterOffset).toBe('number');
+      expect(offsets.has(entry.easterOffset), `Duplicate offset ${entry.easterOffset}`).toBe(false);
+      offsets.add(entry.easterOffset);
+      expect(entry.title.trim().length).toBeGreaterThan(0);
+      expect(entry.title).not.toMatch(CEDILLA_REGEX);
+      expect(VALID_CROSS.has(entry.cross)).toBe(true);
+    }
+
+    // Core immovable Easter offsets must be present
+    expect(offsets.has(0)).toBe(true); // Învierea Domnului
+    expect(offsets.has(-7)).toBe(true); // Florii
+    expect(offsets.has(39)).toBe(true); // Înălțarea
+    expect(offsets.has(49)).toBe(true); // Rusalii
+  });
+
+  it('patristic-quotes.json has at least 60 unique quotes with proper Romanian diacritics', () => {
+    const quotes = patristicQuotesRaw as PatristicQuote[];
+    expect(quotes.length).toBeGreaterThanOrEqual(60);
+
+    const ids = new Set<string>();
+    for (const q of quotes) {
+      expect(ids.has(q.id), `Duplicate quote id ${q.id}`).toBe(false);
+      ids.add(q.id);
+      expect(q.text.trim().length).toBeGreaterThan(15);
+      expect(q.author.trim().length).toBeGreaterThan(3);
+      expect(q.text).not.toMatch(CEDILLA_REGEX);
+      expect(q.author).not.toMatch(CEDILLA_REGEX);
+    }
+  });
+
+  it('prayers-index.json and bible/index.json have valid structures and diacritics', () => {
+    const prayersIndex = prayersIndexRaw as {
+      categories: { id: string; label: string; description: string }[];
+      prayers: { id: string; title: string; category: string }[];
+    };
+    expect(prayersIndex.categories.length).toBeGreaterThanOrEqual(5);
+    expect(prayersIndex.prayers.length).toBeGreaterThan(0);
+
+    for (const p of prayersIndex.prayers) {
+      expect(p.title).not.toMatch(CEDILLA_REGEX);
+    }
+
+    const bibleIndex = bibleIndexRaw as BibleBookMeta[];
+    expect(bibleIndex.length).toBeGreaterThan(0);
+    for (const b of bibleIndex) {
+      expect(['VT', 'NT']).toContain(b.testament);
+      expect(b.chaptersCount).toBeGreaterThan(0);
+      expect(b.name).not.toMatch(CEDILLA_REGEX);
+    }
+  });
+});

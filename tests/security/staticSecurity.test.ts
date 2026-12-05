@@ -1,0 +1,58 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+const ROOT_DIR = path.resolve(__dirname, '../..');
+const SRC_DIR = path.join(ROOT_DIR, 'src');
+
+function walkFiles(dir: string, acc: string[] = []): string[] {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      walkFiles(full, acc);
+    } else if (/\.(ts|tsx)$/.test(entry.name) && !entry.name.endsWith('.test.ts') && !entry.name.endsWith('.test.tsx')) {
+      acc.push(full);
+    }
+  }
+  return acc;
+}
+
+describe('Layer 4 — Static Security & Privacy Policy Checks', () => {
+  it('contains zero dangerous DOM/JS sinks in src/', () => {
+    const files = walkFiles(SRC_DIR);
+    expect(files.length).toBeGreaterThan(10);
+
+    const forbiddenPatterns: { name: string; regex: RegExp }[] = [
+      { name: 'dangerouslySetInnerHTML', regex: /dangerouslySetInnerHTML/ },
+      { name: 'eval()', regex: /\beval\s*\(/ },
+      { name: 'new Function()', regex: /new\s+Function\s*\(/ },
+      { name: 'innerHTML assignment', regex: /\.innerHTML\s*=/ },
+      { name: 'document.write()', regex: /document\.write\s*\(/ },
+      { name: 'analytics/tracking SDK', regex: /(gtag\(|google-analytics|googletagmanager|facebook\.net|mixpanel|amplitude|sentry\.io)/i },
+    ];
+
+    for (const file of files) {
+      const content = fs.readFileSync(file, 'utf8');
+      const rel = path.relative(ROOT_DIR, file);
+      for (const { name, regex } of forbiddenPatterns) {
+        expect(content, `Forbidden pattern "${name}" found in ${rel}`).not.toMatch(regex);
+      }
+    }
+  });
+
+  it('enforces strict security headers in public/.htaccess', () => {
+    const htaccess = fs.readFileSync(path.join(ROOT_DIR, 'public/.htaccess'), 'utf8');
+    expect(htaccess).toContain('X-Content-Type-Options "nosniff"');
+    expect(htaccess).toContain('X-Frame-Options "DENY"');
+    expect(htaccess).toContain('Referrer-Policy "no-referrer"');
+    expect(htaccess).toContain('Content-Security-Policy');
+    expect(htaccess).toContain("default-src 'self'");
+    expect(htaccess).toContain("frame-ancestors 'none'");
+  });
+
+  it('index.html viewport never blocks pinch-to-zoom (accessibility rule)', () => {
+    const html = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
+    expect(html).not.toMatch(/user-scalable\s*=\s*no/i);
+    expect(html).not.toMatch(/maximum-scale\s*=\s*1(\.0)?\b/i);
+  });
+});

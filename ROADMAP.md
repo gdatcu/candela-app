@@ -1,0 +1,45 @@
+# Candela — Product Roadmap & Quality Architecture
+
+> 100% free ($0/month permanently), ad-free, privacy-first (no accounts/tracking), offline-first Romanian Orthodox companion app.
+
+---
+
+## 5-Layer Test & Security Architecture (Foundation)
+Every milestone is gated by an automated 5-layer quality pyramid:
+1. **Unit & Data Integrity (`Vitest` + Coverage):** Orthodox Easter & fasting rules, diacritic-insensitive search, `localStore` persistence, and strict schema/diacritics validation across all 366 calendar days, prayers, quotes, and Bible files.
+2. **Component Integration (`Vitest` + `@testing-library/react`):** Multi-component flows (navigation, theme toggle, Pomelnic CRUD, Confession Guide PIN/wipe, Prayer reader, Bible bookmarks).
+3. **Web/PWA E2E, Offline & Accessibility (`Playwright` + `@axe-core/playwright`):** Production build tests across desktop & mobile viewports, real Service Worker offline reload tests, WCAG contrast/ARIA checks, viewport zoom checks, and `>= 44x44px` touch target verification.
+4. **Security & Privacy (`Playwright` + Static `Vitest` + `npm audit`):** Zero-tracking network assertions, XSS/injection resilience, corrupted storage recovery, zero `dangerouslySetInnerHTML`/`eval`, and strict `.htaccess` security headers (CSP, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`).
+5. **Mobile Native E2E (`Appium 2` + `WebdriverIO` + `UiAutomator2`):** Capacitor Android WebView tests against `app-debug.apk` verifying launch, 4-tab navigation, and local persistence across app restarts.
+
+---
+
+## v1.0 — Complete Offline Core & Branding
+- [x] **Step 0:** 5-Layer Test Suite & CI Quality Gates
+- [x] **Step 1:** Full 366-day Orthodox Calendar (`src/data/calendar-fixed.json`) + 60+ Patristic Quotes + automated data-integrity tests
+- [ ] **Step 2:** Complete Prayer Book (all 6 categories incl. `diverse`, full *Acatiste*, *Paraclise*, *Rânduiala Sfintei Împărtășanii*, and *Sfânta Liturghie*)
+- [ ] **Step 3:** Full Romanian Orthodox Bible (compact lazy-loaded per-book JSON + **Psaltirea pe 20 Catisme** + 1-tap Offline Pack Manager in Settings)
+- [ ] **Step 4:** Refined Candela Icons (`icon.svg`, `192x192`, `512x512` maskable, `apple-touch-icon.png`)
+
+## v1.1 — Smart Liturgical Tools & Personal Flows
+- [ ] **Parastas / Pomeniri Calculator** (3/9/40 days, 3/6/9 months, 1 yr, 7 yrs + local reminders)
+- [ ] **Onomastici (Name Days) Tracker** with automatic reminders for family & friends
+- [ ] **Liturgical Info Cards:** Daily Readings (*Apostol & Evanghelie*) link, **Zile fără nunți**, Feast countdown & Fast progress
+- [ ] **Pravila Zilnică** (custom morning/evening prayer sequence) + **Reading Plans** (*Psaltirea în 20 zile*, *NT în 90 zile*)
+- [ ] **Enhanced Pomelnic** (separate *Liturghie / Acatist / Parastas* lists + WhatsApp & Print/PDF export)
+
+## v1.2 — Modern Reader, Accessibility & "Church Mode"
+- [ ] **Modul „În Biserică”:** 1-tap Nocturn dark mode + Keep Screen Awake (`Wake Lock API`) + quick shortcuts (*Liturghia*, *Pomelnic*, *Acatist*)
+- [ ] **Gentle Auto-Scroll** + **Offline Voice Reader (TTS)** (`0 MB`, native Romanian speech synthesis)
+- [ ] **Mod Lizibilitate Mare:** 1-tap accessibility preset for elderly users
+- [ ] **Shareable Image Cards:** export verses, patristic quotes, or *"Sărbătoarea de azi"* as Parchment/Nocturn cards
+- [ ] **Dicționar Ortodox offline** & Rânduieli practice
+- [ ] **1-Tap Local Backup & Restore (`.json`)**
+
+## v1.3 — Audio & Live Orthodox Radio
+- [ ] **Live Orthodox Radio (`hls.js`):** Radio Trinitas, Doxologia, Renașterea with lock-screen controls (`MediaSession`) and Sleep Timer
+- [ ] **Audio Prayers & Psaltire Audio:** `-15s / +30s`, speed control, opt-in IndexedDB offline caching
+
+## v1.4 — Pilgrimage & Native Android
+- [ ] **Churches & Monasteries Map** (OpenStreetMap + patron saints + pilgrimage bookmarks)
+- [ ] **Android Home Screen Widget** (today's saint, cross badge, fasting rule)

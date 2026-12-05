@@ -235,7 +235,7 @@ export function TodayCard({
 
       {/* Daily Patristic Quote */}
       <aside className="rounded-2xl border border-pergament-gold/35 bg-pergament-surface/60 p-5 dark:border-nocturn-gold/25 dark:bg-nocturn-card">
-        <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-pergament-gold dark:text-nocturn-gold">
+        <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-pergament-accent dark:text-nocturn-gold">
           <Quote className="h-4 w-4" aria-hidden="true" />
           <span>Cuvânt de folos</span>
         </div>

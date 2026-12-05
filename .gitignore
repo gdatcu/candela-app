@@ -24,3 +24,9 @@ Thumbs.db
 .env
 .env.local
 .env.*.local
+
+# Test reports & coverage
+coverage/
+playwright-report/
+test-results/
+
