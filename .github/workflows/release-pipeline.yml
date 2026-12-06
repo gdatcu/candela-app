@@ -135,7 +135,8 @@ jobs:
       - name: Add Android platform, apply Candela launcher icons & sync Capacitor
         run: |
           npx cap add android
-          for dir in android/app/src/main/res/mipmap-*; do
+          for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            dir="android/app/src/main/res/mipmap-$density"
             if [ -d "$dir" ]; then
               cp public/icon-512-maskable.png "$dir/ic_launcher.png"
               cp public/icon-512-maskable.png "$dir/ic_launcher_round.png"
