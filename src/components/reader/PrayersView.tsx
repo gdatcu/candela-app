@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { BookOpen, ChevronRight, Heart, Loader2 } from 'lucide-react';
+import { BookOpen, ChevronLeft, ChevronRight, Heart, Loader2 } from 'lucide-react';
 import prayersIndexRaw from '../../data/prayers-index.json';
 import { matchesRomanianQuery } from '../../services/textSearch';
 import type {
@@ -114,6 +114,17 @@ export function PrayersView({
 
   if (activePrayer) {
     const isFav = preferences.favoritePrayerIds.includes(activePrayer.id);
+    const navList =
+      filteredPrayers.some((p) => p.id === activePrayer.id)
+        ? filteredPrayers
+        : prayersIndex.prayers.filter((p) => p.category === activePrayer.category);
+    const currentIdx = navList.findIndex((p) => p.id === activePrayer.id);
+    const prevItem = currentIdx > 0 ? navList[currentIdx - 1] : null;
+    const nextItem =
+      currentIdx >= 0 && currentIdx < navList.length - 1
+        ? navList[currentIdx + 1]
+        : null;
+
     return (
       <TextReader
         title={activePrayer.title}
@@ -126,6 +137,55 @@ export function PrayersView({
         onToggleTheme={onToggleTheme}
         isFavorite={isFav}
         onToggleFavorite={() => onToggleFavoritePrayer(activePrayer.id)}
+        footer={
+          (prevItem || nextItem) && (
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+              {prevItem ? (
+                <button
+                  type="button"
+                  onClick={() => void handleOpenPrayer(prevItem)}
+                  className="flex min-h-[56px] items-center gap-2.5 rounded-2xl border border-pergament-border bg-pergament-card px-4 py-3 text-left shadow-sm transition-colors hover:border-pergament-gold/60 dark:border-nocturn-border dark:bg-nocturn-card dark:hover:border-nocturn-gold/50"
+                >
+                  <ChevronLeft
+                    className="h-5 w-5 shrink-0 text-pergament-accent dark:text-nocturn-gold"
+                    aria-hidden="true"
+                  />
+                  <div className="min-w-0">
+                    <span className="block text-[11px] font-semibold uppercase tracking-wider text-pergament-muted dark:text-nocturn-muted">
+                      Anterioara
+                    </span>
+                    <span className="block truncate font-display text-sm font-semibold text-pergament-text dark:text-nocturn-text">
+                      {prevItem.title}
+                    </span>
+                  </div>
+                </button>
+              ) : (
+                <div className="hidden sm:block" />
+              )}
+
+              {nextItem && (
+                <button
+                  type="button"
+                  onClick={() => void handleOpenPrayer(nextItem)}
+                  className="flex min-h-[56px] items-center justify-end gap-2.5 rounded-2xl border border-pergament-border bg-pergament-card px-4 py-3 text-right shadow-sm transition-colors hover:border-pergament-gold/60 dark:border-nocturn-border dark:bg-nocturn-card dark:hover:border-nocturn-gold/50"
+                >
+                  <div className="min-w-0">
+                    <span className="block text-[11px] font-semibold uppercase tracking-wider text-pergament-muted dark:text-nocturn-muted">
+                      Următoarea
+                    </span>
+                    <span className="block truncate font-display text-sm font-semibold text-pergament-text dark:text-nocturn-text">
+                      {nextItem.title}
+                    </span>
+                  </div>
+                  <ChevronRight
+                    className="h-5 w-5 shrink-0 text-pergament-accent dark:text-nocturn-gold"
+                    aria-hidden="true"
+                  />
+                </button>
+              )}
+            </div>
+          )
+        }
       />
     );
   }

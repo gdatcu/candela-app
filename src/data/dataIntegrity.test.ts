@@ -147,6 +147,40 @@ describe('Dataset integrity & Romanian diacritics validation', () => {
       expect(found?.category).toBe(p.category);
     }
 
+    // Verify full Acatiste contain all 13 Condace and all 12 Icoase
+    for (const fullAcatistId of [
+      'acatistul-maicii-domnului-buna-vestire',
+      'acatistul-domnului-iisus-hristos',
+      'acatistul-sfantului-nicolae',
+    ]) {
+      const acatist = prayersById.get(fullAcatistId);
+      expect(acatist, `Missing ${fullAcatistId}`).toBeDefined();
+      const headings = (acatist?.sections ?? []).map((s) => s.heading ?? '');
+      for (let i = 1; i <= 13; i++) {
+        expect(
+          headings.some((h) => h.startsWith(`Condacul ${i}`)),
+          `${fullAcatistId} missing Condacul ${i}`
+        ).toBe(true);
+      }
+      for (let i = 1; i <= 12; i++) {
+        expect(
+          headings.some((h) => h === `Icosul ${i}`),
+          `${fullAcatistId} missing Icosul ${i}`
+        ).toBe(true);
+      }
+    }
+
+    // Verify full Paraclisul Maicii Domnului contains all 8 traditional Canon Odes (1, 3..9)
+    const paraclis = prayersById.get('paraclisul-maicii-domnului');
+    expect(paraclis).toBeDefined();
+    const paraclisHeadings = (paraclis?.sections ?? []).map((s) => s.heading ?? '');
+    for (const ode of ['Cântarea 1', 'Cântarea a 3-a', 'Cântarea a 4-a', 'Cântarea a 5-a', 'Cântarea a 6-a', 'Cântarea a 7-a', 'Cântarea a 8-a', 'Cântarea a 9-a']) {
+      expect(
+        paraclisHeadings.includes(ode),
+        `paraclisul-maicii-domnului missing ${ode}`
+      ).toBe(true);
+    }
+
     const bibleIndex = bibleIndexRaw as BibleBookMeta[];
     expect(bibleIndex.length).toBeGreaterThan(0);
     for (const b of bibleIndex) {
