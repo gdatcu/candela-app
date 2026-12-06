@@ -4,6 +4,7 @@ import calendarMovableRaw from './calendar-movable.json';
 import patristicQuotesRaw from './patristic-quotes.json';
 import prayersIndexRaw from './prayers-index.json';
 import bibleIndexRaw from './bible/index.json';
+import orthodoxDictionaryRaw from './orthodox-dictionary.json';
 import type {
   BibleBookMeta,
   CrossLevel,
@@ -187,6 +188,25 @@ describe('Dataset integrity & Romanian diacritics validation', () => {
       expect(['VT', 'NT']).toContain(b.testament);
       expect(b.chaptersCount).toBeGreaterThan(0);
       expect(b.name).not.toMatch(CEDILLA_REGEX);
+    }
+  });
+
+  it('orthodox-dictionary.json has at least 40 unique terms with proper Romanian diacritics', () => {
+    const entries = orthodoxDictionaryRaw as { term: string; definition: string }[];
+    expect(entries.length).toBeGreaterThanOrEqual(40);
+
+    const seenTerms = new Set<string>();
+    for (const entry of entries) {
+      const normalized = entry.term.trim().toLowerCase();
+      expect(normalized.length).toBeGreaterThan(1);
+      expect(seenTerms.has(normalized), `Duplicate dictionary term: ${entry.term}`).toBe(false);
+      seenTerms.add(normalized);
+
+      expect(entry.definition.trim().length, `Empty definition for ${entry.term}`).toBeGreaterThan(10);
+      expect(entry.term, `Cedilla diacritic in term: ${entry.term}`).not.toMatch(CEDILLA_REGEX);
+      expect(entry.definition, `Cedilla diacritic in definition for ${entry.term}`).not.toMatch(
+        CEDILLA_REGEX
+      );
     }
   });
 });

@@ -29,12 +29,12 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 - [x] **Android Extra Polish:** Candela launcher icons + custom warm-parchment **Splash Screen** (`splash.png`)
 
 ## v1.2 — Modern Reader, Accessibility & "Church Mode"
-- [ ] **Modul „În Biserică”:** 1-tap Nocturn dark mode + Keep Screen Awake (`Wake Lock API`) + quick shortcuts (*Liturghia*, *Pomelnic*, *Acatist*)
-- [ ] **Gentle Auto-Scroll** + **Offline Voice Reader (TTS)** (`0 MB`, native Romanian speech synthesis)
-- [ ] **Mod Lizibilitate Mare:** 1-tap accessibility preset for elderly users
-- [ ] **Shareable Image Cards:** export verses, patristic quotes, or *"Sărbătoarea de azi"* as Parchment/Nocturn cards
-- [ ] **Dicționar Ortodox offline** & Rânduieli practice
-- [ ] **1-Tap Local Backup & Restore (`.json`)**
+- [x] **Modul „În Biserică”:** 1-tap Nocturn dark mode + Keep Screen Awake (`Wake Lock API`) + quick shortcuts (*Rugăciuni/Liturghie*, *Biblie*, *Ieși*)
+- [x] **Gentle Auto-Scroll** + **Offline Voice Reader (TTS)** (`0 MB`, native Romanian speech synthesis)
+- [x] **Mod Lizibilitate Mare:** 1-tap accessibility preset for elderly users
+- [x] **Shareable Image Cards:** export patristic quotes as clean Parchment/Nocturn PNG cards for WhatsApp
+- [x] **Dicționar Ortodox offline** (40 liturgical & theological terms with diacritic-insensitive search)
+- [x] **1-Tap Local Backup & Restore (`.json`)** (includes Preferences, Bookmarks, Pomelnic, Onomastici, Parastas & Pravila)
 
 ## v1.3 — Audio & Live Orthodox Radio
 - [ ] **Live Orthodox Radio (`hls.js`):** Radio Trinitas, Doxologia, Renașterea with lock-screen controls (`MediaSession`) and Sleep Timer

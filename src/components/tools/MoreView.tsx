@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import {
+  BookA,
   BookOpenCheck,
   CalendarClock,
   CalendarHeart,
   ChevronRight,
+  Church,
   ClipboardCheck,
   Gift,
   ScrollText,
@@ -20,6 +22,7 @@ import type {
 } from '../../types/orthodox';
 import { ConfessionGuide } from './ConfessionGuide';
 import { OnomasticiManager } from './OnomasticiManager';
+import { OrthodoxDictionaryView } from './OrthodoxDictionaryView';
 import { ParastasCalculator } from './ParastasCalculator';
 import { PomelnicManager } from './PomelnicManager';
 import { PravilaView } from './PravilaView';
@@ -34,6 +37,7 @@ type MoreSection =
   | 'onomastici'
   | 'parastas'
   | 'nunti'
+  | 'dictionar'
   | 'setari';
 
 interface MoreViewProps {
@@ -41,6 +45,8 @@ interface MoreViewProps {
   pomelnic: PomelnicEntry[];
   confession: ConfessionState;
   onomastici: OnomasticaEntry[];
+  churchMode: boolean;
+  onToggleChurchMode: () => void;
   onUpdatePreferences: (updater: (prev: UserPreferences) => UserPreferences) => void;
   onChangePomelnic: (next: PomelnicEntry[]) => void;
   onChangeConfession: (next: ConfessionState) => void;
@@ -58,6 +64,8 @@ export function MoreView({
   pomelnic,
   confession,
   onomastici,
+  churchMode,
+  onToggleChurchMode,
   onUpdatePreferences,
   onChangePomelnic,
   onChangeConfession,
@@ -108,6 +116,10 @@ export function MoreView({
     return <WeddingCalendarView onBack={() => setSection('menu')} />;
   }
 
+  if (section === 'dictionar') {
+    return <OrthodoxDictionaryView onBack={() => setSection('menu')} />;
+  }
+
   if (section === 'setari') {
     return (
       <SettingsView
@@ -134,7 +146,7 @@ export function MoreView({
       subtitle:
         pomelnic.length > 0
           ? `${viiCount} vii • ${adormitiCount} adormiți`
-          : 'Liste personale pentru Vii și Adormiți, gata de copiat sau tipărit',
+          : 'Liste personale pentru Vii și Adormiți, gata de copiat',
       icon: ScrollText,
     },
     {
@@ -171,15 +183,50 @@ export function MoreView({
       icon: CalendarHeart,
     },
     {
+      id: 'dictionar',
+      title: 'Dicționar Ortodox',
+      subtitle: '40 de termeni liturgici explicați clar, 100% offline',
+      icon: BookA,
+    },
+    {
       id: 'setari',
       title: 'Setări, Biblie Offline & Backup',
-      subtitle: 'Temă, font, notificări, descărcare Biblie offline și APK',
+      subtitle: 'Temă, Mod Lizibilitate Mare, Biblie offline, Backup și APK',
       icon: Settings,
     },
   ];
 
   return (
     <div className="space-y-4">
+      {/* 1-Tap Church Mode Card */}
+      <button
+        type="button"
+        onClick={onToggleChurchMode}
+        aria-pressed={churchMode}
+        className={`flex min-h-[72px] w-full items-center gap-3.5 rounded-2xl border p-4 text-left shadow-sm transition-colors ${
+          churchMode
+            ? 'border-pergament-accent bg-pergament-accent/10 dark:border-nocturn-gold dark:bg-nocturn-gold/15'
+            : 'border-pergament-border bg-pergament-card hover:border-pergament-gold/60 dark:border-nocturn-border dark:bg-nocturn-card dark:hover:border-nocturn-gold/40'
+        }`}
+      >
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-pergament-surface text-pergament-accent dark:bg-nocturn-elevated dark:text-nocturn-gold">
+          <Church className="h-6 w-6" aria-hidden="true" />
+        </div>
+        <div className="min-w-0 flex-1">
+          <h2 className="font-display text-lg font-semibold text-pergament-text dark:text-nocturn-text">
+            Modul „În Biserică”
+          </h2>
+          <p className="mt-0.5 text-xs text-pergament-muted dark:text-nocturn-muted">
+            {churchMode
+              ? 'Activ — temă Nocturn, ecran aprins și acces rapid la slujbă'
+              : 'Activează temă întunecată discretă și menține ecranul aprins'}
+          </p>
+        </div>
+        <span className="shrink-0 rounded-full bg-pergament-surface px-3 py-1 text-xs font-semibold text-pergament-accent dark:bg-nocturn-elevated dark:text-nocturn-gold">
+          {churchMode ? 'Activ' : 'Pornește'}
+        </span>
+      </button>
+
       <div className="space-y-2.5">
         {menuItems.map(({ id, title, subtitle, icon: Icon }) => (
           <button

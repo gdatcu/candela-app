@@ -297,6 +297,33 @@ export function SettingsView({
           </div>
         </div>
 
+        {/* 1-Tap Elderly Accessibility Preset */}
+        <div>
+          <button
+            type="button"
+            onClick={() => {
+              const isLarge = preferences.fontSize >= 24;
+              onUpdatePreferences((prev) => ({
+                ...prev,
+                fontSize: isLarge ? 18 : 24,
+                lineHeight: isLarge ? 1.75 : 2.0,
+                readingFont: isLarge ? 'serif' : 'sans',
+              }));
+            }}
+            aria-pressed={preferences.fontSize >= 24}
+            className={`flex min-h-[48px] w-full items-center justify-between gap-3 rounded-xl border px-4 py-2.5 text-left text-sm font-semibold transition-colors ${
+              preferences.fontSize >= 24
+                ? 'border-pergament-accent bg-pergament-accent/10 text-pergament-accent dark:border-nocturn-gold dark:bg-nocturn-gold/15 dark:text-nocturn-gold'
+                : 'border-pergament-border bg-pergament-surface/60 text-pergament-text dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-text'
+            }`}
+          >
+            <span>Mod Lizibilitate Mare (text mărit și spațiat)</span>
+            <span className="text-xs">
+              {preferences.fontSize >= 24 ? 'Activ' : 'Activează'}
+            </span>
+          </button>
+        </div>
+
         {/* Font Size Control + Preview */}
         <div>
           <div className="mb-2 flex items-center justify-between">

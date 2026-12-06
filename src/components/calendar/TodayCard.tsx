@@ -9,12 +9,14 @@ import {
   Gift,
   Quote,
   RotateCcw,
+  Share2,
   Sparkles,
   Utensils,
   UtensilsCrossed,
   Wine,
 } from 'lucide-react';
 import { getUpcomingRedCrossFeast } from '../../services/liturgicalTools';
+import { shareOrDownloadQuoteCard } from '../../services/shareCard';
 import type { CalendarDay, FastingType, OnomasticaEntry } from '../../types/orthodox';
 import { CrossBadge } from './CrossBadge';
 
@@ -249,9 +251,29 @@ export function TodayCard({
 
       {/* Daily Patristic Quote */}
       <aside className="rounded-2xl border border-pergament-gold/35 bg-pergament-surface/60 p-5 dark:border-nocturn-gold/25 dark:bg-nocturn-card">
-        <div className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-pergament-accent dark:text-nocturn-gold">
-          <Quote className="h-4 w-4" aria-hidden="true" />
-          <span>Cuvânt de folos</span>
+        <div className="mb-2 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-pergament-accent dark:text-nocturn-gold">
+            <Quote className="h-4 w-4" aria-hidden="true" />
+            <span>Cuvânt de folos</span>
+          </div>
+          <button
+            type="button"
+            onClick={() =>
+              void shareOrDownloadQuoteCard({
+                eyebrow: 'Cuvânt de folos',
+                quote: day.patristicQuote.text,
+                author: day.patristicQuote.author,
+                theme: document.documentElement.classList.contains('dark')
+                  ? 'nocturn'
+                  : 'pergament',
+              })
+            }
+            aria-label="Distribuie cuvântul de folos ca imagine"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-pergament-border bg-pergament-card px-3 text-xs font-semibold text-pergament-text transition-colors hover:border-pergament-gold dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-text"
+          >
+            <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Card</span>
+          </button>
         </div>
         <blockquote className="font-serif text-base italic leading-relaxed text-pergament-text dark:text-nocturn-text">
           „{day.patristicQuote.text}”

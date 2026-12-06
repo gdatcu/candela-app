@@ -1,6 +1,24 @@
-import { ArrowLeft, Heart, Moon, Sun } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import {
+  ArrowLeft,
+  Eye,
+  Heart,
+  Moon,
+  Pause,
+  Play,
+  Sun,
+  Volume2,
+  VolumeX,
+} from 'lucide-react';
 import { MAX_FONT_SIZE, MIN_FONT_SIZE } from '../../services/localStore';
+import {
+  isSpeechSynthesisSupported,
+  isWakeLockSupported,
+  requestScreenWakeLock,
+  speakRomanianText,
+  stopSpeaking,
+  type WakeLockController,
+} from '../../services/readerFeatures';
 import type { PrayerSection, UserPreferences } from '../../types/orthodox';
 
 interface TextReaderProps {
@@ -36,6 +54,77 @@ export function TextReader({
   const fontClass =
     preferences.readingFont === 'serif' ? 'font-serif' : 'font-sans';
 
+  const [wakeLockActive, setWakeLockActive] = useState(false);
+  const wakeLockRef = useRef<WakeLockController | null>(null);
+  const [autoScrolling, setAutoScrolling] = useState(false);
+  const [speaking, setSpeaking] = useState(false);
+
+  const speakableText = useMemo(() => {
+    if (!sections || sections.length === 0) return '';
+    return [
+      title,
+      ...sections.flatMap((s) => [s.heading ?? '', ...s.paragraphs]),
+    ]
+      .filter(Boolean)
+      .join('. ');
+  }, [title, sections]);
+
+  // Clean up Wake Lock & TTS on unmount or title change
+  useEffect(() => {
+    stopSpeaking();
+    setSpeaking(false);
+    setAutoScrolling(false);
+    return () => {
+      stopSpeaking();
+      void wakeLockRef.current?.release();
+      wakeLockRef.current = null;
+    };
+  }, [title]);
+
+  // Gentle Auto-Scroll loop (~28px/sec)
+  useEffect(() => {
+    if (!autoScrolling) return;
+    const intervalId = window.setInterval(() => {
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 4;
+      if (atBottom) {
+        setAutoScrolling(false);
+        return;
+      }
+      window.scrollBy({ top: 1, behavior: 'auto' });
+    }, 36);
+    return () => window.clearInterval(intervalId);
+  }, [autoScrolling]);
+
+  const handleToggleWakeLock = async () => {
+    if (wakeLockActive) {
+      await wakeLockRef.current?.release();
+      wakeLockRef.current = null;
+      setWakeLockActive(false);
+      return;
+    }
+    const ctrl = await requestScreenWakeLock();
+    if (ctrl) {
+      wakeLockRef.current = ctrl;
+      setWakeLockActive(true);
+    }
+  };
+
+  const handleToggleSpeak = () => {
+    if (speaking) {
+      stopSpeaking();
+      setSpeaking(false);
+      return;
+    }
+    const started = speakRomanianText(
+      speakableText,
+      () => setSpeaking(false),
+      () => setSpeaking(false)
+    );
+    if (started) setSpeaking(true);
+  };
+
   return (
     <div className="space-y-4">
       {/* Sticky Minimal Reader Toolbar */}
@@ -50,7 +139,7 @@ export function TextReader({
           <span>Înapoi</span>
         </button>
 
-        <div className="flex items-center gap-1">
+        <div className="flex flex-wrap items-center gap-1">
           <button
             type="button"
             onClick={() => onChangeFontSize(-2)}
@@ -93,6 +182,63 @@ export function TextReader({
           >
             {preferences.readingFont === 'serif' ? 'Serif' : 'Sans'}
           </button>
+
+          <button
+            type="button"
+            onClick={() => setAutoScrolling((prev) => !prev)}
+            aria-label={autoScrolling ? 'Oprește derularea automată' : 'Pornește derularea automată'}
+            aria-pressed={autoScrolling}
+            title="Derulare automată"
+            className={`flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl transition-colors ${
+              autoScrolling
+                ? 'bg-pergament-accent/15 text-pergament-accent dark:bg-nocturn-gold/20 dark:text-nocturn-gold'
+                : 'text-pergament-text hover:bg-pergament-surface dark:text-nocturn-text dark:hover:bg-nocturn-elevated'
+            }`}
+          >
+            {autoScrolling ? (
+              <Pause className="h-4 w-4" aria-hidden="true" />
+            ) : (
+              <Play className="h-4 w-4" aria-hidden="true" />
+            )}
+          </button>
+
+          {isWakeLockSupported() && (
+            <button
+              type="button"
+              onClick={() => void handleToggleWakeLock()}
+              aria-label={wakeLockActive ? 'Dezactivează ecran aprins' : 'Menține ecranul aprins'}
+              aria-pressed={wakeLockActive}
+              title="Menține ecranul aprins"
+              className={`flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl transition-colors ${
+                wakeLockActive
+                  ? 'bg-pergament-accent/15 text-pergament-accent dark:bg-nocturn-gold/20 dark:text-nocturn-gold'
+                  : 'text-pergament-text hover:bg-pergament-surface dark:text-nocturn-text dark:hover:bg-nocturn-elevated'
+              }`}
+            >
+              <Eye className="h-4 w-4" aria-hidden="true" />
+            </button>
+          )}
+
+          {isSpeechSynthesisSupported() && speakableText && (
+            <button
+              type="button"
+              onClick={handleToggleSpeak}
+              aria-label={speaking ? 'Oprește citirea vocală' : 'Ascultă rugăciunea (voce offline)'}
+              aria-pressed={speaking}
+              title="Citire vocală offline"
+              className={`flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl transition-colors ${
+                speaking
+                  ? 'bg-pergament-accent/15 text-pergament-accent dark:bg-nocturn-gold/20 dark:text-nocturn-gold'
+                  : 'text-pergament-text hover:bg-pergament-surface dark:text-nocturn-text dark:hover:bg-nocturn-elevated'
+              }`}
+            >
+              {speaking ? (
+                <VolumeX className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Volume2 className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+          )}
 
           <button
             type="button"

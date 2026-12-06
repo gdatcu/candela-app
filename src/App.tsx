@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
-import { Calendar, CalendarDays, Download, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Calendar, CalendarDays, Church, Download, X } from 'lucide-react';
 import { MonthGrid } from './components/calendar/MonthGrid';
 import { TodayCard } from './components/calendar/TodayCard';
 import { BottomNav } from './components/layout/BottomNav';
@@ -13,6 +13,10 @@ import {
   openApkDownload,
   type RemoteApkManifest,
 } from './services/appUpdater';
+import {
+  requestScreenWakeLock,
+  type WakeLockController,
+} from './services/readerFeatures';
 import {
   clampFontSize,
   loadBookmarks,
@@ -59,6 +63,8 @@ export function App() {
   const [gridYear, setGridYear] = useState<number>(() => new Date().getFullYear());
   const [gridMonth, setGridMonth] = useState<number>(() => new Date().getMonth());
   const [availableUpdate, setAvailableUpdate] = useState<RemoteApkManifest | null>(null);
+  const [churchMode, setChurchMode] = useState(false);
+  const churchWakeLockRef = useRef<WakeLockController | null>(null);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -69,6 +75,13 @@ export function App() {
     }
     savePreferences(preferences);
   }, [preferences]);
+
+  useEffect(() => {
+    return () => {
+      void churchWakeLockRef.current?.release();
+      churchWakeLockRef.current = null;
+    };
+  }, []);
 
   useEffect(() => {
     if (!isNativeAndroid()) return;
@@ -93,6 +106,23 @@ export function App() {
       ...prev,
       theme: prev.theme === 'pergament' ? 'nocturn' : 'pergament',
     }));
+  };
+
+  const handleToggleChurchMode = async () => {
+    if (churchMode) {
+      await churchWakeLockRef.current?.release();
+      churchWakeLockRef.current = null;
+      setChurchMode(false);
+      return;
+    }
+
+    setPreferences((prev) => ({
+      ...prev,
+      theme: 'nocturn',
+    }));
+    const controller = await requestScreenWakeLock();
+    churchWakeLockRef.current = controller;
+    setChurchMode(true);
   };
 
   const handleChangeFontSize = (delta: number) => {
@@ -192,6 +222,42 @@ export function App() {
       />
 
       <main className="mx-auto max-w-2xl px-4 pb-24 pt-4">
+        {churchMode && (
+          <div
+            role="status"
+            className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-nocturn-gold/40 bg-nocturn-card px-3.5 py-2.5 text-nocturn-text shadow-sm"
+          >
+            <div className="flex items-center gap-2 text-xs font-semibold text-nocturn-gold">
+              <Church className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>Mod „În Biserică” activ · ecran treaz</span>
+            </div>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setActiveTab('rugaciuni')}
+                className="min-h-[44px] rounded-xl border border-nocturn-border bg-nocturn-elevated px-3 text-xs font-semibold text-nocturn-text transition-colors hover:border-nocturn-gold"
+              >
+                Rugăciuni
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab('biblie')}
+                className="min-h-[44px] rounded-xl border border-nocturn-border bg-nocturn-elevated px-3 text-xs font-semibold text-nocturn-text transition-colors hover:border-nocturn-gold"
+              >
+                Biblie
+              </button>
+              <button
+                type="button"
+                onClick={() => void handleToggleChurchMode()}
+                aria-label="Ieși din modul În Biserică"
+                className="min-h-[44px] rounded-xl border border-nocturn-accent/50 bg-nocturn-accent/15 px-3 text-xs font-semibold text-nocturn-accent transition-colors hover:bg-nocturn-accent/25"
+              >
+                Ieși
+              </button>
+            </div>
+          </div>
+        )}
+
         {availableUpdate && (
           <div
             role="status"
@@ -320,6 +386,8 @@ export function App() {
             pomelnic={pomelnic}
             confession={confession}
             onomastici={onomastici}
+            churchMode={churchMode}
+            onToggleChurchMode={() => void handleToggleChurchMode()}
             onUpdatePreferences={setPreferences}
             onChangePomelnic={handleChangePomelnic}
             onChangeConfession={handleChangeConfession}
