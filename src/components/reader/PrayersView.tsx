@@ -1,6 +1,20 @@
 import { useMemo, useState } from 'react';
-import { BookOpen, ChevronLeft, ChevronRight, Heart, Loader2 } from 'lucide-react';
+import {
+  BookOpen,
+  ChevronLeft,
+  ChevronRight,
+  Heart,
+  Loader2,
+  Moon,
+  Sparkles,
+  Sun,
+} from 'lucide-react';
 import prayersIndexRaw from '../../data/prayers-index.json';
+import {
+  composePrayerBouquet,
+  PRAYER_BOUQUETS,
+  type PrayerBouquetDef,
+} from '../../services/prayerBouquets';
 import { matchesRomanianQuery } from '../../services/textSearch';
 import type {
   Prayer,
@@ -107,6 +121,20 @@ export function PrayersView({
       }
     } catch {
       setLoadError('A apărut o eroare la încărcarea rugăciunii.');
+    } finally {
+      setLoadingPrayerId(null);
+    }
+  };
+
+  const handleOpenBouquet = async (bouquet: PrayerBouquetDef) => {
+    setLoadingPrayerId(bouquet.id);
+    setLoadError(null);
+    try {
+      const composed = await composePrayerBouquet(bouquet, categoryLoaders);
+      setActivePrayer(composed);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch {
+      setLoadError('Rânduiala nu a putut fi încărcată.');
     } finally {
       setLoadingPrayerId(null);
     }
@@ -251,6 +279,84 @@ export function PrayersView({
         })}
       </div>
 
+      {/* Structured Prayer Bouquets (Rânduieli complete cap-coadă) */}
+      {!searchQuery.trim() && !onlyFavorites && (() => {
+        const visibleBouquets =
+          selectedCategory === 'all'
+            ? PRAYER_BOUQUETS
+            : PRAYER_BOUQUETS.filter((b) => b.category === selectedCategory);
+        if (visibleBouquets.length === 0) return null;
+
+        return (
+          <section className="space-y-2.5">
+            <h2 className="px-1 text-xs font-semibold uppercase tracking-wider text-pergament-accent dark:text-nocturn-gold">
+              Rânduieli complete (buchet cap-coadă)
+            </h2>
+            <div className="space-y-2.5">
+              {visibleBouquets.map((bouquet) => {
+                const isLoading = loadingPrayerId === bouquet.id;
+                const Icon =
+                  bouquet.category === 'dimineata'
+                    ? Sun
+                    : bouquet.category === 'seara'
+                      ? Moon
+                      : Sparkles;
+
+                return (
+                  <button
+                    key={bouquet.id}
+                    type="button"
+                    disabled={isLoading}
+                    onClick={() => void handleOpenBouquet(bouquet)}
+                    className="w-full rounded-2xl border border-pergament-gold/50 bg-pergament-card p-4 text-left shadow-sm transition-colors hover:border-pergament-accent dark:border-nocturn-gold/40 dark:bg-nocturn-card dark:hover:border-nocturn-gold"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="flex min-w-0 items-start gap-3">
+                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-pergament-accent/10 text-pergament-accent dark:bg-nocturn-gold/15 dark:text-nocturn-gold">
+                          {isLoading ? (
+                            <Loader2 className="h-5 w-5 animate-spin" aria-hidden="true" />
+                          ) : (
+                            <Icon className="h-5 w-5" aria-hidden="true" />
+                          )}
+                        </div>
+                        <div className="min-w-0">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="font-display text-base font-semibold text-pergament-text dark:text-nocturn-text">
+                              {bouquet.title}
+                            </span>
+                            <span className="rounded-full bg-pergament-surface px-2 py-0.5 text-[11px] font-semibold text-pergament-muted dark:bg-nocturn-elevated dark:text-nocturn-muted">
+                              {bouquet.durationLabel}
+                            </span>
+                          </div>
+                          <p className="mt-0.5 text-xs text-pergament-muted dark:text-nocturn-muted">
+                            {bouquet.subtitle}
+                          </p>
+                        </div>
+                      </div>
+                      <ChevronRight
+                        className="mt-1 h-5 w-5 shrink-0 text-pergament-accent dark:text-nocturn-gold"
+                        aria-hidden="true"
+                      />
+                    </div>
+
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {bouquet.steps.map((step, idx) => (
+                        <span
+                          key={`${bouquet.id}-${step.prayerId}`}
+                          className="rounded-lg border border-pergament-border/80 bg-pergament-surface/70 px-2 py-0.5 text-[11px] font-medium text-pergament-text/90 dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-text/90"
+                        >
+                          {idx + 1}. {step.shortLabel}
+                        </span>
+                      ))}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </section>
+        );
+      })()}
+
       {/* Category Overview Cards (when viewing all without search/favorites filter) */}
       {selectedCategory === 'all' && !searchQuery.trim() && !onlyFavorites && (
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -294,8 +400,8 @@ export function PrayersView({
           {onlyFavorites
             ? 'Rugăciuni favorite'
             : selectedCategory === 'all'
-              ? 'Toate rugăciunile'
-              : categoryLabels.get(selectedCategory)}
+              ? 'Rugăciuni individuale'
+              : `${categoryLabels.get(selectedCategory)} — rugăciuni individuale`}
         </h2>
 
         {filteredPrayers.length === 0 ? (

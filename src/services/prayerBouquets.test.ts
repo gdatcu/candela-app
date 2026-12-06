@@ -1,0 +1,39 @@
+import { describe, expect, it } from 'vitest';
+import type { Prayer, PrayerCategory } from '../types/orthodox';
+import { composePrayerBouquet, PRAYER_BOUQUETS } from './prayerBouquets';
+
+const CEDILLA_REGEX = /[şţŞŢ]/;
+
+const testLoaders: Record<PrayerCategory, () => Promise<{ default: Prayer[] }>> = {
+  dimineata: () => import('../data/prayers/dimineata.json') as Promise<{ default: Prayer[] }>,
+  seara: () => import('../data/prayers/seara.json') as Promise<{ default: Prayer[] }>,
+  impartasanie: () => import('../data/prayers/impartasanie.json') as Promise<{ default: Prayer[] }>,
+  acatiste: () => import('../data/prayers/acatiste.json') as Promise<{ default: Prayer[] }>,
+  paraclise: () => import('../data/prayers/paraclise.json') as Promise<{ default: Prayer[] }>,
+  diverse: () => import('../data/prayers/diverse.json') as Promise<{ default: Prayer[] }>,
+};
+
+describe('Structured Prayer Bouquets (Rânduieli complete)', () => {
+  it('composes Dimineață, Seară, and Împărtășanie bouquets end-to-end with valid diacritics', async () => {
+    expect(PRAYER_BOUQUETS).toHaveLength(3);
+
+    for (const bouquet of PRAYER_BOUQUETS) {
+      const composed = await composePrayerBouquet(bouquet, testLoaders);
+      expect(composed.sections.length).toBeGreaterThanOrEqual(bouquet.steps.length + 1);
+      expect(composed.title).not.toMatch(CEDILLA_REGEX);
+
+      // Verify first step starts with "1." and closing prayer is included at the end
+      expect(composed.sections[0].heading?.startsWith('1. ')).toBe(true);
+      const last = composed.sections[composed.sections.length - 1];
+      expect(last.heading).toContain('Încheierea');
+
+      for (const sec of composed.sections) {
+        if (sec.heading) expect(sec.heading).not.toMatch(CEDILLA_REGEX);
+        if (sec.rubric) expect(sec.rubric).not.toMatch(CEDILLA_REGEX);
+        for (const para of sec.paragraphs) {
+          expect(para).not.toMatch(CEDILLA_REGEX);
+        }
+      }
+    }
+  });
+});
