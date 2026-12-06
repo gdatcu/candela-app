@@ -47,6 +47,25 @@ async function main() {
       await page.close();
       console.log(`Generated public/${target.file} (${target.size}x${target.size})`);
     }
+
+    // Generate Android Splash Screen (1080x1920)
+    const splashPage = await browser.newPage({
+      viewport: { width: 1080, height: 1920 },
+      deviceScaleFactor: 1,
+    });
+    await splashPage.setContent(`<!doctype html>
+      <html>
+        <body style="margin:0;width:1080px;height:1920px;background:radial-gradient(circle at 50% 42%, #FFFDF8 0%, #FAF6EE 58%, #EFE6D5 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:Georgia,serif;">
+          ${svgContent.replace('<svg ', '<svg width="320" height="320" ')}
+          <div style="margin-top:44px;font-size:74px;font-weight:600;color:#1F1B16;letter-spacing:1px;">Candela</div>
+          <div style="margin-top:16px;font-size:28px;color:#665C4E;font-family:system-ui,sans-serif;">Calendar Ortodox • Rugăciuni • Biblie</div>
+        </body>
+      </html>`);
+    await splashPage.screenshot({
+      path: path.join(PUBLIC_DIR, 'splash.png'),
+    });
+    await splashPage.close();
+    console.log('Generated public/splash.png (1080x1920)');
   } finally {
     await browser.close();
   }

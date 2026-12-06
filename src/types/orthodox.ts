@@ -139,13 +139,36 @@ export interface VerseBookmark {
 }
 
 export type PomelnicGroup = 'vii' | 'adormiti';
+export type PomelnicListType = 'liturghie' | 'acatist' | 'parastas';
 
 export interface PomelnicEntry {
   id: string;
   name: string;
   group: PomelnicGroup;
+  listType?: PomelnicListType;
   note?: string;
   order: number;
+}
+
+export interface OnomasticaEntry {
+  id: string;
+  personName: string;
+  saintName: string;
+  monthDay: string; // MM-DD
+}
+
+export interface ParastasEntry {
+  id: string;
+  personName: string;
+  passingDate: string; // YYYY-MM-DD
+}
+
+export interface PravilaState {
+  pinnedPrayerIds: string[];
+  completedDateIso: string;
+  completedIds: string[];
+  psalterCompletedCatisme: number[]; // 1..20
+  ntCompletedDays: number[]; // 1..90
 }
 
 export interface ConfessionItem {

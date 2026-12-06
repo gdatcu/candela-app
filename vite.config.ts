@@ -56,7 +56,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,json,woff2}'],
-        globIgnores: ['data/bible/**'],
+        globIgnores: ['data/bible/**', 'splash.png'],
         runtimeCaching: [
           {
             urlPattern: /\/data\/bible\/.*\.json$/i,

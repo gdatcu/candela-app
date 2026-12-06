@@ -22,11 +22,11 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 - [x] **Step 4:** Refined Candela Icons (`icon.svg`, `192x192`, `512x512` maskable, `apple-touch-icon.png`)
 
 ## v1.1 — Smart Liturgical Tools & Personal Flows
-- [ ] **Parastas / Pomeniri Calculator** (3/9/40 days, 3/6/9 months, 1 yr, 7 yrs + local reminders)
-- [ ] **Onomastici (Name Days) Tracker** with automatic reminders for family & friends
-- [ ] **Liturgical Info Cards:** Daily Readings (*Apostol & Evanghelie*) link, **Zile fără nunți**, Feast countdown & Fast progress
-- [ ] **Pravila Zilnică** (custom morning/evening prayer sequence) + **Reading Plans** (*Psaltirea în 20 zile*, *NT în 90 zile*)
-- [ ] **Enhanced Pomelnic** (separate *Liturghie / Acatist / Parastas* lists + WhatsApp & Print/PDF export)
+- [x] **Parastas / Pomeniri Calculator** (3/9/40 days, 3/6/9 months, 1 yr, 7 yrs + copy schedule)
+- [x] **Onomastici (Name Days) Tracker** with Today screen reminders for family & friends
+- [x] **Liturgical Info Cards:** **Zile fără nunți** canonical checker & annual periods, plus Upcoming Red Cross Feast countdown
+- [x] **Pravila Zilnică** (custom daily prayer checklist) + **Reading Plans** (*Psaltirea în 20 zile*, *NT în 90 zile*)
+- [x] **Android Extra Polish:** Candela launcher icons + custom warm-parchment **Splash Screen** (`splash.png`)
 
 ## v1.2 — Modern Reader, Accessibility & "Church Mode"
 - [ ] **Modul „În Biserică”:** 1-tap Nocturn dark mode + Keep Screen Awake (`Wake Lock API`) + quick shortcuts (*Liturghia*, *Pomelnic*, *Acatist*)

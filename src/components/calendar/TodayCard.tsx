@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   BookOpenText,
   ChevronDown,
@@ -6,6 +6,7 @@ import {
   ChevronRight,
   ChevronUp,
   Fish,
+  Gift,
   Quote,
   RotateCcw,
   Sparkles,
@@ -13,11 +14,13 @@ import {
   UtensilsCrossed,
   Wine,
 } from 'lucide-react';
-import type { CalendarDay, FastingType } from '../../types/orthodox';
+import { getUpcomingRedCrossFeast } from '../../services/liturgicalTools';
+import type { CalendarDay, FastingType, OnomasticaEntry } from '../../types/orthodox';
 import { CrossBadge } from './CrossBadge';
 
 interface TodayCardProps {
   day: CalendarDay;
+  onomastici?: OnomasticaEntry[];
   onPrevDay: () => void;
   onNextDay: () => void;
   onResetToday: () => void;
@@ -78,6 +81,7 @@ function FastingIcon({ type }: { type: FastingType }) {
 
 export function TodayCard({
   day,
+  onomastici = [],
   onPrevDay,
   onNextDay,
   onResetToday,
@@ -86,6 +90,16 @@ export function TodayCard({
 
   const isRedCross = day.cross === 'red';
   const fastingStyle = FASTING_STYLE[day.fasting.type];
+
+  const todayOnomastici = useMemo(
+    () => onomastici.filter((o) => o.monthDay === day.monthDayKey),
+    [onomastici, day.monthDayKey]
+  );
+
+  const upcomingFeast = useMemo(
+    () => getUpcomingRedCrossFeast(day.date),
+    [day.date]
+  );
 
   return (
     <div className="space-y-4">
@@ -246,6 +260,40 @@ export function TodayCard({
           — {day.patristicQuote.author}
         </p>
       </aside>
+      {/* Today's Saved Name Days */}
+      {todayOnomastici.length > 0 && (
+        <div className="flex items-start gap-3 rounded-2xl border border-pergament-accent/30 bg-pergament-accent/10 p-4 dark:border-nocturn-gold/35 dark:bg-nocturn-gold/10">
+          <Gift
+            className="mt-0.5 h-5 w-5 shrink-0 text-pergament-accent dark:text-nocturn-gold"
+            aria-hidden="true"
+          />
+          <div className="text-sm text-pergament-text dark:text-nocturn-text">
+            <p className="font-semibold">La mulți ani de onomastică!</p>
+            <p className="mt-0.5 text-xs text-pergament-muted dark:text-nocturn-muted">
+              {todayOnomastici.map((o) => o.personName).join(', ')}
+            </p>
+          </div>
+        </div>
+      )}
+
+      {/* Upcoming Red Cross Feast Strip */}
+      {upcomingFeast && (
+        <div className="flex items-center justify-between gap-3 rounded-2xl border border-pergament-border bg-pergament-card px-4 py-3 text-xs shadow-sm dark:border-nocturn-border dark:bg-nocturn-card">
+          <div className="min-w-0">
+            <span className="font-semibold text-pergament-accent dark:text-nocturn-accent">
+              Următoarea cruce roșie:
+            </span>{' '}
+            <span className="font-medium text-pergament-text dark:text-nocturn-text">
+              {upcomingFeast.title}
+            </span>
+          </div>
+          <span className="shrink-0 rounded-full bg-pergament-surface px-2.5 py-0.5 font-semibold text-pergament-text dark:bg-nocturn-elevated dark:text-nocturn-gold">
+            {upcomingFeast.daysUntil === 1
+              ? 'mâine'
+              : `peste ${upcomingFeast.daysUntil} zile`}
+          </span>
+        </div>
+      )}
     </div>
   );
 }

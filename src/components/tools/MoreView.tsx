@@ -1,31 +1,50 @@
 import { useState } from 'react';
 import {
+  BookOpenCheck,
+  CalendarClock,
+  CalendarHeart,
   ChevronRight,
   ClipboardCheck,
+  Gift,
   ScrollText,
   Settings,
   ShieldCheck,
 } from 'lucide-react';
 import type {
   ConfessionState,
+  OnomasticaEntry,
   PomelnicEntry,
   ReadingProgress,
   UserPreferences,
   VerseBookmark,
 } from '../../types/orthodox';
 import { ConfessionGuide } from './ConfessionGuide';
+import { OnomasticiManager } from './OnomasticiManager';
+import { ParastasCalculator } from './ParastasCalculator';
 import { PomelnicManager } from './PomelnicManager';
+import { PravilaView } from './PravilaView';
 import { SettingsView } from './SettingsView';
+import { WeddingCalendarView } from './WeddingCalendarView';
 
-type MoreSection = 'menu' | 'pomelnic' | 'spovedanie' | 'setari';
+type MoreSection =
+  | 'menu'
+  | 'pomelnic'
+  | 'spovedanie'
+  | 'pravila'
+  | 'onomastici'
+  | 'parastas'
+  | 'nunti'
+  | 'setari';
 
 interface MoreViewProps {
   preferences: UserPreferences;
   pomelnic: PomelnicEntry[];
   confession: ConfessionState;
+  onomastici: OnomasticaEntry[];
   onUpdatePreferences: (updater: (prev: UserPreferences) => UserPreferences) => void;
   onChangePomelnic: (next: PomelnicEntry[]) => void;
   onChangeConfession: (next: ConfessionState) => void;
+  onChangeOnomastici: (next: OnomasticaEntry[]) => void;
   onRestoreBackup: (restored: {
     preferences?: UserPreferences;
     bookmarks?: VerseBookmark[];
@@ -38,9 +57,11 @@ export function MoreView({
   preferences,
   pomelnic,
   confession,
+  onomastici,
   onUpdatePreferences,
   onChangePomelnic,
   onChangeConfession,
+  onChangeOnomastici,
   onRestoreBackup,
 }: MoreViewProps) {
   const [section, setSection] = useState<MoreSection>('menu');
@@ -65,6 +86,28 @@ export function MoreView({
     );
   }
 
+  if (section === 'pravila') {
+    return <PravilaView onBack={() => setSection('menu')} />;
+  }
+
+  if (section === 'onomastici') {
+    return (
+      <OnomasticiManager
+        entries={onomastici}
+        onChangeEntries={onChangeOnomastici}
+        onBack={() => setSection('menu')}
+      />
+    );
+  }
+
+  if (section === 'parastas') {
+    return <ParastasCalculator onBack={() => setSection('menu')} />;
+  }
+
+  if (section === 'nunti') {
+    return <WeddingCalendarView onBack={() => setSection('menu')} />;
+  }
+
   if (section === 'setari') {
     return (
       <SettingsView
@@ -79,67 +122,86 @@ export function MoreView({
   const viiCount = pomelnic.filter((p) => p.group === 'vii').length;
   const adormitiCount = pomelnic.filter((p) => p.group === 'adormiti').length;
 
+  const menuItems: {
+    id: MoreSection;
+    title: string;
+    subtitle: string;
+    icon: typeof ScrollText;
+  }[] = [
+    {
+      id: 'pomelnic',
+      title: 'Pomelnic',
+      subtitle:
+        pomelnic.length > 0
+          ? `${viiCount} vii • ${adormitiCount} adormiți`
+          : 'Liste personale pentru Vii și Adormiți, gata de copiat sau tipărit',
+      icon: ScrollText,
+    },
+    {
+      id: 'spovedanie',
+      title: 'Ghid de Spovedanie',
+      subtitle: 'Cercetare de conștiință privată, cu protecție PIN opțională',
+      icon: ClipboardCheck,
+    },
+    {
+      id: 'pravila',
+      title: 'Pravila Zilnică & Planuri de Lectură',
+      subtitle: 'Rânduiala ta zilnică, Psaltirea în 20 de zile și NT în 90 de zile',
+      icon: BookOpenCheck,
+    },
+    {
+      id: 'onomastici',
+      title: 'Onomastici (Zile de Nume)',
+      subtitle:
+        onomastici.length > 0
+          ? `${onomastici.length} persoane salvate`
+          : 'Ține evidența zilelor de nume ale familiei și prietenilor',
+      icon: Gift,
+    },
+    {
+      id: 'parastas',
+      title: 'Calculator Parastas & Pomeniri',
+      subtitle: 'Soroacele de 3, 9, 40 zile, 3/6/9 luni, 1 an și 7 ani',
+      icon: CalendarClock,
+    },
+    {
+      id: 'nunti',
+      title: 'Zile în care nu se fac nunți',
+      subtitle: 'Verifică orice dată și perioadele canonice din fiecare an',
+      icon: CalendarHeart,
+    },
+    {
+      id: 'setari',
+      title: 'Setări, Biblie Offline & Backup',
+      subtitle: 'Temă, font, notificări, descărcare Biblie offline și APK',
+      icon: Settings,
+    },
+  ];
+
   return (
     <div className="space-y-4">
       <div className="space-y-2.5">
-        <button
-          type="button"
-          onClick={() => setSection('pomelnic')}
-          className="flex min-h-[76px] w-full items-center gap-3.5 rounded-2xl border border-pergament-border bg-pergament-card p-4 text-left shadow-sm transition-colors hover:border-pergament-gold/60 dark:border-nocturn-border dark:bg-nocturn-card dark:hover:border-nocturn-gold/40"
-        >
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-pergament-surface text-pergament-accent dark:bg-nocturn-elevated dark:text-nocturn-gold">
-            <ScrollText className="h-6 w-6" aria-hidden="true" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <h2 className="font-display text-lg font-semibold text-pergament-text dark:text-nocturn-text">
-              Pomelnic
-            </h2>
-            <p className="mt-0.5 text-xs text-pergament-muted dark:text-nocturn-muted">
-              {pomelnic.length > 0
-                ? `${viiCount} vii • ${adormitiCount} adormiți`
-                : 'Liste personale pentru Vii și Adormiți, gata de copiat'}
-            </p>
-          </div>
-          <ChevronRight className="h-5 w-5 shrink-0 text-pergament-muted dark:text-nocturn-muted" />
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setSection('spovedanie')}
-          className="flex min-h-[76px] w-full items-center gap-3.5 rounded-2xl border border-pergament-border bg-pergament-card p-4 text-left shadow-sm transition-colors hover:border-pergament-gold/60 dark:border-nocturn-border dark:bg-nocturn-card dark:hover:border-nocturn-gold/40"
-        >
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-pergament-surface text-pergament-accent dark:bg-nocturn-elevated dark:text-nocturn-gold">
-            <ClipboardCheck className="h-6 w-6" aria-hidden="true" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <h2 className="font-display text-lg font-semibold text-pergament-text dark:text-nocturn-text">
-              Ghid de Spovedanie
-            </h2>
-            <p className="mt-0.5 text-xs text-pergament-muted dark:text-nocturn-muted">
-              Cercetare de conștiință privată, cu protecție PIN opțională
-            </p>
-          </div>
-          <ChevronRight className="h-5 w-5 shrink-0 text-pergament-muted dark:text-nocturn-muted" />
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setSection('setari')}
-          className="flex min-h-[76px] w-full items-center gap-3.5 rounded-2xl border border-pergament-border bg-pergament-card p-4 text-left shadow-sm transition-colors hover:border-pergament-gold/60 dark:border-nocturn-border dark:bg-nocturn-card dark:hover:border-nocturn-gold/40"
-        >
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-pergament-surface text-pergament-accent dark:bg-nocturn-elevated dark:text-nocturn-gold">
-            <Settings className="h-6 w-6" aria-hidden="true" />
-          </div>
-          <div className="min-w-0 flex-1">
-            <h2 className="font-display text-lg font-semibold text-pergament-text dark:text-nocturn-text">
-              Setări și Copie de siguranță
-            </h2>
-            <p className="mt-0.5 text-xs text-pergament-muted dark:text-nocturn-muted">
-              Temă, dimensiune text, notificări offline și export JSON
-            </p>
-          </div>
-          <ChevronRight className="h-5 w-5 shrink-0 text-pergament-muted dark:text-nocturn-muted" />
-        </button>
+        {menuItems.map(({ id, title, subtitle, icon: Icon }) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => setSection(id)}
+            className="flex min-h-[76px] w-full items-center gap-3.5 rounded-2xl border border-pergament-border bg-pergament-card p-4 text-left shadow-sm transition-colors hover:border-pergament-gold/60 dark:border-nocturn-border dark:bg-nocturn-card dark:hover:border-nocturn-gold/40"
+          >
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-pergament-surface text-pergament-accent dark:bg-nocturn-elevated dark:text-nocturn-gold">
+              <Icon className="h-6 w-6" aria-hidden="true" />
+            </div>
+            <div className="min-w-0 flex-1">
+              <h2 className="font-display text-lg font-semibold text-pergament-text dark:text-nocturn-text">
+                {title}
+              </h2>
+              <p className="mt-0.5 text-xs text-pergament-muted dark:text-nocturn-muted">
+                {subtitle}
+              </p>
+            </div>
+            <ChevronRight className="h-5 w-5 shrink-0 text-pergament-muted dark:text-nocturn-muted" />
+          </button>
+        ))}
       </div>
 
       <div className="flex items-center gap-2.5 rounded-2xl border border-pergament-gold/30 bg-pergament-surface/65 px-4 py-3 text-xs text-pergament-muted dark:border-nocturn-gold/25 dark:bg-nocturn-card dark:text-nocturn-muted">

@@ -17,11 +17,13 @@ import {
   clampFontSize,
   loadBookmarks,
   loadConfessionState,
+  loadOnomastici,
   loadPomelnic,
   loadPreferences,
   loadReadingProgress,
   removeBookmark,
   saveConfessionState,
+  saveOnomastici,
   savePomelnic,
   savePreferences,
   saveReadingProgress,
@@ -32,6 +34,7 @@ import { getCalendarDay } from './services/orthodoxCalendar';
 import type {
   AppTab,
   ConfessionState,
+  OnomasticaEntry,
   PomelnicEntry,
   ReadingProgress,
   UserPreferences,
@@ -47,6 +50,7 @@ export function App() {
   const [pomelnic, setPomelnic] = useState<PomelnicEntry[]>(loadPomelnic);
   const [confession, setConfession] =
     useState<ConfessionState>(loadConfessionState);
+  const [onomastici, setOnomastici] = useState<OnomasticaEntry[]>(loadOnomastici);
 
   const [activeTab, setActiveTab] = useState<AppTab>('azi');
   const [calendarView, setCalendarView] = useState<'day' | 'month'>('day');
@@ -266,6 +270,7 @@ export function App() {
             {calendarView === 'day' ? (
               <TodayCard
                 day={currentCalendarDay}
+                onomastici={onomastici}
                 onPrevDay={() => handleShiftDay(-1)}
                 onNextDay={() => handleShiftDay(1)}
                 onResetToday={handleResetToday}
@@ -314,9 +319,14 @@ export function App() {
             preferences={preferences}
             pomelnic={pomelnic}
             confession={confession}
+            onomastici={onomastici}
             onUpdatePreferences={setPreferences}
             onChangePomelnic={handleChangePomelnic}
             onChangeConfession={handleChangeConfession}
+            onChangeOnomastici={(next) => {
+              setOnomastici(next);
+              saveOnomastici(next);
+            }}
             onRestoreBackup={handleRestoreBackup}
           />
         )}

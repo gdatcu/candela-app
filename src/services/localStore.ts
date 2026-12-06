@@ -1,7 +1,10 @@
 import type {
   AppTheme,
   ConfessionState,
+  OnomasticaEntry,
+  ParastasEntry,
   PomelnicEntry,
+  PravilaState,
   ReadingFont,
   ReadingProgress,
   UserPreferences,
@@ -14,6 +17,9 @@ const BOOKMARKS_KEY = 'candela_bible_bookmarks_v1';
 const PROGRESS_KEY = 'candela_bible_progress_v1';
 const POMELNIC_KEY = 'candela_pomelnic_v1';
 const CONFESSION_KEY = 'candela_confession_v1';
+const ONOMASTICI_KEY = 'candela_onomastici_v1';
+const PARASTAS_KEY = 'candela_parastas_v1';
+const PRAVILA_KEY = 'candela_pravila_v1';
 const LEGACY_THEME_KEY = 'candela_theme';
 
 export const MIN_FONT_SIZE = 14;
@@ -267,6 +273,79 @@ export async function hashLocalPin(pin: string): Promise<string> {
   return `fnv1a_${(hash >>> 0).toString(16)}`;
 }
 
+// --- Onomastici, Parastas & Pravila Zilnică ---
+
+export function loadOnomastici(): OnomasticaEntry[] {
+  const stored = safeRead<OnomasticaEntry[]>(ONOMASTICI_KEY);
+  if (!Array.isArray(stored)) return [];
+  return stored.filter(
+    (item) =>
+      item &&
+      typeof item.id === 'string' &&
+      typeof item.personName === 'string' &&
+      typeof item.saintName === 'string' &&
+      typeof item.monthDay === 'string'
+  );
+}
+
+export function saveOnomastici(entries: OnomasticaEntry[]): void {
+  safeWrite(ONOMASTICI_KEY, entries);
+}
+
+export function loadParastasEntries(): ParastasEntry[] {
+  const stored = safeRead<ParastasEntry[]>(PARASTAS_KEY);
+  if (!Array.isArray(stored)) return [];
+  return stored.filter(
+    (item) =>
+      item &&
+      typeof item.id === 'string' &&
+      typeof item.personName === 'string' &&
+      typeof item.passingDate === 'string'
+  );
+}
+
+export function saveParastasEntries(entries: ParastasEntry[]): void {
+  safeWrite(PARASTAS_KEY, entries);
+}
+
+export const DEFAULT_PRAVILA_STATE: PravilaState = {
+  pinnedPrayerIds: [
+    'rugaciunile-incepatoare',
+    'rugaciune-dimineata-scurta',
+    'psalmul-50',
+    'rugaciune-seara-somn',
+  ],
+  completedDateIso: '',
+  completedIds: [],
+  psalterCompletedCatisme: [],
+  ntCompletedDays: [],
+};
+
+export function loadPravilaState(): PravilaState {
+  const stored = safeRead<Partial<PravilaState>>(PRAVILA_KEY);
+  if (!stored) return { ...DEFAULT_PRAVILA_STATE };
+  return {
+    pinnedPrayerIds: Array.isArray(stored.pinnedPrayerIds)
+      ? stored.pinnedPrayerIds.filter((id): id is string => typeof id === 'string')
+      : [...DEFAULT_PRAVILA_STATE.pinnedPrayerIds],
+    completedDateIso:
+      typeof stored.completedDateIso === 'string' ? stored.completedDateIso : '',
+    completedIds: Array.isArray(stored.completedIds)
+      ? stored.completedIds.filter((id): id is string => typeof id === 'string')
+      : [],
+    psalterCompletedCatisme: Array.isArray(stored.psalterCompletedCatisme)
+      ? stored.psalterCompletedCatisme.filter((n): n is number => typeof n === 'number')
+      : [],
+    ntCompletedDays: Array.isArray(stored.ntCompletedDays)
+      ? stored.ntCompletedDays.filter((n): n is number => typeof n === 'number')
+      : [],
+  };
+}
+
+export function savePravilaState(state: PravilaState): void {
+  safeWrite(PRAVILA_KEY, state);
+}
+
 // --- Local JSON Backup & Restore ---
 
 export interface CandelaBackupPayload {
@@ -277,6 +356,9 @@ export interface CandelaBackupPayload {
   bookmarks: VerseBookmark[];
   readingProgress: ReadingProgress | null;
   pomelnic: PomelnicEntry[];
+  onomastici?: OnomasticaEntry[];
+  parastas?: ParastasEntry[];
+  pravila?: PravilaState;
 }
 
 export function exportAllCandelaData(): string {
@@ -288,6 +370,9 @@ export function exportAllCandelaData(): string {
     bookmarks: loadBookmarks(),
     readingProgress: loadReadingProgress(),
     pomelnic: loadPomelnic(),
+    onomastici: loadOnomastici(),
+    parastas: loadParastasEntries(),
+    pravila: loadPravilaState(),
   };
   return JSON.stringify(payload, null, 2);
 }
@@ -320,6 +405,15 @@ export function importAllCandelaData(rawJson: string): {
     }
     if (Array.isArray(parsed.pomelnic)) {
       savePomelnic(parsed.pomelnic);
+    }
+    if (Array.isArray(parsed.onomastici)) {
+      saveOnomastici(parsed.onomastici);
+    }
+    if (Array.isArray(parsed.parastas)) {
+      saveParastasEntries(parsed.parastas);
+    }
+    if (parsed.pravila) {
+      savePravilaState({ ...DEFAULT_PRAVILA_STATE, ...parsed.pravila });
     }
 
     return {

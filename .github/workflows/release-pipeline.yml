@@ -146,6 +146,11 @@ jobs:
           if [ -f android/app/src/main/res/values/ic_launcher_background.xml ]; then
             sed -i 's/#[0-9A-Fa-f]\{6\}/#FAF6EE/g' android/app/src/main/res/values/ic_launcher_background.xml
           fi
+          for sdir in android/app/src/main/res/drawable*; do
+            if [ -f "$sdir/splash.png" ]; then
+              cp public/splash.png "$sdir/splash.png"
+            fi
+          done
           npx cap sync android
 
       - name: Build Debug APK (for Appium WebView E2E) & Signed Release APK (for Hostico)
