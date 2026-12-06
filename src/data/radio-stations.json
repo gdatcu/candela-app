@@ -1,0 +1,38 @@
+[
+  {
+    "id": "radio-trinitas",
+    "name": "Radio Trinitas",
+    "diocese": "Patriarhia Română · București",
+    "frequency": "88.5 FM · Live",
+    "description": "Sfânta Liturghie în direct, slujbe de la Catedrala Patriarhală, predici, emisiuni culturale și muzică bisericească.",
+    "streamUrl": "https://live.radiotrinitas.ro:8443/out.mp3",
+    "websiteUrl": "https://www.radiotrinitas.ro/"
+  },
+  {
+    "id": "radio-doxologia",
+    "name": "Radio Doxologia",
+    "diocese": "Mitropolia Moldovei și Bucovinei · Iași",
+    "frequency": "Online · Psaltic & Slujbe",
+    "description": "Transmisiuni în direct de la Catedrala Mitropolitană din Iași, muzică psaltică, cântări bizantine și cuvinte duhovnicești.",
+    "streamUrl": "https://rlive.doxologia.ro/stream.mp3",
+    "websiteUrl": "https://doxologia.ro/radio-doxologia"
+  },
+  {
+    "id": "radio-renasterea",
+    "name": "Radio Renașterea",
+    "diocese": "Arhiepiscopia Vadului, Feleacului și Clujului",
+    "frequency": "91.0 FM · Cluj-Napoca",
+    "description": "Rugăciunile dimineții și ale serii, Sfânta Liturghie, cateheze, predici și emisiuni de cultură creștină.",
+    "streamUrl": "https://cast1.asurahosting.com/proxy/arhiepis/stream",
+    "websiteUrl": "https://radiorenasterea.ro/radio-renasterea-live/"
+  },
+  {
+    "id": "radio-reintregirea",
+    "name": "Radio Reîntregirea",
+    "diocese": "Arhiepiscopia Alba Iuliei",
+    "frequency": "89.0 FM · Alba Iulia",
+    "description": "Postul de radio al Arhiepiscopiei Alba Iuliei — slujbe liturgice, meditații duhovnicești și colinde tradiționale.",
+    "streamUrl": "https://radio.reintregirea.ro:8443/stream",
+    "websiteUrl": "https://reintregirea.ro/"
+  }
+]

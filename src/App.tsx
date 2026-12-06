@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Calendar, CalendarDays, Church, Download, X } from 'lucide-react';
+import { Calendar, CalendarDays, Church, Download, Pause, Play, Radio, X } from 'lucide-react';
 import { MonthGrid } from './components/calendar/MonthGrid';
 import { TodayCard } from './components/calendar/TodayCard';
 import { BottomNav } from './components/layout/BottomNav';
@@ -13,6 +13,11 @@ import {
   openApkDownload,
   type RemoteApkManifest,
 } from './services/appUpdater';
+import {
+  formatCountdown,
+  radioPlayer,
+  type RadioPlayerState,
+} from './services/radioPlayer';
 import {
   requestScreenWakeLock,
   type WakeLockController,
@@ -65,6 +70,13 @@ export function App() {
   const [availableUpdate, setAvailableUpdate] = useState<RemoteApkManifest | null>(null);
   const [churchMode, setChurchMode] = useState(false);
   const churchWakeLockRef = useRef<WakeLockController | null>(null);
+  const [radioState, setRadioState] = useState<RadioPlayerState>(() =>
+    radioPlayer.getState()
+  );
+
+  useEffect(() => {
+    return radioPlayer.subscribe(setRadioState);
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -399,6 +411,66 @@ export function App() {
           />
         )}
       </main>
+
+      {radioState.station && (
+        <div
+          role="region"
+          aria-label="Player Radio Ortodox"
+          className="fixed bottom-[72px] left-0 right-0 z-30 mx-auto max-w-2xl px-4"
+        >
+          <div className="flex items-center justify-between gap-2.5 rounded-2xl border border-pergament-gold/50 bg-pergament-card/95 px-3.5 py-2 shadow-lg backdrop-blur dark:border-nocturn-gold/40 dark:bg-nocturn-card/95">
+            <div className="flex min-w-0 flex-1 items-center gap-2.5">
+              <Radio
+                className="h-4 w-4 shrink-0 text-pergament-accent dark:text-nocturn-gold"
+                aria-hidden="true"
+              />
+              <div className="min-w-0">
+                <p className="truncate text-xs font-semibold text-pergament-text dark:text-nocturn-text">
+                  {radioState.station.name}
+                </p>
+                <p className="truncate text-[11px] text-pergament-muted dark:text-nocturn-muted">
+                  {radioState.status === 'playing'
+                    ? 'În direct'
+                    : radioState.status === 'loading'
+                      ? 'Se conectează...'
+                      : 'În pauză'}
+                  {radioState.sleepRemainingSeconds !== null
+                    ? ` · Oprire în ${formatCountdown(radioState.sleepRemainingSeconds)}`
+                    : ''}
+                </p>
+              </div>
+            </div>
+            <div className="flex shrink-0 items-center gap-1">
+              <button
+                type="button"
+                onClick={() =>
+                  radioState.status === 'playing'
+                    ? radioPlayer.pause()
+                    : void radioPlayer.resume()
+                }
+                aria-label={
+                  radioState.status === 'playing' ? 'Pauză radio' : 'Redă radio'
+                }
+                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl bg-pergament-accent text-white dark:bg-nocturn-accent"
+              >
+                {radioState.status === 'playing' ? (
+                  <Pause className="h-4 w-4" aria-hidden="true" />
+                ) : (
+                  <Play className="h-4 w-4" aria-hidden="true" />
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => radioPlayer.stop()}
+                aria-label="Închide player radio"
+                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-pergament-muted hover:bg-pergament-surface dark:text-nocturn-muted dark:hover:bg-nocturn-elevated"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       <BottomNav activeTab={activeTab} onSelectTab={setActiveTab} />
     </div>

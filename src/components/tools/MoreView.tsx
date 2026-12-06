@@ -8,6 +8,8 @@ import {
   Church,
   ClipboardCheck,
   Gift,
+  Headphones,
+  Radio,
   ScrollText,
   Settings,
   ShieldCheck,
@@ -20,17 +22,21 @@ import type {
   UserPreferences,
   VerseBookmark,
 } from '../../types/orthodox';
+import { AudioPrayersView } from './AudioPrayersView';
 import { ConfessionGuide } from './ConfessionGuide';
 import { OnomasticiManager } from './OnomasticiManager';
 import { OrthodoxDictionaryView } from './OrthodoxDictionaryView';
 import { ParastasCalculator } from './ParastasCalculator';
 import { PomelnicManager } from './PomelnicManager';
 import { PravilaView } from './PravilaView';
+import { RadioView } from './RadioView';
 import { SettingsView } from './SettingsView';
 import { WeddingCalendarView } from './WeddingCalendarView';
 
 type MoreSection =
   | 'menu'
+  | 'radio'
+  | 'audio'
   | 'pomelnic'
   | 'spovedanie'
   | 'pravila'
@@ -73,6 +79,14 @@ export function MoreView({
   onRestoreBackup,
 }: MoreViewProps) {
   const [section, setSection] = useState<MoreSection>('menu');
+
+  if (section === 'radio') {
+    return <RadioView onBack={() => setSection('menu')} />;
+  }
+
+  if (section === 'audio') {
+    return <AudioPrayersView onBack={() => setSection('menu')} />;
+  }
 
   if (section === 'pomelnic') {
     return (
@@ -140,6 +154,18 @@ export function MoreView({
     subtitle: string;
     icon: typeof ScrollText;
   }[] = [
+    {
+      id: 'radio',
+      title: 'Radio Ortodox Live',
+      subtitle: 'Radio Trinitas, Doxologia, Renașterea, Reîntregirea + Sleep Timer',
+      icon: Radio,
+    },
+    {
+      id: 'audio',
+      title: 'Rugăciuni & Psaltire Audio',
+      subtitle: 'Ascultare offline (-15s / +30s, viteză) + bibliotecă MP3 locală',
+      icon: Headphones,
+    },
     {
       id: 'pomelnic',
       title: 'Pomelnic',

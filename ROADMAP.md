@@ -37,8 +37,8 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 - [x] **1-Tap Local Backup & Restore (`.json`)** (includes Preferences, Bookmarks, Pomelnic, Onomastici, Parastas & Pravila)
 
 ## v1.3 — Audio & Live Orthodox Radio
-- [ ] **Live Orthodox Radio (`hls.js`):** Radio Trinitas, Doxologia, Renașterea with lock-screen controls (`MediaSession`) and Sleep Timer
-- [ ] **Audio Prayers & Psaltire Audio:** `-15s / +30s`, speed control, opt-in IndexedDB offline caching
+- [x] **Live Orthodox Radio (`hls.js`):** Radio Trinitas, Doxologia, Renașterea, Reîntregirea + custom HTTPS streams with lock-screen controls (`MediaSession`), persistent mini-player, and Sleep Timer
+- [x] **Audio Prayers & Psaltire Audio:** `-15s / +30s`, speed control, offline Romanian voice playback across Prayers & 20 Catisme, plus opt-in IndexedDB MP3 offline cache
 
 ## v1.4 — Pilgrimage & Native Android
 - [ ] **Churches & Monasteries Map** (OpenStreetMap + patron saints + pilgrimage bookmarks)
