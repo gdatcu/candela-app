@@ -1,20 +1,63 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
-  <rect width="512" height="512" rx="112" fill="#FAF6EE" />
-  <rect x="24" y="24" width="464" height="464" rx="92" stroke="#B68D40" stroke-width="10" />
-  <!-- Warm candle/candela glow -->
-  <circle cx="256" cy="178" r="64" fill="#B68D40" fill-opacity="0.14" />
-  <!-- Lit flame -->
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="38%" r="62%">
+      <stop offset="0%" stop-color="#FFFDF8" />
+      <stop offset="65%" stop-color="#FAF6EE" />
+      <stop offset="100%" stop-color="#EFE6D5" />
+    </radialGradient>
+    <radialGradient id="flameHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E5B85C" stop-opacity="0.45" />
+      <stop offset="60%" stop-color="#B68D40" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#B68D40" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="flameOuter" x1="256" y1="84" x2="256" y2="232" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2CA74" />
+      <stop offset="55%" stop-color="#C89B3C" />
+      <stop offset="100%" stop-color="#9A7228" />
+    </linearGradient>
+    <linearGradient id="cupGrad" x1="256" y1="244" x2="256" y2="418" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9E242B" />
+      <stop offset="100%" stop-color="#74161B" />
+    </linearGradient>
+  </defs>
+
+  <!-- Warm parchment base -->
+  <rect width="512" height="512" rx="112" fill="url(#bgGlow)" />
+  <!-- Liturgical double frame -->
+  <rect x="22" y="22" width="468" height="468" rx="94" stroke="#B68D40" stroke-width="6" stroke-opacity="0.7" />
+  <rect x="34" y="34" width="444" height="444" rx="84" stroke="#B68D40" stroke-width="2" stroke-opacity="0.35" />
+
+  <!-- Soft candela glow -->
+  <circle cx="256" cy="172" r="96" fill="url(#flameHalo)" />
+
+  <!-- Graceful candela flame -->
   <path
-    d="M256 96C256 96 218 154 218 192C218 213 235 230 256 230C277 230 294 213 294 192C294 154 256 96 256 96Z"
-    fill="#B68D40"
+    d="M256 84C256 84 210 144 210 186C210 212 230.6 232 256 232C281.4 232 302 212 302 186C302 144 256 84 256 84Z"
+    fill="url(#flameOuter)"
   />
   <path
-    d="M256 138C256 138 238 170 238 190C238 200 246 208 256 208C266 208 274 200 274 190C274 170 256 138 256 138Z"
-    fill="#FAF6EE"
+    d="M256 128C256 128 232 162 232 186C232 199.3 242.7 210 256 210C269.3 210 280 199.3 280 186C280 162 256 128 256 128Z"
+    fill="#FFF8E7"
   />
-  <!-- Orthodox Cross motif -->
-  <path d="M256 254V412" stroke="#8B1E24" stroke-width="24" stroke-linecap="round" />
-  <path d="M224 278H288" stroke="#8B1E24" stroke-width="16" stroke-linecap="round" />
-  <path d="M192 318H320" stroke="#8B1E24" stroke-width="24" stroke-linecap="round" />
-  <path d="M226 376L286 360" stroke="#8B1E24" stroke-width="14" stroke-linecap="round" />
+  <!-- Wick -->
+  <rect x="252" y="226" width="8" height="18" rx="4" fill="#665C4E" />
+
+  <!-- Candela rim -->
+  <rect x="148" y="242" width="216" height="18" rx="9" fill="#B68D40" />
+
+  <!-- Candela glass/cup body in liturgical bordeaux -->
+  <path
+    d="M164 260H348L326 352C319.5 379 295.4 398 267.6 398H244.4C216.6 398 192.5 379 186 352L164 260Z"
+    fill="url(#cupGrad)"
+  />
+
+  <!-- Pedestal / base -->
+  <path d="M220 398H292L312 422H200L220 398Z" fill="#B68D40" />
+  <rect x="188" y="420" width="136" height="12" rx="6" fill="#9A7228" />
+
+  <!-- Subtle gold Orthodox Cross on the candela cup -->
+  <path d="M256 284V372" stroke="#FAF6EE" stroke-width="11" stroke-linecap="round" />
+  <path d="M236 300H276" stroke="#FAF6EE" stroke-width="8" stroke-linecap="round" />
+  <path d="M220 322H292" stroke="#FAF6EE" stroke-width="11" stroke-linecap="round" />
+  <path d="M238 354L274 344" stroke="#FAF6EE" stroke-width="7.5" stroke-linecap="round" />
 </svg>

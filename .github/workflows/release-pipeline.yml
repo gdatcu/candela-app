@@ -132,9 +132,19 @@ jobs:
           name: candela-web-dist
           path: dist/
 
-      - name: Add Android platform & sync Capacitor
+      - name: Add Android platform, apply Candela launcher icons & sync Capacitor
         run: |
           npx cap add android
+          for dir in android/app/src/main/res/mipmap-*; do
+            if [ -d "$dir" ]; then
+              cp public/icon-512-maskable.png "$dir/ic_launcher.png"
+              cp public/icon-512-maskable.png "$dir/ic_launcher_round.png"
+              cp public/icon-512-maskable.png "$dir/ic_launcher_foreground.png"
+            fi
+          done
+          if [ -f android/app/src/main/res/values/ic_launcher_background.xml ]; then
+            sed -i 's/#[0-9A-Fa-f]\{6\}/#FAF6EE/g' android/app/src/main/res/values/ic_launcher_background.xml
+          fi
           npx cap sync android
 
       - name: Build Debug APK (for Appium WebView E2E) & Signed Release APK (for Hostico)

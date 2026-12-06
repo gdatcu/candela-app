@@ -22,7 +22,7 @@ export default {
           border: '#272C3D',
           text: '#F1EFEA',
           muted: '#9CA3AF',
-          accent: '#D1495B',
+          accent: '#F06A7B',
           gold: '#E5B85C',
         },
       },
