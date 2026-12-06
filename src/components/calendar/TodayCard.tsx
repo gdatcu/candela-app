@@ -15,6 +15,7 @@ import {
   UtensilsCrossed,
   Wine,
 } from 'lucide-react';
+import { getDailyLectionary } from '../../services/dailyLectionary';
 import { getUpcomingRedCrossFeast } from '../../services/liturgicalTools';
 import { shareOrDownloadQuoteCard } from '../../services/shareCard';
 import type { CalendarDay, FastingType, OnomasticaEntry } from '../../types/orthodox';
@@ -26,6 +27,7 @@ interface TodayCardProps {
   onPrevDay: () => void;
   onNextDay: () => void;
   onResetToday: () => void;
+  onOpenBiblePassage?: (bookId: string, chapter: number) => void;
 }
 
 const FASTING_STYLE: Record<
@@ -87,6 +89,7 @@ export function TodayCard({
   onPrevDay,
   onNextDay,
   onResetToday,
+  onOpenBiblePassage,
 }: TodayCardProps) {
   const [synaxarionOpen, setSynaxarionOpen] = useState(false);
 
@@ -102,6 +105,8 @@ export function TodayCard({
     () => getUpcomingRedCrossFeast(day.date),
     [day.date]
   );
+
+  const lectionary = useMemo(() => getDailyLectionary(day), [day]);
 
   return (
     <div className="space-y-4">
@@ -248,6 +253,57 @@ export function TodayCard({
           )}
         </div>
       </article>
+
+      {/* Apostolul și Evanghelia zilei */}
+      <section className="rounded-2xl border border-pergament-border bg-pergament-card p-5 shadow-sm dark:border-nocturn-border dark:bg-nocturn-card">
+        <div className="mb-3 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-pergament-accent dark:text-nocturn-gold">
+            <BookOpenText className="h-4 w-4" aria-hidden="true" />
+            <span>Apostolul & Evanghelia zilei</span>
+          </div>
+          <span className="truncate text-[11px] text-pergament-muted dark:text-nocturn-muted">
+            {lectionary.occasion}
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <button
+            type="button"
+            onClick={() =>
+              onOpenBiblePassage?.(
+                lectionary.apostle.bookId,
+                lectionary.apostle.chapter
+              )
+            }
+            className="flex min-h-[56px] flex-col items-start justify-center rounded-xl border border-pergament-border bg-pergament-surface/65 px-3.5 py-2.5 text-left transition-colors hover:border-pergament-gold dark:border-nocturn-border dark:bg-nocturn-elevated/80 dark:hover:border-nocturn-gold"
+          >
+            <span className="text-[11px] font-semibold uppercase tracking-wide text-pergament-muted dark:text-nocturn-muted">
+              Apostol
+            </span>
+            <span className="mt-0.5 font-serif text-sm font-semibold text-pergament-text dark:text-nocturn-text">
+              {lectionary.apostle.reference}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() =>
+              onOpenBiblePassage?.(
+                lectionary.gospel.bookId,
+                lectionary.gospel.chapter
+              )
+            }
+            className="flex min-h-[56px] flex-col items-start justify-center rounded-xl border border-pergament-border bg-pergament-surface/65 px-3.5 py-2.5 text-left transition-colors hover:border-pergament-gold dark:border-nocturn-border dark:bg-nocturn-elevated/80 dark:hover:border-nocturn-gold"
+          >
+            <span className="text-[11px] font-semibold uppercase tracking-wide text-pergament-muted dark:text-nocturn-muted">
+              Evanghelie
+            </span>
+            <span className="mt-0.5 font-serif text-sm font-semibold text-pergament-text dark:text-nocturn-text">
+              {lectionary.gospel.reference}
+            </span>
+          </button>
+        </div>
+      </section>
 
       {/* Daily Patristic Quote */}
       <aside className="rounded-2xl border border-pergament-gold/35 bg-pergament-surface/60 p-5 dark:border-nocturn-gold/25 dark:bg-nocturn-card">

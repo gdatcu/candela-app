@@ -1,4 +1,4 @@
-import { Flame } from 'lucide-react';
+import { Flame, Search } from 'lucide-react';
 import type { AppTab, AppTheme } from '../../types/orthodox';
 import { ThemeToggle } from './ThemeToggle';
 
@@ -6,6 +6,7 @@ interface HeaderProps {
   activeTab: AppTab;
   theme: AppTheme;
   onToggleTheme: () => void;
+  onOpenSearch?: () => void;
 }
 
 const TAB_SUBTITLES: Record<AppTab, string> = {
@@ -15,7 +16,12 @@ const TAB_SUBTITLES: Record<AppTab, string> = {
   'mai-multe': 'Utile și Setări',
 };
 
-export function Header({ activeTab, theme, onToggleTheme }: HeaderProps) {
+export function Header({
+  activeTab,
+  theme,
+  onToggleTheme,
+  onOpenSearch,
+}: HeaderProps) {
   return (
     <header className="safe-top sticky top-0 z-30 border-b border-pergament-border/80 bg-pergament-bg/95 backdrop-blur-sm dark:border-nocturn-border/80 dark:bg-nocturn-bg/95">
       <div className="mx-auto flex max-w-2xl items-center justify-between px-4 py-3">
@@ -33,7 +39,19 @@ export function Header({ activeTab, theme, onToggleTheme }: HeaderProps) {
           </div>
         </div>
 
-        <ThemeToggle theme={theme} onToggle={onToggleTheme} />
+        <div className="flex items-center gap-1.5">
+          {onOpenSearch && (
+            <button
+              type="button"
+              onClick={onOpenSearch}
+              aria-label="Căutare globală"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-pergament-border bg-pergament-card text-pergament-text transition-colors hover:border-pergament-gold dark:border-nocturn-border dark:bg-nocturn-card dark:text-nocturn-text dark:hover:border-nocturn-gold"
+            >
+              <Search className="h-5 w-5" aria-hidden="true" />
+            </button>
+          )}
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
+        </div>
       </div>
     </header>
   );

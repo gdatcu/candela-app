@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   Bookmark,
@@ -41,10 +41,17 @@ const catismeList = catismeRaw as CatismaEntry[];
 type BibleScreen = 'books' | 'chapters' | 'reader' | 'bookmarks';
 type BibleDirectoryTab = Testament | 'CATISME';
 
+export interface BibleDeepLink {
+  bookId: string;
+  chapter: number;
+  nonce: number;
+}
+
 interface BibleViewProps {
   preferences: UserPreferences;
   bookmarks: VerseBookmark[];
   readingProgress: ReadingProgress | null;
+  initialTarget?: BibleDeepLink | null;
   onChangeFontSize: (delta: number) => void;
   onToggleReadingFont: () => void;
   onToggleTheme: () => void;
@@ -57,6 +64,7 @@ export function BibleView({
   preferences,
   bookmarks,
   readingProgress,
+  initialTarget,
   onChangeFontSize,
   onToggleReadingFont,
   onToggleTheme,
@@ -110,6 +118,24 @@ export function BibleView({
       setLoadingBook(false);
     }
   };
+
+  useEffect(() => {
+    if (!initialTarget) return;
+    const meta = bibleIndex.find((b) => b.id === initialTarget.bookId);
+    if (!meta) return;
+    let active = true;
+    setSelectedBookMeta(meta);
+    setSelectedChapterNum(Math.max(1, Math.min(meta.chaptersCount, initialTarget.chapter)));
+    setSelectedVerseNum(null);
+    void loadBibleBook(meta.id).then((book) => {
+      if (!active) return;
+      setLoadedBook(book);
+      setScreen('reader');
+    });
+    return () => {
+      active = false;
+    };
+  }, [initialTarget]);
 
   const handleOpenBook = async (meta: BibleBookMeta) => {
     setSelectedBookMeta(meta);

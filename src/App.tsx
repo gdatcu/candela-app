@@ -3,8 +3,12 @@ import { Calendar, CalendarDays, Church, Download, Pause, Play, Radio, X } from 
 import { MonthGrid } from './components/calendar/MonthGrid';
 import { TodayCard } from './components/calendar/TodayCard';
 import { BottomNav } from './components/layout/BottomNav';
+import {
+  GlobalSearchModal,
+  type GlobalSearchAction,
+} from './components/layout/GlobalSearchModal';
 import { Header } from './components/layout/Header';
-import { BibleView } from './components/reader/BibleView';
+import { BibleView, type BibleDeepLink } from './components/reader/BibleView';
 import { PrayersView } from './components/reader/PrayersView';
 import { MoreView } from './components/tools/MoreView';
 import {
@@ -71,6 +75,8 @@ export function App() {
   const [availableUpdate, setAvailableUpdate] = useState<RemoteApkManifest | null>(null);
   const [churchMode, setChurchMode] = useState(false);
   const churchWakeLockRef = useRef<WakeLockController | null>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [bibleTarget, setBibleTarget] = useState<BibleDeepLink | null>(null);
   const [radioState, setRadioState] = useState<RadioPlayerState>(() =>
     radioPlayer.getState()
   );
@@ -227,12 +233,42 @@ export function App() {
     setCalendarView('day');
   };
 
+  const handleOpenBiblePassage = (bookId: string, chapter: number) => {
+    setBibleTarget({ bookId, chapter, nonce: Date.now() });
+    setActiveTab('biblie');
+  };
+
+  const handleGlobalSearchSelect = (action: GlobalSearchAction) => {
+    switch (action.type) {
+      case 'date': {
+        const year = selectedDate.getFullYear();
+        const target = new Date(year, action.month, action.day);
+        setSelectedDate(target);
+        setGridYear(year);
+        setGridMonth(action.month);
+        setCalendarView('day');
+        setActiveTab('azi');
+        break;
+      }
+      case 'bible':
+        handleOpenBiblePassage(action.bookId, action.chapter);
+        break;
+      case 'prayers':
+        setActiveTab('rugaciuni');
+        break;
+      case 'more':
+        setActiveTab('mai-multe');
+        break;
+    }
+  };
+
   return (
     <div className="min-h-[100dvh] bg-pergament-bg text-pergament-text transition-colors dark:bg-nocturn-bg dark:text-nocturn-text">
       <Header
         activeTab={activeTab}
         theme={preferences.theme}
         onToggleTheme={handleToggleTheme}
+        onOpenSearch={() => setSearchOpen(true)}
       />
 
       <main className="mx-auto max-w-2xl px-4 pb-24 pt-4">
@@ -354,6 +390,7 @@ export function App() {
                 onPrevDay={() => handleShiftDay(-1)}
                 onNextDay={() => handleShiftDay(1)}
                 onResetToday={handleResetToday}
+                onOpenBiblePassage={handleOpenBiblePassage}
               />
             ) : (
               <MonthGrid
@@ -385,6 +422,7 @@ export function App() {
             preferences={preferences}
             bookmarks={bookmarks}
             readingProgress={readingProgress}
+            initialTarget={bibleTarget}
             onChangeFontSize={handleChangeFontSize}
             onToggleReadingFont={handleToggleReadingFont}
             onToggleTheme={handleToggleTheme}
@@ -475,6 +513,13 @@ export function App() {
       )}
 
       <BottomNav activeTab={activeTab} onSelectTab={setActiveTab} />
+
+      {searchOpen && (
+        <GlobalSearchModal
+          onClose={() => setSearchOpen(false)}
+          onSelect={handleGlobalSearchSelect}
+        />
+      )}
     </div>
   );
 }

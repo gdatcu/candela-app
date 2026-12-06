@@ -43,3 +43,9 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 ## v1.4 — Pilgrimage & Native Android
 - [x] **Churches & Monasteries Map** (25 Romanian monasteries & cathedrals, offline interactive map, OpenStreetMap & geo navigation, patron saints & pilgrimage bookmarks/visited tracker)
 - [x] **Android Home Screen Widget** (native `CandelaWidgetProvider` + `CandelaWidgetPlugin` displaying today's saint, cross badge & fasting rule)
+
+## v2.0 — Complete Liturgical Experience & Performance
+- [x] **Apostolul și Evanghelia Zilei:** daily Orthodox Lectionary readings directly on the *Azi* screen with 1-tap deep-linking into the exact Bible book & chapter
+- [x] **Căutare Globală Unificată:** instant diacritic-insensitive offline search from the header across all 366 calendar days, 36 prayers, 80 Bible books, 40 dictionary terms, and 25 monasteries
+- [x] **Jurnal Duhovnicesc Privat:** 100% on-device spiritual reflection journal with tags, search, and Markdown export
+- [x] **Bundle & Code-Splitting Optimization:** lazy-loaded audio prayer categories for fast initial load

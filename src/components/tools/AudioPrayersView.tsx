@@ -13,10 +13,6 @@ import {
   Volume2,
 } from 'lucide-react';
 import catismeRaw from '../../data/bible/catisme.json';
-import dimineataRaw from '../../data/prayers/dimineata.json';
-import searaRaw from '../../data/prayers/seara.json';
-import acatisteRaw from '../../data/prayers/acatiste.json';
-import paracliseRaw from '../../data/prayers/paraclise.json';
 import { loadBibleBook } from '../../services/bibleLoader';
 import {
   deleteAudioTrackFromCache,
@@ -52,12 +48,19 @@ const MP3_SPEED_OPTIONS = [0.75, 1, 1.25, 1.5];
 
 const CATISME = catismeRaw as CatismaEntry[];
 
-function buildPrayerSpeechItems(): SpeechItem[] {
+async function loadFeaturedPrayers(): Promise<SpeechItem[]> {
+  const [dimMod, searaMod, acatisteMod, paracliseMod] = await Promise.all([
+    import('../../data/prayers/dimineata.json'),
+    import('../../data/prayers/seara.json'),
+    import('../../data/prayers/acatiste.json'),
+    import('../../data/prayers/paraclise.json'),
+  ]);
+
   const featured: Prayer[] = [
-    ...(dimineataRaw as Prayer[]).slice(0, 2),
-    ...(searaRaw as Prayer[]).slice(0, 2),
-    ...(acatisteRaw as Prayer[]).slice(0, 2),
-    ...(paracliseRaw as Prayer[]).slice(0, 1),
+    ...(dimMod.default as Prayer[]).slice(0, 2),
+    ...(searaMod.default as Prayer[]).slice(0, 2),
+    ...(acatisteMod.default as Prayer[]).slice(0, 2),
+    ...(paracliseMod.default as Prayer[]).slice(0, 1),
   ];
 
   return featured.map((prayer) => {
@@ -77,11 +80,10 @@ function buildPrayerSpeechItems(): SpeechItem[] {
   });
 }
 
-const FEATURED_PRAYERS = buildPrayerSpeechItems();
-
 export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
   const [mode, setMode] = useState<'voice' | 'library'>('voice');
   const [voiceCategory, setVoiceCategory] = useState<'rugaciuni' | 'psaltire'>('rugaciuni');
+  const [featuredPrayers, setFeaturedPrayers] = useState<SpeechItem[]>([]);
 
   // Offline Romanian TTS Audio Prayer / Psaltire state
   const [activeItem, setActiveItem] = useState<SpeechItem | null>(null);
@@ -113,6 +115,7 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
 
   useEffect(() => {
     void listCachedAudioTracks().then(setTracks);
+    void loadFeaturedPrayers().then(setFeaturedPrayers);
   }, []);
 
   useEffect(() => {
@@ -488,7 +491,7 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
 
           {voiceCategory === 'rugaciuni' ? (
             <div className="space-y-2">
-              {FEATURED_PRAYERS.map((item) => {
+              {featuredPrayers.map((item) => {
                 const isCurrent = activeItem?.id === item.id && isSpeaking;
                 return (
                   <button

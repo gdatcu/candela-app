@@ -10,6 +10,7 @@ import {
   Compass,
   Gift,
   Headphones,
+  NotebookPen,
   Radio,
   ScrollText,
   Settings,
@@ -25,6 +26,7 @@ import type {
 } from '../../types/orthodox';
 import { AudioPrayersView } from './AudioPrayersView';
 import { ConfessionGuide } from './ConfessionGuide';
+import { JournalView } from './JournalView';
 import { OnomasticiManager } from './OnomasticiManager';
 import { OrthodoxDictionaryView } from './OrthodoxDictionaryView';
 import { ParastasCalculator } from './ParastasCalculator';
@@ -40,6 +42,7 @@ type MoreSection =
   | 'radio'
   | 'audio'
   | 'pelerinaje'
+  | 'jurnal'
   | 'pomelnic'
   | 'spovedanie'
   | 'pravila'
@@ -93,6 +96,10 @@ export function MoreView({
 
   if (section === 'pelerinaje') {
     return <PilgrimageView onBack={() => setSection('menu')} />;
+  }
+
+  if (section === 'jurnal') {
+    return <JournalView onBack={() => setSection('menu')} />;
   }
 
   if (section === 'pomelnic') {
@@ -178,6 +185,12 @@ export function MoreView({
       title: 'Harta Mănăstirilor & Pelerinaje',
       subtitle: '25 de mănăstiri și catedrale cu hramuri, marcaje și OpenStreetMap',
       icon: Compass,
+    },
+    {
+      id: 'jurnal',
+      title: 'Jurnal Duhovnicesc',
+      subtitle: 'Gânduri de recunoștință și rugăciune, 100% private pe dispozitiv',
+      icon: NotebookPen,
     },
     {
       id: 'pomelnic',
