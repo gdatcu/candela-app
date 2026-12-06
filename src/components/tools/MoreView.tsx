@@ -7,6 +7,7 @@ import {
   ChevronRight,
   Church,
   ClipboardCheck,
+  Compass,
   Gift,
   Headphones,
   Radio,
@@ -27,6 +28,7 @@ import { ConfessionGuide } from './ConfessionGuide';
 import { OnomasticiManager } from './OnomasticiManager';
 import { OrthodoxDictionaryView } from './OrthodoxDictionaryView';
 import { ParastasCalculator } from './ParastasCalculator';
+import { PilgrimageView } from './PilgrimageView';
 import { PomelnicManager } from './PomelnicManager';
 import { PravilaView } from './PravilaView';
 import { RadioView } from './RadioView';
@@ -37,6 +39,7 @@ type MoreSection =
   | 'menu'
   | 'radio'
   | 'audio'
+  | 'pelerinaje'
   | 'pomelnic'
   | 'spovedanie'
   | 'pravila'
@@ -86,6 +89,10 @@ export function MoreView({
 
   if (section === 'audio') {
     return <AudioPrayersView onBack={() => setSection('menu')} />;
+  }
+
+  if (section === 'pelerinaje') {
+    return <PilgrimageView onBack={() => setSection('menu')} />;
   }
 
   if (section === 'pomelnic') {
@@ -165,6 +172,12 @@ export function MoreView({
       title: 'Rugăciuni & Psaltire Audio',
       subtitle: 'Ascultare offline (-15s / +30s, viteză) + bibliotecă MP3 locală',
       icon: Headphones,
+    },
+    {
+      id: 'pelerinaje',
+      title: 'Harta Mănăstirilor & Pelerinaje',
+      subtitle: '25 de mănăstiri și catedrale cu hramuri, marcaje și OpenStreetMap',
+      icon: Compass,
     },
     {
       id: 'pomelnic',

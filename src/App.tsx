@@ -22,6 +22,7 @@ import {
   requestScreenWakeLock,
   type WakeLockController,
 } from './services/readerFeatures';
+import { syncAndroidHomeWidget } from './services/widgetBridge';
 import {
   clampFontSize,
   loadBookmarks,
@@ -97,6 +98,7 @@ export function App() {
 
   useEffect(() => {
     if (!isNativeAndroid()) return;
+    void syncAndroidHomeWidget(getCalendarDay(new Date()));
     let active = true;
     void checkForAppUpdate().then((result) => {
       if (active && result.status === 'available' && result.manifest) {

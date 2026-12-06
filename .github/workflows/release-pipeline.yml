@@ -151,6 +151,7 @@ jobs:
               cp public/splash.png "$sdir/splash.png"
             fi
           done
+          node scripts/apply-android-extras.mjs
           npx cap sync android
 
       - name: Build Debug APK (for Appium WebView E2E) & Signed Release APK (for Hostico)

@@ -41,5 +41,5 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 - [x] **Audio Prayers & Psaltire Audio:** `-15s / +30s`, speed control, offline Romanian voice playback across Prayers & 20 Catisme, plus opt-in IndexedDB MP3 offline cache
 
 ## v1.4 — Pilgrimage & Native Android
-- [ ] **Churches & Monasteries Map** (OpenStreetMap + patron saints + pilgrimage bookmarks)
-- [ ] **Android Home Screen Widget** (today's saint, cross badge, fasting rule)
+- [x] **Churches & Monasteries Map** (25 Romanian monasteries & cathedrals, offline interactive map, OpenStreetMap & geo navigation, patron saints & pilgrimage bookmarks/visited tracker)
+- [x] **Android Home Screen Widget** (native `CandelaWidgetProvider` + `CandelaWidgetPlugin` displaying today's saint, cross badge & fasting rule)
