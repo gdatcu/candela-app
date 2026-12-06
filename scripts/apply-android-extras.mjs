@@ -68,7 +68,7 @@ if (fs.existsSync(manifestPath)) {
         <receiver
             android:name=".CandelaWidgetProvider"
             android:exported="true"
-            android:label="Candela · Calendar Ortodox">
+            android:label="Rânduiala · Calendar Ortodox">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>

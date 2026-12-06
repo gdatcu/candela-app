@@ -89,7 +89,7 @@ export async function generateQuoteCardBlob(
   // Footer
   ctx.fillStyle = muted;
   ctx.font = '500 24px Inter, system-ui, sans-serif';
-  ctx.fillText('Candela • candela.qualiadept.eu', size / 2, size - 115);
+  ctx.fillText('Rânduiala • Calendar, Rugăciuni & Scriptură', size / 2, size - 115);
 
   return new Promise<Blob | null>((resolve) => {
     canvas.toBlob((blob) => resolve(blob), 'image/png');

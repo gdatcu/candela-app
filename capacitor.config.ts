@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'eu.qualiadept.candela',
-  appName: 'Candela',
+  appName: 'Rânduiala',
   webDir: 'dist',
   server: {
     androidScheme: 'https',

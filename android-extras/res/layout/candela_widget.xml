@@ -20,8 +20,8 @@
             android:layout_weight="1"
             android:ellipsize="end"
             android:maxLines="1"
-            android:text="✦ Candela"
-            android:textColor="#9A6F26"
+            android:text="✝ Rânduiala"
+            android:textColor="#9C7A3C"
             android:textSize="11sp"
             android:textStyle="bold" />
 
@@ -30,7 +30,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Calendar Ortodox"
-            android:textColor="#6B5E53"
+            android:textColor="#61564A"
             android:textSize="11sp" />
     </LinearLayout>
 
@@ -42,7 +42,7 @@
         android:layout_weight="1"
         android:ellipsize="end"
         android:maxLines="2"
-        android:text="Deschide Candela pentru sfinții zilei"
+        android:text="Deschide Rânduiala pentru sfinții zilei"
         android:textColor="#241D18"
         android:textSize="15sp"
         android:textStyle="bold" />
@@ -55,7 +55,7 @@
         android:ellipsize="end"
         android:maxLines="1"
         android:text="Rânduiala zilei"
-        android:textColor="#9B1C31"
+        android:textColor="#8F1D21"
         android:textSize="12sp"
         android:textStyle="bold" />
 

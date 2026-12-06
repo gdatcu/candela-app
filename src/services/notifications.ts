@@ -113,7 +113,7 @@ export async function scheduleDailyOrthodoxReminders(
 
       notifications.push({
         id: BASE_NOTIFICATION_ID + i + 1,
-        title: `${crossPrefix}Candela — ${dayInfo.formattedDate}`,
+        title: `${crossPrefix}Rânduiala — ${dayInfo.formattedDate}`,
         body: `${mainTitle} • ${dayInfo.fasting.label}`,
         schedule: { at: target },
         smallIcon: 'ic_stat_icon_config_sample',

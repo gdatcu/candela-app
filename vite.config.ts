@@ -17,13 +17,13 @@ export default defineConfig({
         '.htaccess',
       ],
       manifest: {
-        name: 'Candela — Calendar Ortodox, Rugăciuni și Biblie',
-        short_name: 'Candela',
+        name: 'Rânduiala — Calendar Ortodox, Rugăciuni și Biblie',
+        short_name: 'Rânduiala',
         description:
           'Aplicație ortodoxă gratuită, fără reclame și 100% offline: Calendar Ortodox, Carte de Rugăciuni, Sfânta Scriptură, Pomelnic și Ghid de Spovedanie.',
         lang: 'ro',
-        theme_color: '#FAF6EE',
-        background_color: '#FAF6EE',
+        theme_color: '#F7F3EA',
+        background_color: '#F7F3EA',
         display: 'standalone',
         orientation: 'portrait',
         start_url: '/',

@@ -148,7 +148,7 @@ class OrthodoxRadioPlayer {
         navigator.mediaSession.metadata = new MediaMetadata({
           title: this.state.station.name,
           artist: this.state.station.diocese,
-          album: 'Candela · Radio Ortodox Live',
+          album: 'Rânduiala · Radio Ortodox Live',
           artwork: [
             { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
             { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },

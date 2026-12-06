@@ -610,7 +610,7 @@ export function SettingsView({
         )}
       </section>
 
-      {/* About Candela */}
+      {/* About Rânduiala */}
       <section className="rounded-2xl border border-pergament-gold/35 bg-pergament-surface/65 p-5 dark:border-nocturn-gold/25 dark:bg-nocturn-card">
         <div className="flex items-center gap-2.5">
           <Flame
@@ -618,11 +618,11 @@ export function SettingsView({
             aria-hidden="true"
           />
           <h2 className="font-display text-lg font-semibold text-pergament-text dark:text-nocturn-text">
-            Despre Candela
+            Despre Rânduiala
           </h2>
         </div>
         <p className="mt-2 font-serif text-sm leading-relaxed text-pergament-text/90 dark:text-nocturn-text/90">
-          Candela este o aplicație ortodoxă românească 100% gratuită, fără
+          Rânduiala este o aplicație ortodoxă românească 100% gratuită, fără
           reclame, fără conturi și fără colectare de date. Funcționează complet
           offline — Calendar Ortodox, Carte de Rugăciuni, Sfânta Scriptură,
           Pomelnic și Ghid de Spovedanie.

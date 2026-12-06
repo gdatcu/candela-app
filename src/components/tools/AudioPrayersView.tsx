@@ -278,7 +278,7 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
       navigator.mediaSession.metadata = new MediaMetadata({
         title: track.title,
         artist: 'Biblioteca Audio Offline',
-        album: 'Candela',
+        album: 'Rânduiala',
       });
     }
   };
