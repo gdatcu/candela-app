@@ -87,6 +87,42 @@ export async function saveAudioTrackToCache(file: File): Promise<CachedAudioTrac
   };
 }
 
+export async function saveUrlAudioToCache(
+  id: string,
+  title: string,
+  url: string
+): Promise<CachedAudioTrack> {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error('Fișierul audio nu a putut fi descărcat.');
+  }
+  const blob = await response.blob();
+  const db = await openDb();
+  const record: StoredAudioRecord = {
+    id,
+    title,
+    mimeType: blob.type || 'audio/mpeg',
+    sizeBytes: blob.size,
+    addedAt: new Date().toISOString(),
+    blob,
+  };
+
+  await new Promise<void>((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, 'readwrite');
+    tx.objectStore(STORE_NAME).put(record);
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+  });
+
+  return {
+    id: record.id,
+    title: record.title,
+    mimeType: record.mimeType,
+    sizeBytes: record.sizeBytes,
+    addedAt: record.addedAt,
+  };
+}
+
 export async function getAudioTrackBlobUrl(id: string): Promise<string | null> {
   try {
     const db = await openDb();
