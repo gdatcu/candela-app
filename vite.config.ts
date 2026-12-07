@@ -56,22 +56,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,json,woff2}'],
-        globIgnores: ['data/bible/**', 'audio/**', 'splash.png'],
+        globIgnores: ['data/bible/**', 'splash.png'],
         runtimeCaching: [
-          {
-            urlPattern: /\/audio\/.*\.mp3$/i,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'randuiala-audio-v1',
-              expiration: {
-                maxEntries: 20,
-                maxAgeSeconds: 60 * 60 * 24 * 365,
-              },
-              cacheableResponse: {
-                statuses: [0, 200],
-              },
-            },
-          },
           {
             urlPattern: /\/data\/bible\/.*\.json$/i,
             handler: 'CacheFirst',
