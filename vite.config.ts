@@ -56,8 +56,22 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,json,woff2}'],
-        globIgnores: ['data/bible/**', 'splash.png'],
+        globIgnores: ['data/bible/**', 'audio/**', 'splash.png'],
         runtimeCaching: [
+          {
+            urlPattern: /\/audio\/.*\.mp3$/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'pravila-audio-v1',
+              expiration: {
+                maxEntries: 60,
+                maxAgeSeconds: 60 * 60 * 24 * 365,
+              },
+              cacheableResponse: {
+                statuses: [0, 200],
+              },
+            },
+          },
           {
             urlPattern: /\/data\/bible\/.*\.json$/i,
             handler: 'CacheFirst',

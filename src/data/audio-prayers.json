@@ -1,0 +1,18 @@
+[
+  {
+    "id": "tatal-nostru",
+    "title": "Tatăl Nostru",
+    "subtitle": "Rugăciunea Domnească",
+    "category": "dimineata",
+    "citit": {
+      "url": "/audio/tatal-nostru-citit.mp3",
+      "voice": "Eusebiu Voinea · Citire calmă",
+      "sizeLabel": "0.6 MB"
+    },
+    "cantat": {
+      "url": "/audio/tatal-nostru-cantat.mp3",
+      "voice": "Cântare psaltică ortodoxă",
+      "sizeLabel": "2.0 MB"
+    }
+  }
+]
