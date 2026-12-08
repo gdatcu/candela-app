@@ -20,7 +20,7 @@
             android:layout_weight="1"
             android:ellipsize="end"
             android:maxLines="1"
-            android:text="✝ Rânduiala"
+            android:text="✝ Pravila"
             android:textColor="#9C7A3C"
             android:textSize="11sp"
             android:textStyle="bold" />
@@ -42,7 +42,7 @@
         android:layout_weight="1"
         android:ellipsize="end"
         android:maxLines="2"
-        android:text="Deschide Rânduiala pentru sfinții zilei"
+        android:text="Deschide Pravila pentru sfinții zilei"
         android:textColor="#241D18"
         android:textSize="15sp"
         android:textStyle="bold" />

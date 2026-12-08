@@ -45,7 +45,7 @@ public class CandelaWidgetProvider extends AppWidgetProvider {
         String dateLabel = prefs.getString(KEY_DATE_LABEL, "Calendar Ortodox");
         String saintTitle = prefs.getString(
             KEY_SAINT_TITLE,
-            "Deschide Rânduiala pentru sfinții zilei"
+            "Deschide Pravila pentru sfinții zilei"
         );
         String fastingLabel = prefs.getString(KEY_FASTING_LABEL, "Rânduiala zilei");
         String crossLevel = prefs.getString(KEY_CROSS_LEVEL, "none");
@@ -72,7 +72,7 @@ public class CandelaWidgetProvider extends AppWidgetProvider {
                 break;
             default:
                 crossColor = Color.parseColor("#9C7A3C");
-                crossSymbol = "✝ Rânduiala";
+                crossSymbol = "✝ Pravila";
                 break;
         }
         views.setTextViewText(R.id.widget_badge, crossSymbol);

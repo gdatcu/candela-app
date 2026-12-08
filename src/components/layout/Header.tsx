@@ -61,7 +61,7 @@ export function Header({
           </div>
           <div>
             <h1 className="font-display text-xl font-semibold leading-tight tracking-tight text-pergament-text dark:text-nocturn-text">
-              Rânduiala
+              Pravila
             </h1>
             <p className="text-xs text-pergament-muted dark:text-nocturn-muted">
               {TAB_SUBTITLES[activeTab]}

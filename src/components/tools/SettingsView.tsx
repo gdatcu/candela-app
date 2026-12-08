@@ -576,7 +576,7 @@ export function SettingsView({
           Versiune curentă: v{APP_VERSION}
           {APP_BUILD_NUMBER > 0 ? ` (build #${APP_BUILD_NUMBER})` : ''}. Aplicația
           Android verifică automat la pornire dacă există o versiune mai nouă pe
-          candela.qualiadept.eu.
+          pravila.qualiadept.eu.
         </p>
 
         <div className="flex flex-wrap gap-2">
@@ -610,7 +610,7 @@ export function SettingsView({
         )}
       </section>
 
-      {/* About Rânduiala */}
+      {/* About Pravila */}
       <section className="rounded-2xl border border-pergament-gold/35 bg-pergament-surface/65 p-5 dark:border-nocturn-gold/25 dark:bg-nocturn-card">
         <div className="flex items-center gap-2.5">
           <Flame
@@ -618,11 +618,11 @@ export function SettingsView({
             aria-hidden="true"
           />
           <h2 className="font-display text-lg font-semibold text-pergament-text dark:text-nocturn-text">
-            Despre Rânduiala
+            Despre Pravila
           </h2>
         </div>
         <p className="mt-2 font-serif text-sm leading-relaxed text-pergament-text/90 dark:text-nocturn-text/90">
-          Rânduiala este o aplicație ortodoxă românească 100% gratuită, fără
+          Pravila este o aplicație ortodoxă românească 100% gratuită, fără
           reclame, fără conturi și fără colectare de date. Funcționează complet
           offline — Calendar Ortodox, Carte de Rugăciuni, Sfânta Scriptură,
           Pomelnic și Ghid de Spovedanie.
