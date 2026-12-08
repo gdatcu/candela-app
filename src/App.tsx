@@ -315,7 +315,7 @@ export function App() {
           >
             <div className="min-w-0 flex-1">
               <p className="text-sm font-semibold text-pergament-text dark:text-nocturn-text">
-                Actualizare Rânduiala disponibilă (v{availableUpdate.version})
+                Actualizare Pravila disponibilă (v{availableUpdate.version})
               </p>
               <p className="mt-0.5 text-xs text-pergament-muted dark:text-nocturn-muted">
                 Descarcă și instalează cea mai nouă versiune Android (build #{availableUpdate.buildNumber}).

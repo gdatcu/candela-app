@@ -3,9 +3,9 @@ import { Capacitor } from '@capacitor/core';
 export const APP_VERSION = import.meta.env.VITE_APP_VERSION || '0.1.0';
 export const APP_BUILD_NUMBER = Number(import.meta.env.VITE_BUILD_NUMBER || '0');
 
-export const APK_DOWNLOAD_BASE = 'https://candela.qualiadept.eu/downloads/';
+export const APK_DOWNLOAD_BASE = 'https://pravila.qualiadept.eu/downloads/';
 export const APK_MANIFEST_URL = `${APK_DOWNLOAD_BASE}version.json`;
-export const APK_LATEST_URL = `${APK_DOWNLOAD_BASE}candela-latest.apk`;
+export const APK_LATEST_URL = `${APK_DOWNLOAD_BASE}pravila-latest.apk`;
 
 export interface RemoteApkManifest {
   version: string;
@@ -39,12 +39,14 @@ export function compareSemver(a: string, b: string): number {
   return 0;
 }
 
+const ALLOWED_APK_HOSTS = new Set(['pravila.qualiadept.eu', 'candela.qualiadept.eu']);
+
 export function isValidApkUrl(url: string): boolean {
   try {
     const parsed = new URL(url);
     return (
       parsed.protocol === 'https:' &&
-      parsed.hostname === 'candela.qualiadept.eu' &&
+      ALLOWED_APK_HOSTS.has(parsed.hostname) &&
       parsed.pathname.startsWith('/downloads/') &&
       parsed.pathname.endsWith('.apk')
     );

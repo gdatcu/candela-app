@@ -152,7 +152,7 @@ export function GlobalSearchModal({ onClose, onSelect }: GlobalSearchModalProps)
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Căutare globală în Rânduiala"
+      aria-label="Căutare globală în Pravila"
       className="fixed inset-0 z-50 flex items-start justify-center bg-black/55 px-4 pt-14 backdrop-blur-xs"
       onClick={onClose}
     >

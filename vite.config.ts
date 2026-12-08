@@ -17,8 +17,8 @@ export default defineConfig({
         '.htaccess',
       ],
       manifest: {
-        name: 'Rânduiala — Calendar Ortodox, Rugăciuni și Biblie',
-        short_name: 'Rânduiala',
+        name: 'Pravila — Calendar Ortodox, Rugăciuni și Biblie',
+        short_name: 'Pravila',
         description:
           'Aplicație ortodoxă gratuită, fără reclame și 100% offline: Calendar Ortodox, Carte de Rugăciuni, Sfânta Scriptură, Pomelnic și Ghid de Spovedanie.',
         lang: 'ro',

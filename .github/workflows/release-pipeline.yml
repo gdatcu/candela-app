@@ -195,8 +195,8 @@ jobs:
       - name: Prepare single latest APK release directory
         run: |
           mkdir -p apk-release
-          cp candela-built.apk apk-release/candela-latest.apk
-          SHA256=$(sha256sum apk-release/candela-latest.apk | awk '{print $1}')
+          cp candela-built.apk apk-release/pravila-latest.apk
+          SHA256=$(sha256sum apk-release/pravila-latest.apk | awk '{print $1}')
           APP_VER=$(node -p "require('./package.json').version")
           RELEASED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
           cat <<EOF > apk-release/version.json
@@ -204,9 +204,9 @@ jobs:
             "version": "${APP_VER}",
             "buildNumber": ${{ github.run_number }},
             "sha256": "${SHA256}",
-            "apkUrl": "https://candela.qualiadept.eu/downloads/candela-latest.apk",
+            "apkUrl": "https://pravila.qualiadept.eu/downloads/pravila-latest.apk",
             "releasedAt": "${RELEASED_AT}",
-            "notes": "Cea mai nouă versiune Candela"
+            "notes": "Cea mai nouă versiune Pravila"
           }
           EOF
           cat apk-release/version.json
