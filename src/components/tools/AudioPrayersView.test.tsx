@@ -1,0 +1,50 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { AudioPrayersView } from './AudioPrayersView';
+import audioCatalog from '../../data/audio-prayers.json';
+
+describe('AudioPrayersView & audio catalog integrity', () => {
+  it('verifies every catalog MP3 exists in public/audio and is non-empty', () => {
+    expect(audioCatalog.length).toBeGreaterThan(0);
+
+    for (const item of audioCatalog) {
+      expect(item.id).toBeTruthy();
+      expect(item.title).toBeTruthy();
+      expect(item.citit || item.cantat).toBeTruthy();
+
+      for (const variant of [item.citit, item.cantat]) {
+        if (!variant) continue;
+        expect(variant.url.startsWith('/audio/')).toBe(true);
+        const filePath = path.resolve(process.cwd(), 'public', variant.url.slice(1));
+        expect(fs.existsSync(filePath)).toBe(true);
+        const stat = fs.statSync(filePath);
+        expect(stat.size).toBeGreaterThan(10_000);
+      }
+    }
+  });
+
+  it('renders Pravila Audio by default and switches between Citit and Cântat', () => {
+    render(<AudioPrayersView onBack={vi.fn()} />);
+
+    expect(screen.getByText('Tatăl Nostru')).toBeInTheDocument();
+    expect(screen.getByText(/Eusebiu Voinea · Citire calmă/)).toBeInTheDocument();
+
+    const cantatBtn = screen.getByRole('button', { name: /Cântat/i });
+    fireEvent.click(cantatBtn);
+
+    expect(cantatBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText(/Cântare psaltică ortodoxă/)).toBeInTheDocument();
+  });
+
+  it('switches cleanly to Offline and Arhive Oficiale tabs', () => {
+    render(<AudioPrayersView onBack={vi.fn()} />);
+
+    fireEvent.click(screen.getByRole('tab', { name: /Offline/i }));
+    expect(screen.getByText(/Importă fișier audio offline/i)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('tab', { name: /Arhive Oficiale/i }));
+    expect(screen.getByText(/Psaltirea Audio/i)).toBeInTheDocument();
+  });
+});
