@@ -14,5 +14,21 @@
       "voice": "Cântare psaltică ortodoxă",
       "sizeLabel": "2.0 MB"
     }
+  },
+  {
+    "id": "lumina-lina",
+    "title": "Lumină lină și Învrednicește-ne, Doamne",
+    "subtitle": "Cântare de seară (Vecernie)",
+    "category": "seara",
+    "citit": {
+      "url": "/audio/lumina-lina-citit.mp3",
+      "voice": "Eusebiu Voinea · Citire calmă",
+      "sizeLabel": "0.8 MB"
+    },
+    "cantat": {
+      "url": "/audio/lumina-lina-cantat.mp3",
+      "voice": "Cântare psaltică ortodoxă",
+      "sizeLabel": "3.3 MB"
+    }
   }
 ]
