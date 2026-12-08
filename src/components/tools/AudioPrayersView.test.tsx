@@ -29,13 +29,15 @@ describe('AudioPrayersView & audio catalog integrity', () => {
     render(<AudioPrayersView onBack={vi.fn()} />);
 
     expect(screen.getByText('Tatăl Nostru')).toBeInTheDocument();
-    expect(screen.getByText(/Eusebiu Voinea · Citire calmă/)).toBeInTheDocument();
+    expect(screen.getByText('Lumină lină și Învrednicește-ne, Doamne')).toBeInTheDocument();
+    expect(screen.getAllByText(/Eusebiu Voinea · Citire calmă/).length).toBeGreaterThanOrEqual(2);
 
     const cantatBtn = screen.getByRole('button', { name: /Cântat/i });
     fireEvent.click(cantatBtn);
 
     expect(cantatBtn).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByText(/Cântare psaltică ortodoxă/)).toBeInTheDocument();
+    expect(screen.getByText('Lumină lină și Învrednicește-ne, Doamne')).toBeInTheDocument();
+    expect(screen.getAllByText(/Cântare psaltică ortodoxă/).length).toBeGreaterThanOrEqual(2);
   });
 
   it('switches cleanly to Offline and Arhive Oficiale tabs', () => {
