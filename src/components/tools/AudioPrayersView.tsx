@@ -6,13 +6,18 @@ import {
   ExternalLink,
   FolderPlus,
   Headphones,
+  ListMusic,
   Loader2,
   Mic,
   Music,
   Pause,
   Play,
+  Repeat1,
   RotateCcw,
   RotateCw,
+  SkipBack,
+  SkipForward,
+  Timer,
   Trash2,
 } from 'lucide-react';
 import audioCatalogData from '../../data/audio-prayers.json';
@@ -31,6 +36,7 @@ interface AudioPrayersViewProps {
 }
 
 type AudioStyleMode = 'citit' | 'cantat';
+type AudioCategoryFilter = 'toate' | 'dimineata' | 'seara' | 'impartasanie' | 'diverse';
 
 interface AudioVariant {
   url: string;
@@ -51,9 +57,22 @@ interface ActivePlayback {
   id: string;
   title: string;
   subtitle: string;
+  sourceType: 'catalog' | 'library';
+  prayerId?: string;
+  style?: AudioStyleMode;
 }
 
 const AUDIO_CATALOG = audioCatalogData as CatalogAudioPrayer[];
+
+const CATEGORY_FILTERS: { id: AudioCategoryFilter; label: string }[] = [
+  { id: 'toate', label: 'Toate' },
+  { id: 'dimineata', label: 'Dimineață' },
+  { id: 'seara', label: 'Seară' },
+  { id: 'impartasanie', label: 'Împărtășanie' },
+  { id: 'diverse', label: 'Diverse' },
+];
+
+const SLEEP_TIMER_OPTIONS = [0, 10, 20, 30];
 
 const OFFICIAL_AUDIO_LINKS = [
   {
@@ -82,12 +101,17 @@ const OFFICIAL_AUDIO_LINKS = [
 const MP3_SPEED_OPTIONS = [0.75, 1, 1.25, 1.5];
 
 function getCatalogCacheId(prayerId: string, style: AudioStyleMode): string {
-  return `pravila-${prayerId}-${style}`;
+  return `candela-${prayerId}-${style}`;
 }
 
 export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
-  const [mode, setMode] = useState<'pravila' | 'library' | 'official'>('pravila');
+  const [mode, setMode] = useState<'candela' | 'library' | 'official'>('candela');
   const [styleMode, setStyleMode] = useState<AudioStyleMode>('citit');
+  const [categoryFilter, setCategoryFilter] = useState<AudioCategoryFilter>('toate');
+  const [autoAdvance, setAutoAdvance] = useState(true);
+  const [repeatOne, setRepeatOne] = useState(false);
+  const [sleepMinutes, setSleepMinutes] = useState(0);
+  const [sleepSecondsLeft, setSleepSecondsLeft] = useState(0);
 
   const [tracks, setTracks] = useState<CachedAudioTrack[]>([]);
   const [activePlayback, setActivePlayback] = useState<ActivePlayback | null>(null);
@@ -101,6 +125,7 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const blobUrlRef = useRef<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const onEndedHandlerRef = useRef<() => void>(() => {});
 
   useEffect(() => {
     void listCachedAudioTracks().then(setTracks);
@@ -117,7 +142,32 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
     };
   }, []);
 
+  // Sleep timer countdown
+  useEffect(() => {
+    if (sleepSecondsLeft <= 0) return;
+    const timer = window.setInterval(() => {
+      setSleepSecondsLeft((prev) => {
+        if (prev <= 1) {
+          if (audioRef.current) {
+            audioRef.current.pause();
+          }
+          setMp3Playing(false);
+          setSleepMinutes(0);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [sleepSecondsLeft]);
+
   const cachedIds = new Set(tracks.map((t) => t.id));
+
+  const filteredCatalog = AUDIO_CATALOG.filter(
+    (item) =>
+      Boolean(item[styleMode]) &&
+      (categoryFilter === 'toate' || item.category === categoryFilter)
+  );
 
   const ensureAudioElement = (): HTMLAudioElement => {
     if (!audioRef.current) {
@@ -129,7 +179,7 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
         setMp3Duration(audioRef.current?.duration ?? 0);
       });
       audioRef.current.addEventListener('ended', () => {
-        setMp3Playing(false);
+        onEndedHandlerRef.current();
       });
       audioRef.current.addEventListener('error', () => {
         setMp3Playing(false);
@@ -142,9 +192,7 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
   };
 
   const startPlayback = async (
-    id: string,
-    title: string,
-    subtitle: string,
+    playback: ActivePlayback,
     srcUrl: string,
     isBlobUrl: boolean
   ) => {
@@ -161,7 +209,7 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
 
     audio.src = srcUrl;
     audio.playbackRate = mp3Speed;
-    setActivePlayback({ id, title, subtitle });
+    setActivePlayback(playback);
     setMp3Time(0);
     setMp3Duration(0);
 
@@ -175,9 +223,9 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
 
     if ('mediaSession' in navigator && typeof MediaMetadata !== 'undefined') {
       navigator.mediaSession.metadata = new MediaMetadata({
-        title,
-        artist: subtitle,
-        album: 'Candela',
+        title: playback.title,
+        artist: playback.subtitle,
+        album: 'Candela Audio',
       });
     }
   };
@@ -211,17 +259,75 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
     }
 
     const styleLabel = style === 'citit' ? 'Citit' : 'Cântat';
-    const displayTitle = `${prayer.title} (${styleLabel})`;
+    const playback: ActivePlayback = {
+      id: playbackId,
+      title: `${prayer.title} (${styleLabel})`,
+      subtitle: variant.voice,
+      sourceType: 'catalog',
+      prayerId: prayer.id,
+      style,
+    };
 
     if (cachedIds.has(playbackId)) {
       const blobUrl = await getAudioTrackBlobUrl(playbackId);
       if (blobUrl) {
-        await startPlayback(playbackId, displayTitle, variant.voice, blobUrl, true);
+        await startPlayback(playback, blobUrl, true);
         return;
       }
     }
 
-    await startPlayback(playbackId, displayTitle, variant.voice, variant.url, false);
+    await startPlayback(playback, variant.url, false);
+  };
+
+  const handleStepCatalogTrack = (delta: -1 | 1) => {
+    if (filteredCatalog.length === 0) return;
+    const currentIndex = filteredCatalog.findIndex(
+      (item) => item.id === activePlayback?.prayerId
+    );
+    const nextIndex =
+      currentIndex === -1
+        ? 0
+        : (currentIndex + delta + filteredCatalog.length) % filteredCatalog.length;
+    const nextPrayer = filteredCatalog[nextIndex];
+    if (nextPrayer && nextPrayer[styleMode]) {
+      void handlePlayCatalogPrayer(nextPrayer, styleMode);
+    }
+  };
+
+  const handleSelectSleepTimer = (minutes: number) => {
+    setSleepMinutes(minutes);
+    setSleepSecondsLeft(minutes * 60);
+  };
+
+  // Keep ended callback fresh with current playlist/repeat state
+  onEndedHandlerRef.current = () => {
+    if (repeatOne && audioRef.current) {
+      audioRef.current.currentTime = 0;
+      void audioRef.current
+        .play()
+        .then(() => setMp3Playing(true))
+        .catch(() => setMp3Playing(false));
+      return;
+    }
+
+    if (
+      autoAdvance &&
+      activePlayback?.sourceType === 'catalog' &&
+      filteredCatalog.length > 1
+    ) {
+      const currentIndex = filteredCatalog.findIndex(
+        (item) => item.id === activePlayback.prayerId
+      );
+      if (currentIndex !== -1 && currentIndex < filteredCatalog.length - 1) {
+        const nextPrayer = filteredCatalog[currentIndex + 1];
+        if (nextPrayer && nextPrayer[styleMode]) {
+          void handlePlayCatalogPrayer(nextPrayer, styleMode);
+          return;
+        }
+      }
+    }
+
+    setMp3Playing(false);
   };
 
   const handleDownloadCatalogPrayer = async (
@@ -267,7 +373,16 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
 
     const url = await getAudioTrackBlobUrl(track.id);
     if (!url) return;
-    await startPlayback(track.id, track.title, 'Biblioteca Audio Offline', url, true);
+    await startPlayback(
+      {
+        id: track.id,
+        title: track.title,
+        subtitle: 'Biblioteca Audio Offline',
+        sourceType: 'library',
+      },
+      url,
+      true
+    );
   };
 
   const handleSeekMp3 = (deltaSeconds: number) => {
@@ -297,7 +412,38 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
     setTracks((prev) => prev.filter((t) => t.id !== id));
   };
 
-  const filteredCatalog = AUDIO_CATALOG.filter((item) => Boolean(item[styleMode]));
+  // Register MediaSession lock-screen controls
+  useEffect(() => {
+    if (!('mediaSession' in navigator) || !activePlayback) return;
+    const ms = navigator.mediaSession;
+    try {
+      ms.setActionHandler('play', () => {
+        if (audioRef.current) {
+          void audioRef.current.play().then(() => setMp3Playing(true)).catch(() => {});
+        }
+      });
+      ms.setActionHandler('pause', () => {
+        audioRef.current?.pause();
+        setMp3Playing(false);
+      });
+      ms.setActionHandler('seekbackward', () => handleSeekMp3(-15));
+      ms.setActionHandler('seekforward', () => handleSeekMp3(30));
+      ms.setActionHandler(
+        'previoustrack',
+        activePlayback.sourceType === 'catalog' && filteredCatalog.length > 1
+          ? () => handleStepCatalogTrack(-1)
+          : null
+      );
+      ms.setActionHandler(
+        'nexttrack',
+        activePlayback.sourceType === 'catalog' && filteredCatalog.length > 1
+          ? () => handleStepCatalogTrack(1)
+          : null
+      );
+    } catch {
+      // Some WebViews ignore unsupported MediaSession action handlers
+    }
+  });
 
   return (
     <div className="space-y-4">
@@ -334,15 +480,15 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
           <button
             type="button"
             role="tab"
-            aria-selected={mode === 'pravila'}
-            onClick={() => setMode('pravila')}
+            aria-selected={mode === 'candela'}
+            onClick={() => setMode('candela')}
             className={`min-h-[44px] rounded-lg px-2 text-xs font-semibold transition-colors ${
-              mode === 'pravila'
+              mode === 'candela'
                 ? 'bg-pergament-card text-pergament-accent shadow-sm dark:bg-nocturn-card dark:text-nocturn-gold'
                 : 'text-pergament-muted dark:text-nocturn-muted'
             }`}
           >
-            Pravila Audio
+            Candela Audio
           </button>
           <button
             type="button"
@@ -382,18 +528,28 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
         </p>
       )}
 
-      {/* Active Player (shared across Pravila Audio & Offline Library) */}
+      {/* Active Player (shared across Candela Audio & Offline Library) */}
       {activePlayback && (
         <section
           aria-label="Player audio activ"
           className="rounded-2xl border border-pergament-gold/50 bg-pergament-card p-4 shadow-sm dark:border-nocturn-gold/40 dark:bg-nocturn-card"
         >
-          <p className="font-display text-base font-semibold text-pergament-text dark:text-nocturn-text">
-            {activePlayback.title}
-          </p>
-          <p className="text-xs text-pergament-muted dark:text-nocturn-muted">
-            {activePlayback.subtitle}
-          </p>
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <p className="font-display text-base font-semibold text-pergament-text dark:text-nocturn-text">
+                {activePlayback.title}
+              </p>
+              <p className="text-xs text-pergament-muted dark:text-nocturn-muted">
+                {activePlayback.subtitle}
+              </p>
+            </div>
+            {sleepSecondsLeft > 0 && (
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-pergament-surface px-2.5 py-1 text-[11px] font-semibold text-pergament-accent dark:bg-nocturn-elevated dark:text-nocturn-gold">
+                <Timer className="h-3.5 w-3.5" aria-hidden="true" />
+                {formatAudioTime(sleepSecondsLeft)}
+              </span>
+            )}
+          </div>
 
           <div className="mt-2 flex items-center gap-2 text-xs text-pergament-muted dark:text-nocturn-muted">
             <span>{formatAudioTime(mp3Time)}</span>
@@ -413,11 +569,21 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
             <span>{formatAudioTime(mp3Duration)}</span>
           </div>
 
-          <div className="mt-3 flex items-center justify-center gap-3">
+          <div className="mt-3 flex items-center justify-center gap-2">
+            {activePlayback.sourceType === 'catalog' && filteredCatalog.length > 1 && (
+              <button
+                type="button"
+                onClick={() => handleStepCatalogTrack(-1)}
+                aria-label="Rugăciunea anterioară"
+                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-pergament-border text-pergament-text dark:border-nocturn-border dark:text-nocturn-text"
+              >
+                <SkipBack className="h-4 w-4" aria-hidden="true" />
+              </button>
+            )}
             <button
               type="button"
               onClick={() => handleSeekMp3(-15)}
-              className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-pergament-border px-3 text-xs font-semibold text-pergament-text dark:border-nocturn-border dark:text-nocturn-text"
+              className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-pergament-border px-2.5 text-xs font-semibold text-pergament-text dark:border-nocturn-border dark:text-nocturn-text"
             >
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
               <span>-15s</span>
@@ -437,14 +603,24 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
             <button
               type="button"
               onClick={() => handleSeekMp3(30)}
-              className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-pergament-border px-3 text-xs font-semibold text-pergament-text dark:border-nocturn-border dark:text-nocturn-text"
+              className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-pergament-border px-2.5 text-xs font-semibold text-pergament-text dark:border-nocturn-border dark:text-nocturn-text"
             >
               <span>+30s</span>
               <RotateCw className="h-4 w-4" aria-hidden="true" />
             </button>
+            {activePlayback.sourceType === 'catalog' && filteredCatalog.length > 1 && (
+              <button
+                type="button"
+                onClick={() => handleStepCatalogTrack(1)}
+                aria-label="Rugăciunea următoare"
+                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-pergament-border text-pergament-text dark:border-nocturn-border dark:text-nocturn-text"
+              >
+                <SkipForward className="h-4 w-4" aria-hidden="true" />
+              </button>
+            )}
           </div>
 
-          <div className="mt-3 flex justify-center gap-1.5">
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5">
             {MP3_SPEED_OPTIONS.map((sp) => (
               <button
                 key={sp}
@@ -459,11 +635,46 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
                 {sp}x
               </button>
             ))}
+            <button
+              type="button"
+              aria-pressed={repeatOne}
+              onClick={() => setRepeatOne((prev) => !prev)}
+              className={`inline-flex min-h-[36px] items-center gap-1 rounded-lg border px-2.5 text-xs font-semibold ${
+                repeatOne
+                  ? 'border-pergament-accent bg-pergament-accent text-white dark:border-nocturn-gold dark:bg-nocturn-gold dark:text-nocturn-bg'
+                  : 'border-pergament-border text-pergament-muted dark:border-nocturn-border dark:text-nocturn-muted'
+              }`}
+            >
+              <Repeat1 className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Repetă</span>
+            </button>
+          </div>
+
+          <div className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5 border-t border-pergament-border/60 pt-2.5 dark:border-nocturn-border/60">
+            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-pergament-muted dark:text-nocturn-muted">
+              <Timer className="h-3.5 w-3.5" aria-hidden="true" />
+              Oprire automată:
+            </span>
+            {SLEEP_TIMER_OPTIONS.map((mins) => (
+              <button
+                key={mins}
+                type="button"
+                aria-pressed={sleepMinutes === mins}
+                onClick={() => handleSelectSleepTimer(mins)}
+                className={`min-h-[32px] rounded-lg border px-2 text-[11px] font-semibold ${
+                  sleepMinutes === mins
+                    ? 'border-pergament-accent bg-pergament-accent/15 text-pergament-accent dark:border-nocturn-gold dark:bg-nocturn-gold/20 dark:text-nocturn-gold'
+                    : 'border-pergament-border text-pergament-muted dark:border-nocturn-border dark:text-nocturn-muted'
+                }`}
+              >
+                {mins === 0 ? 'Oprit' : `${mins}m`}
+              </button>
+            ))}
           </div>
         </section>
       )}
 
-      {mode === 'pravila' && (
+      {mode === 'candela' && (
         <div className="space-y-3">
           {/* Style toggle: Citit / Cântat */}
           <div
@@ -499,69 +710,113 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
             </button>
           </div>
 
+          {/* Category filter pills & auto-advance toggle */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div
+              role="group"
+              aria-label="Categorii audio"
+              className="flex flex-wrap gap-1.5"
+            >
+              {CATEGORY_FILTERS.map((cat) => (
+                <button
+                  key={cat.id}
+                  type="button"
+                  aria-pressed={categoryFilter === cat.id}
+                  onClick={() => setCategoryFilter(cat.id)}
+                  className={`min-h-[36px] rounded-full border px-3 text-xs font-semibold transition-colors ${
+                    categoryFilter === cat.id
+                      ? 'border-pergament-accent bg-pergament-accent/15 text-pergament-accent dark:border-nocturn-gold dark:bg-nocturn-gold/20 dark:text-nocturn-gold'
+                      : 'border-pergament-border bg-pergament-card text-pergament-muted dark:border-nocturn-border dark:bg-nocturn-card dark:text-nocturn-muted'
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              ))}
+            </div>
+            <button
+              type="button"
+              aria-pressed={autoAdvance}
+              onClick={() => setAutoAdvance((prev) => !prev)}
+              className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-colors ${
+                autoAdvance
+                  ? 'border-pergament-gold bg-pergament-surface text-pergament-accent dark:border-nocturn-gold dark:bg-nocturn-elevated dark:text-nocturn-gold'
+                  : 'border-pergament-border bg-pergament-card text-pergament-muted dark:border-nocturn-border dark:bg-nocturn-card dark:text-nocturn-muted'
+              }`}
+            >
+              <ListMusic className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Redare continuă</span>
+            </button>
+          </div>
+
           {/* Catalog items */}
           <div className="space-y-2.5">
-            {filteredCatalog.map((prayer) => {
-              const variant = prayer[styleMode];
-              if (!variant) return null;
-              const playbackId = getCatalogCacheId(prayer.id, styleMode);
-              const isPlayingThis = activePlayback?.id === playbackId && mp3Playing;
-              const isCached = cachedIds.has(playbackId);
-              const isDownloading = downloadingId === playbackId;
+            {filteredCatalog.length === 0 ? (
+              <p className="rounded-2xl border border-pergament-border bg-pergament-card p-5 text-center text-xs text-pergament-muted dark:border-nocturn-border dark:bg-nocturn-card dark:text-nocturn-muted">
+                Nu există încă înregistrări în această categorie. Alege „Toate” sau adaugă fișiere MP3 în fila Offline.
+              </p>
+            ) : (
+              filteredCatalog.map((prayer) => {
+                const variant = prayer[styleMode];
+                if (!variant) return null;
+                const playbackId = getCatalogCacheId(prayer.id, styleMode);
+                const isPlayingThis = activePlayback?.id === playbackId && mp3Playing;
+                const isCached = cachedIds.has(playbackId);
+                const isDownloading = downloadingId === playbackId;
 
-              return (
-                <div
-                  key={playbackId}
-                  className="flex items-center justify-between gap-2 rounded-2xl border border-pergament-border bg-pergament-card p-3.5 shadow-sm dark:border-nocturn-border dark:bg-nocturn-card"
-                >
-                  <button
-                    type="button"
-                    onClick={() => void handlePlayCatalogPrayer(prayer, styleMode)}
-                    className="flex min-h-[44px] min-w-0 flex-1 items-center gap-3 text-left"
+                return (
+                  <div
+                    key={playbackId}
+                    className="flex items-center justify-between gap-2 rounded-2xl border border-pergament-border bg-pergament-card p-3.5 shadow-sm dark:border-nocturn-border dark:bg-nocturn-card"
                   >
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-pergament-surface text-pergament-accent dark:bg-nocturn-elevated dark:text-nocturn-gold">
-                      {isPlayingThis ? (
-                        <Pause className="h-5 w-5" aria-hidden="true" />
-                      ) : (
-                        <Play className="h-5 w-5" aria-hidden="true" />
-                      )}
-                    </span>
-                    <div className="min-w-0">
-                      <p className="truncate font-display text-base font-semibold text-pergament-text dark:text-nocturn-text">
-                        {prayer.title}
-                      </p>
-                      <p className="truncate text-xs text-pergament-muted dark:text-nocturn-muted">
-                        {variant.voice} · {variant.sizeLabel}
-                      </p>
-                    </div>
-                  </button>
-
-                  {isCached ? (
-                    <span
-                      title="Salvat offline pe dispozitiv"
-                      className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-xl bg-pergament-surface px-2.5 text-xs font-semibold text-pergament-accent dark:bg-nocturn-elevated dark:text-nocturn-gold"
-                    >
-                      <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                      <span>Offline</span>
-                    </span>
-                  ) : (
                     <button
                       type="button"
-                      disabled={isDownloading}
-                      onClick={() => void handleDownloadCatalogPrayer(prayer, styleMode)}
-                      aria-label={`Salvează offline ${prayer.title}`}
-                      className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1 rounded-xl border border-pergament-border px-2.5 text-xs font-semibold text-pergament-text transition-colors hover:border-pergament-gold disabled:opacity-60 dark:border-nocturn-border dark:text-nocturn-text"
+                      onClick={() => void handlePlayCatalogPrayer(prayer, styleMode)}
+                      className="flex min-h-[44px] min-w-0 flex-1 items-center gap-3 text-left"
                     >
-                      {isDownloading ? (
-                        <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                      ) : (
-                        <Download className="h-4 w-4" aria-hidden="true" />
-                      )}
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-pergament-surface text-pergament-accent dark:bg-nocturn-elevated dark:text-nocturn-gold">
+                        {isPlayingThis ? (
+                          <Pause className="h-5 w-5" aria-hidden="true" />
+                        ) : (
+                          <Play className="h-5 w-5" aria-hidden="true" />
+                        )}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="truncate font-display text-base font-semibold text-pergament-text dark:text-nocturn-text">
+                          {prayer.title}
+                        </p>
+                        <p className="truncate text-xs text-pergament-muted dark:text-nocturn-muted">
+                          {variant.voice} · {variant.sizeLabel}
+                        </p>
+                      </div>
                     </button>
-                  )}
-                </div>
-              );
-            })}
+
+                    {isCached ? (
+                      <span
+                        title="Salvat offline pe dispozitiv"
+                        className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-xl bg-pergament-surface px-2.5 text-xs font-semibold text-pergament-accent dark:bg-nocturn-elevated dark:text-nocturn-gold"
+                      >
+                        <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                        <span>Offline</span>
+                      </span>
+                    ) : (
+                      <button
+                        type="button"
+                        disabled={isDownloading}
+                        onClick={() => void handleDownloadCatalogPrayer(prayer, styleMode)}
+                        aria-label={`Salvează offline ${prayer.title}`}
+                        className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1 rounded-xl border border-pergament-border px-2.5 text-xs font-semibold text-pergament-text transition-colors hover:border-pergament-gold disabled:opacity-60 dark:border-nocturn-border dark:text-nocturn-text"
+                      >
+                        {isDownloading ? (
+                          <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                        ) : (
+                          <Download className="h-4 w-4" aria-hidden="true" />
+                        )}
+                      </button>
+                    )}
+                  </div>
+                );
+              })
+            )}
           </div>
         </div>
       )}
@@ -587,7 +842,7 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
 
           {tracks.length === 0 ? (
             <p className="rounded-2xl border border-pergament-border bg-pergament-card p-5 text-center text-xs text-pergament-muted dark:border-nocturn-border dark:bg-nocturn-card dark:text-nocturn-muted">
-              Nu ai salvat încă fișiere audio offline. Poți salva rugăciuni din fila Pravila Audio sau importa propriile fișiere MP3 pentru ascultare fără internet.
+              Nu ai salvat încă fișiere audio offline. Poți salva rugăciuni din fila Candela Audio sau importa propriile fișiere MP3 pentru ascultare fără internet.
             </p>
           ) : (
             <div className="space-y-2">

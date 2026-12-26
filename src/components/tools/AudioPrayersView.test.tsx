@@ -25,9 +25,13 @@ describe('AudioPrayersView & audio catalog integrity', () => {
     }
   });
 
-  it('renders Pravila Audio by default and switches between Citit and Cântat', () => {
+  it('renders Candela Audio by default and switches between Citit and Cântat', () => {
     render(<AudioPrayersView onBack={vi.fn()} />);
 
+    expect(screen.getByRole('tab', { name: 'Candela Audio' })).toHaveAttribute(
+      'aria-selected',
+      'true'
+    );
     expect(screen.getByText('Tatăl Nostru')).toBeInTheDocument();
     expect(screen.getByText('Lumină lină și Învrednicește-ne, Doamne')).toBeInTheDocument();
     expect(screen.getAllByText(/Eusebiu Voinea · Citire calmă/).length).toBeGreaterThanOrEqual(2);
@@ -40,11 +44,35 @@ describe('AudioPrayersView & audio catalog integrity', () => {
     expect(screen.getAllByText(/Cântare psaltică ortodoxă/).length).toBeGreaterThanOrEqual(2);
   });
 
+  it('filters catalog by category and toggles continuous playback', () => {
+    render(<AudioPrayersView onBack={vi.fn()} />);
+
+    const dimineataBtn = screen.getByRole('button', { name: 'Dimineață' });
+    fireEvent.click(dimineataBtn);
+    expect(dimineataBtn).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText('Tatăl Nostru')).toBeInTheDocument();
+    expect(
+      screen.queryByText('Lumină lină și Învrednicește-ne, Doamne')
+    ).not.toBeInTheDocument();
+
+    const emptyCatBtn = screen.getByRole('button', { name: 'Împărtășanie' });
+    fireEvent.click(emptyCatBtn);
+    expect(
+      screen.getByText(/Nu există încă înregistrări în această categorie/i)
+    ).toBeInTheDocument();
+
+    const autoBtn = screen.getByRole('button', { name: /Redare continuă/i });
+    expect(autoBtn).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(autoBtn);
+    expect(autoBtn).toHaveAttribute('aria-pressed', 'false');
+  });
+
   it('switches cleanly to Offline and Arhive Oficiale tabs', () => {
     render(<AudioPrayersView onBack={vi.fn()} />);
 
     fireEvent.click(screen.getByRole('tab', { name: /Offline/i }));
     expect(screen.getByText(/Importă fișier audio offline/i)).toBeInTheDocument();
+    expect(screen.getByText(/din fila Candela Audio/i)).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('tab', { name: /Arhive Oficiale/i }));
     expect(screen.getByText(/Psaltirea Audio/i)).toBeInTheDocument();
