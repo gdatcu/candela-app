@@ -51,7 +51,7 @@ export function saveJournalEntries(entries: JournalEntry[]): void {
 }
 
 export function exportJournalAsMarkdown(entries: JournalEntry[]): string {
-  const lines = ['# Jurnal Duhovnicesc — Pravila', ''];
+  const lines = ['# Jurnal Duhovnicesc — Candela', ''];
   for (const entry of entries) {
     lines.push(`## ${entry.title || 'Însemnare'} (${entry.dateLabel})`);
     lines.push(`*Categorie: ${entry.tag}*`);

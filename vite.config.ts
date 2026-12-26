@@ -17,8 +17,8 @@ export default defineConfig({
         '.htaccess',
       ],
       manifest: {
-        name: 'Pravila — Calendar Ortodox, Rugăciuni și Biblie',
-        short_name: 'Pravila',
+        name: 'Candela — Calendar Ortodox, Rugăciuni și Biblie',
+        short_name: 'Candela',
         description:
           'Aplicație ortodoxă gratuită, fără reclame și 100% offline: Calendar Ortodox, Carte de Rugăciuni, Sfânta Scriptură, Pomelnic și Ghid de Spovedanie.',
         lang: 'ro',
@@ -62,7 +62,7 @@ export default defineConfig({
             urlPattern: /\/audio\/.*\.mp3$/i,
             handler: 'CacheFirst',
             options: {
-              cacheName: 'pravila-audio-v1',
+              cacheName: 'candela-audio-v1',
               expiration: {
                 maxEntries: 60,
                 maxAgeSeconds: 60 * 60 * 24 * 365,

@@ -3,9 +3,9 @@ import { Capacitor } from '@capacitor/core';
 export const APP_VERSION = import.meta.env.VITE_APP_VERSION || '0.1.0';
 export const APP_BUILD_NUMBER = Number(import.meta.env.VITE_BUILD_NUMBER || '0');
 
-export const APK_DOWNLOAD_BASE = 'https://pravila.qualiadept.eu/downloads/';
+export const APK_DOWNLOAD_BASE = 'https://candela.qualiadept.eu/downloads/';
 export const APK_MANIFEST_URL = `${APK_DOWNLOAD_BASE}version.json`;
-export const APK_LATEST_URL = `${APK_DOWNLOAD_BASE}pravila-latest.apk`;
+export const APK_LATEST_URL = `${APK_DOWNLOAD_BASE}candela-latest.apk`;
 
 export interface RemoteApkManifest {
   version: string;
