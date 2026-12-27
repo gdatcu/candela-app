@@ -269,5 +269,126 @@
       "voice": "Cântare psaltică ortodoxă",
       "sizeLabel": "3.4 MB"
     }
+  },
+  {
+    "id": "acatist-buna-vestire-scurt",
+    "title": "Rugăciune din Acatistul Bunei Vestiri",
+    "subtitle": "Cântare scurtă de laudă către Maica Domnului",
+    "category": "acatiste",
+    "citit": {
+      "url": "/audio/acatist-buna-vestire-scurt-citit.mp3",
+      "voice": "Eusebiu Voinea · Citire calmă",
+      "sizeLabel": "0.6 MB"
+    }
+  },
+  {
+    "id": "paraclis-maica-domnului-scurt",
+    "title": "Rugăciune din Paraclisul Maicii Domnului",
+    "subtitle": "Rugăciune scurtă la vreme de întristare, boală sau încercare",
+    "category": "paraclise",
+    "citit": {
+      "url": "/audio/paraclis-maica-domnului-scurt-citit.mp3",
+      "voice": "Eusebiu Voinea · Citire calmă",
+      "sizeLabel": "0.7 MB"
+    }
+  },
+  {
+    "id": "paraclisul-sfantului-nectarie",
+    "title": "Rugăciune și Paraclis către Sfântul Nectarie din Eghina",
+    "subtitle": "Mare vindecător de boli grele și mângâietor al celor suferinzi",
+    "category": "paraclise",
+    "citit": {
+      "url": "/audio/paraclisul-sfantului-nectarie-citit.mp3",
+      "voice": "Eusebiu Voinea · Citire calmă",
+      "sizeLabel": "1.1 MB"
+    }
+  },
+  {
+    "id": "paraclisul-sfintei-parascheva",
+    "title": "Rugăciune către Sfânta Cuvioasă Parascheva de la Iași",
+    "subtitle": "Ocrotitoarea Moldovei și mult-folositoarea celor aflați în nevoi",
+    "category": "paraclise",
+    "citit": {
+      "url": "/audio/paraclisul-sfintei-parascheva-citit.mp3",
+      "voice": "Eusebiu Voinea · Citire calmă",
+      "sizeLabel": "0.7 MB"
+    }
+  },
+  {
+    "id": "sfanta-liturghie-sf-ioan",
+    "title": "Răspunsurile și Rânduiala Sfintei Liturghii",
+    "subtitle": "Sfânta Liturghie a Sfântului Ioan Gură de Aur — ghid de urmărit în biserică",
+    "category": "diverse",
+    "citit": {
+      "url": "/audio/sfanta-liturghie-sf-ioan-citit.mp3",
+      "voice": "Eusebiu Voinea · Citire calmă",
+      "sizeLabel": "3.5 MB"
+    }
+  },
+  {
+    "id": "rugaciune-inainte-de-masa",
+    "title": "Rugăciuni înainte și după masă",
+    "subtitle": "Binecuvântarea hranei și mulțumirea după masă",
+    "category": "diverse",
+    "citit": {
+      "url": "/audio/rugaciune-inainte-de-masa-citit.mp3",
+      "voice": "Eusebiu Voinea · Citire calmă",
+      "sizeLabel": "1.0 MB"
+    }
+  },
+  {
+    "id": "rugaciune-calatorie",
+    "title": "Rugăciune înainte de călătorie",
+    "subtitle": "Cerere de pază și drum bun",
+    "category": "diverse",
+    "citit": {
+      "url": "/audio/rugaciune-calatorie-citit.mp3",
+      "voice": "Eusebiu Voinea · Citire calmă",
+      "sizeLabel": "0.5 MB"
+    }
+  },
+  {
+    "id": "rugaciune-pentru-bolnavi",
+    "title": "Rugăciune pentru cel bolnav",
+    "subtitle": "La vreme de boală și suferință trupească sau sufletească",
+    "category": "diverse",
+    "citit": {
+      "url": "/audio/rugaciune-pentru-bolnavi-citit.mp3",
+      "voice": "Eusebiu Voinea · Citire calmă",
+      "sizeLabel": "0.5 MB"
+    }
+  },
+  {
+    "id": "rugaciune-pentru-familie",
+    "title": "Rugăciune pentru părinți, copii și familie",
+    "subtitle": "Pentru pacea, ocrotirea și unitatea casei",
+    "category": "diverse",
+    "citit": {
+      "url": "/audio/rugaciune-pentru-familie-citit.mp3",
+      "voice": "Eusebiu Voinea · Citire calmă",
+      "sizeLabel": "0.4 MB"
+    }
+  },
+  {
+    "id": "rugaciune-pentru-adormiti",
+    "title": "Rugăciune pentru cei adormiți",
+    "subtitle": "Pomenirea celor trecuți la Domnul",
+    "category": "diverse",
+    "citit": {
+      "url": "/audio/rugaciune-pentru-adormiti-citit.mp3",
+      "voice": "Eusebiu Voinea · Citire calmă",
+      "sizeLabel": "0.5 MB"
+    }
+  },
+  {
+    "id": "rugaciune-la-inceputul-lucrului",
+    "title": "Rugăciune înainte și după lucru sau învățătură",
+    "subtitle": "Binecuvântarea muncii și a studiului",
+    "category": "diverse",
+    "citit": {
+      "url": "/audio/rugaciune-la-inceputul-lucrului-citit.mp3",
+      "voice": "Eusebiu Voinea · Citire calmă",
+      "sizeLabel": "0.5 MB"
+    }
   }
 ]
