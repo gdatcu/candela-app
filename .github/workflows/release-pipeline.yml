@@ -4,9 +4,15 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - 'AGENTS.md'
+      - '.agents/**'
   pull_request:
     branches:
       - main
+    paths-ignore:
+      - 'AGENTS.md'
+      - '.agents/**'
   workflow_dispatch:
 
 concurrency:
