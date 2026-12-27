@@ -423,7 +423,7 @@ export function SettingsView({
             type="time"
             value={preferences.dailyNotificationTime}
             onChange={(e) => handleChangeNotificationTime(e.target.value)}
-            className="min-h-[40px] rounded-lg border border-pergament-border bg-pergament-card px-2.5 text-sm font-semibold text-pergament-text dark:border-nocturn-border dark:bg-nocturn-card dark:text-nocturn-text"
+            className="min-h-[44px] rounded-lg border border-pergament-border bg-pergament-card px-2.5 text-sm font-semibold text-pergament-text dark:border-nocturn-border dark:bg-nocturn-card dark:text-nocturn-text"
           />
         </div>
 

@@ -386,13 +386,13 @@ export function InlinePrayerAudioBar({
               />
               <span>Candela Audio</span>
               {sleepSecondsLeft > 0 && (
-                <span className="inline-flex items-center gap-0.5 rounded-full bg-pergament-card px-1.5 py-0.5 text-[10px] font-semibold text-pergament-accent dark:bg-nocturn-card dark:text-nocturn-gold">
+                <span className="inline-flex items-center gap-0.5 rounded-full bg-pergament-card px-1.5 py-0.5 text-xs font-semibold text-pergament-accent dark:bg-nocturn-card dark:text-nocturn-gold">
                   <Timer className="h-3 w-3" aria-hidden="true" />
                   {formatAudioTime(sleepSecondsLeft)}
                 </span>
               )}
             </p>
-            <p className="truncate text-[11px] text-pergament-muted dark:text-nocturn-muted">
+            <p className="text-xs text-pergament-muted dark:text-nocturn-muted">
               {variant.voice} · {variant.sizeLabel}
             </p>
           </div>
@@ -408,7 +408,7 @@ export function InlinePrayerAudioBar({
               type="button"
               aria-pressed={styleMode === 'citit'}
               onClick={() => handleSelectStyle('citit')}
-              className={`inline-flex min-h-[36px] items-center gap-1 rounded-lg px-2.5 text-xs font-semibold transition-colors ${
+              className={`inline-flex min-h-[44px] items-center gap-1 rounded-lg px-2.5 text-xs font-semibold transition-colors ${
                 styleMode === 'citit'
                   ? 'bg-pergament-accent text-white dark:bg-nocturn-gold dark:text-nocturn-bg'
                   : 'text-pergament-muted dark:text-nocturn-muted'
@@ -423,7 +423,7 @@ export function InlinePrayerAudioBar({
               type="button"
               aria-pressed={styleMode === 'cantat'}
               onClick={() => handleSelectStyle('cantat')}
-              className={`inline-flex min-h-[36px] items-center gap-1 rounded-lg px-2.5 text-xs font-semibold transition-colors ${
+              className={`inline-flex min-h-[44px] items-center gap-1 rounded-lg px-2.5 text-xs font-semibold transition-colors ${
                 styleMode === 'cantat'
                   ? 'bg-pergament-accent text-white dark:bg-nocturn-gold dark:text-nocturn-bg'
                   : 'text-pergament-muted dark:text-nocturn-muted'
@@ -438,7 +438,7 @@ export function InlinePrayerAudioBar({
 
       {isCurrentActive && (
         <div className="mt-2.5 space-y-2">
-          <div className="flex items-center gap-2 text-[11px] text-pergament-muted dark:text-nocturn-muted">
+          <div className="flex items-center gap-2 text-xs text-pergament-muted dark:text-nocturn-muted">
             <span>{formatAudioTime(currentTime)}</span>
             <input
               type="range"
@@ -458,7 +458,7 @@ export function InlinePrayerAudioBar({
               type="button"
               aria-expanded={controlsOpen}
               onClick={() => setControlsOpen((prev) => !prev)}
-              className={`inline-flex min-h-[30px] shrink-0 items-center gap-1 rounded-lg border px-2 text-[11px] font-semibold transition-colors ${
+              className={`inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-lg border px-2 text-xs font-semibold transition-colors ${
                 controlsOpen || speed !== 1 || repeatOne || sleepMinutes > 0
                   ? 'border-pergament-accent/40 bg-pergament-accent/10 text-pergament-accent dark:border-nocturn-gold/40 dark:bg-nocturn-gold/15 dark:text-nocturn-gold'
                   : 'border-pergament-border bg-pergament-card text-pergament-muted dark:border-nocturn-border dark:bg-nocturn-card dark:text-nocturn-muted'
@@ -502,7 +502,7 @@ export function InlinePrayerAudioBar({
       )}
 
       {error && (
-        <p className="mt-2 text-[11px] font-medium text-pergament-accent dark:text-nocturn-accent">
+        <p className="mt-2 text-xs font-medium text-pergament-accent dark:text-nocturn-accent">
           {error}
         </p>
       )}

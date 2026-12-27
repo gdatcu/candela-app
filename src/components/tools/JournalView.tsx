@@ -132,7 +132,7 @@ export function JournalView({ onBack }: JournalViewProps) {
                 key={t}
                 type="button"
                 onClick={() => setTag(t)}
-                className={`min-h-[38px] rounded-xl border px-3 text-xs font-semibold transition-colors ${
+                className={`min-h-[44px] rounded-xl border px-3 text-xs font-semibold transition-colors ${
                   tag === t
                     ? 'border-pergament-accent bg-pergament-accent text-white dark:border-nocturn-gold dark:bg-nocturn-gold dark:text-nocturn-bg'
                     : 'border-pergament-border bg-pergament-surface/60 text-pergament-muted dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-muted'
@@ -194,7 +194,7 @@ export function JournalView({ onBack }: JournalViewProps) {
                 key={t}
                 type="button"
                 onClick={() => setFilterTag(t)}
-                className={`min-h-[36px] rounded-xl border px-2.5 text-xs font-semibold ${
+                className={`min-h-[44px] rounded-xl border px-2.5 text-xs font-semibold ${
                   filterTag === t
                     ? 'border-pergament-gold bg-pergament-gold/15 text-pergament-text dark:border-nocturn-gold dark:text-nocturn-gold'
                     : 'border-pergament-border text-pergament-muted dark:border-nocturn-border dark:text-nocturn-muted'
@@ -212,13 +212,13 @@ export function JournalView({ onBack }: JournalViewProps) {
             >
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <span className="inline-block rounded-full bg-pergament-surface px-2.5 py-0.5 text-[11px] font-semibold text-pergament-accent dark:bg-nocturn-elevated dark:text-nocturn-gold">
+                  <span className="inline-block rounded-full bg-pergament-surface px-2.5 py-0.5 text-xs font-semibold text-pergament-accent dark:bg-nocturn-elevated dark:text-nocturn-gold">
                     {entry.tag}
                   </span>
                   <h3 className="mt-1 font-display text-base font-semibold text-pergament-text dark:text-nocturn-text">
                     {entry.title}
                   </h3>
-                  <p className="text-[11px] text-pergament-muted dark:text-nocturn-muted">
+                  <p className="text-xs text-pergament-muted dark:text-nocturn-muted">
                     {entry.dateLabel}
                   </p>
                 </div>

@@ -216,7 +216,7 @@ export function GlobalSearchModal({ onClose, onSelect }: GlobalSearchModalProps)
                           <span className="truncate text-sm font-semibold text-pergament-text dark:text-nocturn-text">
                             {hit.title}
                           </span>
-                          <span className="shrink-0 rounded-full bg-pergament-surface px-2 py-0.5 text-[10px] font-semibold text-pergament-muted dark:bg-nocturn-bg dark:text-nocturn-muted">
+                          <span className="shrink-0 rounded-full bg-pergament-surface px-2 py-0.5 text-xs font-semibold text-pergament-muted dark:bg-nocturn-bg dark:text-nocturn-muted">
                             {hit.category}
                           </span>
                         </div>

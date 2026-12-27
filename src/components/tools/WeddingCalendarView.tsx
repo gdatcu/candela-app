@@ -34,7 +34,7 @@ export function WeddingCalendarView({ onBack }: WeddingCalendarViewProps) {
           <button
             type="button"
             onClick={() => setYear((y) => y - 1)}
-            className="min-h-[36px] rounded-lg border border-pergament-border px-2.5 text-xs font-semibold text-pergament-text dark:border-nocturn-border dark:text-nocturn-text"
+            className="min-h-[44px] rounded-lg border border-pergament-border px-2.5 text-xs font-semibold text-pergament-text dark:border-nocturn-border dark:text-nocturn-text"
           >
             {year - 1}
           </button>
@@ -44,7 +44,7 @@ export function WeddingCalendarView({ onBack }: WeddingCalendarViewProps) {
           <button
             type="button"
             onClick={() => setYear((y) => y + 1)}
-            className="min-h-[36px] rounded-lg border border-pergament-border px-2.5 text-xs font-semibold text-pergament-text dark:border-nocturn-border dark:text-nocturn-text"
+            className="min-h-[44px] rounded-lg border border-pergament-border px-2.5 text-xs font-semibold text-pergament-text dark:border-nocturn-border dark:text-nocturn-text"
           >
             {year + 1}
           </button>
