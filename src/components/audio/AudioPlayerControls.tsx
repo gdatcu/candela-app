@@ -81,8 +81,8 @@ export function AudioPlayerControls({
       {/* Scrubber */}
       {showScrubber && (
         <div
-          className={`flex items-center gap-2 text-pergament-muted dark:text-nocturn-muted ${
-            compact ? 'text-xs' : 'mt-2 text-xs'
+          className={`flex items-center gap-2 text-xs text-pergament-muted dark:text-nocturn-muted ${
+            compact ? '' : 'mt-2'
           }`}
         >
           <span>{formatAudioTime(currentTime)}</span>
@@ -117,7 +117,7 @@ export function AudioPlayerControls({
           type="button"
           onClick={() => onSeekBy(-15)}
           aria-label="Înapoi 15 secunde"
-          className={`inline-flex items-center gap-1 rounded-xl border border-pergament-border px-2.5 text-xs font-semibold text-pergament-text dark:border-nocturn-border dark:text-nocturn-text min-h-[44px]`}
+          className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-pergament-border px-2.5 text-xs font-semibold text-pergament-text dark:border-nocturn-border dark:text-nocturn-text"
         >
           <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
           <span>-15s</span>
@@ -140,7 +140,7 @@ export function AudioPlayerControls({
           type="button"
           onClick={() => onSeekBy(30)}
           aria-label="Înainte 30 secunde"
-          className={`inline-flex items-center gap-1 rounded-xl border border-pergament-border px-2.5 text-xs font-semibold text-pergament-text dark:border-nocturn-border dark:text-nocturn-text min-h-[44px]`}
+          className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-pergament-border px-2.5 text-xs font-semibold text-pergament-text dark:border-nocturn-border dark:text-nocturn-text"
         >
           <span>+30s</span>
           <RotateCw className="h-3.5 w-3.5" aria-hidden="true" />

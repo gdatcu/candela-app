@@ -82,6 +82,9 @@ test.describe('Layer 3 — Accessibility & Elderly UX Checks', () => {
 
     await page.getByRole('button', { name: /Rânduiala Rugăciunilor Dimineții/ }).first().click();
     await expect(page.getByRole('button', { name: 'Înapoi la listă' })).toBeVisible();
+    // Open the table of contents so its links are measured too
+    await page.getByText(/Cuprins rânduială/i).click();
+    await expect(page.locator('#root details[open] a[href^="#reader-sec-"]').first()).toBeVisible();
     expect(await smallTapTargets(page), 'Rânduiala Rugăciunilor Dimineții').toEqual([]);
 
     await page.getByRole('button', { name: 'Biblie', exact: true }).click();
