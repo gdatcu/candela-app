@@ -134,6 +134,7 @@ jobs:
 
       - name: Add Android platform, apply Candela launcher icons & sync Capacitor
         run: |
+          rm -rf dist/audio
           npx cap add android
           for density in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
             dir="android/app/src/main/res/mipmap-$density"

@@ -4,8 +4,20 @@ import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { AudioPrayersView } from './AudioPrayersView';
 import audioCatalog from '../../data/audio-prayers.json';
+import { resolveAudioUrl } from '../../services/offlineAudioStore';
 
 describe('AudioPrayersView & audio catalog integrity', () => {
+  it('resolves relative /audio/ URLs on web and remote candela.qualiadept.eu URLs on native Android', () => {
+    expect(resolveAudioUrl('/audio/tatal-nostru-citit.mp3', false)).toBe(
+      '/audio/tatal-nostru-citit.mp3'
+    );
+    expect(resolveAudioUrl('/audio/tatal-nostru-citit.mp3', true)).toBe(
+      'https://candela.qualiadept.eu/audio/tatal-nostru-citit.mp3'
+    );
+    expect(resolveAudioUrl('https://example.com/custom.mp3', true)).toBe(
+      'https://example.com/custom.mp3'
+    );
+  });
   it('verifies every catalog MP3 exists in public/audio and is non-empty', () => {
     expect(audioCatalog.length).toBeGreaterThan(0);
 
