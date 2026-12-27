@@ -129,13 +129,16 @@ export function TodayCard({
                 : 'text-pergament-text dark:text-nocturn-text'
             }`}
           >
-            {day.formattedDate}
+            {/* The year only when browsing another year, so the date fits on one line */}
+            {day.date.getFullYear() === new Date().getFullYear()
+              ? day.formattedDate.replace(/ \d{4}$/, '')
+              : day.formattedDate}
           </p>
           {!day.isToday && (
             <button
               type="button"
               onClick={onResetToday}
-              className="mt-1 inline-flex min-h-[32px] items-center gap-1 rounded-full bg-pergament-surface px-3 py-0.5 text-xs font-medium text-pergament-accent transition-colors hover:bg-pergament-border/60 dark:bg-nocturn-elevated dark:text-nocturn-gold dark:hover:bg-nocturn-border/60"
+              className="mt-1 inline-flex min-h-[44px] items-center gap-1 rounded-full bg-pergament-surface px-3 py-0.5 text-xs font-medium text-pergament-accent transition-colors hover:bg-pergament-border/60 dark:bg-nocturn-elevated dark:text-nocturn-gold dark:hover:bg-nocturn-border/60"
             >
               <RotateCcw className="h-3 w-3" aria-hidden="true" />
               <span>Înapoi la Azi</span>
@@ -256,12 +259,12 @@ export function TodayCard({
 
       {/* Apostolul și Evanghelia zilei */}
       <section className="rounded-2xl border border-pergament-border bg-pergament-card p-5 shadow-sm dark:border-nocturn-border dark:bg-nocturn-card">
-        <div className="mb-3 flex items-center justify-between gap-2">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-pergament-accent dark:text-nocturn-gold">
             <BookOpenText className="h-4 w-4" aria-hidden="true" />
             <span>Apostolul & Evanghelia zilei</span>
           </div>
-          <span className="truncate text-[11px] text-pergament-muted dark:text-nocturn-muted">
+          <span className="text-xs text-pergament-muted dark:text-nocturn-muted">
             {lectionary.occasion}
           </span>
         </div>
@@ -277,7 +280,7 @@ export function TodayCard({
             }
             className="flex min-h-[56px] flex-col items-start justify-center rounded-xl border border-pergament-border bg-pergament-surface/65 px-3.5 py-2.5 text-left transition-colors hover:border-pergament-gold dark:border-nocturn-border dark:bg-nocturn-elevated/80 dark:hover:border-nocturn-gold"
           >
-            <span className="text-[11px] font-semibold uppercase tracking-wide text-pergament-muted dark:text-nocturn-muted">
+            <span className="text-xs font-semibold uppercase tracking-wide text-pergament-muted dark:text-nocturn-muted">
               Apostol
             </span>
             <span className="mt-0.5 font-serif text-sm font-semibold text-pergament-text dark:text-nocturn-text">
@@ -295,7 +298,7 @@ export function TodayCard({
             }
             className="flex min-h-[56px] flex-col items-start justify-center rounded-xl border border-pergament-border bg-pergament-surface/65 px-3.5 py-2.5 text-left transition-colors hover:border-pergament-gold dark:border-nocturn-border dark:bg-nocturn-elevated/80 dark:hover:border-nocturn-gold"
           >
-            <span className="text-[11px] font-semibold uppercase tracking-wide text-pergament-muted dark:text-nocturn-muted">
+            <span className="text-xs font-semibold uppercase tracking-wide text-pergament-muted dark:text-nocturn-muted">
               Evanghelie
             </span>
             <span className="mt-0.5 font-serif text-sm font-semibold text-pergament-text dark:text-nocturn-text">
@@ -325,10 +328,10 @@ export function TodayCard({
               })
             }
             aria-label="Distribuie cuvântul de folos ca imagine"
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-pergament-border bg-pergament-card px-3 text-xs font-semibold text-pergament-text transition-colors hover:border-pergament-gold dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-text"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-pergament-border bg-pergament-card px-3 text-xs font-semibold text-pergament-text transition-colors hover:border-pergament-gold dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-text"
           >
-            <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Card</span>
+            <Share2 className="h-4 w-4" aria-hidden="true" />
+            <span>Distribuie</span>
           </button>
         </div>
         <blockquote className="font-serif text-base italic leading-relaxed text-pergament-text dark:text-nocturn-text">

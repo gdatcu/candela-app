@@ -468,7 +468,7 @@ export function App() {
                 <p className="truncate text-xs font-semibold text-pergament-text dark:text-nocturn-text">
                   {radioState.station.name}
                 </p>
-                <p className="truncate text-[11px] text-pergament-muted dark:text-nocturn-muted">
+                <p className="truncate text-xs text-pergament-muted dark:text-nocturn-muted">
                   {radioState.status === 'playing'
                     ? 'În direct'
                     : radioState.status === 'loading'

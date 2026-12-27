@@ -381,7 +381,7 @@ export function PomelnicManager({
                       <button
                         type="button"
                         onClick={() => setEditingId(null)}
-                        className="inline-flex min-h-[40px] items-center gap-1 rounded-xl px-3 text-xs font-medium text-pergament-muted hover:bg-pergament-surface dark:text-nocturn-muted dark:hover:bg-nocturn-elevated"
+                        className="inline-flex min-h-[44px] items-center gap-1 rounded-xl px-3 text-xs font-medium text-pergament-muted hover:bg-pergament-surface dark:text-nocturn-muted dark:hover:bg-nocturn-elevated"
                       >
                         <X className="h-4 w-4" />
                         <span>Anulează</span>
@@ -389,7 +389,7 @@ export function PomelnicManager({
                       <button
                         type="button"
                         onClick={handleSaveEdit}
-                        className="inline-flex min-h-[40px] items-center gap-1 rounded-xl bg-pergament-accent px-3.5 text-xs font-semibold text-white dark:bg-nocturn-gold dark:text-nocturn-bg"
+                        className="inline-flex min-h-[44px] items-center gap-1 rounded-xl bg-pergament-accent px-3.5 text-xs font-semibold text-white dark:bg-nocturn-gold dark:text-nocturn-bg"
                       >
                         <Check className="h-4 w-4" />
                         <span>Salvează</span>
@@ -418,7 +418,7 @@ export function PomelnicManager({
                         disabled={idx === 0}
                         onClick={() => handleMove(idx, -1)}
                         aria-label={`Mută ${entry.name} mai sus`}
-                        className="flex min-h-[40px] min-w-[36px] items-center justify-center rounded-lg text-pergament-muted hover:bg-pergament-surface disabled:opacity-25 dark:text-nocturn-muted dark:hover:bg-nocturn-elevated"
+                        className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-pergament-muted hover:bg-pergament-surface disabled:opacity-25 dark:text-nocturn-muted dark:hover:bg-nocturn-elevated"
                       >
                         <ArrowUp className="h-4 w-4" />
                       </button>
@@ -427,7 +427,7 @@ export function PomelnicManager({
                         disabled={idx === currentList.length - 1}
                         onClick={() => handleMove(idx, 1)}
                         aria-label={`Mută ${entry.name} mai jos`}
-                        className="flex min-h-[40px] min-w-[36px] items-center justify-center rounded-lg text-pergament-muted hover:bg-pergament-surface disabled:opacity-25 dark:text-nocturn-muted dark:hover:bg-nocturn-elevated"
+                        className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-pergament-muted hover:bg-pergament-surface disabled:opacity-25 dark:text-nocturn-muted dark:hover:bg-nocturn-elevated"
                       >
                         <ArrowDown className="h-4 w-4" />
                       </button>
@@ -435,7 +435,7 @@ export function PomelnicManager({
                         type="button"
                         onClick={() => handleStartEdit(entry)}
                         aria-label={`Editează ${entry.name}`}
-                        className="flex min-h-[40px] min-w-[36px] items-center justify-center rounded-lg text-pergament-muted hover:bg-pergament-surface hover:text-pergament-text dark:text-nocturn-muted dark:hover:bg-nocturn-elevated dark:hover:text-nocturn-text"
+                        className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-pergament-muted hover:bg-pergament-surface hover:text-pergament-text dark:text-nocturn-muted dark:hover:bg-nocturn-elevated dark:hover:text-nocturn-text"
                       >
                         <Pencil className="h-4 w-4" />
                       </button>
@@ -443,7 +443,7 @@ export function PomelnicManager({
                         type="button"
                         onClick={() => handleDelete(entry.id)}
                         aria-label={`Șterge ${entry.name}`}
-                        className="flex min-h-[40px] min-w-[36px] items-center justify-center rounded-lg text-pergament-muted hover:bg-pergament-accent/10 hover:text-pergament-accent dark:text-nocturn-muted dark:hover:bg-nocturn-accent/15 dark:hover:text-nocturn-accent"
+                        className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-pergament-muted hover:bg-pergament-accent/10 hover:text-pergament-accent dark:text-nocturn-muted dark:hover:bg-nocturn-accent/15 dark:hover:text-nocturn-accent"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -465,7 +465,7 @@ export function PomelnicManager({
           <button
             type="button"
             onClick={handleExportJson}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-pergament-border bg-pergament-card px-3 text-xs font-semibold text-pergament-text hover:bg-pergament-surface dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-text"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-pergament-border bg-pergament-card px-3 text-xs font-semibold text-pergament-text hover:bg-pergament-surface dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-text"
           >
             <Download className="h-3.5 w-3.5" />
             <span>Exportă</span>
@@ -473,7 +473,7 @@ export function PomelnicManager({
           <button
             type="button"
             onClick={() => fileInputRef.current?.click()}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-pergament-border bg-pergament-card px-3 text-xs font-semibold text-pergament-text hover:bg-pergament-surface dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-text"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-pergament-border bg-pergament-card px-3 text-xs font-semibold text-pergament-text hover:bg-pergament-surface dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-text"
           >
             <Upload className="h-3.5 w-3.5" />
             <span>Importă</span>

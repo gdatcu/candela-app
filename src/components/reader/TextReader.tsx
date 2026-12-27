@@ -162,7 +162,7 @@ export function TextReader({
 
           <span
             aria-label={`Dimensiune font ${preferences.fontSize} pixeli`}
-            className="min-w-[30px] text-center text-xs font-medium text-pergament-muted dark:text-nocturn-muted"
+            className="min-w-[44px] text-center text-xs font-medium text-pergament-muted dark:text-nocturn-muted"
           >
             {preferences.fontSize}
           </span>
@@ -314,7 +314,7 @@ export function TextReader({
           {sections &&
             sections.filter((s) => Boolean(s.heading)).length >= 5 && (
               <details className="mt-4 rounded-xl border border-pergament-border bg-pergament-surface/65 p-3 text-left dark:border-nocturn-border dark:bg-nocturn-elevated/70">
-                <summary className="cursor-pointer select-none text-xs font-semibold uppercase tracking-wider text-pergament-accent dark:text-nocturn-gold">
+                <summary className="min-h-[44px] cursor-pointer select-none py-3 text-xs font-semibold uppercase tracking-wider text-pergament-accent dark:text-nocturn-gold">
                   Cuprins rânduială ({sections.filter((s) => Boolean(s.heading)).length} pași)
                 </summary>
                 <ol className="mt-2.5 grid grid-cols-1 gap-1 sm:grid-cols-2">
@@ -323,7 +323,7 @@ export function TextReader({
                       <li key={`toc-${idx}`}>
                         <a
                           href={`#reader-sec-${idx}`}
-                          className="flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-xs font-medium text-pergament-text transition-colors hover:bg-pergament-card hover:text-pergament-accent dark:text-nocturn-text dark:hover:bg-nocturn-card dark:hover:text-nocturn-gold"
+                          className="flex min-h-[44px] items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-xs font-medium text-pergament-text transition-colors hover:bg-pergament-card hover:text-pergament-accent dark:text-nocturn-text dark:hover:bg-nocturn-card dark:hover:text-nocturn-gold"
                         >
                           <span className="truncate">{sec.heading}</span>
                           {sec.audioPrayerId && hasAudioForPrayer(sec.audioPrayerId) && (
