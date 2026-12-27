@@ -7,12 +7,18 @@ on:
     paths-ignore:
       - 'AGENTS.md'
       - '.agents/**'
+      # Docs-only changes don't rebuild the APK or redeploy
+      - '**/*.md'
+      - 'LICENSE'
   pull_request:
     branches:
       - main
     paths-ignore:
       - 'AGENTS.md'
       - '.agents/**'
+      # Docs-only changes don't rebuild the APK or redeploy
+      - '**/*.md'
+      - 'LICENSE'
   workflow_dispatch:
 
 concurrency:
