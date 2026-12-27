@@ -1,3 +1,5 @@
+import { Capacitor } from '@capacitor/core';
+
 export interface CachedAudioTrack {
   id: string;
   title: string;
@@ -12,6 +14,22 @@ interface StoredAudioRecord extends CachedAudioTrack {
 
 const DB_NAME = 'candela_audio_cache_v1';
 const STORE_NAME = 'tracks';
+export const REMOTE_AUDIO_ORIGIN = 'https://candela.qualiadept.eu';
+
+/**
+ * On native Android (Capacitor), audio MP3s are excluded from the APK bundle
+ * to keep installs lightweight and are fetched on demand from candela.qualiadept.eu.
+ * On Web/PWA, relative /audio/... URLs stay same-origin.
+ */
+export function resolveAudioUrl(
+  url: string,
+  isNative: boolean = Capacitor.isNativePlatform()
+): string {
+  if (isNative && url.startsWith('/audio/')) {
+    return `${REMOTE_AUDIO_ORIGIN}${url}`;
+  }
+  return url;
+}
 
 function openDb(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {

@@ -26,6 +26,7 @@ import {
   formatAudioTime,
   getAudioTrackBlobUrl,
   listCachedAudioTracks,
+  resolveAudioUrl,
   saveAudioTrackToCache,
   saveUrlAudioToCache,
   type CachedAudioTrack,
@@ -276,7 +277,7 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
       }
     }
 
-    await startPlayback(playback, variant.url, false);
+    await startPlayback(playback, resolveAudioUrl(variant.url), false);
   };
 
   const handleStepCatalogTrack = (delta: -1 | 1) => {
@@ -347,7 +348,7 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
       const saved = await saveUrlAudioToCache(
         cacheId,
         `${prayer.title} (${styleLabel})`,
-        variant.url
+        resolveAudioUrl(variant.url)
       );
       setTracks((prev) => [saved, ...prev.filter((t) => t.id !== saved.id)]);
     } catch {
