@@ -344,6 +344,11 @@
       "url": "/audio/acatist-buna-vestire-scurt-citit.mp3",
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "0.6 MB"
+    },
+    "cantat": {
+      "url": "/audio/acatist-buna-vestire-scurt-cantat.mp3",
+      "voice": "Cântare psaltică ortodoxă",
+      "sizeLabel": "2.4 MB"
     }
   },
   {
@@ -355,6 +360,11 @@
       "url": "/audio/paraclis-maica-domnului-scurt-citit.mp3",
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "0.7 MB"
+    },
+    "cantat": {
+      "url": "/audio/paraclis-maica-domnului-scurt-cantat.mp3",
+      "voice": "Cântare psaltică ortodoxă",
+      "sizeLabel": "3.1 MB"
     }
   },
   {
@@ -366,6 +376,11 @@
       "url": "/audio/paraclisul-sfantului-nectarie-citit.mp3",
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "1.1 MB"
+    },
+    "cantat": {
+      "url": "/audio/paraclisul-sfantului-nectarie-cantat.mp3",
+      "voice": "Cântare psaltică ortodoxă",
+      "sizeLabel": "3.1 MB"
     }
   },
   {
@@ -377,6 +392,11 @@
       "url": "/audio/paraclisul-sfintei-parascheva-citit.mp3",
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "0.7 MB"
+    },
+    "cantat": {
+      "url": "/audio/paraclisul-sfintei-parascheva-cantat.mp3",
+      "voice": "Cântare psaltică ortodoxă",
+      "sizeLabel": "2.4 MB"
     }
   },
   {
@@ -399,6 +419,11 @@
       "url": "/audio/rugaciune-inainte-de-masa-citit.mp3",
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "1.0 MB"
+    },
+    "cantat": {
+      "url": "/audio/rugaciune-inainte-de-masa-cantat.mp3",
+      "voice": "Cântare psaltică ortodoxă",
+      "sizeLabel": "3.3 MB"
     }
   },
   {
@@ -410,6 +435,11 @@
       "url": "/audio/rugaciune-calatorie-citit.mp3",
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "0.5 MB"
+    },
+    "cantat": {
+      "url": "/audio/rugaciune-calatorie-cantat.mp3",
+      "voice": "Cântare psaltică ortodoxă",
+      "sizeLabel": "2.1 MB"
     }
   },
   {
@@ -421,6 +451,11 @@
       "url": "/audio/rugaciune-pentru-bolnavi-citit.mp3",
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "0.5 MB"
+    },
+    "cantat": {
+      "url": "/audio/rugaciune-pentru-bolnavi-cantat.mp3",
+      "voice": "Cântare psaltică ortodoxă",
+      "sizeLabel": "1.7 MB"
     }
   },
   {

@@ -5,8 +5,35 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { AudioPrayersView } from './AudioPrayersView';
 import audioCatalog from '../../data/audio-prayers.json';
 import { resolveAudioUrl } from '../../services/offlineAudioStore';
+import {
+  getCatalogCacheId,
+  getVariantParts,
+  isMultiPartVariant,
+  type CatalogAudioPrayer,
+} from '../audio/audioTypes';
 
 describe('AudioPrayersView & audio catalog integrity', () => {
+  it('supports backwards-compatible single-file and multi-part audio helpers', () => {
+    const single = { url: '/audio/a.mp3', voice: 'Test', sizeLabel: '1.0 MB' };
+    expect(isMultiPartVariant(single)).toBe(false);
+    expect(getVariantParts(single)).toHaveLength(1);
+    expect(getCatalogCacheId('p', 'cantat')).toBe('candela-p-cantat');
+    expect(getCatalogCacheId('p', 'cantat', 'full', false)).toBe('candela-p-cantat');
+
+    const multi = {
+      url: '/audio/p-1.mp3',
+      voice: 'Test',
+      sizeLabel: '5.0 MB',
+      parts: [
+        { id: 'p1', label: 'Condacul 1', url: '/audio/p-1.mp3' },
+        { id: 'p2', label: 'Condacul 2', url: '/audio/p-2.mp3' },
+      ],
+    };
+    expect(isMultiPartVariant(multi)).toBe(true);
+    expect(getVariantParts(multi)).toHaveLength(2);
+    expect(getCatalogCacheId('p', 'cantat', 'p2', true)).toBe('candela-p-cantat-p2');
+  });
+
   it('resolves relative /audio/ URLs on web and remote candela.qualiadept.eu URLs on native Android', () => {
     expect(resolveAudioUrl('/audio/tatal-nostru-citit.mp3', false)).toBe(
       '/audio/tatal-nostru-citit.mp3'
@@ -21,7 +48,7 @@ describe('AudioPrayersView & audio catalog integrity', () => {
   it('verifies every catalog MP3 exists in public/audio and is non-empty', () => {
     expect(audioCatalog.length).toBeGreaterThan(0);
 
-    for (const item of audioCatalog) {
+    for (const item of audioCatalog as CatalogAudioPrayer[]) {
       expect(item.id).toBeTruthy();
       expect(item.title).toBeTruthy();
       expect(item.citit || item.cantat).toBeTruthy();
@@ -33,6 +60,16 @@ describe('AudioPrayersView & audio catalog integrity', () => {
         expect(fs.existsSync(filePath)).toBe(true);
         const stat = fs.statSync(filePath);
         expect(stat.size).toBeGreaterThan(10_000);
+
+        if (variant.parts) {
+          for (const part of variant.parts) {
+            expect(part.id).toBeTruthy();
+            expect(part.url.startsWith('/audio/')).toBe(true);
+            const partPath = path.resolve(process.cwd(), 'public', part.url.slice(1));
+            expect(fs.existsSync(partPath)).toBe(true);
+            expect(fs.statSync(partPath).size).toBeGreaterThan(10_000);
+          }
+        }
       }
     }
   });
