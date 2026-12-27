@@ -49,3 +49,20 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 - [x] **Căutare Globală Unificată:** instant diacritic-insensitive offline search from the header across all 366 calendar days, 36 prayers, 80 Bible books, 40 dictionary terms, and 25 monasteries
 - [x] **Jurnal Duhovnicesc Privat:** 100% on-device spiritual reflection journal with tags, search, and Markdown export
 - [x] **Bundle & Code-Splitting Optimization:** lazy-loaded audio prayer categories for fast initial load
+
+## v2.5–2.6 — Candela Audio
+- [x] **Candela Audio:** library with category filters, continuous playback, repeat and sleep timer; read (*Citit*) recordings for 35 prayers and sung (*Cântat*) versions for 21
+- [x] **Inline audio in the prayer rules**, linked both ways with the written prayers, and one playback coordinator for audio, radio and text-to-speech
+- [x] **Lighter APK:** MP3s stream from the site and are cached on demand instead of being bundled
+
+## v2.6.13 — Accessibility pass
+- [x] Minimum UI text 14px and 44x44px tap targets across the app, enforced by an end-to-end test
+
+## Next
+- [ ] Self-hosted fonts and stricter security headers (no third-party requests by default)
+- [ ] Reader toolbar on one row, with clear labels for every control
+- [ ] *Mai multe* grouped into sections; better search ranking; loading feedback for Bible books
+- [ ] A-/A+ scaling for the whole app, not only the reader
+- [ ] Credits and sources page, and a license
+- [ ] Git tags, GitHub Releases and real release notes in the update prompt
+- [ ] Audio files moved out of the git repository
