@@ -1,4 +1,10 @@
 import radioStationsRaw from '../data/radio-stations.json';
+import {
+  claimAudioPlayback,
+  isAudioClaimCurrent,
+  releaseAudioPlayback,
+  type AudioStopHandle,
+} from './audioCoordinator';
 
 export interface RadioStation {
   id: string;
@@ -68,6 +74,9 @@ class OrthodoxRadioPlayer {
   private hlsInstance: { destroy: () => void } | null = null;
   private listeners = new Set<StateListener>();
   private sleepInterval: ReturnType<typeof setInterval> | null = null;
+  private readonly stopHandle: AudioStopHandle = {
+    stop: () => this.pause(),
+  };
   private state: RadioPlayerState = {
     station: null,
     status: 'idle',
@@ -172,6 +181,7 @@ class OrthodoxRadioPlayer {
   }
 
   async playStation(station: RadioStation): Promise<void> {
+    const token = claimAudioPlayback(this.stopHandle);
     const audio = this.ensureAudio();
     this.destroyHls();
 
@@ -186,6 +196,7 @@ class OrthodoxRadioPlayer {
     try {
       if (isHls && !audio.canPlayType('application/vnd.apple.mpegurl')) {
         const { default: Hls } = await import('hls.js');
+        if (!isAudioClaimCurrent(this.stopHandle, token)) return;
         if (Hls.isSupported()) {
           const hls = new Hls({ enableWorker: true, lowLatencyMode: true });
           this.hlsInstance = hls;
@@ -207,8 +218,11 @@ class OrthodoxRadioPlayer {
         audio.src = station.streamUrl;
       }
 
+      if (!isAudioClaimCurrent(this.stopHandle, token)) return;
       await audio.play();
     } catch {
+      if (!isAudioClaimCurrent(this.stopHandle, token)) return;
+      releaseAudioPlayback(this.stopHandle);
       this.emit({
         status: 'error',
         errorMessage:
@@ -223,21 +237,25 @@ class OrthodoxRadioPlayer {
       await this.playStation(this.state.station);
       return;
     }
+    const token = claimAudioPlayback(this.stopHandle);
     try {
       this.emit({ status: 'loading', errorMessage: null });
       await this.audio.play();
     } catch {
+      if (!isAudioClaimCurrent(this.stopHandle, token)) return;
       await this.playStation(this.state.station);
     }
   }
 
   pause(): void {
+    releaseAudioPlayback(this.stopHandle);
     this.audio?.pause();
     this.emit({ status: 'paused' });
     this.updateMediaSession('paused');
   }
 
   stop(): void {
+    releaseAudioPlayback(this.stopHandle);
     this.clearSleepTimer();
     this.destroyHls();
     if (this.audio) {

@@ -12,6 +12,12 @@ import {
 } from 'lucide-react';
 import audioCatalogData from '../../data/audio-prayers.json';
 import {
+  claimAudioPlayback,
+  isAudioClaimCurrent,
+  releaseAudioPlayback,
+  type AudioStopHandle,
+} from '../../services/audioCoordinator';
+import {
   formatAudioTime,
   getAudioTrackBlobUrl,
   resolveAudioUrl,
@@ -49,9 +55,13 @@ export function hasAudioForPrayer(prayerId: string): boolean {
 
 interface InlinePrayerAudioBarProps {
   prayerId: string;
+  compact?: boolean;
 }
 
-export function InlinePrayerAudioBar({ prayerId }: InlinePrayerAudioBarProps) {
+export function InlinePrayerAudioBar({
+  prayerId,
+  compact = false,
+}: InlinePrayerAudioBarProps) {
   const entry = AUDIO_BY_ID.get(prayerId);
   const [styleMode, setStyleMode] = useState<AudioStyleMode>('citit');
   const [playing, setPlaying] = useState(false);
@@ -68,6 +78,19 @@ export function InlinePrayerAudioBar({ prayerId }: InlinePrayerAudioBarProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const blobUrlRef = useRef<string | null>(null);
   const onEndedRef = useRef<() => void>(() => {});
+  const mountedRef = useRef(true);
+  const handleRef = useRef<AudioStopHandle | null>(null);
+
+  if (!handleRef.current) {
+    handleRef.current = {
+      stop: () => {
+        audioRef.current?.pause();
+        if (mountedRef.current) {
+          setPlaying(false);
+        }
+      },
+    };
+  }
 
   // Stop & reset when switching prayers
   useEffect(() => {
@@ -78,6 +101,9 @@ export function InlinePrayerAudioBar({ prayerId }: InlinePrayerAudioBarProps) {
     if (blobUrlRef.current) {
       URL.revokeObjectURL(blobUrlRef.current);
       blobUrlRef.current = null;
+    }
+    if (handleRef.current) {
+      releaseAudioPlayback(handleRef.current);
     }
     setPlaying(false);
     setCurrentTime(0);
@@ -110,10 +136,16 @@ export function InlinePrayerAudioBar({ prayerId }: InlinePrayerAudioBarProps) {
   }, [sleepSecondsLeft]);
 
   useEffect(() => {
+    mountedRef.current = true;
     return () => {
+      mountedRef.current = false;
       audioRef.current?.pause();
+      if (handleRef.current) {
+        releaseAudioPlayback(handleRef.current);
+      }
       if (blobUrlRef.current) {
         URL.revokeObjectURL(blobUrlRef.current);
+        blobUrlRef.current = null;
       }
     };
   }, []);
@@ -129,6 +161,9 @@ export function InlinePrayerAudioBar({ prayerId }: InlinePrayerAudioBarProps) {
       return;
     }
     setPlaying(false);
+    if (handleRef.current) {
+      releaseAudioPlayback(handleRef.current);
+    }
   };
 
   const handleSeekBy = (deltaSeconds: number) => {
@@ -169,28 +204,51 @@ export function InlinePrayerAudioBar({ prayerId }: InlinePrayerAudioBarProps) {
 
   const ensureAudio = (): HTMLAudioElement => {
     if (!audioRef.current) {
-      audioRef.current = new Audio();
-      audioRef.current.addEventListener('timeupdate', () => {
-        setCurrentTime(audioRef.current?.currentTime ?? 0);
+      const audio = new Audio();
+      audio.addEventListener('timeupdate', () => {
+        if (mountedRef.current) {
+          setCurrentTime(audio.currentTime ?? 0);
+        }
       });
-      audioRef.current.addEventListener('loadedmetadata', () => {
-        setDuration(audioRef.current?.duration ?? 0);
+      audio.addEventListener('loadedmetadata', () => {
+        if (mountedRef.current) {
+          setDuration(audio.duration ?? 0);
+        }
       });
-      audioRef.current.addEventListener('ended', () => {
+      audio.addEventListener('play', () => {
+        if (mountedRef.current) {
+          setPlaying(true);
+          setError(null);
+        }
+      });
+      audio.addEventListener('pause', () => {
+        if (mountedRef.current) {
+          setPlaying(false);
+        }
+      });
+      audio.addEventListener('ended', () => {
         onEndedRef.current();
       });
-      audioRef.current.addEventListener('error', () => {
-        setPlaying(false);
-        setError('Audio indisponibil moment. Verifică conexiunea.');
+      audio.addEventListener('error', () => {
+        if (mountedRef.current) {
+          setPlaying(false);
+          setError('Audio indisponibil momentan. Verifică conexiunea și încearcă din nou.');
+        }
+        if (handleRef.current) {
+          releaseAudioPlayback(handleRef.current);
+        }
       });
+      audioRef.current = audio;
     }
     return audioRef.current;
   };
 
   const startVariant = async (nextStyle: AudioStyleMode) => {
     const targetVariant = entry[nextStyle];
-    if (!targetVariant) return;
+    const handle = handleRef.current;
+    if (!targetVariant || !handle) return;
 
+    const token = claimAudioPlayback(handle);
     setError(null);
     const audio = ensureAudio();
     if (blobUrlRef.current) {
@@ -200,6 +258,15 @@ export function InlinePrayerAudioBar({ prayerId }: InlinePrayerAudioBarProps) {
 
     const cacheId = `candela-${entry.id}-${nextStyle}`;
     const cachedUrl = await getAudioTrackBlobUrl(cacheId);
+
+    // Abort if user switched to another bar/source or unmounted while awaiting cache
+    if (!mountedRef.current || !isAudioClaimCurrent(handle, token)) {
+      if (cachedUrl) {
+        URL.revokeObjectURL(cachedUrl);
+      }
+      return;
+    }
+
     if (cachedUrl) {
       blobUrlRef.current = cachedUrl;
       audio.src = cachedUrl;
@@ -214,10 +281,16 @@ export function InlinePrayerAudioBar({ prayerId }: InlinePrayerAudioBarProps) {
 
     try {
       await audio.play();
+      if (!mountedRef.current || !isAudioClaimCurrent(handle, token)) {
+        audio.pause();
+        return;
+      }
       setPlaying(true);
     } catch {
-      setPlaying(false);
-      setError('Redarea nu a putut porni.');
+      if (mountedRef.current && isAudioClaimCurrent(handle, token)) {
+        setPlaying(false);
+        setError('Redarea nu a putut porni. Apasă din nou.');
+      }
     }
 
     if ('mediaSession' in navigator && typeof MediaMetadata !== 'undefined') {
@@ -230,16 +303,28 @@ export function InlinePrayerAudioBar({ prayerId }: InlinePrayerAudioBarProps) {
   };
 
   const handleTogglePlay = async () => {
-    if (isCurrentActive && audioRef.current) {
+    const handle = handleRef.current;
+    if (!handle) return;
+
+    if (isCurrentActive && audioRef.current && !error) {
       if (playing) {
         audioRef.current.pause();
         setPlaying(false);
+        releaseAudioPlayback(handle);
       } else {
+        const token = claimAudioPlayback(handle);
         try {
           await audioRef.current.play();
+          if (!mountedRef.current || !isAudioClaimCurrent(handle, token)) {
+            audioRef.current.pause();
+            return;
+          }
           setPlaying(true);
         } catch {
-          setPlaying(false);
+          if (mountedRef.current && isAudioClaimCurrent(handle, token)) {
+            setPlaying(false);
+            setError('Redarea nu a putut porni. Apasă din nou.');
+          }
         }
       }
       return;
@@ -268,8 +353,12 @@ export function InlinePrayerAudioBar({ prayerId }: InlinePrayerAudioBarProps) {
 
   return (
     <div
-      aria-label="Candela Audio pentru această rugăciune"
-      className="rounded-2xl border border-pergament-gold/45 bg-pergament-surface/70 p-3 dark:border-nocturn-gold/35 dark:bg-nocturn-elevated/70"
+      aria-label={`Candela Audio pentru ${entry.title}`}
+      className={
+        compact
+          ? 'rounded-xl border border-pergament-gold/35 bg-pergament-surface/55 p-2 font-sans text-base leading-normal dark:border-nocturn-gold/25 dark:bg-nocturn-elevated/55'
+          : 'rounded-2xl border border-pergament-gold/45 bg-pergament-surface/70 p-3 dark:border-nocturn-gold/35 dark:bg-nocturn-elevated/70'
+      }
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2.5">

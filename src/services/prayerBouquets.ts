@@ -128,10 +128,18 @@ export async function composePrayerBouquet(
             : stepPrefix
           : sec.heading;
 
+      const audioPrayerId =
+        secIdx === 0
+          ? step.prayerId
+          : sec.heading === 'Tatăl Nostru'
+            ? 'tatal-nostru'
+            : sec.audioPrayerId;
+
       sections.push({
         heading,
         rubric: sec.rubric,
         paragraphs: sec.paragraphs,
+        ...(audioPrayerId ? { audioPrayerId } : {}),
       });
     });
   });

@@ -23,6 +23,11 @@ import {
 } from '../audio/AudioPlayerControls';
 import audioCatalogData from '../../data/audio-prayers.json';
 import {
+  claimAudioPlayback,
+  releaseAudioPlayback,
+  type AudioStopHandle,
+} from '../../services/audioCoordinator';
+import {
   deleteAudioTrackFromCache,
   formatAudioTime,
   getAudioTrackBlobUrl,
@@ -157,6 +162,16 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
   const blobUrlRef = useRef<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const onEndedHandlerRef = useRef<() => void>(() => {});
+  const stopHandleRef = useRef<AudioStopHandle | null>(null);
+
+  if (!stopHandleRef.current) {
+    stopHandleRef.current = {
+      stop: () => {
+        audioRef.current?.pause();
+        setMp3Playing(false);
+      },
+    };
+  }
 
   useEffect(() => {
     void listCachedAudioTracks().then(setTracks);
@@ -164,6 +179,9 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
 
   useEffect(() => {
     return () => {
+      if (stopHandleRef.current) {
+        releaseAudioPlayback(stopHandleRef.current);
+      }
       if (audioRef.current) {
         audioRef.current.pause();
       }
@@ -227,6 +245,9 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
     srcUrl: string,
     isBlobUrl: boolean
   ) => {
+    if (stopHandleRef.current) {
+      claimAudioPlayback(stopHandleRef.current);
+    }
     setAudioError(null);
     const audio = ensureAudioElement();
 
@@ -266,7 +287,13 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
     if (mp3Playing) {
       audioRef.current.pause();
       setMp3Playing(false);
+      if (stopHandleRef.current) {
+        releaseAudioPlayback(stopHandleRef.current);
+      }
     } else {
+      if (stopHandleRef.current) {
+        claimAudioPlayback(stopHandleRef.current);
+      }
       try {
         await audioRef.current.play();
         setMp3Playing(true);
