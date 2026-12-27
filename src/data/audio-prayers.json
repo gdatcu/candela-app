@@ -401,5 +401,16 @@
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "9.8 MB"
     }
+  },
+  {
+    "id": "acatistul-domnului-iisus-hristos",
+    "title": "Acatistul Domnului nostru Iisus Hristos",
+    "subtitle": "Text integral — 13 Condace, 12 Icoase și Rugăciunea finală",
+    "category": "acatiste",
+    "citit": {
+      "url": "/audio/acatistul-domnului-iisus-hristos-citit.mp3",
+      "voice": "Eusebiu Voinea · Citire calmă",
+      "sizeLabel": "15.5 MB"
+    }
   }
 ]
