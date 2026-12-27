@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
+  BookOpen,
   CheckCircle2,
   Download,
   ExternalLink,
@@ -19,6 +20,7 @@ import {
   SkipForward,
   Timer,
   Trash2,
+  X,
 } from 'lucide-react';
 import audioCatalogData from '../../data/audio-prayers.json';
 import {
@@ -31,6 +33,18 @@ import {
   saveUrlAudioToCache,
   type CachedAudioTrack,
 } from '../../services/offlineAudioStore';
+import type { Prayer } from '../../types/orthodox';
+
+const PRAYER_TEXT_LOADERS: Record<string, () => Promise<{ default: Prayer[] }>> = {
+  dimineata: () =>
+    import('../../data/prayers/dimineata.json') as Promise<{ default: Prayer[] }>,
+  seara: () =>
+    import('../../data/prayers/seara.json') as Promise<{ default: Prayer[] }>,
+  impartasanie: () =>
+    import('../../data/prayers/impartasanie.json') as Promise<{ default: Prayer[] }>,
+  diverse: () =>
+    import('../../data/prayers/diverse.json') as Promise<{ default: Prayer[] }>,
+};
 
 interface AudioPrayersViewProps {
   onBack: () => void;
@@ -122,6 +136,27 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
   const [mp3Speed, setMp3Speed] = useState(1);
   const [downloadingId, setDownloadingId] = useState<string | null>(null);
   const [audioError, setAudioError] = useState<string | null>(null);
+  const [readingPrayer, setReadingPrayer] = useState<Prayer | null>(null);
+  const [loadingTextId, setLoadingTextId] = useState<string | null>(null);
+
+  const handleToggleReadPrayer = async (prayer: CatalogAudioPrayer) => {
+    if (readingPrayer?.id === prayer.id) {
+      setReadingPrayer(null);
+      return;
+    }
+    const loader = PRAYER_TEXT_LOADERS[prayer.category];
+    if (!loader) return;
+    setLoadingTextId(prayer.id);
+    try {
+      const mod = await loader();
+      const found = mod.default.find((p) => p.id === prayer.id) ?? null;
+      setReadingPrayer(found);
+    } catch {
+      setAudioError('Textul rugăciunii nu a putut fi încărcat.');
+    } finally {
+      setLoadingTextId(null);
+    }
+  };
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const blobUrlRef = useRef<string | null>(null);
@@ -764,55 +799,123 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
                 const isCached = cachedIds.has(playbackId);
                 const isDownloading = downloadingId === playbackId;
 
+                const isReadingThis = readingPrayer?.id === prayer.id;
+                const isLoadingText = loadingTextId === prayer.id;
+
                 return (
                   <div
                     key={playbackId}
-                    className="flex items-center justify-between gap-2 rounded-2xl border border-pergament-border bg-pergament-card p-3.5 shadow-sm dark:border-nocturn-border dark:bg-nocturn-card"
+                    className="rounded-2xl border border-pergament-border bg-pergament-card p-3.5 shadow-sm dark:border-nocturn-border dark:bg-nocturn-card"
                   >
-                    <button
-                      type="button"
-                      onClick={() => void handlePlayCatalogPrayer(prayer, styleMode)}
-                      className="flex min-h-[44px] min-w-0 flex-1 items-center gap-3 text-left"
-                    >
-                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-pergament-surface text-pergament-accent dark:bg-nocturn-elevated dark:text-nocturn-gold">
-                        {isPlayingThis ? (
-                          <Pause className="h-5 w-5" aria-hidden="true" />
-                        ) : (
-                          <Play className="h-5 w-5" aria-hidden="true" />
-                        )}
-                      </span>
-                      <div className="min-w-0">
-                        <p className="truncate font-display text-base font-semibold text-pergament-text dark:text-nocturn-text">
-                          {prayer.title}
-                        </p>
-                        <p className="truncate text-xs text-pergament-muted dark:text-nocturn-muted">
-                          {variant.voice} · {variant.sizeLabel}
-                        </p>
-                      </div>
-                    </button>
-
-                    {isCached ? (
-                      <span
-                        title="Salvat offline pe dispozitiv"
-                        className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-xl bg-pergament-surface px-2.5 text-xs font-semibold text-pergament-accent dark:bg-nocturn-elevated dark:text-nocturn-gold"
-                      >
-                        <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                        <span>Offline</span>
-                      </span>
-                    ) : (
+                    <div className="flex items-center justify-between gap-2">
                       <button
                         type="button"
-                        disabled={isDownloading}
-                        onClick={() => void handleDownloadCatalogPrayer(prayer, styleMode)}
-                        aria-label={`Salvează offline ${prayer.title}`}
-                        className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1 rounded-xl border border-pergament-border px-2.5 text-xs font-semibold text-pergament-text transition-colors hover:border-pergament-gold disabled:opacity-60 dark:border-nocturn-border dark:text-nocturn-text"
+                        onClick={() => void handlePlayCatalogPrayer(prayer, styleMode)}
+                        className="flex min-h-[44px] min-w-0 flex-1 items-center gap-3 text-left"
                       >
-                        {isDownloading ? (
+                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-pergament-surface text-pergament-accent dark:bg-nocturn-elevated dark:text-nocturn-gold">
+                          {isPlayingThis ? (
+                            <Pause className="h-5 w-5" aria-hidden="true" />
+                          ) : (
+                            <Play className="h-5 w-5" aria-hidden="true" />
+                          )}
+                        </span>
+                        <div className="min-w-0">
+                          <p className="truncate font-display text-base font-semibold text-pergament-text dark:text-nocturn-text">
+                            {prayer.title}
+                          </p>
+                          <p className="truncate text-xs text-pergament-muted dark:text-nocturn-muted">
+                            {variant.voice} · {variant.sizeLabel}
+                          </p>
+                        </div>
+                      </button>
+
+                      <button
+                        type="button"
+                        disabled={isLoadingText}
+                        onClick={() => void handleToggleReadPrayer(prayer)}
+                        aria-expanded={isReadingThis}
+                        aria-label={
+                          isReadingThis
+                            ? `Ascunde textul pentru ${prayer.title}`
+                            : `Citește textul pentru ${prayer.title}`
+                        }
+                        title="Citește textul rugăciunii"
+                        className={`inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl border px-2.5 text-xs font-semibold transition-colors ${
+                          isReadingThis
+                            ? 'border-pergament-accent bg-pergament-accent/15 text-pergament-accent dark:border-nocturn-gold dark:bg-nocturn-gold/20 dark:text-nocturn-gold'
+                            : 'border-pergament-border text-pergament-text hover:border-pergament-gold dark:border-nocturn-border dark:text-nocturn-text'
+                        }`}
+                      >
+                        {isLoadingText ? (
                           <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
                         ) : (
-                          <Download className="h-4 w-4" aria-hidden="true" />
+                          <BookOpen className="h-4 w-4" aria-hidden="true" />
                         )}
                       </button>
+
+                      {isCached ? (
+                        <span
+                          title="Salvat offline pe dispozitiv"
+                          className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-xl bg-pergament-surface px-2.5 text-xs font-semibold text-pergament-accent dark:bg-nocturn-elevated dark:text-nocturn-gold"
+                        >
+                          <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                          <span>Offline</span>
+                        </span>
+                      ) : (
+                        <button
+                          type="button"
+                          disabled={isDownloading}
+                          onClick={() => void handleDownloadCatalogPrayer(prayer, styleMode)}
+                          aria-label={`Salvează offline ${prayer.title}`}
+                          className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center gap-1 rounded-xl border border-pergament-border px-2.5 text-xs font-semibold text-pergament-text transition-colors hover:border-pergament-gold disabled:opacity-60 dark:border-nocturn-border dark:text-nocturn-text"
+                        >
+                          {isDownloading ? (
+                            <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                          ) : (
+                            <Download className="h-4 w-4" aria-hidden="true" />
+                          )}
+                        </button>
+                      )}
+                    </div>
+
+                    {isReadingThis && readingPrayer && (
+                      <div className="mt-3 max-h-[55vh] overflow-y-auto rounded-xl border border-pergament-border/80 bg-pergament-surface/60 p-4 text-sm leading-relaxed text-pergament-text dark:border-nocturn-border dark:bg-nocturn-elevated/60 dark:text-nocturn-text">
+                        <div className="mb-2.5 flex items-center justify-between gap-2 border-b border-pergament-border/60 pb-2 dark:border-nocturn-border/60">
+                          <span className="font-display text-sm font-semibold text-pergament-accent dark:text-nocturn-gold">
+                            Textul rugăciunii
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => setReadingPrayer(null)}
+                            aria-label="Închide textul rugăciunii"
+                            className="inline-flex min-h-[32px] min-w-[32px] items-center justify-center rounded-lg text-pergament-muted hover:bg-pergament-card dark:text-nocturn-muted dark:hover:bg-nocturn-card"
+                          >
+                            <X className="h-4 w-4" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <div className="space-y-3 font-serif">
+                          {readingPrayer.sections.map((sec, idx) => (
+                            <div key={`${readingPrayer.id}-sec-${idx}`} className="space-y-1.5">
+                              {sec.heading && (
+                                <h4 className="font-display text-sm font-semibold text-pergament-accent dark:text-nocturn-gold">
+                                  {sec.heading}
+                                </h4>
+                              )}
+                              {sec.rubric && (
+                                <p className="text-xs italic text-pergament-accent/85 dark:text-nocturn-accent">
+                                  {sec.rubric}
+                                </p>
+                              )}
+                              {sec.paragraphs.map((para, pIdx) => (
+                                <p key={`${readingPrayer.id}-sec-${idx}-p-${pIdx}`}>
+                                  {para}
+                                </p>
+                              ))}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
                     )}
                   </div>
                 );

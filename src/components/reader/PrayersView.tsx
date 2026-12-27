@@ -3,6 +3,7 @@ import {
   BookOpen,
   ChevronLeft,
   ChevronRight,
+  Headphones,
   Heart,
   Loader2,
   Moon,
@@ -23,6 +24,10 @@ import type {
   PrayerIndexItem,
   UserPreferences,
 } from '../../types/orthodox';
+import {
+  hasAudioForPrayer,
+  InlinePrayerAudioBar,
+} from './InlinePrayerAudioBar';
 import { SearchBar } from './SearchBar';
 import { TextReader } from './TextReader';
 
@@ -158,6 +163,13 @@ export function PrayersView({
         title={activePrayer.title}
         subtitle={activePrayer.subtitle}
         sections={activePrayer.sections}
+        headerExtra={
+          hasAudioForPrayer(activePrayer.id) ? (
+            <div className="mt-4 text-left">
+              <InlinePrayerAudioBar prayerId={activePrayer.id} />
+            </div>
+          ) : undefined
+        }
         preferences={preferences}
         onBack={() => setActivePrayer(null)}
         onChangeFontSize={onChangeFontSize}
@@ -434,9 +446,20 @@ export function PrayersView({
                     )}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="font-display text-base font-semibold text-pergament-text dark:text-nocturn-text">
-                      {item.title}
-                    </p>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <p className="font-display text-base font-semibold text-pergament-text dark:text-nocturn-text">
+                        {item.title}
+                      </p>
+                      {hasAudioForPrayer(item.id) && (
+                        <span
+                          title="Disponibil și în Candela Audio (Citit & Cântat)"
+                          className="inline-flex shrink-0 items-center gap-1 rounded-full bg-pergament-accent/10 px-2 py-0.5 text-[10px] font-semibold text-pergament-accent dark:bg-nocturn-gold/15 dark:text-nocturn-gold"
+                        >
+                          <Headphones className="h-3 w-3" aria-hidden="true" />
+                          <span>Audio</span>
+                        </span>
+                      )}
+                    </div>
                     {item.subtitle && (
                       <p className="mt-0.5 line-clamp-1 text-xs text-pergament-muted dark:text-nocturn-muted">
                         {item.subtitle}

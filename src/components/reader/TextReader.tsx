@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   ArrowLeft,
+  ChevronsDown,
   Eye,
   Heart,
   Moon,
-  Pause,
-  Play,
+  Square,
   Sun,
   Volume2,
   VolumeX,
@@ -26,6 +26,7 @@ interface TextReaderProps {
   subtitle?: string;
   sections?: PrayerSection[];
   children?: ReactNode;
+  headerExtra?: ReactNode;
   preferences: UserPreferences;
   onBack: () => void;
   onChangeFontSize: (delta: number) => void;
@@ -41,6 +42,7 @@ export function TextReader({
   subtitle,
   sections,
   children,
+  headerExtra,
   preferences,
   onBack,
   onChangeFontSize,
@@ -188,17 +190,23 @@ export function TextReader({
             onClick={() => setAutoScrolling((prev) => !prev)}
             aria-label={autoScrolling ? 'Oprește derularea automată' : 'Pornește derularea automată'}
             aria-pressed={autoScrolling}
-            title="Derulare automată"
-            className={`flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl transition-colors ${
+            title="Derulare automată text"
+            className={`inline-flex min-h-[44px] items-center gap-1 rounded-xl border px-2.5 text-xs font-semibold transition-colors ${
               autoScrolling
-                ? 'bg-pergament-accent/15 text-pergament-accent dark:bg-nocturn-gold/20 dark:text-nocturn-gold'
-                : 'text-pergament-text hover:bg-pergament-surface dark:text-nocturn-text dark:hover:bg-nocturn-elevated'
+                ? 'border-pergament-accent/40 bg-pergament-accent/15 text-pergament-accent dark:border-nocturn-gold/40 dark:bg-nocturn-gold/20 dark:text-nocturn-gold'
+                : 'border-pergament-border/80 text-pergament-text hover:bg-pergament-surface dark:border-nocturn-border dark:text-nocturn-text dark:hover:bg-nocturn-elevated'
             }`}
           >
             {autoScrolling ? (
-              <Pause className="h-4 w-4" aria-hidden="true" />
+              <>
+                <Square className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Stop</span>
+              </>
             ) : (
-              <Play className="h-4 w-4" aria-hidden="true" />
+              <>
+                <ChevronsDown className="h-4 w-4" aria-hidden="true" />
+                <span>Auto</span>
+              </>
             )}
           </button>
 
@@ -294,6 +302,7 @@ export function TextReader({
               {subtitle}
             </p>
           )}
+          {headerExtra}
 
           {sections &&
             sections.filter((s) => Boolean(s.heading)).length >= 5 && (
