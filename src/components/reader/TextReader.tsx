@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   ChevronsDown,
   Eye,
+  Headphones,
   Heart,
   Moon,
   Square,
@@ -20,6 +21,10 @@ import {
   type WakeLockController,
 } from '../../services/readerFeatures';
 import type { PrayerSection, UserPreferences } from '../../types/orthodox';
+import {
+  hasAudioForPrayer,
+  InlinePrayerAudioBar,
+} from './InlinePrayerAudioBar';
 
 interface TextReaderProps {
   title: string;
@@ -318,9 +323,15 @@ export function TextReader({
                       <li key={`toc-${idx}`}>
                         <a
                           href={`#reader-sec-${idx}`}
-                          className="block rounded-lg px-2 py-1.5 text-xs font-medium text-pergament-text transition-colors hover:bg-pergament-card hover:text-pergament-accent dark:text-nocturn-text dark:hover:bg-nocturn-card dark:hover:text-nocturn-gold"
+                          className="flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-xs font-medium text-pergament-text transition-colors hover:bg-pergament-card hover:text-pergament-accent dark:text-nocturn-text dark:hover:bg-nocturn-card dark:hover:text-nocturn-gold"
                         >
-                          {sec.heading}
+                          <span className="truncate">{sec.heading}</span>
+                          {sec.audioPrayerId && hasAudioForPrayer(sec.audioPrayerId) && (
+                            <Headphones
+                              className="h-3.5 w-3.5 shrink-0 text-pergament-accent dark:text-nocturn-gold"
+                              aria-label="Are audio"
+                            />
+                          )}
                         </a>
                       </li>
                     ) : null
@@ -344,6 +355,9 @@ export function TextReader({
                   <h3 className="font-display text-[1.05em] font-semibold text-pergament-accent dark:text-nocturn-accent">
                     {section.heading}
                   </h3>
+                )}
+                {section.audioPrayerId && hasAudioForPrayer(section.audioPrayerId) && (
+                  <InlinePrayerAudioBar prayerId={section.audioPrayerId} compact />
                 )}
                 {section.rubric && (
                   <p className="text-[0.82em] italic leading-relaxed text-pergament-accent/90 dark:text-nocturn-accent/90">

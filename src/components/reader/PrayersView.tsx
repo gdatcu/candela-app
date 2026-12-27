@@ -308,6 +308,9 @@ export function PrayersView({
             <div className="space-y-2.5">
               {visibleBouquets.map((bouquet) => {
                 const isLoading = loadingPrayerId === bouquet.id;
+                const audioStepCount = bouquet.steps.filter((step) =>
+                  hasAudioForPrayer(step.prayerId)
+                ).length;
                 const Icon =
                   bouquet.category === 'dimineata'
                     ? Sun
@@ -340,6 +343,12 @@ export function PrayersView({
                             <span className="rounded-full bg-pergament-surface px-2 py-0.5 text-[11px] font-semibold text-pergament-muted dark:bg-nocturn-elevated dark:text-nocturn-muted">
                               {bouquet.durationLabel}
                             </span>
+                            {audioStepCount > 0 && (
+                              <span className="inline-flex items-center gap-1 rounded-full bg-pergament-accent/10 px-2 py-0.5 text-[11px] font-semibold text-pergament-accent dark:bg-nocturn-gold/15 dark:text-nocturn-gold">
+                                <Headphones className="h-3 w-3" aria-hidden="true" />
+                                <span>{audioStepCount} audio</span>
+                              </span>
+                            )}
                           </div>
                           <p className="mt-0.5 text-xs text-pergament-muted dark:text-nocturn-muted">
                             {bouquet.subtitle}
@@ -353,14 +362,26 @@ export function PrayersView({
                     </div>
 
                     <div className="mt-3 flex flex-wrap gap-1.5">
-                      {bouquet.steps.map((step, idx) => (
-                        <span
-                          key={`${bouquet.id}-${step.prayerId}`}
-                          className="rounded-lg border border-pergament-border/80 bg-pergament-surface/70 px-2 py-0.5 text-[11px] font-medium text-pergament-text/90 dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-text/90"
-                        >
-                          {idx + 1}. {step.shortLabel}
-                        </span>
-                      ))}
+                      {bouquet.steps.map((step, idx) => {
+                        const stepHasAudio = hasAudioForPrayer(step.prayerId);
+                        return (
+                          <span
+                            key={`${bouquet.id}-${step.prayerId}`}
+                            className={`inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-medium ${
+                              stepHasAudio
+                                ? 'border-pergament-gold/50 bg-pergament-accent/5 text-pergament-accent dark:border-nocturn-gold/40 dark:bg-nocturn-gold/10 dark:text-nocturn-gold'
+                                : 'border-pergament-border/80 bg-pergament-surface/70 text-pergament-text/90 dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-text/90'
+                            }`}
+                          >
+                            {stepHasAudio && (
+                              <Headphones className="h-3 w-3 shrink-0" aria-hidden="true" />
+                            )}
+                            <span>
+                              {idx + 1}. {step.shortLabel}
+                            </span>
+                          </span>
+                        );
+                      })}
                     </div>
                   </button>
                 );

@@ -68,6 +68,7 @@ export interface PrayerSection {
   heading?: string;
   rubric?: string;
   paragraphs: string[];
+  audioPrayerId?: string;
 }
 
 export interface Prayer {

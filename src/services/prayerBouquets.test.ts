@@ -36,4 +36,36 @@ describe('Structured Prayer Bouquets (Rânduieli complete)', () => {
       }
     }
   });
+
+  it('attaches audioPrayerId to matching steps and embedded Tatăl Nostru inside bouquets', async () => {
+    const morning = PRAYER_BOUQUETS.find((b) => b.id === 'randuiala-diminetii');
+    expect(morning).toBeDefined();
+    const composedMorning = await composePrayerBouquet(morning!, testLoaders);
+    const morningAudioIds = composedMorning.sections
+      .map((s) => s.audioPrayerId)
+      .filter((id): id is string => Boolean(id));
+
+    expect(morningAudioIds).toContain('rugaciunile-incepatoare');
+    expect(morningAudioIds).toContain('tatal-nostru');
+    expect(morningAudioIds).toContain('psalmul-50');
+    expect(morningAudioIds).toContain('crezul');
+
+    const evening = PRAYER_BOUQUETS.find((b) => b.id === 'randuiala-serii');
+    expect(evening).toBeDefined();
+    const composedEvening = await composePrayerBouquet(evening!, testLoaders);
+    const eveningAudioIds = composedEvening.sections
+      .map((s) => s.audioPrayerId)
+      .filter((id): id is string => Boolean(id));
+
+    expect(eveningAudioIds).toContain('lumina-lina');
+
+    const communion = PRAYER_BOUQUETS.find((b) => b.id === 'randuiala-impartasaniei');
+    expect(communion).toBeDefined();
+    const composedCommunion = await composePrayerBouquet(communion!, testLoaders);
+    const communionAudioIds = composedCommunion.sections
+      .map((s) => s.audioPrayerId)
+      .filter((id): id is string => Boolean(id));
+
+    expect(communionAudioIds).toContain('inainte-de-impartasanie');
+  });
 });
