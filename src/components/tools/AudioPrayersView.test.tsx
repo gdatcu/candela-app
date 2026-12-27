@@ -75,8 +75,9 @@ describe('AudioPrayersView & audio catalog integrity', () => {
 
     fireEvent.click(screen.getByRole('button', { name: /Cântat/i }));
     expect(
-      screen.getByText(/Nu există încă înregistrări în această categorie/i)
+      screen.getByText('Rugăciune înainte de Sfânta Împărtășanie')
     ).toBeInTheDocument();
+    expect(screen.getByText(/Cântare psaltică ortodoxă/i)).toBeInTheDocument();
 
     const autoBtn = screen.getByRole('button', { name: /Redare continuă/i });
     expect(autoBtn).toHaveAttribute('aria-pressed', 'true');
