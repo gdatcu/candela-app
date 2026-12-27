@@ -390,5 +390,16 @@
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "0.5 MB"
     }
+  },
+  {
+    "id": "paraclisul-maicii-domnului",
+    "title": "Paraclisul Preasfintei Născătoare de Dumnezeu",
+    "subtitle": "Text integral — Tropare, toate Cântările Canonului (1–9), Evanghelia și Rugăciunea",
+    "category": "paraclise",
+    "citit": {
+      "url": "/audio/paraclisul-maicii-domnului-citit.mp3",
+      "voice": "Eusebiu Voinea · Citire calmă",
+      "sizeLabel": "9.8 MB"
+    }
   }
 ]
