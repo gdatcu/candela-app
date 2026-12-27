@@ -13,15 +13,14 @@ import {
   Music,
   Pause,
   Play,
-  Repeat1,
-  RotateCcw,
-  RotateCw,
-  SkipBack,
-  SkipForward,
   Timer,
   Trash2,
   X,
 } from 'lucide-react';
+import {
+  AudioPlayerControls,
+  registerMediaSessionHandlers,
+} from '../audio/AudioPlayerControls';
 import audioCatalogData from '../../data/audio-prayers.json';
 import {
   deleteAudioTrackFromCache,
@@ -87,8 +86,6 @@ const CATEGORY_FILTERS: { id: AudioCategoryFilter; label: string }[] = [
   { id: 'diverse', label: 'Diverse' },
 ];
 
-const SLEEP_TIMER_OPTIONS = [0, 10, 20, 30];
-
 const OFFICIAL_AUDIO_LINKS = [
   {
     title: 'Psaltirea Audio — toate cele 20 de Catisme',
@@ -112,8 +109,6 @@ const OFFICIAL_AUDIO_LINKS = [
     url: 'https://doxologia.ro/audio',
   },
 ];
-
-const MP3_SPEED_OPTIONS = [0.75, 1, 1.25, 1.5];
 
 function getCatalogCacheId(prayerId: string, style: AudioStyleMode): string {
   return `candela-${prayerId}-${style}`;
@@ -450,35 +445,23 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
 
   // Register MediaSession lock-screen controls
   useEffect(() => {
-    if (!('mediaSession' in navigator) || !activePlayback) return;
-    const ms = navigator.mediaSession;
-    try {
-      ms.setActionHandler('play', () => {
+    if (!activePlayback) return;
+    const canStep = activePlayback.sourceType === 'catalog' && filteredCatalog.length > 1;
+    registerMediaSessionHandlers({
+      onPlay: () => {
         if (audioRef.current) {
           void audioRef.current.play().then(() => setMp3Playing(true)).catch(() => {});
         }
-      });
-      ms.setActionHandler('pause', () => {
+      },
+      onPause: () => {
         audioRef.current?.pause();
         setMp3Playing(false);
-      });
-      ms.setActionHandler('seekbackward', () => handleSeekMp3(-15));
-      ms.setActionHandler('seekforward', () => handleSeekMp3(30));
-      ms.setActionHandler(
-        'previoustrack',
-        activePlayback.sourceType === 'catalog' && filteredCatalog.length > 1
-          ? () => handleStepCatalogTrack(-1)
-          : null
-      );
-      ms.setActionHandler(
-        'nexttrack',
-        activePlayback.sourceType === 'catalog' && filteredCatalog.length > 1
-          ? () => handleStepCatalogTrack(1)
-          : null
-      );
-    } catch {
-      // Some WebViews ignore unsupported MediaSession action handlers
-    }
+      },
+      onSeekBackward: () => handleSeekMp3(-15),
+      onSeekForward: () => handleSeekMp3(30),
+      onPrev: canStep ? () => handleStepCatalogTrack(-1) : null,
+      onNext: canStep ? () => handleStepCatalogTrack(1) : null,
+    });
   });
 
   return (
@@ -587,126 +570,33 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
             )}
           </div>
 
-          <div className="mt-2 flex items-center gap-2 text-xs text-pergament-muted dark:text-nocturn-muted">
-            <span>{formatAudioTime(mp3Time)}</span>
-            <input
-              type="range"
-              min={0}
-              max={mp3Duration || 1}
-              value={mp3Time}
-              onChange={(e) => {
-                const t = Number(e.target.value);
-                if (audioRef.current) audioRef.current.currentTime = t;
-                setMp3Time(t);
-              }}
-              aria-label="Progres audio"
-              className="h-2 flex-1 accent-pergament-accent dark:accent-nocturn-gold"
-            />
-            <span>{formatAudioTime(mp3Duration)}</span>
-          </div>
-
-          <div className="mt-3 flex items-center justify-center gap-2">
-            {activePlayback.sourceType === 'catalog' && filteredCatalog.length > 1 && (
-              <button
-                type="button"
-                onClick={() => handleStepCatalogTrack(-1)}
-                aria-label="Rugăciunea anterioară"
-                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-pergament-border text-pergament-text dark:border-nocturn-border dark:text-nocturn-text"
-              >
-                <SkipBack className="h-4 w-4" aria-hidden="true" />
-              </button>
-            )}
-            <button
-              type="button"
-              onClick={() => handleSeekMp3(-15)}
-              className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-pergament-border px-2.5 text-xs font-semibold text-pergament-text dark:border-nocturn-border dark:text-nocturn-text"
-            >
-              <RotateCcw className="h-4 w-4" aria-hidden="true" />
-              <span>-15s</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => void toggleCurrentPlayback()}
-              aria-label={mp3Playing ? 'Pauză' : 'Redă'}
-              className="flex min-h-[48px] min-w-[48px] items-center justify-center rounded-full bg-pergament-accent text-white dark:bg-nocturn-accent"
-            >
-              {mp3Playing ? (
-                <Pause className="h-5 w-5" aria-hidden="true" />
-              ) : (
-                <Play className="h-5 w-5" aria-hidden="true" />
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={() => handleSeekMp3(30)}
-              className="inline-flex min-h-[44px] items-center gap-1 rounded-xl border border-pergament-border px-2.5 text-xs font-semibold text-pergament-text dark:border-nocturn-border dark:text-nocturn-text"
-            >
-              <span>+30s</span>
-              <RotateCw className="h-4 w-4" aria-hidden="true" />
-            </button>
-            {activePlayback.sourceType === 'catalog' && filteredCatalog.length > 1 && (
-              <button
-                type="button"
-                onClick={() => handleStepCatalogTrack(1)}
-                aria-label="Rugăciunea următoare"
-                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-pergament-border text-pergament-text dark:border-nocturn-border dark:text-nocturn-text"
-              >
-                <SkipForward className="h-4 w-4" aria-hidden="true" />
-              </button>
-            )}
-          </div>
-
-          <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5">
-            {MP3_SPEED_OPTIONS.map((sp) => (
-              <button
-                key={sp}
-                type="button"
-                onClick={() => handleChangeMp3Speed(sp)}
-                className={`min-h-[36px] rounded-lg border px-2.5 text-xs font-semibold ${
-                  mp3Speed === sp
-                    ? 'border-pergament-accent bg-pergament-accent text-white dark:border-nocturn-gold dark:bg-nocturn-gold dark:text-nocturn-bg'
-                    : 'border-pergament-border text-pergament-muted dark:border-nocturn-border dark:text-nocturn-muted'
-                }`}
-              >
-                {sp}x
-              </button>
-            ))}
-            <button
-              type="button"
-              aria-pressed={repeatOne}
-              onClick={() => setRepeatOne((prev) => !prev)}
-              className={`inline-flex min-h-[36px] items-center gap-1 rounded-lg border px-2.5 text-xs font-semibold ${
-                repeatOne
-                  ? 'border-pergament-accent bg-pergament-accent text-white dark:border-nocturn-gold dark:bg-nocturn-gold dark:text-nocturn-bg'
-                  : 'border-pergament-border text-pergament-muted dark:border-nocturn-border dark:text-nocturn-muted'
-              }`}
-            >
-              <Repeat1 className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Repetă</span>
-            </button>
-          </div>
-
-          <div className="mt-2.5 flex flex-wrap items-center justify-center gap-1.5 border-t border-pergament-border/60 pt-2.5 dark:border-nocturn-border/60">
-            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-pergament-muted dark:text-nocturn-muted">
-              <Timer className="h-3.5 w-3.5" aria-hidden="true" />
-              Oprire automată:
-            </span>
-            {SLEEP_TIMER_OPTIONS.map((mins) => (
-              <button
-                key={mins}
-                type="button"
-                aria-pressed={sleepMinutes === mins}
-                onClick={() => handleSelectSleepTimer(mins)}
-                className={`min-h-[32px] rounded-lg border px-2 text-[11px] font-semibold ${
-                  sleepMinutes === mins
-                    ? 'border-pergament-accent bg-pergament-accent/15 text-pergament-accent dark:border-nocturn-gold dark:bg-nocturn-gold/20 dark:text-nocturn-gold'
-                    : 'border-pergament-border text-pergament-muted dark:border-nocturn-border dark:text-nocturn-muted'
-                }`}
-              >
-                {mins === 0 ? 'Oprit' : `${mins}m`}
-              </button>
-            ))}
-          </div>
+          <AudioPlayerControls
+            playing={mp3Playing}
+            currentTime={mp3Time}
+            duration={mp3Duration}
+            speed={mp3Speed}
+            repeatOne={repeatOne}
+            sleepMinutes={sleepMinutes}
+            onTogglePlay={() => void toggleCurrentPlayback()}
+            onSeekTo={(t) => {
+              if (audioRef.current) audioRef.current.currentTime = t;
+              setMp3Time(t);
+            }}
+            onSeekBy={handleSeekMp3}
+            onChangeSpeed={handleChangeMp3Speed}
+            onToggleRepeatOne={() => setRepeatOne((prev) => !prev)}
+            onSelectSleepTimer={handleSelectSleepTimer}
+            onPrev={
+              activePlayback.sourceType === 'catalog' && filteredCatalog.length > 1
+                ? () => handleStepCatalogTrack(-1)
+                : undefined
+            }
+            onNext={
+              activePlayback.sourceType === 'catalog' && filteredCatalog.length > 1
+                ? () => handleStepCatalogTrack(1)
+                : undefined
+            }
+          />
         </section>
       )}
 

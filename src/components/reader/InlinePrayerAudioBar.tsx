@@ -1,11 +1,25 @@
 import { useEffect, useRef, useState } from 'react';
-import { Headphones, Mic, Music, Pause, Play } from 'lucide-react';
+import {
+  ChevronDown,
+  ChevronUp,
+  Headphones,
+  Mic,
+  Music,
+  Pause,
+  Play,
+  SlidersHorizontal,
+  Timer,
+} from 'lucide-react';
 import audioCatalogData from '../../data/audio-prayers.json';
 import {
   formatAudioTime,
   getAudioTrackBlobUrl,
   resolveAudioUrl,
 } from '../../services/offlineAudioStore';
+import {
+  AudioPlayerControls,
+  registerMediaSessionHandlers,
+} from '../audio/AudioPlayerControls';
 
 type AudioStyleMode = 'citit' | 'cantat';
 
@@ -43,11 +57,17 @@ export function InlinePrayerAudioBar({ prayerId }: InlinePrayerAudioBarProps) {
   const [playing, setPlaying] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
+  const [speed, setSpeed] = useState(1);
+  const [repeatOne, setRepeatOne] = useState(false);
+  const [sleepMinutes, setSleepMinutes] = useState(0);
+  const [sleepSecondsLeft, setSleepSecondsLeft] = useState(0);
+  const [controlsOpen, setControlsOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [activeKey, setActiveKey] = useState<string | null>(null);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const blobUrlRef = useRef<string | null>(null);
+  const onEndedRef = useRef<() => void>(() => {});
 
   // Stop & reset when switching prayers
   useEffect(() => {
@@ -62,12 +82,32 @@ export function InlinePrayerAudioBar({ prayerId }: InlinePrayerAudioBarProps) {
     setPlaying(false);
     setCurrentTime(0);
     setDuration(0);
+    setSleepMinutes(0);
+    setSleepSecondsLeft(0);
+    setControlsOpen(false);
     setError(null);
     setActiveKey(null);
     if (entry) {
       setStyleMode(entry.citit ? 'citit' : 'cantat');
     }
   }, [prayerId, entry]);
+
+  // Sleep timer countdown
+  useEffect(() => {
+    if (sleepSecondsLeft <= 0) return;
+    const timer = window.setInterval(() => {
+      setSleepSecondsLeft((prev) => {
+        if (prev <= 1) {
+          audioRef.current?.pause();
+          setPlaying(false);
+          setSleepMinutes(0);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [sleepSecondsLeft]);
 
   useEffect(() => {
     return () => {
@@ -78,12 +118,54 @@ export function InlinePrayerAudioBar({ prayerId }: InlinePrayerAudioBarProps) {
     };
   }, []);
 
+  // Keep ended handler synced with repeatOne
+  onEndedRef.current = () => {
+    if (repeatOne && audioRef.current) {
+      audioRef.current.currentTime = 0;
+      void audioRef.current
+        .play()
+        .then(() => setPlaying(true))
+        .catch(() => setPlaying(false));
+      return;
+    }
+    setPlaying(false);
+  };
+
+  const handleSeekBy = (deltaSeconds: number) => {
+    if (!audioRef.current) return;
+    const next = Math.max(
+      0,
+      Math.min(audioRef.current.duration || 0, audioRef.current.currentTime + deltaSeconds)
+    );
+    audioRef.current.currentTime = next;
+    setCurrentTime(next);
+  };
+
+  // Register MediaSession lock-screen controls while active
+  useEffect(() => {
+    if (!entry || activeKey !== `${entry.id}-${styleMode}`) return;
+    registerMediaSessionHandlers({
+      onPlay: () => {
+        if (audioRef.current) {
+          void audioRef.current.play().then(() => setPlaying(true)).catch(() => {});
+        }
+      },
+      onPause: () => {
+        audioRef.current?.pause();
+        setPlaying(false);
+      },
+      onSeekBackward: () => handleSeekBy(-15),
+      onSeekForward: () => handleSeekBy(30),
+    });
+  });
+
   if (!entry) return null;
 
   const variant = entry[styleMode] ?? entry.citit ?? entry.cantat;
   if (!variant) return null;
 
   const currentKey = `${entry.id}-${styleMode}`;
+  const isCurrentActive = activeKey === currentKey;
 
   const ensureAudio = (): HTMLAudioElement => {
     if (!audioRef.current) {
@@ -95,7 +177,7 @@ export function InlinePrayerAudioBar({ prayerId }: InlinePrayerAudioBarProps) {
         setDuration(audioRef.current?.duration ?? 0);
       });
       audioRef.current.addEventListener('ended', () => {
-        setPlaying(false);
+        onEndedRef.current();
       });
       audioRef.current.addEventListener('error', () => {
         setPlaying(false);
@@ -125,6 +207,7 @@ export function InlinePrayerAudioBar({ prayerId }: InlinePrayerAudioBarProps) {
       audio.src = resolveAudioUrl(targetVariant.url);
     }
 
+    audio.playbackRate = speed;
     setActiveKey(`${entry.id}-${nextStyle}`);
     setCurrentTime(0);
     setDuration(0);
@@ -147,7 +230,7 @@ export function InlinePrayerAudioBar({ prayerId }: InlinePrayerAudioBarProps) {
   };
 
   const handleTogglePlay = async () => {
-    if (activeKey === currentKey && audioRef.current) {
+    if (isCurrentActive && audioRef.current) {
       if (playing) {
         audioRef.current.pause();
         setPlaying(false);
@@ -169,6 +252,18 @@ export function InlinePrayerAudioBar({ prayerId }: InlinePrayerAudioBarProps) {
     if (playing && activeKey !== `${entry.id}-${nextStyle}`) {
       void startVariant(nextStyle);
     }
+  };
+
+  const handleChangeSpeed = (nextSpeed: number) => {
+    setSpeed(nextSpeed);
+    if (audioRef.current) {
+      audioRef.current.playbackRate = nextSpeed;
+    }
+  };
+
+  const handleSelectSleepTimer = (minutes: number) => {
+    setSleepMinutes(minutes);
+    setSleepSecondsLeft(minutes * 60);
   };
 
   return (
@@ -196,8 +291,17 @@ export function InlinePrayerAudioBar({ prayerId }: InlinePrayerAudioBarProps) {
           </button>
           <div className="min-w-0">
             <p className="flex items-center gap-1.5 text-xs font-semibold text-pergament-text dark:text-nocturn-text">
-              <Headphones className="h-3.5 w-3.5 text-pergament-accent dark:text-nocturn-gold" aria-hidden="true" />
+              <Headphones
+                className="h-3.5 w-3.5 text-pergament-accent dark:text-nocturn-gold"
+                aria-hidden="true"
+              />
               <span>Candela Audio</span>
+              {sleepSecondsLeft > 0 && (
+                <span className="inline-flex items-center gap-0.5 rounded-full bg-pergament-card px-1.5 py-0.5 text-[10px] font-semibold text-pergament-accent dark:bg-nocturn-card dark:text-nocturn-gold">
+                  <Timer className="h-3 w-3" aria-hidden="true" />
+                  {formatAudioTime(sleepSecondsLeft)}
+                </span>
+              )}
             </p>
             <p className="truncate text-[11px] text-pergament-muted dark:text-nocturn-muted">
               {variant.voice} · {variant.sizeLabel}
@@ -243,23 +347,68 @@ export function InlinePrayerAudioBar({ prayerId }: InlinePrayerAudioBarProps) {
         </div>
       </div>
 
-      {activeKey === currentKey && (
-        <div className="mt-2.5 flex items-center gap-2 text-[11px] text-pergament-muted dark:text-nocturn-muted">
-          <span>{formatAudioTime(currentTime)}</span>
-          <input
-            type="range"
-            min={0}
-            max={duration || 1}
-            value={currentTime}
-            onChange={(e) => {
-              const t = Number(e.target.value);
-              if (audioRef.current) audioRef.current.currentTime = t;
-              setCurrentTime(t);
-            }}
-            aria-label="Progres audio rugăciune"
-            className="h-1.5 flex-1 accent-pergament-accent dark:accent-nocturn-gold"
-          />
-          <span>{formatAudioTime(duration)}</span>
+      {isCurrentActive && (
+        <div className="mt-2.5 space-y-2">
+          <div className="flex items-center gap-2 text-[11px] text-pergament-muted dark:text-nocturn-muted">
+            <span>{formatAudioTime(currentTime)}</span>
+            <input
+              type="range"
+              min={0}
+              max={duration || 1}
+              value={currentTime}
+              onChange={(e) => {
+                const t = Number(e.target.value);
+                if (audioRef.current) audioRef.current.currentTime = t;
+                setCurrentTime(t);
+              }}
+              aria-label="Progres audio rugăciune"
+              className="h-1.5 flex-1 accent-pergament-accent dark:accent-nocturn-gold"
+            />
+            <span>{formatAudioTime(duration)}</span>
+            <button
+              type="button"
+              aria-expanded={controlsOpen}
+              onClick={() => setControlsOpen((prev) => !prev)}
+              className={`inline-flex min-h-[30px] shrink-0 items-center gap-1 rounded-lg border px-2 text-[11px] font-semibold transition-colors ${
+                controlsOpen || speed !== 1 || repeatOne || sleepMinutes > 0
+                  ? 'border-pergament-accent/40 bg-pergament-accent/10 text-pergament-accent dark:border-nocturn-gold/40 dark:bg-nocturn-gold/15 dark:text-nocturn-gold'
+                  : 'border-pergament-border bg-pergament-card text-pergament-muted dark:border-nocturn-border dark:bg-nocturn-card dark:text-nocturn-muted'
+              }`}
+            >
+              <SlidersHorizontal className="h-3 w-3" aria-hidden="true" />
+              <span>Controale</span>
+              {controlsOpen ? (
+                <ChevronUp className="h-3 w-3" aria-hidden="true" />
+              ) : (
+                <ChevronDown className="h-3 w-3" aria-hidden="true" />
+              )}
+            </button>
+          </div>
+
+          {controlsOpen && (
+            <div className="rounded-xl border border-pergament-border/70 bg-pergament-card/70 p-2.5 dark:border-nocturn-border/70 dark:bg-nocturn-card/70">
+              <AudioPlayerControls
+                compact
+                showPrimaryPlay={false}
+                showScrubber={false}
+                playing={playing}
+                currentTime={currentTime}
+                duration={duration}
+                speed={speed}
+                repeatOne={repeatOne}
+                sleepMinutes={sleepMinutes}
+                onTogglePlay={() => void handleTogglePlay()}
+                onSeekTo={(t) => {
+                  if (audioRef.current) audioRef.current.currentTime = t;
+                  setCurrentTime(t);
+                }}
+                onSeekBy={handleSeekBy}
+                onChangeSpeed={handleChangeSpeed}
+                onToggleRepeatOne={() => setRepeatOne((prev) => !prev)}
+                onSelectSleepTimer={handleSelectSleepTimer}
+              />
+            </div>
+          )}
         </div>
       )}
 
