@@ -8,6 +8,11 @@
       "url": "/audio/rugaciunile-incepatoare-citit.mp3",
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "1.5 MB"
+    },
+    "cantat": {
+      "url": "/audio/rugaciunile-incepatoare-cantat.mp3",
+      "voice": "Cântare psaltică ortodoxă",
+      "sizeLabel": "5.4 MB"
     }
   },
   {
@@ -35,6 +40,11 @@
       "url": "/audio/crezul-citit.mp3",
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "1.3 MB"
+    },
+    "cantat": {
+      "url": "/audio/crezul-cantat.mp3",
+      "voice": "Cântare psaltică ortodoxă",
+      "sizeLabel": "4.4 MB"
     }
   },
   {
@@ -78,6 +88,11 @@
       "url": "/audio/rugaciunea-sf-efrem-sirul-citit.mp3",
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "0.4 MB"
+    },
+    "cantat": {
+      "url": "/audio/rugaciunea-sf-efrem-sirul-cantat.mp3",
+      "voice": "Cântare psaltică ortodoxă",
+      "sizeLabel": "2.0 MB"
     }
   },
   {
@@ -89,6 +104,11 @@
       "url": "/audio/inainte-de-impartasanie-citit.mp3",
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "1.0 MB"
+    },
+    "cantat": {
+      "url": "/audio/inainte-de-impartasanie-cantat.mp3",
+      "voice": "Cântare psaltică ortodoxă",
+      "sizeLabel": "3.9 MB"
     }
   },
   {
@@ -100,6 +120,11 @@
       "url": "/audio/rugaciunea-lui-iisus-citit.mp3",
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "0.6 MB"
+    },
+    "cantat": {
+      "url": "/audio/rugaciunea-lui-iisus-cantat.mp3",
+      "voice": "Cântare psaltică ortodoxă",
+      "sizeLabel": "3.4 MB"
     }
   }
 ]
