@@ -48,6 +48,61 @@
     }
   },
   {
+    "id": "rugaciune-dimineata-scurta",
+    "title": "Rugăciune la începutul zilei",
+    "subtitle": "Pentru binecuvântarea zilei și a lucrului",
+    "category": "dimineata",
+    "citit": {
+      "url": "/audio/rugaciune-dimineata-scurta-citit.mp3",
+      "voice": "Eusebiu Voinea · Citire calmă",
+      "sizeLabel": "0.6 MB"
+    }
+  },
+  {
+    "id": "rugaciunea-sf-macarie-dimineata",
+    "title": "Rugăciunea Sfântului Macarie cel Mare (dimineața)",
+    "subtitle": "Rugăciunea întâi a dimineții, spre curățirea sufletului",
+    "category": "dimineata",
+    "citit": {
+      "url": "/audio/rugaciunea-sf-macarie-dimineata-citit.mp3",
+      "voice": "Eusebiu Voinea · Citire calmă",
+      "sizeLabel": "0.6 MB"
+    }
+  },
+  {
+    "id": "rugaciunea-sf-vasile-dimineata",
+    "title": "Rugăciunea Sfântului Vasile cel Mare (la trezire)",
+    "subtitle": "Mulțumire pentru odihna nopții și luminarea minții",
+    "category": "dimineata",
+    "citit": {
+      "url": "/audio/rugaciunea-sf-vasile-dimineata-citit.mp3",
+      "voice": "Eusebiu Voinea · Citire calmă",
+      "sizeLabel": "0.8 MB"
+    }
+  },
+  {
+    "id": "rugaciunea-catre-ingerul-pazitor",
+    "title": "Rugăciune către Sfântul Înger Păzitor",
+    "subtitle": "Cerere de ocrotire și călăuzire pe parcursul zilei",
+    "category": "dimineata",
+    "citit": {
+      "url": "/audio/rugaciunea-catre-ingerul-pazitor-citit.mp3",
+      "voice": "Eusebiu Voinea · Citire calmă",
+      "sizeLabel": "0.7 MB"
+    }
+  },
+  {
+    "id": "rugaciunea-catre-maica-domnului-dimineata",
+    "title": "Rugăciune către Preasfânta Născătoare de Dumnezeu",
+    "subtitle": "Încredințarea zilei sub acoperământul Maicii Domnului",
+    "category": "dimineata",
+    "citit": {
+      "url": "/audio/rugaciunea-catre-maica-domnului-dimineata-citit.mp3",
+      "voice": "Eusebiu Voinea · Citire calmă",
+      "sizeLabel": "0.6 MB"
+    }
+  },
+  {
     "id": "lumina-lina",
     "title": "Lumină lină și Învrednicește-ne, Doamne",
     "subtitle": "Cântare de seară (Vecernie)",
@@ -96,6 +151,50 @@
     }
   },
   {
+    "id": "rugaciune-seara-somn",
+    "title": "Rugăciune înainte de somn",
+    "subtitle": "Mulțumire pentru ziua care s-a încheiat",
+    "category": "seara",
+    "citit": {
+      "url": "/audio/rugaciune-seara-somn-citit.mp3",
+      "voice": "Eusebiu Voinea · Citire calmă",
+      "sizeLabel": "0.6 MB"
+    }
+  },
+  {
+    "id": "rugaciunea-sf-macarie-seara",
+    "title": "Rugăciunea întâi de seară (Sfântul Macarie cel Mare)",
+    "subtitle": "Către Dumnezeu Tatăl, pentru iertarea păcatelor zilei",
+    "category": "seara",
+    "citit": {
+      "url": "/audio/rugaciunea-sf-macarie-seara-citit.mp3",
+      "voice": "Eusebiu Voinea · Citire calmă",
+      "sizeLabel": "0.9 MB"
+    }
+  },
+  {
+    "id": "rugaciunea-sf-ioan-gura-de-aur-seara",
+    "title": "Rugăciunea Sfântului Ioan Gură de Aur (seara)",
+    "subtitle": "Cereri scurte de seară după numărul ceasurilor zilei și ale nopții",
+    "category": "seara",
+    "citit": {
+      "url": "/audio/rugaciunea-sf-ioan-gura-de-aur-seara-citit.mp3",
+      "voice": "Eusebiu Voinea · Citire calmă",
+      "sizeLabel": "1.0 MB"
+    }
+  },
+  {
+    "id": "rugaciunea-sfintei-cruci-seara",
+    "title": "Rugăciunea Cinstitei Cruci (înainte de culcare)",
+    "subtitle": "Însemnarea așternutului cu semnul Sfintei Cruci",
+    "category": "seara",
+    "citit": {
+      "url": "/audio/rugaciunea-sfintei-cruci-seara-citit.mp3",
+      "voice": "Eusebiu Voinea · Citire calmă",
+      "sizeLabel": "0.6 MB"
+    }
+  },
+  {
     "id": "inainte-de-impartasanie",
     "title": "Rugăciune înainte de Sfânta Împărtășanie",
     "subtitle": "Pregătire pentru Sfintele Taine",
@@ -109,6 +208,50 @@
       "url": "/audio/inainte-de-impartasanie-cantat.mp3",
       "voice": "Cântare psaltică ortodoxă",
       "sizeLabel": "3.9 MB"
+    }
+  },
+  {
+    "id": "randuiala-sfintei-impartasanii",
+    "title": "Rânduiala pregătirii pentru Sfânta Împărtășanie",
+    "subtitle": "Rugăciunile Sfântului Vasile cel Mare, Sfântului Ioan Gură de Aur și Sfântului Simeon Noul Teolog",
+    "category": "impartasanie",
+    "citit": {
+      "url": "/audio/randuiala-sfintei-impartasanii-citit.mp3",
+      "voice": "Eusebiu Voinea · Citire calmă",
+      "sizeLabel": "2.1 MB"
+    }
+  },
+  {
+    "id": "multumire-dupa-impartasanie",
+    "title": "Rugăciune de mulțumire după Sfânta Împărtășanie",
+    "subtitle": "Recunoștință către Hristos Domnul",
+    "category": "impartasanie",
+    "citit": {
+      "url": "/audio/multumire-dupa-impartasanie-citit.mp3",
+      "voice": "Eusebiu Voinea · Citire calmă",
+      "sizeLabel": "0.5 MB"
+    }
+  },
+  {
+    "id": "rugaciunea-sf-vasile-dupa-impartasanie",
+    "title": "Rugăciunea Sfântului Vasile cel Mare după Împărtășanie",
+    "subtitle": "Cerere de pază a harului primit",
+    "category": "impartasanie",
+    "citit": {
+      "url": "/audio/rugaciunea-sf-vasile-dupa-impartasanie-citit.mp3",
+      "voice": "Eusebiu Voinea · Citire calmă",
+      "sizeLabel": "0.5 MB"
+    }
+  },
+  {
+    "id": "rugaciune-inainte-de-spovedanie",
+    "title": "Rugăciune înainte de Taina Sfintei Spovedanii",
+    "subtitle": "Pentru sinceritate, zdrobire de inimă și curaj la mărturisire",
+    "category": "impartasanie",
+    "citit": {
+      "url": "/audio/rugaciune-inainte-de-spovedanie-citit.mp3",
+      "voice": "Eusebiu Voinea · Citire calmă",
+      "sizeLabel": "0.5 MB"
     }
   },
   {
