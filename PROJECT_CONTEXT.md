@@ -3,13 +3,13 @@
 > Read this file before writing any code. It defines the non-negotiable architecture, UX, cost, and quality rules for this project.
 
 ## 1. Mission & Non-Negotiable Rules
-**Candela** is a 100% free, ad-free, offline-first Romanian Orthodox companion app (Calendar, Prayers, Bible, Pomelnic, Confession Guide).
+**Candela** is a 100% free, ad-free, offline-first Romanian Orthodox companion app (Calendar, Prayers, Bible, Candela Audio, Radio, Pomelnic, Confession Guide and other tools). What has shipped is listed in `ROADMAP.md` and `CHANGELOG.md`.
 
-- **Cost:** $0/month permanently. Zero paid APIs, zero Firebase, zero backend required for MVP.
+- **Cost:** $0/month permanently. Zero paid APIs, zero Firebase, no backend: the app is static files on shared hosting.
 - **Privacy:** Zero authentication, zero user accounts, zero analytics/tracking. All personal data (Pomelnic, Confession Guide, Bookmarks, Notes, Preferences) stays strictly on-device (`localStorage` / `IndexedDB`).
 - **Offline-First:** Must work 100% offline immediately after first load (PWA Service Worker precache + bundled JSON chunks).
 - **Language:** All UI labels, calendar dates, prayers, and content MUST be in **Romanian with proper diacritics (`ă, â, î, ș, ț`)**.
-- **Accessibility:** Many users are elderly. Large tap targets (min 44x44px), high contrast, adjustable font size (`A- / A+`), and **NEVER** set `user-scalable=no` or `maximum-scale=1.0` in `<meta name="viewport">`.
+- **Accessibility:** Many users are elderly. Large tap targets (min 44x44px, enforced by `tests/e2e/accessibility.spec.ts`), minimum UI text 14px (`text-xs`; never hard-code smaller sizes), high contrast in both themes, adjustable font size (`A- / A+`), and **NEVER** set `user-scalable=no` or `maximum-scale=1.0` in `<meta name="viewport">`.
 
 ---
 
@@ -20,37 +20,42 @@
   - `appId`: `eu.qualiadept.candela`
   - `appName`: `Candela`
   - `android/` and `ios/` are gitignored and generated in GitHub Actions.
-- **Testing:** `vitest` for pure logic (especially Orthodox Easter & fasting calculations).
+- **Audio & Radio:** MP3s in `public/audio/` (indexed by `src/data/audio-prayers.json`), served from the site and cached on demand; they are excluded from the APK and from the Workbox precache. Live radio via `hls.js` / HTML audio.
+- **Testing:** five layers (Vitest unit + integration, Playwright e2e/offline/axe, security, Appium on Android); see `ROADMAP.md`. Run `bash scripts/check.sh` locally.
 - **Hosting & CI/CD:**
   - Live Web/PWA: `https://candela.qualiadept.eu` (Hostico cPanel via FTPS GitHub Action + `public/.htaccess` SPA fallback)
-  - Android APK: Built automatically via GitHub Actions on push to `main`.
+  - Android APK: built and signed by GitHub Actions on every push to `main`, published with `downloads/version.json` (version, SHA-256) for the in-app updater.
+  - Deploys happen only from `main` and only after all five test layers pass.
 
 ---
 
 ## 3. Design System (Dual Theme)
 Warm, quiet, reverent aesthetic inspired by traditional liturgical books — no flashy neon gradients or noisy animations.
 
-- **Fonts (Google Fonts):**
+The source of truth for colours and type sizes is `tailwind.config.js`; the values below mirror it.
+
+- **Fonts (currently from Google Fonts; self-hosting planned):**
   - Headings & Liturgical titles: `Playfair Display` (serif)
-  - Body / Reading mode: `Lora` or `Literata` (serif, switchable with `Inter` sans-serif)
+  - Body / Reading mode: `Lora` (serif, switchable with `Inter` sans-serif)
   - UI controls & labels: `Inter`
+- **Type scale:** `text-xs` = 14px (smallest allowed), `text-sm` = 15px; Tailwind defaults above that.
 - **Theme 1 — Pergament (Default Light):**
-  - Background: `#FAF6EE` (warm parchment)
-  - Card surface: `#FFFFFF` / `#F3ECE0`
-  - Primary text: `#1F1B16`
-  - Accent (Red Cross / Liturgical Bordeaux): `#8B1E24`
-  - Secondary accent (Gold): `#B68D40`
+  - Background: `#F7F3EA` (warm parchment, also `theme_color` in the manifest)
+  - Card / surface: `#FFFFFF` / `#EFE9DC`, border `#DFD6C3`
+  - Primary text: `#241D18`, muted `#61564A`
+  - Accent (Red Cross / Liturgical Bordeaux): `#8F1D21`
+  - Secondary accent (Gold): `#9C7A3C`
 - **Theme 2 — Nocturn (Dark Mode, ideal for evening prayers):**
-  - Background: `#0B0C10`
-  - Card surface: `#141720`
-  - Elevated surface: `#1C202E`
-  - Primary text: `#F1EFEA`
-  - Accent (Soft Bordeaux): `#D1495B`
-  - Secondary accent (Warm Gold): `#E5B85C`
+  - Background: `#111214`
+  - Card surface: `#181A1F`
+  - Elevated surface: `#22252C`, border `#2F333D`
+  - Primary text: `#ECE6DA`, muted `#A1A6B0`
+  - Accent (Soft Bordeaux): `#F06A7B`
+  - Secondary accent (Warm Gold): `#DFB664`
 
 ---
 
-## 4. Navigation & MVP Scope (4 Bottom Tabs)
+## 4. Navigation (4 Bottom Tabs)
 1. **Azi (Calendar Ortodox):**
    - Current date, saints of the day, cross type (`red` = Cruce Roșie, `black` = Cruce Neagră, `blue` = Cruce Albastră, `none`), fasting rule (Post, Dezlegare la ulei și vin, Dezlegare la pește, Harți, Zi normală).
    - Expandable Sinaxar (life of the main saint) and daily patristic quote.
@@ -66,7 +71,8 @@ Warm, quiet, reverent aesthetic inspired by traditional liturgical books — no 
 4. **Mai multe (Utile & Setări):**
    - **Pomelnic:** Manage "Vii" and "Adormiți" lists strictly offline, with quick copy/share and reorder.
    - **Ghid de Spovedanie:** Categorized private checklist (stored locally), with optional simple PIN lock and a one-tap **"Șterge lista după spovedanie"** button with confirmation.
-   - **Setări:** Theme (Pergament / Nocturn), default reading font size, daily local notification time (via `@capacitor/local-notifications` when running natively, graceful fallback on web).
+   - **Setări:** Theme (Pergament / Nocturn), default reading font size, daily local notification time (via `@capacitor/local-notifications` when running natively, graceful fallback on web), offline Bible download, JSON backup & restore, APK updates.
+   - Also: Modul „În Biserică”, Radio Ortodox Live, Candela Audio, monasteries map, spiritual journal, Pravila & reading plans, Onomastici, Parastas calculator, days without weddings, Orthodox dictionary.
 
 ---
 
@@ -83,17 +89,20 @@ Warm, quiet, reverent aesthetic inspired by traditional liturgical books — no 
 ## 6. Folder Structure
 - `src/components/layout/` — `BottomNav.tsx`, `Header.tsx`, `ThemeToggle.tsx`
 - `src/components/calendar/` — `TodayCard.tsx`, `MonthGrid.tsx`, `CrossBadge.tsx`
-- `src/components/reader/` — `TextReader.tsx`, `SearchBar.tsx`, `BookmarkModal.tsx`
-- `src/components/tools/` — `PomelnicManager.tsx`, `ConfessionGuide.tsx`, `SettingsView.tsx`
-- `src/components/audio/` — Reserved for Phase 2 (Audio Prayers, Psaltire audio, Radio Trinitas/Doxologia HLS)
-- `src/data/` — Static JSON datasets (split via Vite `manualChunks` / dynamic `import()`)
-- `src/services/` — `orthodoxCalendar.ts`, `localStore.ts`, `notifications.ts`, `textSearch.ts`
+- `src/components/layout/` also holds `GlobalSearchModal.tsx`
+- `src/components/reader/` — `TextReader.tsx`, `PrayersView.tsx`, `BibleView.tsx`, `InlinePrayerAudioBar.tsx`, `SearchBar.tsx`, `BookmarkModal.tsx`
+- `src/components/tools/` — one view per tool in *Mai multe* (Pomelnic, Spovedanie, Setări, Radio, Candela Audio, Pelerinaje, Jurnal, Pravila, Onomastici, Parastas, Nunți, Dicționar)
+- `src/components/audio/` — shared `AudioPlayerControls.tsx`
+- `src/data/` — Static JSON datasets (split via Vite `manualChunks` / dynamic `import()`); Bible books live in `public/data/bible/` and load per book
+- `src/services/` — calendar & lectionary, storage, audio (`audioCoordinator.ts`, `offlineAudioStore.ts`), radio, search, Bible loader, app updater, Android widget bridge
 - `src/types/` — `orthodox.ts`
+- `android-extras/` — native widget sources applied to the generated Android project by `scripts/apply-android-extras.mjs`
 
 ---
 
-## 7. Phase 2 (Out of Scope for MVP — Do Not Build Yet)
-- Audio player with Sleep Timer, `MediaSession`, `-15s / +30s`, and offline audio caching in IndexedDB (adapted from `a-fost-odata`).
-- Live Orthodox Radio streaming via `hls.js`.
-- Churches & Monasteries map.
+## 7. How Changes Are Made
+- `main` is protected. Every change goes through a `feat/*` branch and a pull request, one commit per change, CI green before merge.
+- A user-visible change bumps `version` in `package.json` (the in-app updater compares it with `downloads/version.json`).
+- Automated test and review agents follow `AGENTS.md`; they do not change the repo.
+- New external origins (scripts, fonts, APIs) need a deliberate CSP change in `public/.htaccess` and an update to the allow-list in `tests/e2e/security.spec.ts`.
 
