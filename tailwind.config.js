@@ -26,6 +26,11 @@ export default {
           gold: '#DFB664',
         },
       },
+      // Readability floor for elderly users: the smallest UI text is 14px (xs), labels 15px (sm).
+      fontSize: {
+        xs: ['0.875rem', { lineHeight: '1.25rem' }],
+        sm: ['0.9375rem', { lineHeight: '1.375rem' }],
+      },
       fontFamily: {
         display: ['"Playfair Display"', 'Georgia', 'serif'],
         serif: ['Lora', 'Georgia', 'serif'],

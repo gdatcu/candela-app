@@ -1,5 +1,23 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
+
+// Every visible control must be at least 44x44 CSS px (WCAG 2.5.5, PROJECT_CONTEXT.md section 1).
+// Elements inside a collapsed <details> have no box and are skipped.
+async function smallTapTargets(page: Page): Promise<string[]> {
+  return page.locator('#root').evaluate((root) =>
+    Array.from(root.querySelectorAll<HTMLElement>('button, a[href], [role="tab"], summary'))
+      .map((el) => {
+        const r = el.getBoundingClientRect();
+        const name = (el.getAttribute('aria-label') || el.innerText || el.tagName)
+          .trim()
+          .replace(/\s+/g, ' ')
+          .slice(0, 40);
+        return { name, w: r.width, h: r.height };
+      })
+      .filter((t) => t.w > 0 && t.h > 0 && (t.w < 43.5 || t.h < 43.5))
+      .map((t) => `${t.name} (${Math.round(t.w)}x${Math.round(t.h)})`)
+  );
+}
 
 test.describe('Layer 3 — Accessibility & Elderly UX Checks', () => {
   test('has zero critical or serious WCAG violations in Pergament and Nocturn themes', async ({
@@ -50,5 +68,28 @@ test.describe('Layer 3 — Accessibility & Elderly UX Checks', () => {
       expect(box!.width).toBeGreaterThanOrEqual(44);
       expect(box!.height).toBeGreaterThanOrEqual(44);
     }
+  });
+
+  test('keeps every tap target >= 44x44px on Azi, Rugăciuni, the reader, Biblie and Mai multe', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    expect(await smallTapTargets(page), 'Azi').toEqual([]);
+
+    await page.getByRole('button', { name: 'Rugăciuni', exact: true }).click();
+    await expect(page.getByRole('searchbox').first()).toBeVisible();
+    expect(await smallTapTargets(page), 'Rugăciuni').toEqual([]);
+
+    await page.getByRole('button', { name: /Rânduiala Rugăciunilor Dimineții/ }).first().click();
+    await expect(page.getByRole('button', { name: 'Înapoi la listă' })).toBeVisible();
+    expect(await smallTapTargets(page), 'Rânduiala Rugăciunilor Dimineții').toEqual([]);
+
+    await page.getByRole('button', { name: 'Biblie', exact: true }).click();
+    await expect(page.getByRole('tab', { name: 'Noul Testament' })).toBeVisible();
+    expect(await smallTapTargets(page), 'Biblie').toEqual([]);
+
+    await page.getByRole('button', { name: 'Mai multe', exact: true }).click();
+    await expect(page.getByRole('button', { name: /Pomelnic/ }).first()).toBeVisible();
+    expect(await smallTapTargets(page), 'Mai multe').toEqual([]);
   });
 });

@@ -167,13 +167,13 @@ export function PravilaView({ onBack }: PravilaViewProps) {
                     key={`pin-${p.id}`}
                     type="button"
                     onClick={() => togglePinned(p.id)}
-                    className="flex min-h-[42px] w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-xs font-medium hover:bg-pergament-surface dark:hover:bg-nocturn-elevated"
+                    className="flex min-h-[44px] w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-xs font-medium hover:bg-pergament-surface dark:hover:bg-nocturn-elevated"
                   >
                     <span className="text-pergament-text dark:text-nocturn-text">
                       {p.title}
                     </span>
                     <span
-                      className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                      className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
                         pinned
                           ? 'bg-pergament-accent text-white dark:bg-nocturn-accent'
                           : 'bg-pergament-surface text-pergament-muted dark:bg-nocturn-elevated dark:text-nocturn-muted'
@@ -239,7 +239,7 @@ export function PravilaView({ onBack }: PravilaViewProps) {
                     key={`nt-${day}`}
                     type="button"
                     onClick={() => toggleNtDay(day)}
-                    className={`flex min-h-[38px] items-center justify-center rounded-lg border text-xs font-semibold transition-colors ${
+                    className={`flex min-h-[44px] items-center justify-center rounded-lg border text-xs font-semibold transition-colors ${
                       done
                         ? 'border-pergament-accent bg-pergament-accent text-white dark:border-nocturn-gold dark:bg-nocturn-gold dark:text-nocturn-bg'
                         : 'border-pergament-border bg-pergament-surface text-pergament-text dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-text'
