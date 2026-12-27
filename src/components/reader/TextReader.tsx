@@ -27,6 +27,7 @@ interface TextReaderProps {
   sections?: PrayerSection[];
   children?: ReactNode;
   headerExtra?: ReactNode;
+  hideTtsButton?: boolean;
   preferences: UserPreferences;
   onBack: () => void;
   onChangeFontSize: (delta: number) => void;
@@ -43,6 +44,7 @@ export function TextReader({
   sections,
   children,
   headerExtra,
+  hideTtsButton = false,
   preferences,
   onBack,
   onChangeFontSize,
@@ -227,7 +229,7 @@ export function TextReader({
             </button>
           )}
 
-          {isSpeechSynthesisSupported() && speakableText && (
+          {!hideTtsButton && isSpeechSynthesisSupported() && speakableText && (
             <button
               type="button"
               onClick={handleToggleSpeak}

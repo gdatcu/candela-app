@@ -170,6 +170,7 @@ export function PrayersView({
             </div>
           ) : undefined
         }
+        hideTtsButton={hasAudioForPrayer(activePrayer.id)}
         preferences={preferences}
         onBack={() => setActivePrayer(null)}
         onChangeFontSize={onChangeFontSize}
