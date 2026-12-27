@@ -1,13 +1,13 @@
-# Audio Module (Reserved for Phase 2)
+# Audio components
 
-This directory is reserved for **Phase 2** audio features in **Candela**:
+Shared audio UI for **Candela**.
 
-- **Audio Prayers & Psaltire Audio:**
-  - Mini-player and full-screen player with `-15s / +30s` skip controls
-  - Sleep Timer (15, 30, 45, 60 min) for evening listening
-  - Native lock-screen controls via Web `MediaSession` API
-  - Offline audio caching in `IndexedDB` so prayers can be downloaded and played without internet
-- **Live Orthodox Radio:**
-  - Streaming support for Radio Trinitas / Doxologia via `hls.js`
+- `AudioPlayerControls.tsx`: the common player controls (scrubber, -15 s / +30 s, play/pause, speed) used by Candela Audio and by the inline player in the prayer rules.
 
-Out of scope for MVP (Sprints 1–3).
+Related code elsewhere:
+- `src/components/tools/AudioPrayersView.tsx`: the Candela Audio library (categories, continuous playback, repeat, sleep timer).
+- `src/components/reader/InlinePrayerAudioBar.tsx`: the Citit / Cântat player shown inside a prayer or rule.
+- `src/components/tools/RadioView.tsx` with `src/services/radioPlayer.ts`: live Orthodox radio (`hls.js`, `MediaSession`, sleep timer).
+- `src/services/audioCoordinator.ts`: makes sure only one source plays at a time (prayer audio, radio, text-to-speech).
+- `src/services/offlineAudioStore.ts`: optional offline cache of MP3s in IndexedDB.
+- `src/data/audio-prayers.json`: the index of recordings; the files are in `public/audio/` and are not bundled in the APK.
