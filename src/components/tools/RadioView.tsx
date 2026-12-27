@@ -347,7 +347,7 @@ export function RadioView({ onBack }: RadioViewProps) {
                     <h3 className="font-display text-lg font-semibold text-pergament-text dark:text-nocturn-text">
                       {station.name}
                     </h3>
-                    <span className="rounded-full bg-pergament-surface px-2.5 py-0.5 text-[11px] font-semibold text-pergament-muted dark:bg-nocturn-elevated dark:text-nocturn-muted">
+                    <span className="rounded-full bg-pergament-surface px-2.5 py-0.5 text-xs font-semibold text-pergament-muted dark:bg-nocturn-elevated dark:text-nocturn-muted">
                       {station.frequency}
                     </span>
                   </div>

@@ -192,7 +192,7 @@ export function PrayersView({
                     aria-hidden="true"
                   />
                   <div className="min-w-0">
-                    <span className="block text-[11px] font-semibold uppercase tracking-wider text-pergament-muted dark:text-nocturn-muted">
+                    <span className="block text-xs font-semibold uppercase tracking-wider text-pergament-muted dark:text-nocturn-muted">
                       Anterioara
                     </span>
                     <span className="block truncate font-display text-sm font-semibold text-pergament-text dark:text-nocturn-text">
@@ -211,7 +211,7 @@ export function PrayersView({
                   className="flex min-h-[56px] items-center justify-end gap-2.5 rounded-2xl border border-pergament-border bg-pergament-card px-4 py-3 text-right shadow-sm transition-colors hover:border-pergament-gold/60 dark:border-nocturn-border dark:bg-nocturn-card dark:hover:border-nocturn-gold/50"
                 >
                   <div className="min-w-0">
-                    <span className="block text-[11px] font-semibold uppercase tracking-wider text-pergament-muted dark:text-nocturn-muted">
+                    <span className="block text-xs font-semibold uppercase tracking-wider text-pergament-muted dark:text-nocturn-muted">
                       Următoarea
                     </span>
                     <span className="block truncate font-display text-sm font-semibold text-pergament-text dark:text-nocturn-text">
@@ -246,7 +246,7 @@ export function PrayersView({
           type="button"
           onClick={() => setOnlyFavorites((prev) => !prev)}
           aria-pressed={onlyFavorites}
-          className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition-colors ${
+          className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-3.5 text-xs font-semibold transition-colors ${
             onlyFavorites
               ? 'border-pergament-accent bg-pergament-accent text-white dark:border-nocturn-accent dark:bg-nocturn-accent dark:text-white'
               : 'border-pergament-border bg-pergament-card text-pergament-text hover:bg-pergament-surface dark:border-nocturn-border dark:bg-nocturn-card dark:text-nocturn-text dark:hover:bg-nocturn-elevated'
@@ -263,7 +263,7 @@ export function PrayersView({
           type="button"
           onClick={() => setSelectedCategory('all')}
           aria-pressed={selectedCategory === 'all'}
-          className={`inline-flex min-h-[40px] items-center rounded-full border px-3.5 text-xs font-semibold transition-colors ${
+          className={`inline-flex min-h-[44px] items-center rounded-full border px-3.5 text-xs font-semibold transition-colors ${
             selectedCategory === 'all'
               ? 'border-pergament-gold bg-pergament-gold/20 text-pergament-text dark:border-nocturn-gold dark:bg-nocturn-gold/20 dark:text-nocturn-gold'
               : 'border-pergament-border bg-pergament-card text-pergament-muted hover:text-pergament-text dark:border-nocturn-border dark:bg-nocturn-card dark:text-nocturn-muted dark:hover:text-nocturn-text'
@@ -280,7 +280,7 @@ export function PrayersView({
               type="button"
               onClick={() => setSelectedCategory(cat.id)}
               aria-pressed={active}
-              className={`inline-flex min-h-[40px] items-center rounded-full border px-3.5 text-xs font-semibold transition-colors ${
+              className={`inline-flex min-h-[44px] items-center rounded-full border px-3.5 text-xs font-semibold transition-colors ${
                 active
                   ? 'border-pergament-gold bg-pergament-gold/20 text-pergament-text dark:border-nocturn-gold dark:bg-nocturn-gold/20 dark:text-nocturn-gold'
                   : 'border-pergament-border bg-pergament-card text-pergament-muted hover:text-pergament-text dark:border-nocturn-border dark:bg-nocturn-card dark:text-nocturn-muted dark:hover:text-nocturn-text'
@@ -340,11 +340,11 @@ export function PrayersView({
                             <span className="font-display text-base font-semibold text-pergament-text dark:text-nocturn-text">
                               {bouquet.title}
                             </span>
-                            <span className="rounded-full bg-pergament-surface px-2 py-0.5 text-[11px] font-semibold text-pergament-muted dark:bg-nocturn-elevated dark:text-nocturn-muted">
+                            <span className="rounded-full bg-pergament-surface px-2 py-0.5 text-xs font-semibold text-pergament-muted dark:bg-nocturn-elevated dark:text-nocturn-muted">
                               {bouquet.durationLabel}
                             </span>
                             {audioStepCount > 0 && (
-                              <span className="inline-flex items-center gap-1 rounded-full bg-pergament-accent/10 px-2 py-0.5 text-[11px] font-semibold text-pergament-accent dark:bg-nocturn-gold/15 dark:text-nocturn-gold">
+                              <span className="inline-flex items-center gap-1 rounded-full bg-pergament-accent/10 px-2 py-0.5 text-xs font-semibold text-pergament-accent dark:bg-nocturn-gold/15 dark:text-nocturn-gold">
                                 <Headphones className="h-3 w-3" aria-hidden="true" />
                                 <span>{audioStepCount} audio</span>
                               </span>
@@ -367,7 +367,7 @@ export function PrayersView({
                         return (
                           <span
                             key={`${bouquet.id}-${step.prayerId}`}
-                            className={`inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-[11px] font-medium ${
+                            className={`inline-flex items-center gap-1 rounded-lg border px-2 py-0.5 text-xs font-medium ${
                               stepHasAudio
                                 ? 'border-pergament-gold/50 bg-pergament-accent/5 text-pergament-accent dark:border-nocturn-gold/40 dark:bg-nocturn-gold/10 dark:text-nocturn-gold'
                                 : 'border-pergament-border/80 bg-pergament-surface/70 text-pergament-text/90 dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-text/90'
@@ -475,7 +475,7 @@ export function PrayersView({
                       {hasAudioForPrayer(item.id) && (
                         <span
                           title="Disponibil și în Candela Audio (Citit & Cântat)"
-                          className="inline-flex shrink-0 items-center gap-1 rounded-full bg-pergament-accent/10 px-2 py-0.5 text-[10px] font-semibold text-pergament-accent dark:bg-nocturn-gold/15 dark:text-nocturn-gold"
+                          className="inline-flex shrink-0 items-center gap-1 rounded-full bg-pergament-accent/10 px-2 py-0.5 text-xs font-semibold text-pergament-accent dark:bg-nocturn-gold/15 dark:text-nocturn-gold"
                         >
                           <Headphones className="h-3 w-3" aria-hidden="true" />
                           <span>Audio</span>

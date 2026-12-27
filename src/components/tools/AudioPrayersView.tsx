@@ -590,7 +590,7 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
               </p>
             </div>
             {sleepSecondsLeft > 0 && (
-              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-pergament-surface px-2.5 py-1 text-[11px] font-semibold text-pergament-accent dark:bg-nocturn-elevated dark:text-nocturn-gold">
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-pergament-surface px-2.5 py-1 text-xs font-semibold text-pergament-accent dark:bg-nocturn-elevated dark:text-nocturn-gold">
                 <Timer className="h-3.5 w-3.5" aria-hidden="true" />
                 {formatAudioTime(sleepSecondsLeft)}
               </span>
@@ -676,7 +676,7 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
                   type="button"
                   aria-pressed={categoryFilter === cat.id}
                   onClick={() => setCategoryFilter(cat.id)}
-                  className={`min-h-[36px] rounded-full border px-3 text-xs font-semibold transition-colors ${
+                  className={`min-h-[44px] rounded-full border px-3 text-xs font-semibold transition-colors ${
                     categoryFilter === cat.id
                       ? 'border-pergament-accent bg-pergament-accent/15 text-pergament-accent dark:border-nocturn-gold dark:bg-nocturn-gold/20 dark:text-nocturn-gold'
                       : 'border-pergament-border bg-pergament-card text-pergament-muted dark:border-nocturn-border dark:bg-nocturn-card dark:text-nocturn-muted'
@@ -690,7 +690,7 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
               type="button"
               aria-pressed={autoAdvance}
               onClick={() => setAutoAdvance((prev) => !prev)}
-              className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-colors ${
+              className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-3 text-xs font-semibold transition-colors ${
                 autoAdvance
                   ? 'border-pergament-gold bg-pergament-surface text-pergament-accent dark:border-nocturn-gold dark:bg-nocturn-elevated dark:text-nocturn-gold'
                   : 'border-pergament-border bg-pergament-card text-pergament-muted dark:border-nocturn-border dark:bg-nocturn-card dark:text-nocturn-muted'
@@ -806,7 +806,7 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
                             type="button"
                             onClick={() => setReadingPrayer(null)}
                             aria-label="Închide textul rugăciunii"
-                            className="inline-flex min-h-[32px] min-w-[32px] items-center justify-center rounded-lg text-pergament-muted hover:bg-pergament-card dark:text-nocturn-muted dark:hover:bg-nocturn-card"
+                            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-pergament-muted hover:bg-pergament-card dark:text-nocturn-muted dark:hover:bg-nocturn-card"
                           >
                             <X className="h-4 w-4" aria-hidden="true" />
                           </button>
@@ -888,7 +888,7 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
                       <p className="truncate text-sm font-semibold text-pergament-text dark:text-nocturn-text">
                         {track.title}
                       </p>
-                      <p className="text-[11px] text-pergament-muted dark:text-nocturn-muted">
+                      <p className="text-xs text-pergament-muted dark:text-nocturn-muted">
                         {(track.sizeBytes / (1024 * 1024)).toFixed(1)} MB · Salvat offline
                       </p>
                     </div>

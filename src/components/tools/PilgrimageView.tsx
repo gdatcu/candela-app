@@ -160,7 +160,7 @@ export function PilgrimageView({ onBack }: PilgrimageViewProps) {
               );
             })}
           </svg>
-          <div className="flex flex-wrap items-center justify-between gap-2 px-2 pb-1 text-[11px] text-pergament-muted dark:text-nocturn-muted">
+          <div className="flex flex-wrap items-center justify-between gap-2 px-2 pb-1 text-xs text-pergament-muted dark:text-nocturn-muted">
             <span>Atinge un punct pe hartă sau alege din listă · OpenStreetMap la 1 atingere</span>
             <span className="inline-flex items-center gap-3">
               <span className="inline-flex items-center gap-1">
@@ -195,7 +195,7 @@ export function PilgrimageView({ onBack }: PilgrimageViewProps) {
                 href={getOpenStreetMapUrl(selectedMonastery)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[36px] shrink-0 items-center gap-1 rounded-lg bg-pergament-accent px-2.5 text-xs font-semibold text-white dark:bg-nocturn-accent"
+                className="inline-flex min-h-[44px] shrink-0 items-center gap-1 rounded-lg bg-pergament-accent px-2.5 text-xs font-semibold text-white dark:bg-nocturn-accent"
               >
                 <span>OSM</span>
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -229,7 +229,7 @@ export function PilgrimageView({ onBack }: PilgrimageViewProps) {
                 key={reg}
                 type="button"
                 onClick={() => setRegion(reg)}
-                className={`min-h-[40px] rounded-xl border px-3 text-xs font-semibold transition-colors ${
+                className={`min-h-[44px] rounded-xl border px-3 text-xs font-semibold transition-colors ${
                   active
                     ? 'border-pergament-accent bg-pergament-accent text-white dark:border-nocturn-gold dark:bg-nocturn-gold dark:text-nocturn-bg'
                     : 'border-pergament-border bg-pergament-surface/60 text-pergament-text dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-text'

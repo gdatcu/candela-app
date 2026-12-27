@@ -227,7 +227,7 @@ export function BibleView({
                         type="button"
                         onClick={() => handleCopyVerse(ref, bm.text, bm.id)}
                         aria-label={`Copiază ${ref}`}
-                        className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl text-pergament-muted hover:bg-pergament-surface hover:text-pergament-text dark:text-nocturn-muted dark:hover:bg-nocturn-elevated dark:hover:text-nocturn-text"
+                        className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-pergament-muted hover:bg-pergament-surface hover:text-pergament-text dark:text-nocturn-muted dark:hover:bg-nocturn-elevated dark:hover:text-nocturn-text"
                       >
                         {copiedVerseKey === bm.id ? (
                           <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" />
@@ -239,7 +239,7 @@ export function BibleView({
                         type="button"
                         onClick={() => onRemoveBookmark(bm.id)}
                         aria-label={`Șterge ${ref}`}
-                        className="flex min-h-[40px] min-w-[40px] items-center justify-center rounded-xl text-pergament-muted hover:bg-pergament-accent/10 hover:text-pergament-accent dark:text-nocturn-muted dark:hover:bg-nocturn-accent/15 dark:hover:text-nocturn-accent"
+                        className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-pergament-muted hover:bg-pergament-accent/10 hover:text-pergament-accent dark:text-nocturn-muted dark:hover:bg-nocturn-accent/15 dark:hover:text-nocturn-accent"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -385,7 +385,7 @@ export function BibleView({
                           onClick={() =>
                             handleCopyVerse(refLabel, verse.text, verseId)
                           }
-                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-pergament-card px-3 text-xs font-semibold text-pergament-text shadow-sm hover:bg-pergament-surface dark:bg-nocturn-elevated dark:text-nocturn-text dark:hover:bg-nocturn-border"
+                          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-pergament-card px-3 text-xs font-semibold text-pergament-text shadow-sm hover:bg-pergament-surface dark:bg-nocturn-elevated dark:text-nocturn-text dark:hover:bg-nocturn-border"
                         >
                           {copiedVerseKey === verseId ? (
                             <>
@@ -415,7 +415,7 @@ export function BibleView({
                               });
                             }
                           }}
-                          className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-3 text-xs font-semibold shadow-sm transition-colors ${
+                          className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-3 text-xs font-semibold shadow-sm transition-colors ${
                             existingBookmark
                               ? 'bg-pergament-accent text-white dark:bg-nocturn-accent dark:text-white'
                               : 'bg-pergament-card text-pergament-text hover:bg-pergament-surface dark:bg-nocturn-elevated dark:text-nocturn-text dark:hover:bg-nocturn-border'
@@ -434,7 +434,7 @@ export function BibleView({
                         <button
                           type="button"
                           onClick={() => setNoteModalVerse(verse)}
-                          className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-pergament-card px-3 text-xs font-semibold text-pergament-text shadow-sm hover:bg-pergament-surface dark:bg-nocturn-elevated dark:text-nocturn-text dark:hover:bg-nocturn-border"
+                          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-pergament-card px-3 text-xs font-semibold text-pergament-text shadow-sm hover:bg-pergament-surface dark:bg-nocturn-elevated dark:text-nocturn-text dark:hover:bg-nocturn-border"
                         >
                           <NotebookPen className="h-3.5 w-3.5" />
                           <span>

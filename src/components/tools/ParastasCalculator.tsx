@@ -145,7 +145,7 @@ export function ParastasCalculator({ onBack }: ParastasCalculatorProps) {
                   <button
                     type="button"
                     onClick={() => setSelectedId(entry.id)}
-                    className="min-h-[36px] py-1"
+                    className="min-h-[44px] py-1"
                   >
                     {entry.personName}
                   </button>
