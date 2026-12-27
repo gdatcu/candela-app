@@ -264,6 +264,11 @@
       "url": "/audio/randuiala-sfintei-impartasanii-citit.mp3",
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "2.1 MB"
+    },
+    "cantat": {
+      "url": "/audio/randuiala-sfintei-impartasanii-cantat.mp3",
+      "voice": "Cântare psaltică ortodoxă",
+      "sizeLabel": "6.5 MB"
     }
   },
   {
@@ -275,6 +280,11 @@
       "url": "/audio/multumire-dupa-impartasanie-citit.mp3",
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "0.5 MB"
+    },
+    "cantat": {
+      "url": "/audio/multumire-dupa-impartasanie-cantat.mp3",
+      "voice": "Cântare psaltică ortodoxă",
+      "sizeLabel": "2.4 MB"
     }
   },
   {
@@ -286,6 +296,11 @@
       "url": "/audio/rugaciunea-sf-vasile-dupa-impartasanie-citit.mp3",
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "0.5 MB"
+    },
+    "cantat": {
+      "url": "/audio/rugaciunea-sf-vasile-dupa-impartasanie-cantat.mp3",
+      "voice": "Cântare psaltică ortodoxă",
+      "sizeLabel": "2.2 MB"
     }
   },
   {
@@ -297,6 +312,11 @@
       "url": "/audio/rugaciune-inainte-de-spovedanie-citit.mp3",
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "0.5 MB"
+    },
+    "cantat": {
+      "url": "/audio/rugaciune-inainte-de-spovedanie-cantat.mp3",
+      "voice": "Cântare psaltică ortodoxă",
+      "sizeLabel": "2.1 MB"
     }
   },
   {
