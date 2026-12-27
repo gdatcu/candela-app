@@ -55,8 +55,13 @@ describe('AudioPrayersView & audio catalog integrity', () => {
       screen.queryByText('Lumină lină și Învrednicește-ne, Doamne')
     ).not.toBeInTheDocument();
 
-    const emptyCatBtn = screen.getByRole('button', { name: 'Împărtășanie' });
-    fireEvent.click(emptyCatBtn);
+    const impartasanieBtn = screen.getByRole('button', { name: 'Împărtășanie' });
+    fireEvent.click(impartasanieBtn);
+    expect(
+      screen.getByText('Rugăciune înainte de Sfânta Împărtășanie')
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /Cântat/i }));
     expect(
       screen.getByText(/Nu există încă înregistrări în această categorie/i)
     ).toBeInTheDocument();
