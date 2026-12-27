@@ -467,6 +467,11 @@
       "url": "/audio/rugaciune-pentru-familie-citit.mp3",
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "0.4 MB"
+    },
+    "cantat": {
+      "url": "/audio/rugaciune-pentru-familie-cantat.mp3",
+      "voice": "Cântare psaltică ortodoxă",
+      "sizeLabel": "1.8 MB"
     }
   },
   {
@@ -478,6 +483,11 @@
       "url": "/audio/rugaciune-pentru-adormiti-citit.mp3",
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "0.5 MB"
+    },
+    "cantat": {
+      "url": "/audio/rugaciune-pentru-adormiti-cantat.mp3",
+      "voice": "Cântare psaltică ortodoxă",
+      "sizeLabel": "1.9 MB"
     }
   },
   {
@@ -489,6 +499,11 @@
       "url": "/audio/rugaciune-la-inceputul-lucrului-citit.mp3",
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "0.5 MB"
+    },
+    "cantat": {
+      "url": "/audio/rugaciune-la-inceputul-lucrului-cantat.mp3",
+      "voice": "Cântare psaltică ortodoxă",
+      "sizeLabel": "2.1 MB"
     }
   },
   {
@@ -500,6 +515,55 @@
       "url": "/audio/paraclisul-maicii-domnului-citit.mp3",
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "9.8 MB"
+    },
+    "cantat": {
+      "url": "/audio/paraclisul-maicii-domnului-cantat-part-01.mp3",
+      "voice": "Cântare psaltică ortodoxă",
+      "sizeLabel": "33.7 MB",
+      "parts": [
+        {
+          "id": "part-01",
+          "label": "Tropare de început și Cântarea 1",
+          "url": "/audio/paraclisul-maicii-domnului-cantat-part-01.mp3",
+          "sizeLabel": "5.2 MB"
+        },
+        {
+          "id": "part-02",
+          "label": "Cântarea a 3-a și Sedealna",
+          "url": "/audio/paraclisul-maicii-domnului-cantat-part-02.mp3",
+          "sizeLabel": "5.3 MB"
+        },
+        {
+          "id": "part-03",
+          "label": "Cântarea a 4-a și Cântarea a 5-a",
+          "url": "/audio/paraclisul-maicii-domnului-cantat-part-03.mp3",
+          "sizeLabel": "4.8 MB"
+        },
+        {
+          "id": "part-04",
+          "label": "Cântarea a 6-a",
+          "url": "/audio/paraclisul-maicii-domnului-cantat-part-04.mp3",
+          "sizeLabel": "3.9 MB"
+        },
+        {
+          "id": "part-05",
+          "label": "Condacul și Evanghelia",
+          "url": "/audio/paraclisul-maicii-domnului-cantat-part-05.mp3",
+          "sizeLabel": "4.1 MB"
+        },
+        {
+          "id": "part-06",
+          "label": "Cântarea a 7-a și Cântarea a 8-a",
+          "url": "/audio/paraclisul-maicii-domnului-cantat-part-06.mp3",
+          "sizeLabel": "5.4 MB"
+        },
+        {
+          "id": "part-07",
+          "label": "Cântarea a 9-a, Cuvine-se cu adevărat și Rugăciunea finală",
+          "url": "/audio/paraclisul-maicii-domnului-cantat-part-07.mp3",
+          "sizeLabel": "5.1 MB"
+        }
+      ]
     }
   },
   {
