@@ -184,6 +184,11 @@
       "url": "/audio/rugaciune-seara-somn-citit.mp3",
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "0.6 MB"
+    },
+    "cantat": {
+      "url": "/audio/rugaciune-seara-somn-cantat.mp3",
+      "voice": "Cântare psaltică ortodoxă",
+      "sizeLabel": "3.1 MB"
     }
   },
   {
@@ -195,6 +200,11 @@
       "url": "/audio/rugaciunea-sf-macarie-seara-citit.mp3",
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "0.9 MB"
+    },
+    "cantat": {
+      "url": "/audio/rugaciunea-sf-macarie-seara-cantat.mp3",
+      "voice": "Cântare psaltică ortodoxă",
+      "sizeLabel": "4.0 MB"
     }
   },
   {
@@ -206,6 +216,11 @@
       "url": "/audio/rugaciunea-sf-ioan-gura-de-aur-seara-citit.mp3",
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "1.0 MB"
+    },
+    "cantat": {
+      "url": "/audio/rugaciunea-sf-ioan-gura-de-aur-seara-cantat.mp3",
+      "voice": "Cântare psaltică ortodoxă",
+      "sizeLabel": "4.2 MB"
     }
   },
   {
@@ -217,6 +232,11 @@
       "url": "/audio/rugaciunea-sfintei-cruci-seara-citit.mp3",
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "0.6 MB"
+    },
+    "cantat": {
+      "url": "/audio/rugaciunea-sfintei-cruci-seara-cantat.mp3",
+      "voice": "Cântare psaltică ortodoxă",
+      "sizeLabel": "2.8 MB"
     }
   },
   {
