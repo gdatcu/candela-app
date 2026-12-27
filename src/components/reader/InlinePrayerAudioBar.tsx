@@ -3,6 +3,7 @@ import {
   ChevronDown,
   ChevronUp,
   Headphones,
+  ListMusic,
   Mic,
   Music,
   Pause,
@@ -26,23 +27,13 @@ import {
   AudioPlayerControls,
   registerMediaSessionHandlers,
 } from '../audio/AudioPlayerControls';
-
-type AudioStyleMode = 'citit' | 'cantat';
-
-interface AudioVariant {
-  url: string;
-  voice: string;
-  sizeLabel: string;
-}
-
-interface CatalogAudioPrayer {
-  id: string;
-  title: string;
-  subtitle: string;
-  category: string;
-  citit?: AudioVariant;
-  cantat?: AudioVariant;
-}
+import {
+  getCatalogCacheId,
+  getVariantParts,
+  isMultiPartVariant,
+  type AudioStyleMode,
+  type CatalogAudioPrayer,
+} from '../audio/audioTypes';
 
 const AUDIO_CATALOG = audioCatalogData as CatalogAudioPrayer[];
 const AUDIO_BY_ID = new Map<string, CatalogAudioPrayer>(
@@ -69,6 +60,8 @@ export function InlinePrayerAudioBar({
   const [duration, setDuration] = useState(0);
   const [speed, setSpeed] = useState(1);
   const [repeatOne, setRepeatOne] = useState(false);
+  const [autoAdvance, setAutoAdvance] = useState(true);
+  const [partIndex, setPartIndex] = useState(0);
   const [sleepMinutes, setSleepMinutes] = useState(0);
   const [sleepSecondsLeft, setSleepSecondsLeft] = useState(0);
   const [controlsOpen, setControlsOpen] = useState(false);
@@ -108,6 +101,7 @@ export function InlinePrayerAudioBar({
     setPlaying(false);
     setCurrentTime(0);
     setDuration(0);
+    setPartIndex(0);
     setSleepMinutes(0);
     setSleepSecondsLeft(0);
     setControlsOpen(false);
@@ -150,7 +144,11 @@ export function InlinePrayerAudioBar({
     };
   }, []);
 
-  // Keep ended handler synced with repeatOne
+  // Keep ended handler synced with repeatOne and multi-part autoAdvance
+  const startVariantRef = useRef<
+    (nextStyle: AudioStyleMode, nextPartIndex?: number) => Promise<void>
+  >(async () => {});
+
   onEndedRef.current = () => {
     if (repeatOne && audioRef.current) {
       audioRef.current.currentTime = 0;
@@ -159,6 +157,14 @@ export function InlinePrayerAudioBar({
         .then(() => setPlaying(true))
         .catch(() => setPlaying(false));
       return;
+    }
+    const activeVariant = entry?.[styleMode];
+    if (autoAdvance && activeVariant && isMultiPartVariant(activeVariant)) {
+      const parts = getVariantParts(activeVariant);
+      if (partIndex < parts.length - 1) {
+        void startVariantRef.current(styleMode, partIndex + 1);
+        return;
+      }
     }
     setPlaying(false);
     if (handleRef.current) {
@@ -179,6 +185,9 @@ export function InlinePrayerAudioBar({
   // Register MediaSession lock-screen controls while active
   useEffect(() => {
     if (!entry || activeKey !== `${entry.id}-${styleMode}`) return;
+    const activeVariant = entry[styleMode];
+    const multiPart = isMultiPartVariant(activeVariant);
+    const parts = activeVariant ? getVariantParts(activeVariant) : [];
     registerMediaSessionHandlers({
       onPlay: () => {
         if (audioRef.current) {
@@ -191,6 +200,14 @@ export function InlinePrayerAudioBar({
       },
       onSeekBackward: () => handleSeekBy(-15),
       onSeekForward: () => handleSeekBy(30),
+      onPrev:
+        multiPart && partIndex > 0
+          ? () => void startVariantRef.current(styleMode, partIndex - 1)
+          : null,
+      onNext:
+        multiPart && partIndex < parts.length - 1
+          ? () => void startVariantRef.current(styleMode, partIndex + 1)
+          : null,
     });
   });
 
@@ -198,6 +215,11 @@ export function InlinePrayerAudioBar({
 
   const variant = entry[styleMode] ?? entry.citit ?? entry.cantat;
   if (!variant) return null;
+
+  const multiPart = isMultiPartVariant(variant);
+  const parts = getVariantParts(variant);
+  const safePartIndex = Math.max(0, Math.min(partIndex, parts.length - 1));
+  const activePart = parts[safePartIndex];
 
   const currentKey = `${entry.id}-${styleMode}`;
   const isCurrentActive = activeKey === currentKey;
@@ -243,10 +265,15 @@ export function InlinePrayerAudioBar({
     return audioRef.current;
   };
 
-  const startVariant = async (nextStyle: AudioStyleMode) => {
+  const startVariant = async (nextStyle: AudioStyleMode, nextPartIndex = 0) => {
     const targetVariant = entry[nextStyle];
     const handle = handleRef.current;
     if (!targetVariant || !handle) return;
+
+    const targetMultiPart = isMultiPartVariant(targetVariant);
+    const targetParts = getVariantParts(targetVariant);
+    const clampedIdx = Math.max(0, Math.min(nextPartIndex, targetParts.length - 1));
+    const targetPart = targetParts[clampedIdx];
 
     const token = claimAudioPlayback(handle);
     setError(null);
@@ -256,7 +283,7 @@ export function InlinePrayerAudioBar({
       blobUrlRef.current = null;
     }
 
-    const cacheId = `candela-${entry.id}-${nextStyle}`;
+    const cacheId = getCatalogCacheId(entry.id, nextStyle, targetPart.id, targetMultiPart);
     const cachedUrl = await getAudioTrackBlobUrl(cacheId);
 
     // Abort if user switched to another bar/source or unmounted while awaiting cache
@@ -271,11 +298,12 @@ export function InlinePrayerAudioBar({
       blobUrlRef.current = cachedUrl;
       audio.src = cachedUrl;
     } else {
-      audio.src = resolveAudioUrl(targetVariant.url);
+      audio.src = resolveAudioUrl(targetPart.url);
     }
 
     audio.playbackRate = speed;
     setActiveKey(`${entry.id}-${nextStyle}`);
+    setPartIndex(clampedIdx);
     setCurrentTime(0);
     setDuration(0);
 
@@ -294,13 +322,17 @@ export function InlinePrayerAudioBar({
     }
 
     if ('mediaSession' in navigator && typeof MediaMetadata !== 'undefined') {
+      const partMeta = targetMultiPart
+        ? ` · Partea ${clampedIdx + 1}/${targetParts.length}${targetPart.label ? ` (${targetPart.label})` : ''}`
+        : '';
       navigator.mediaSession.metadata = new MediaMetadata({
-        title: `${entry.title} (${nextStyle === 'citit' ? 'Citit' : 'Cântat'})`,
+        title: `${entry.title} (${nextStyle === 'citit' ? 'Citit' : 'Cântat'})${partMeta}`,
         artist: targetVariant.voice,
         album: 'Candela Audio',
       });
     }
   };
+  startVariantRef.current = startVariant;
 
   const handleTogglePlay = async () => {
     const handle = handleRef.current;
@@ -329,13 +361,14 @@ export function InlinePrayerAudioBar({
       }
       return;
     }
-    await startVariant(styleMode);
+    await startVariant(styleMode, safePartIndex);
   };
 
   const handleSelectStyle = (nextStyle: AudioStyleMode) => {
     setStyleMode(nextStyle);
+    setPartIndex(0);
     if (playing && activeKey !== `${entry.id}-${nextStyle}`) {
-      void startVariant(nextStyle);
+      void startVariant(nextStyle, 0);
     }
   };
 
@@ -393,8 +426,16 @@ export function InlinePrayerAudioBar({
               )}
             </p>
             <p className="text-xs text-pergament-muted dark:text-nocturn-muted">
-              {variant.voice} · {variant.sizeLabel}
+              {variant.voice} ·{' '}
+              {multiPart ? `${parts.length} părți · ` : ''}
+              {variant.sizeLabel}
             </p>
+            {multiPart && (
+              <p className="text-xs font-medium text-pergament-accent dark:text-nocturn-gold">
+                Partea {safePartIndex + 1}/{parts.length}
+                {activePart.label ? ` · ${activePart.label}` : ''}
+              </p>
+            )}
           </div>
         </div>
 
@@ -474,6 +515,39 @@ export function InlinePrayerAudioBar({
             </button>
           </div>
 
+          {multiPart && (
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                aria-pressed={autoAdvance}
+                onClick={() => setAutoAdvance((prev) => !prev)}
+                className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-2.5 text-xs font-semibold transition-colors ${
+                  autoAdvance
+                    ? 'border-pergament-gold bg-pergament-card text-pergament-accent dark:border-nocturn-gold dark:bg-nocturn-card dark:text-nocturn-gold'
+                    : 'border-pergament-border bg-pergament-card text-pergament-muted dark:border-nocturn-border dark:bg-nocturn-card dark:text-nocturn-muted'
+                }`}
+              >
+                <ListMusic className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Redare continuă</span>
+              </button>
+              {parts.map((part, idx) => (
+                <button
+                  key={part.id}
+                  type="button"
+                  aria-pressed={safePartIndex === idx}
+                  onClick={() => void startVariant(styleMode, idx)}
+                  className={`min-h-[36px] rounded-lg border px-2 text-xs font-medium transition-colors ${
+                    safePartIndex === idx
+                      ? 'border-pergament-accent bg-pergament-accent/15 text-pergament-accent dark:border-nocturn-gold dark:bg-nocturn-gold/20 dark:text-nocturn-gold'
+                      : 'border-pergament-border bg-pergament-card text-pergament-muted dark:border-nocturn-border dark:bg-nocturn-card dark:text-nocturn-muted'
+                  }`}
+                >
+                  {idx + 1}
+                </button>
+              ))}
+            </div>
+          )}
+
           {controlsOpen && (
             <div className="rounded-xl border border-pergament-border/70 bg-pergament-card/70 p-2.5 dark:border-nocturn-border/70 dark:bg-nocturn-card/70">
               <AudioPlayerControls
@@ -495,6 +569,16 @@ export function InlinePrayerAudioBar({
                 onChangeSpeed={handleChangeSpeed}
                 onToggleRepeatOne={() => setRepeatOne((prev) => !prev)}
                 onSelectSleepTimer={handleSelectSleepTimer}
+                onPrev={
+                  multiPart && safePartIndex > 0
+                    ? () => void startVariant(styleMode, safePartIndex - 1)
+                    : undefined
+                }
+                onNext={
+                  multiPart && safePartIndex < parts.length - 1
+                    ? () => void startVariant(styleMode, safePartIndex + 1)
+                    : undefined
+                }
               />
             </div>
           )}

@@ -54,23 +54,15 @@ interface AudioPrayersViewProps {
   onBack: () => void;
 }
 
-type AudioStyleMode = 'citit' | 'cantat';
+import {
+  getCatalogCacheId,
+  getVariantParts,
+  isMultiPartVariant,
+  type AudioStyleMode,
+  type CatalogAudioPrayer,
+} from '../audio/audioTypes';
+
 type AudioCategoryFilter = 'toate' | 'dimineata' | 'seara' | 'impartasanie' | 'diverse';
-
-interface AudioVariant {
-  url: string;
-  voice: string;
-  sizeLabel: string;
-}
-
-interface CatalogAudioPrayer {
-  id: string;
-  title: string;
-  subtitle: string;
-  category: string;
-  citit?: AudioVariant;
-  cantat?: AudioVariant;
-}
 
 interface ActivePlayback {
   id: string;
@@ -79,6 +71,9 @@ interface ActivePlayback {
   sourceType: 'catalog' | 'library';
   prayerId?: string;
   style?: AudioStyleMode;
+  partIndex?: number;
+  partCount?: number;
+  partLabel?: string;
 }
 
 const AUDIO_CATALOG = audioCatalogData as CatalogAudioPrayer[];
@@ -114,10 +109,6 @@ const OFFICIAL_AUDIO_LINKS = [
     url: 'https://doxologia.ro/audio',
   },
 ];
-
-function getCatalogCacheId(prayerId: string, style: AudioStyleMode): string {
-  return `candela-${prayerId}-${style}`;
-}
 
 export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
   const [mode, setMode] = useState<'candela' | 'library' | 'official'>('candela');
@@ -305,25 +296,39 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
 
   const handlePlayCatalogPrayer = async (
     prayer: CatalogAudioPrayer,
-    style: AudioStyleMode
+    style: AudioStyleMode,
+    partIndex = 0
   ) => {
     const variant = prayer[style];
     if (!variant) return;
 
-    const playbackId = getCatalogCacheId(prayer.id, style);
+    const multiPart = isMultiPartVariant(variant);
+    const parts = getVariantParts(variant);
+    const safePartIndex = Math.max(0, Math.min(partIndex, parts.length - 1));
+    const part = parts[safePartIndex];
+    const playbackId = getCatalogCacheId(prayer.id, style, part.id, multiPart);
+
     if (activePlayback?.id === playbackId && audioRef.current) {
       await toggleCurrentPlayback();
       return;
     }
 
     const styleLabel = style === 'citit' ? 'Citit' : 'Cântat';
+    const partLabel = multiPart
+      ? part.label
+        ? `Partea ${safePartIndex + 1}/${parts.length} · ${part.label}`
+        : `Partea ${safePartIndex + 1}/${parts.length}`
+      : undefined;
     const playback: ActivePlayback = {
       id: playbackId,
       title: `${prayer.title} (${styleLabel})`,
-      subtitle: variant.voice,
+      subtitle: partLabel ? `${variant.voice} · ${partLabel}` : variant.voice,
       sourceType: 'catalog',
       prayerId: prayer.id,
       style,
+      partIndex: safePartIndex,
+      partCount: parts.length,
+      partLabel: partLabel,
     };
 
     if (cachedIds.has(playbackId)) {
@@ -334,7 +339,7 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
       }
     }
 
-    await startPlayback(playback, resolveAudioUrl(variant.url), false);
+    await startPlayback(playback, resolveAudioUrl(part.url), false);
   };
 
   const handleStepCatalogTrack = (delta: -1 | 1) => {
@@ -342,13 +347,34 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
     const currentIndex = filteredCatalog.findIndex(
       (item) => item.id === activePlayback?.prayerId
     );
+    if (currentIndex === -1) {
+      const firstPrayer = filteredCatalog[0];
+      if (firstPrayer && firstPrayer[styleMode]) {
+        void handlePlayCatalogPrayer(firstPrayer, styleMode, 0);
+      }
+      return;
+    }
+
+    const currentPrayer = filteredCatalog[currentIndex];
+    const activeStyle = activePlayback?.style ?? styleMode;
+    const currentVariant = currentPrayer?.[activeStyle];
+    if (currentVariant && isMultiPartVariant(currentVariant)) {
+      const parts = getVariantParts(currentVariant);
+      const currentPart = activePlayback?.partIndex ?? 0;
+      const nextPart = currentPart + delta;
+      if (nextPart >= 0 && nextPart < parts.length) {
+        void handlePlayCatalogPrayer(currentPrayer, activeStyle, nextPart);
+        return;
+      }
+    }
+
     const nextIndex =
-      currentIndex === -1
-        ? 0
-        : (currentIndex + delta + filteredCatalog.length) % filteredCatalog.length;
+      (currentIndex + delta + filteredCatalog.length) % filteredCatalog.length;
     const nextPrayer = filteredCatalog[nextIndex];
     if (nextPrayer && nextPrayer[styleMode]) {
-      void handlePlayCatalogPrayer(nextPrayer, styleMode);
+      const nextParts = getVariantParts(nextPrayer[styleMode]!);
+      const startPart = delta === -1 ? nextParts.length - 1 : 0;
+      void handlePlayCatalogPrayer(nextPrayer, styleMode, startPart);
     }
   };
 
@@ -368,19 +394,31 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
       return;
     }
 
-    if (
-      autoAdvance &&
-      activePlayback?.sourceType === 'catalog' &&
-      filteredCatalog.length > 1
-    ) {
-      const currentIndex = filteredCatalog.findIndex(
+    if (autoAdvance && activePlayback?.sourceType === 'catalog') {
+      const activeStyle = activePlayback.style ?? styleMode;
+      const currentPrayer = AUDIO_CATALOG.find(
         (item) => item.id === activePlayback.prayerId
       );
-      if (currentIndex !== -1 && currentIndex < filteredCatalog.length - 1) {
-        const nextPrayer = filteredCatalog[currentIndex + 1];
-        if (nextPrayer && nextPrayer[styleMode]) {
-          void handlePlayCatalogPrayer(nextPrayer, styleMode);
+      const currentVariant = currentPrayer?.[activeStyle];
+      if (currentPrayer && currentVariant && isMultiPartVariant(currentVariant)) {
+        const parts = getVariantParts(currentVariant);
+        const currentPart = activePlayback.partIndex ?? 0;
+        if (currentPart < parts.length - 1) {
+          void handlePlayCatalogPrayer(currentPrayer, activeStyle, currentPart + 1);
           return;
+        }
+      }
+
+      if (filteredCatalog.length > 1) {
+        const currentIndex = filteredCatalog.findIndex(
+          (item) => item.id === activePlayback.prayerId
+        );
+        if (currentIndex !== -1 && currentIndex < filteredCatalog.length - 1) {
+          const nextPrayer = filteredCatalog[currentIndex + 1];
+          if (nextPrayer && nextPrayer[styleMode]) {
+            void handlePlayCatalogPrayer(nextPrayer, styleMode, 0);
+            return;
+          }
         }
       }
     }
@@ -395,19 +433,39 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
     const variant = prayer[style];
     if (!variant) return;
 
-    const cacheId = getCatalogCacheId(prayer.id, style);
-    if (cachedIds.has(cacheId) || downloadingId === cacheId) return;
+    const multiPart = isMultiPartVariant(variant);
+    const parts = getVariantParts(variant);
+    const prayerGroupId = getCatalogCacheId(prayer.id, style);
+    const allCached = parts.every((part) =>
+      cachedIds.has(getCatalogCacheId(prayer.id, style, part.id, multiPart))
+    );
+    if (allCached || downloadingId === prayerGroupId) return;
 
     const styleLabel = style === 'citit' ? 'Citit' : 'Cântat';
-    setDownloadingId(cacheId);
+    setDownloadingId(prayerGroupId);
     setAudioError(null);
     try {
-      const saved = await saveUrlAudioToCache(
-        cacheId,
-        `${prayer.title} (${styleLabel})`,
-        resolveAudioUrl(variant.url)
-      );
-      setTracks((prev) => [saved, ...prev.filter((t) => t.id !== saved.id)]);
+      const newlySaved: CachedAudioTrack[] = [];
+      for (let i = 0; i < parts.length; i += 1) {
+        const part = parts[i];
+        const partCacheId = getCatalogCacheId(prayer.id, style, part.id, multiPart);
+        if (cachedIds.has(partCacheId)) continue;
+        const partTitle = multiPart
+          ? `${prayer.title} (${styleLabel} · ${i + 1}/${parts.length})`
+          : `${prayer.title} (${styleLabel})`;
+        const saved = await saveUrlAudioToCache(
+          partCacheId,
+          partTitle,
+          resolveAudioUrl(part.url)
+        );
+        newlySaved.push(saved);
+      }
+      if (newlySaved.length > 0) {
+        setTracks((prev) => {
+          const newIds = new Set(newlySaved.map((t) => t.id));
+          return [...newlySaved, ...prev.filter((t) => !newIds.has(t.id))];
+        });
+      }
     } catch {
       setAudioError('Descărcarea offline a eșuat. Verifică conexiunea la internet.');
     } finally {
@@ -614,12 +672,14 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
             onToggleRepeatOne={() => setRepeatOne((prev) => !prev)}
             onSelectSleepTimer={handleSelectSleepTimer}
             onPrev={
-              activePlayback.sourceType === 'catalog' && filteredCatalog.length > 1
+              activePlayback.sourceType === 'catalog' &&
+              (filteredCatalog.length > 1 || (activePlayback.partCount ?? 1) > 1)
                 ? () => handleStepCatalogTrack(-1)
                 : undefined
             }
             onNext={
-              activePlayback.sourceType === 'catalog' && filteredCatalog.length > 1
+              activePlayback.sourceType === 'catalog' &&
+              (filteredCatalog.length > 1 || (activePlayback.partCount ?? 1) > 1)
                 ? () => handleStepCatalogTrack(1)
                 : undefined
             }
@@ -711,23 +771,37 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
               filteredCatalog.map((prayer) => {
                 const variant = prayer[styleMode];
                 if (!variant) return null;
-                const playbackId = getCatalogCacheId(prayer.id, styleMode);
-                const isPlayingThis = activePlayback?.id === playbackId && mp3Playing;
-                const isCached = cachedIds.has(playbackId);
-                const isDownloading = downloadingId === playbackId;
+                const multiPart = isMultiPartVariant(variant);
+                const parts = getVariantParts(variant);
+                const prayerGroupId = getCatalogCacheId(prayer.id, styleMode);
+                const isActivePrayer =
+                  activePlayback?.sourceType === 'catalog' &&
+                  activePlayback.prayerId === prayer.id &&
+                  activePlayback.style === styleMode;
+                const isPlayingThis = isActivePrayer && mp3Playing;
+                const isCached = parts.every((part) =>
+                  cachedIds.has(getCatalogCacheId(prayer.id, styleMode, part.id, multiPart))
+                );
+                const isDownloading = downloadingId === prayerGroupId;
 
                 const isReadingThis = readingPrayer?.id === prayer.id;
                 const isLoadingText = loadingTextId === prayer.id;
 
                 return (
                   <div
-                    key={playbackId}
+                    key={prayerGroupId}
                     className="rounded-2xl border border-pergament-border bg-pergament-card p-3.5 shadow-sm dark:border-nocturn-border dark:bg-nocturn-card"
                   >
                     <div className="flex items-center justify-between gap-2">
                       <button
                         type="button"
-                        onClick={() => void handlePlayCatalogPrayer(prayer, styleMode)}
+                        onClick={() =>
+                          void handlePlayCatalogPrayer(
+                            prayer,
+                            styleMode,
+                            isActivePrayer ? (activePlayback?.partIndex ?? 0) : 0
+                          )
+                        }
                         className="flex min-h-[44px] min-w-0 flex-1 items-center gap-3 text-left"
                       >
                         <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-pergament-surface text-pergament-accent dark:bg-nocturn-elevated dark:text-nocturn-gold">
@@ -742,7 +816,9 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
                             {prayer.title}
                           </p>
                           <p className="truncate text-xs text-pergament-muted dark:text-nocturn-muted">
-                            {variant.voice} · {variant.sizeLabel}
+                            {variant.voice} ·{' '}
+                            {multiPart ? `${parts.length} părți · ` : ''}
+                            {variant.sizeLabel}
                           </p>
                         </div>
                       </button>
@@ -795,6 +871,36 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
                         </button>
                       )}
                     </div>
+
+                    {multiPart && (
+                      <div
+                        role="group"
+                        aria-label={`Părțile pentru ${prayer.title}`}
+                        className="mt-2.5 flex flex-wrap gap-1.5 border-t border-pergament-border/60 pt-2.5 dark:border-nocturn-border/60"
+                      >
+                        {parts.map((part, idx) => {
+                          const isCurrentPart =
+                            isActivePrayer && activePlayback?.partIndex === idx;
+                          return (
+                            <button
+                              key={part.id}
+                              type="button"
+                              aria-pressed={isCurrentPart}
+                              onClick={() =>
+                                void handlePlayCatalogPrayer(prayer, styleMode, idx)
+                              }
+                              className={`min-h-[36px] rounded-lg border px-2.5 py-1 text-left text-xs font-medium transition-colors ${
+                                isCurrentPart
+                                  ? 'border-pergament-accent bg-pergament-accent/15 text-pergament-accent dark:border-nocturn-gold dark:bg-nocturn-gold/20 dark:text-nocturn-gold'
+                                  : 'border-pergament-border bg-pergament-surface/60 text-pergament-muted hover:border-pergament-gold dark:border-nocturn-border dark:bg-nocturn-elevated/60 dark:text-nocturn-muted'
+                              }`}
+                            >
+                              {part.label ? `${idx + 1}. ${part.label}` : `Partea ${idx + 1}`}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
 
                     {isReadingThis && readingPrayer && (
                       <div className="mt-3 max-h-[55vh] overflow-y-auto rounded-xl border border-pergament-border/80 bg-pergament-surface/60 p-4 text-sm leading-relaxed text-pergament-text dark:border-nocturn-border dark:bg-nocturn-elevated/60 dark:text-nocturn-text">
