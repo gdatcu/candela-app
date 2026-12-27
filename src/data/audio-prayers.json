@@ -412,5 +412,16 @@
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "15.5 MB"
     }
+  },
+  {
+    "id": "acatistul-sfantului-nicolae",
+    "title": "Acatistul Sfântului Ierarh Nicolae",
+    "subtitle": "Text integral — 13 Condace, 12 Icoase și Rugăciunea finală",
+    "category": "acatiste",
+    "citit": {
+      "url": "/audio/acatistul-sfantului-nicolae-citit.mp3",
+      "voice": "Eusebiu Voinea · Citire calmă",
+      "sizeLabel": "15.6 MB"
+    }
   }
 ]
