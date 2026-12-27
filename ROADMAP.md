@@ -63,6 +63,6 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 - [ ] Reader toolbar on one row, with clear labels for every control
 - [ ] *Mai multe* grouped into sections; better search ranking; loading feedback for Bible books
 - [ ] A-/A+ scaling for the whole app, not only the reader
-- [ ] Credits and sources page, and a license
+- [ ] Credits and sources page (`CREDITS.md`)
 - [ ] Git tags, GitHub Releases and real release notes in the update prompt
 - [ ] Audio files moved out of the git repository
