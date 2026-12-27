@@ -322,13 +322,13 @@ export function PomelnicManager({
                   : 'Mențiune opțională (ex: bunicul, cu tot neamul)'
               }
               aria-label="Mențiune opțională"
-              className="min-h-[46px] flex-1 rounded-xl border border-pergament-border bg-pergament-bg px-3.5 text-sm text-pergament-text placeholder:text-pergament-muted/75 focus:border-pergament-gold focus:outline-none dark:border-nocturn-border dark:bg-nocturn-bg dark:text-nocturn-text dark:placeholder:text-nocturn-muted/75"
+              className="min-h-[46px] min-w-0 flex-1 rounded-xl border border-pergament-border bg-pergament-bg px-3.5 text-sm text-pergament-text placeholder:text-pergament-muted/75 focus:border-pergament-gold focus:outline-none dark:border-nocturn-border dark:bg-nocturn-bg dark:text-nocturn-text dark:placeholder:text-nocturn-muted/75"
             />
             <button
               type="submit"
               disabled={!nameInput.trim()}
               aria-label="Adaugă în pomelnic"
-              className="inline-flex min-h-[46px] items-center gap-1.5 rounded-xl bg-pergament-accent px-4 text-sm font-semibold text-white transition-opacity hover:opacity-95 disabled:opacity-40 dark:bg-nocturn-gold dark:text-nocturn-bg"
+              className="inline-flex min-h-[46px] shrink-0 items-center gap-1.5 rounded-xl bg-pergament-accent px-4 text-sm font-semibold text-white transition-opacity hover:opacity-95 disabled:opacity-40 dark:bg-nocturn-gold dark:text-nocturn-bg"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               <span>Adaugă</span>

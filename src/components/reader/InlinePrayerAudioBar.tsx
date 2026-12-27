@@ -392,7 +392,7 @@ export function InlinePrayerAudioBar({
                 </span>
               )}
             </p>
-            <p className="truncate text-xs text-pergament-muted dark:text-nocturn-muted">
+            <p className="text-xs text-pergament-muted dark:text-nocturn-muted">
               {variant.voice} · {variant.sizeLabel}
             </p>
           </div>
