@@ -56,6 +56,11 @@
       "url": "/audio/rugaciune-dimineata-scurta-citit.mp3",
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "0.6 MB"
+    },
+    "cantat": {
+      "url": "/audio/rugaciune-dimineata-scurta-cantat.mp3",
+      "voice": "Cântare psaltică ortodoxă",
+      "sizeLabel": "2.9 MB"
     }
   },
   {
@@ -67,6 +72,11 @@
       "url": "/audio/rugaciunea-sf-macarie-dimineata-citit.mp3",
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "0.6 MB"
+    },
+    "cantat": {
+      "url": "/audio/rugaciunea-sf-macarie-dimineata-cantat.mp3",
+      "voice": "Cântare psaltică ortodoxă",
+      "sizeLabel": "2.7 MB"
     }
   },
   {
@@ -78,6 +88,11 @@
       "url": "/audio/rugaciunea-sf-vasile-dimineata-citit.mp3",
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "0.8 MB"
+    },
+    "cantat": {
+      "url": "/audio/rugaciunea-sf-vasile-dimineata-cantat.mp3",
+      "voice": "Cântare psaltică ortodoxă",
+      "sizeLabel": "3.4 MB"
     }
   },
   {
@@ -89,6 +104,11 @@
       "url": "/audio/rugaciunea-catre-ingerul-pazitor-citit.mp3",
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "0.7 MB"
+    },
+    "cantat": {
+      "url": "/audio/rugaciunea-catre-ingerul-pazitor-cantat.mp3",
+      "voice": "Cântare psaltică ortodoxă",
+      "sizeLabel": "2.8 MB"
     }
   },
   {
@@ -100,6 +120,11 @@
       "url": "/audio/rugaciunea-catre-maica-domnului-dimineata-citit.mp3",
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "0.6 MB"
+    },
+    "cantat": {
+      "url": "/audio/rugaciunea-catre-maica-domnului-dimineata-cantat.mp3",
+      "voice": "Cântare psaltică ortodoxă",
+      "sizeLabel": "2.6 MB"
     }
   },
   {
