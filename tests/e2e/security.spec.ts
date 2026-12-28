@@ -40,11 +40,17 @@ test.describe('Layer 4 — Runtime Security & Zero-Tracking Privacy', () => {
     await page.goto('/');
     const loaded = await page.evaluate(async () => {
       const sample = 'Rugăciuni Îndreptar Știință Țară';
-      const fonts = ['400 16px Inter', '600 16px Lora', 'italic 400 16px Lora', '600 16px "Playfair Display"'];
+      const fonts = [
+        '400 16px Inter',
+        '600 16px Lora',
+        'italic 400 16px Lora',
+        '600 16px "Playfair Display"',
+        'italic 500 16px "Playfair Display"',
+      ];
       const results = await Promise.all(fonts.map((font) => document.fonts.load(font, sample)));
       return results.map((faces) => faces.length > 0 && faces.every((face) => face.status === 'loaded'));
     });
-    expect(loaded).toEqual([true, true, true, true]);
+    expect(loaded).toEqual([true, true, true, true, true]);
 
     const appOrigin = new URL(page.url()).origin;
     expect(fontRequests.length).toBeGreaterThan(0);
