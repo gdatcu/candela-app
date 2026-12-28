@@ -12,7 +12,7 @@ interface HeaderProps {
 const TAB_SUBTITLES: Record<AppTab, string> = {
   azi: 'Calendar Ortodox',
   rugaciuni: 'Carte de Rugăciuni',
-  biblie: 'Sfânta Scriptură',
+  biblie: 'Biblie și Psaltire',
   'mai-multe': 'Utile și Setări',
 };
 

@@ -1,7 +1,8 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { DEFAULT_PREFERENCES } from '../../services/localStore';
+import { requestScreenWakeLock } from '../../services/readerFeatures';
 import type { UserPreferences } from '../../types/orthodox';
 import { TextReader } from './TextReader';
 
@@ -22,7 +23,6 @@ function renderReader(overrides: Partial<UserPreferences> = {}, extra: { isFavor
     onBack: vi.fn(),
     onChangeFontSize: vi.fn(),
     onToggleReadingFont: vi.fn(),
-    onToggleTheme: vi.fn(),
     onToggleFavorite: vi.fn(),
   };
   render(
@@ -69,11 +69,12 @@ describe('TextReader toolbar', () => {
       'Derulare automată',
       'Ecran mereu aprins',
       'Citire cu voce (offline)',
-      'Temă întunecată (Nocturn)',
       'Adaugă la favorite',
     ]) {
       expect(within(panel).getByRole('button', { name: new RegExp(label.replace(/[()]/g, '\\$&')) })).toBeVisible();
     }
+    // The theme switch lives only in the header (one per screen)
+    expect(within(panel).queryByRole('button', { name: /Temă/ })).not.toBeInTheDocument();
     expect(within(panel).getByRole('button', { name: /Derulare automată/ })).toHaveAttribute(
       'aria-pressed',
       'false'
@@ -135,14 +136,44 @@ describe('TextReader toolbar', () => {
     expect(screen.queryByRole('button', { name: 'Oprește citirea vocală' })).not.toBeInTheDocument();
   });
 
-  it('favourite and theme stay one tap away inside Opțiuni', async () => {
+  it('favourite stays one tap away inside Opțiuni', async () => {
     const user = userEvent.setup();
-    const { onToggleFavorite, onToggleTheme } = renderReader({}, { isFavorite: true });
+    const { onToggleFavorite } = renderReader({}, { isFavorite: true });
     await user.click(screen.getByRole('button', { name: 'Opțiuni' }));
 
     await user.click(screen.getByRole('button', { name: 'Elimină de la favorite' }));
     expect(onToggleFavorite).toHaveBeenCalledTimes(1);
-    await user.click(screen.getByRole('button', { name: /Temă întunecată/ }));
-    expect(onToggleTheme).toHaveBeenCalledTimes(1);
+  });
+
+  it('turns "Ecran mereu aprins" back off when another text opens', async () => {
+    const user = userEvent.setup();
+    const release = vi.fn(async () => undefined);
+    vi.mocked(requestScreenWakeLock).mockResolvedValueOnce({ release });
+    const props = {
+      sections: [{ paragraphs: ['Tatăl nostru, Care ești în ceruri, sfințească-se numele Tău.'] }],
+      preferences: DEFAULT_PREFERENCES,
+      onBack: vi.fn(),
+      onChangeFontSize: vi.fn(),
+      onToggleReadingFont: vi.fn(),
+    };
+    const { rerender } = render(<TextReader title="Tatăl nostru" {...props} />);
+
+    await user.click(screen.getByRole('button', { name: 'Opțiuni' }));
+    await user.click(screen.getByRole('button', { name: /Ecran mereu aprins/ }));
+    await waitFor(() =>
+      expect(screen.getByRole('button', { name: /Ecran mereu aprins/ })).toHaveAttribute(
+        'aria-pressed',
+        'true'
+      )
+    );
+
+    // Another prayer opens: the lock is released and the panel must say so
+    rerender(<TextReader title="Psalmul 50" {...props} />);
+    expect(release).toHaveBeenCalledTimes(1);
+
+    await user.click(screen.getByRole('button', { name: 'Opțiuni' }));
+    const row = screen.getByRole('button', { name: /Ecran mereu aprins/ });
+    expect(row).toHaveAttribute('aria-pressed', 'false');
+    expect(within(row).getByText('Oprit')).toBeInTheDocument();
   });
 });

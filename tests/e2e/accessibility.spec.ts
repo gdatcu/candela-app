@@ -83,7 +83,7 @@ test.describe('Layer 3 — Accessibility & Elderly UX Checks', () => {
     await page.getByRole('button', { name: /Rânduiala Rugăciunilor Dimineții/ }).first().click();
     await expect(page.getByRole('button', { name: 'Înapoi la listă' })).toBeVisible();
     // Open the table of contents so its links are measured too
-    await page.getByText(/Cuprins rânduială/i).click();
+    await page.getByText(/^Cuprins \(\d+ (de )?secțiuni\)$/).click();
     await expect(page.locator('#root details[open] a[href^="#reader-sec-"]').first()).toBeVisible();
     expect(await smallTapTargets(page), 'Rânduiala Rugăciunilor Dimineții').toEqual([]);
 
@@ -104,6 +104,23 @@ test.describe('Layer 3 — Accessibility & Elderly UX Checks', () => {
       (v) => v.impact === 'critical' || v.impact === 'serious'
     );
     expect(optionsSevere, JSON.stringify(optionsSevere, null, 2)).toEqual([]);
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('region', { name: 'Opțiuni de citire' })).toBeHidden();
+
+    // Same panel scan in Nocturn: switch with the header button (the only theme switch), then reopen
+    await page.getByRole('button', { name: /Comută la tema/i }).click();
+    await expect(page.locator('html')).toHaveClass(/dark/);
+    await page.getByRole('button', { name: 'Opțiuni' }).click();
+    await expect(page.getByRole('region', { name: 'Opțiuni de citire' })).toBeVisible();
+    await page.waitForTimeout(300);
+    const nocturnOptionsScan = await new AxeBuilder({ page })
+      .include('#reader-options')
+      .withTags(['wcag2a', 'wcag2aa'])
+      .analyze();
+    const nocturnOptionsSevere = nocturnOptionsScan.violations.filter(
+      (v) => v.impact === 'critical' || v.impact === 'serious'
+    );
+    expect(nocturnOptionsSevere, JSON.stringify(nocturnOptionsSevere, null, 2)).toEqual([]);
     await page.keyboard.press('Escape');
     await expect(page.getByRole('region', { name: 'Opțiuni de citire' })).toBeHidden();
 

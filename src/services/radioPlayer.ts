@@ -157,7 +157,7 @@ class OrthodoxRadioPlayer {
         navigator.mediaSession.metadata = new MediaMetadata({
           title: this.state.station.name,
           artist: this.state.station.diocese,
-          album: 'Candela · Radio Ortodox Live',
+          album: 'Candela · Radio Ortodox în direct',
           artwork: [
             { src: '/icon-192.png', sizes: '192x192', type: 'image/png' },
             { src: '/icon-512.png', sizes: '512x512', type: 'image/png' },
@@ -207,7 +207,7 @@ class OrthodoxRadioPlayer {
               this.emit({
                 status: 'error',
                 errorMessage:
-                  'Fluxul HLS nu a putut fi încărcat. Încearcă din nou sau deschide pagina oficială.',
+                  'Postul de radio nu a putut fi încărcat. Încearcă din nou sau deschide pagina oficială.',
               });
             }
           });

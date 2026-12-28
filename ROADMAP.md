@@ -67,6 +67,9 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 ## v2.6.19 — Reader toolbar
 - [x] Reader toolbar on one row (*Înapoi*, A−, A+, *Opțiuni*), with a plain label and state for every control and a visible stop button for auto-scroll and voice
 
+## v2.6.20 — Content polish
+- [x] Plain Romanian labels (no *Sleep Timer*, *Backup*, *buchet cap-coadă*), short search placeholders with examples below the box, one step count per Rânduială, one theme switch, browser bar colour that follows the chosen theme
+
 ## Next
 - [ ] *Mai multe* grouped into sections; better search ranking; loading feedback for Bible books
 - [ ] A-/A+ scaling for the whole app, not only the reader

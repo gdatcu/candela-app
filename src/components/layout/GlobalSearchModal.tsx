@@ -170,7 +170,7 @@ export function GlobalSearchModal({ onClose, onSelect }: GlobalSearchModalProps)
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Caută sfinți, rugăciuni, Biblie, mănăstiri, dicționar..."
+            placeholder="Caută în toată aplicația"
             aria-label="Căutare globală"
             className="min-h-[44px] flex-1 bg-transparent text-sm text-pergament-text outline-none dark:text-nocturn-text"
           />
@@ -187,7 +187,7 @@ export function GlobalSearchModal({ onClose, onSelect }: GlobalSearchModalProps)
         <div className="max-h-[65vh] overflow-y-auto p-3">
           {query.trim().length < 2 ? (
             <p className="py-8 text-center text-xs text-pergament-muted dark:text-nocturn-muted">
-              Scrie cel puțin 2 caractere (fără diacritice necesare) — ex: „Nicolae”, „Psaltire”, „Putna”, „Tropar”.
+              Caută sfinți, rugăciuni, cărți din Biblie, mănăstiri și termeni din dicționar. Scrie cel puțin 2 litere; diacriticele nu sunt obligatorii. De exemplu: „Nicolae”, „Psaltire”, „Putna”, „Tropar”.
             </p>
           ) : results.length === 0 ? (
             <p className="py-8 text-center text-xs text-pergament-muted dark:text-nocturn-muted">
