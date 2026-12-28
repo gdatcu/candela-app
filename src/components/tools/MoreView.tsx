@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   BookA,
   BookOpenCheck,
@@ -37,7 +37,7 @@ import { RadioView } from './RadioView';
 import { SettingsView } from './SettingsView';
 import { WeddingCalendarView } from './WeddingCalendarView';
 
-type MoreSection =
+export type MoreSection =
   | 'menu'
   | 'radio'
   | 'audio'
@@ -52,7 +52,21 @@ type MoreSection =
   | 'dictionar'
   | 'setari';
 
+/** Opens a screen of Mai multe from outside (the header Settings button, a search result). */
+export interface MoreDeepLink {
+  section: MoreSection;
+  nonce: number;
+}
+
+interface MoreMenuItem {
+  id: MoreSection;
+  title: string;
+  subtitle: string;
+  icon: typeof ScrollText;
+}
+
 interface MoreViewProps {
+  openTarget?: MoreDeepLink | null;
   preferences: UserPreferences;
   pomelnic: PomelnicEntry[];
   confession: ConfessionState;
@@ -72,6 +86,7 @@ interface MoreViewProps {
 }
 
 export function MoreView({
+  openTarget,
   preferences,
   pomelnic,
   confession,
@@ -84,7 +99,11 @@ export function MoreView({
   onChangeOnomastici,
   onRestoreBackup,
 }: MoreViewProps) {
-  const [section, setSection] = useState<MoreSection>('menu');
+  const [section, setSection] = useState<MoreSection>(openTarget?.section ?? 'menu');
+
+  useEffect(() => {
+    if (openTarget) setSection(openTarget.section);
+  }, [openTarget]);
 
   if (section === 'radio') {
     return <RadioView onBack={() => setSection('menu')} />;
@@ -162,12 +181,7 @@ export function MoreView({
   const viiCount = pomelnic.filter((p) => p.group === 'vii').length;
   const adormitiCount = pomelnic.filter((p) => p.group === 'adormiti').length;
 
-  const menuItems: {
-    id: MoreSection;
-    title: string;
-    subtitle: string;
-    icon: typeof ScrollText;
-  }[] = [
+  const menuItems: MoreMenuItem[] = [
     {
       id: 'radio',
       title: 'Radio Ortodox în direct',
@@ -248,8 +262,28 @@ export function MoreView({
     },
   ];
 
+  const byId = new Map(menuItems.map((item) => [item.id, item]));
+  const pick = (ids: MoreSection[]) =>
+    ids.map((id) => byId.get(id)).filter((item): item is MoreMenuItem => Boolean(item));
+
+  // Sections instead of one long list of 12 cards (UI/UX review, finding 6)
+  const menuGroups: { id: string; title: string; items: MoreMenuItem[] }[] = [
+    {
+      id: 'rugaciune',
+      title: 'Rugăciune personală',
+      items: pick(['pravila', 'pomelnic', 'spovedanie', 'jurnal']),
+    },
+    { id: 'asculta', title: 'Ascultă', items: pick(['radio', 'audio']) },
+    {
+      id: 'calendar',
+      title: 'Calendar și tradiție',
+      items: pick(['onomastici', 'parastas', 'nunti', 'pelerinaje', 'dictionar']),
+    },
+    { id: 'setari', title: 'Setări', items: pick(['setari']) },
+  ];
+
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {/* 1-Tap Church Mode Card */}
       <button
         type="button"
@@ -279,29 +313,46 @@ export function MoreView({
         </span>
       </button>
 
-      <div className="space-y-2.5">
-        {menuItems.map(({ id, title, subtitle, icon: Icon }) => (
-          <button
-            key={id}
-            type="button"
-            onClick={() => setSection(id)}
-            className="flex min-h-[76px] w-full items-center gap-3.5 rounded-2xl border border-pergament-border bg-pergament-card p-4 text-left shadow-sm transition-colors hover:border-pergament-gold/60 dark:border-nocturn-border dark:bg-nocturn-card dark:hover:border-nocturn-gold/40"
-          >
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-pergament-surface text-pergament-accent dark:bg-nocturn-elevated dark:text-nocturn-gold">
-              <Icon className="h-6 w-6" aria-hidden="true" />
-            </div>
-            <div className="min-w-0 flex-1">
-              <h2 className="font-display text-lg font-semibold text-pergament-text dark:text-nocturn-text">
-                {title}
-              </h2>
-              <p className="mt-0.5 text-xs text-pergament-muted dark:text-nocturn-muted">
-                {subtitle}
-              </p>
-            </div>
-            <ChevronRight className="h-5 w-5 shrink-0 text-pergament-muted dark:text-nocturn-muted" />
-          </button>
-        ))}
-      </div>
+      {menuGroups.map((group) => {
+        const headingId = `more-group-${group.id}`;
+        return (
+          <section key={group.id} aria-labelledby={headingId} className="space-y-2">
+            <h2
+              id={headingId}
+              className="px-1 font-display text-base font-semibold text-pergament-text dark:text-nocturn-text"
+            >
+              {group.title}
+            </h2>
+            <ul className="divide-y divide-pergament-border overflow-hidden rounded-2xl border border-pergament-border bg-pergament-card shadow-sm dark:divide-nocturn-border dark:border-nocturn-border dark:bg-nocturn-card">
+              {group.items.map(({ id, title, subtitle, icon: Icon }) => (
+                <li key={id}>
+                  <button
+                    type="button"
+                    onClick={() => setSection(id)}
+                    className="flex min-h-[64px] w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-pergament-surface/60 dark:hover:bg-nocturn-elevated/60"
+                  >
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-pergament-surface text-pergament-accent dark:bg-nocturn-elevated dark:text-nocturn-gold">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <span className="block text-base font-semibold text-pergament-text dark:text-nocturn-text">
+                        {title}
+                      </span>
+                      <span className="mt-0.5 block text-xs text-pergament-muted dark:text-nocturn-muted">
+                        {subtitle}
+                      </span>
+                    </div>
+                    <ChevronRight
+                      className="h-5 w-5 shrink-0 text-pergament-muted dark:text-nocturn-muted"
+                      aria-hidden="true"
+                    />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
 
       <div className="flex items-center gap-2.5 rounded-2xl border border-pergament-gold/30 bg-pergament-surface/65 px-4 py-3 text-xs text-pergament-muted dark:border-nocturn-gold/25 dark:bg-nocturn-card dark:text-nocturn-muted">
         <ShieldCheck

@@ -70,8 +70,12 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 ## v2.6.20 — Content polish
 - [x] Plain Romanian labels (no *Sleep Timer*, *Backup*, *buchet cap-coadă*), short search placeholders with examples below the box, one step count per Rânduială, one theme switch, browser bar colour that follows the chosen theme
 
+## v2.6.21 — Mai multe and search
+- [x] *Mai multe* in four sections (Rugăciune personală, Ascultă, Calendar și tradiție, Setări) with compact rows, and *Setări* one tap away from the header
+- [x] Global search ranks exact names first and groups results by type (Sfinți, Rugăciuni, Biblie, Mănăstiri, Dicționar); monasteries and dictionary terms open their own screen
+- [x] Loading message (and *Încearcă din nou* on failure) when a Bible book opens; the 4 Gospels and the Psalms are cached in the background
+
 ## Next
-- [ ] *Mai multe* grouped into sections; better search ranking; loading feedback for Bible books
 - [ ] A-/A+ scaling for the whole app, not only the reader
 - [ ] Credits and sources page (`CREDITS.md`)
 - [ ] Git tags, GitHub Releases and real release notes in the update prompt

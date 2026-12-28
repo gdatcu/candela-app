@@ -1,4 +1,4 @@
-import { Search } from 'lucide-react';
+import { Search, Settings } from 'lucide-react';
 import type { AppTab, AppTheme } from '../../types/orthodox';
 import { ThemeToggle } from './ThemeToggle';
 
@@ -7,6 +7,7 @@ interface HeaderProps {
   theme: AppTheme;
   onToggleTheme: () => void;
   onOpenSearch?: () => void;
+  onOpenSettings?: () => void;
 }
 
 const TAB_SUBTITLES: Record<AppTab, string> = {
@@ -21,12 +22,13 @@ export function Header({
   theme,
   onToggleTheme,
   onOpenSearch,
+  onOpenSettings,
 }: HeaderProps) {
   return (
     <header className="safe-top sticky top-0 z-30 border-b border-pergament-border/80 bg-pergament-bg/95 backdrop-blur-sm dark:border-nocturn-border/80 dark:bg-nocturn-bg/95">
       <div className="mx-auto flex max-w-2xl items-center justify-between px-4 py-3">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-pergament-gold/45 bg-pergament-surface dark:border-nocturn-gold/35 dark:bg-nocturn-card">
+        <div className="flex min-w-0 items-center gap-2.5">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-pergament-gold/45 bg-pergament-surface dark:border-nocturn-gold/35 dark:bg-nocturn-card">
             <svg
               viewBox="0 0 64 64"
               className="h-7 w-7"
@@ -69,7 +71,7 @@ export function Header({
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-1.5">
           {onOpenSearch && (
             <button
               type="button"
@@ -78,6 +80,17 @@ export function Header({
               className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-pergament-border bg-pergament-card text-pergament-text transition-colors hover:border-pergament-gold dark:border-nocturn-border dark:bg-nocturn-card dark:text-nocturn-text dark:hover:border-nocturn-gold"
             >
               <Search className="h-5 w-5" aria-hidden="true" />
+            </button>
+          )}
+          {onOpenSettings && (
+            <button
+              type="button"
+              onClick={onOpenSettings}
+              aria-label="Setări"
+              title="Setări"
+              className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-pergament-border bg-pergament-card text-pergament-text transition-colors hover:border-pergament-gold dark:border-nocturn-border dark:bg-nocturn-card dark:text-nocturn-text dark:hover:border-nocturn-gold"
+            >
+              <Settings className="h-5 w-5" aria-hidden="true" />
             </button>
           )}
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />

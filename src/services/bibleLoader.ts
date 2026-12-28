@@ -159,6 +159,26 @@ export async function downloadAllBibleBooksOffline(
   }
 }
 
+/** The books opened most often: the 4 Gospels and the Psalms (about 670 KB before compression). */
+export const PRIORITY_BIBLE_BOOK_IDS = ['matei', 'marcu', 'luca', 'ioan', 'psalmi'];
+
+/**
+ * Puts the Gospels and the Psalms in the offline Bible cache in the background, so the first tap on
+ * them is instant and works without internet. Skipped when offline or when the user asked the
+ * browser to save data; the Android app already has the whole Bible bundled.
+ */
+export async function warmPriorityBibleBooks(): Promise<boolean> {
+  if (Capacitor.isNativePlatform()) return true;
+  if (typeof navigator !== 'undefined') {
+    if (navigator.onLine === false) return false;
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } })
+      .connection;
+    if (connection?.saveData) return false;
+  }
+  const result = await downloadAllBibleBooksOffline(PRIORITY_BIBLE_BOOK_IDS);
+  return result.ok;
+}
+
 export async function clearOfflineBibleCache(): Promise<void> {
   memoryCache.clear();
   if (typeof caches !== 'undefined') {
