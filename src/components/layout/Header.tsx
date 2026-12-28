@@ -61,11 +61,11 @@ export function Header({
               />
             </svg>
           </div>
-          <div>
+          <div className="min-w-0">
             <h1 className="font-display text-xl font-semibold leading-tight tracking-tight text-pergament-text dark:text-nocturn-text">
               Candela
             </h1>
-            <p className="text-xs text-pergament-muted dark:text-nocturn-muted">
+            <p className="truncate text-xs text-pergament-muted dark:text-nocturn-muted">
               {TAB_SUBTITLES[activeTab]}
             </p>
           </div>

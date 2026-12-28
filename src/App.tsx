@@ -252,8 +252,10 @@ export function App() {
   };
 
   const handleSelectTab = (tab: AppTab) => {
-    // The bottom bar always opens a tab at its start, never at a screen opened from elsewhere
-    setMoreTarget(null);
+    // The bottom bar always opens a tab at its start, never at a screen opened from elsewhere.
+    // Mai multe gets an explicit "menu" target, so tapping it while already inside Setări
+    // (same tab, MoreView stays mounted) still goes back to the list.
+    setMoreTarget(tab === 'mai-multe' ? { section: 'menu', nonce: Date.now() } : null);
     setActiveTab(tab);
   };
 
