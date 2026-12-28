@@ -74,3 +74,93 @@ test.describe('Layer 3 — Core E2E User Journeys', () => {
     await expect(page.getByText('Andrei')).toBeVisible();
   });
 });
+
+test.describe('Layer 3 — Mai multe sections, ranked search and Bible loading', () => {
+  // Requests must reach page.route, not be answered by the Service Worker
+  test.use({ serviceWorkers: 'block' });
+
+  test('Mai multe: four sections, and Setări opens from the header', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Mai multe', exact: true }).click();
+    for (const name of ['Rugăciune personală', 'Ascultă', 'Calendar și tradiție', 'Setări']) {
+      await expect(page.getByRole('heading', { name, exact: true })).toBeVisible();
+    }
+    await expect(
+      page.getByRole('region', { name: 'Rugăciune personală' }).getByRole('button', { name: /Pomelnic/ })
+    ).toBeVisible();
+    await expect(
+      page.getByRole('region', { name: 'Ascultă' }).getByRole('button', { name: /Radio Ortodox/ })
+    ).toBeVisible();
+
+    // From another tab, the header button goes straight to Setări
+    await page.getByRole('button', { name: 'Azi', exact: true }).click();
+    await page.getByRole('button', { name: 'Setări', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Aspect și Lectură' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Mai multe', exact: true })).toHaveAttribute(
+      'aria-current',
+      'page'
+    );
+
+    // The bottom bar still opens Mai multe at its list
+    await page.getByRole('button', { name: 'Azi', exact: true }).click();
+    await page.getByRole('button', { name: 'Mai multe', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Calendar și tradiție' })).toBeVisible();
+  });
+
+  test('Search: exact names first, grouped by type', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Căutare globală', exact: true }).click();
+    const dialog = page.getByRole('dialog', { name: 'Căutare globală în Candela' });
+    await dialog.getByRole('searchbox', { name: 'Căutare globală' }).fill('nicolae');
+
+    const saints = dialog.getByRole('region', { name: /^Sfinți/ });
+    const firstSaint = saints.getByRole('button').first();
+    await expect(firstSaint).toContainText('Sfântul Ierarh Nicolae');
+    await expect(firstSaint).toContainText('6 dec.');
+    await expect(
+      dialog.getByRole('region', { name: /^Rugăciuni/ }).getByRole('button', {
+        name: /Acatistul Sfântului Ierarh Nicolae/,
+      })
+    ).toBeVisible();
+    // 9 May is listed by the saint that matched, not by Sfântul Proroc Isaia
+    await expect(dialog.getByText('Sfântul Proroc Isaia')).toHaveCount(0);
+
+    await firstSaint.click();
+    await expect(dialog).toBeHidden();
+    await expect(page.getByText('Sfântul Ierarh Nicolae, Arhiepiscopul Mirelor Lichiei').first()).toBeVisible();
+  });
+
+  test('Bible: a loading message while a book opens', async ({ page }) => {
+    // Hold the book file, as on a slow connection
+    let release!: () => void;
+    const held = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    await page.route('**/data/bible/matei.json', async (route) => {
+      await held;
+      await route.continue();
+    });
+
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Biblie', exact: true }).click();
+    await page.getByRole('button', { name: /Sfânta Evanghelie după Matei/ }).click();
+    await expect(page.getByRole('status').filter({ hasText: 'Se încarcă' })).toBeVisible();
+
+    release();
+    await expect(page.getByRole('button', { name: '1', exact: true })).toBeVisible();
+    await expect(page.getByRole('status').filter({ hasText: 'Se încarcă' })).toHaveCount(0);
+  });
+
+  test('Bible: says when a book cannot load, and Încearcă din nou works', async ({ page }) => {
+    await page.route('**/data/bible/marcu.json', (route) => route.abort());
+
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Biblie', exact: true }).click();
+    await page.getByRole('button', { name: /Sfânta Evanghelie după Marcu/ }).click();
+    await expect(page.getByRole('alert').filter({ hasText: 'Cartea nu s-a putut încărca.' })).toBeVisible();
+
+    await page.unroute('**/data/bible/marcu.json');
+    await page.getByRole('button', { name: 'Încearcă din nou' }).click();
+    await expect(page.getByRole('button', { name: '1', exact: true })).toBeVisible();
+  });
+});

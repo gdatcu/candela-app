@@ -132,4 +132,30 @@ test.describe('Layer 3 — Accessibility & Elderly UX Checks', () => {
     await expect(page.getByRole('button', { name: /Pomelnic/ }).first()).toBeVisible();
     expect(await smallTapTargets(page), 'Mai multe').toEqual([]);
   });
+
+  test('Mai multe sections and grouped search results: full-size targets, no serious WCAG issue', async ({
+    page,
+  }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Mai multe', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Rugăciune personală' })).toBeVisible();
+    const moreScan = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+    const moreSevere = moreScan.violations.filter(
+      (v) => v.impact === 'critical' || v.impact === 'serious'
+    );
+    expect(moreSevere, JSON.stringify(moreSevere, null, 2)).toEqual([]);
+
+    await page.getByRole('button', { name: 'Căutare globală', exact: true }).click();
+    await page.getByRole('searchbox', { name: 'Căutare globală' }).fill('ioan');
+    await expect(page.getByRole('region', { name: /^Biblie/ })).toBeVisible();
+    expect(await smallTapTargets(page), 'Căutare globală').toEqual([]);
+    const searchScan = await new AxeBuilder({ page })
+      .include('[role="dialog"]')
+      .withTags(['wcag2a', 'wcag2aa'])
+      .analyze();
+    const searchSevere = searchScan.violations.filter(
+      (v) => v.impact === 'critical' || v.impact === 'serious'
+    );
+    expect(searchSevere, JSON.stringify(searchSevere, null, 2)).toEqual([]);
+  });
 });
