@@ -61,6 +61,9 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 ## v2.6.17 — Privacy and security headers
 - [x] Self-hosted fonts (no third-party requests by default), HTTPS redirect and HSTS, CORS limited to the Android app
 
+## v2.6.18 — Security headers live
+- [x] `.htaccess` reaches the server (the CI artifact had dropped dotfiles), checked after every deploy
+
 ## Next
 - [ ] Reader toolbar on one row, with clear labels for every control
 - [ ] *Mai multe* grouped into sections; better search ranking; loading feedback for Bible books

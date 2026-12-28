@@ -55,15 +55,32 @@ describe('Layer 4 — Static Security & Privacy Policy Checks', () => {
     const htaccess = fs.readFileSync(path.join(ROOT_DIR, 'public/.htaccess'), 'utf8');
     const html = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
     const viteConfig = fs.readFileSync(path.join(ROOT_DIR, 'vite.config.ts'), 'utf8');
+    const fontsCss = fs.readFileSync(path.join(SRC_DIR, 'fonts.css'), 'utf8');
     const sources: Array<[string, string]> = [
       ['public/.htaccess', htaccess],
       ['index.html', html],
       ['vite.config.ts', viteConfig],
+      ['src/fonts.css', fontsCss],
     ];
     for (const [name, content] of sources) {
       expect(content, `Google Fonts reference in ${name}`).not.toMatch(/fonts\.(googleapis|gstatic)\.com/);
     }
-    expect(htaccess).not.toMatch(/Access-Control-Allow-Origin "\*"/);
+    expect(htaccess).not.toMatch(/Access-Control-Allow-Origin\s+["']?\*/);
+  });
+
+  it('the CI artifact keeps dist/.htaccess so the headers really reach the server', () => {
+    const workflow = fs.readFileSync(path.join(ROOT_DIR, '.github/workflows/release-pipeline.yml'), 'utf8');
+    const steps = workflow.split(/\n\s*- name:/);
+    const upload = steps.filter((s) => s.includes('upload-artifact') && s.includes('name: candela-web-dist'));
+    expect(upload).toHaveLength(1);
+    expect(upload[0]).toMatch(/^\s*include-hidden-files:\s*true\b/m);
+  });
+
+  it('never precaches .htaccess in the Service Worker (Apache answers 403 and the install fails)', () => {
+    const viteConfig = fs.readFileSync(path.join(ROOT_DIR, 'vite.config.ts'), 'utf8');
+    const includeAssets = viteConfig.match(/includeAssets:\s*\[([\s\S]*?)\]/);
+    expect(includeAssets).not.toBeNull();
+    expect(includeAssets![1]).not.toMatch(/['"]\.htaccess['"]/);
   });
 
   it('every self-hosted font in src/fonts.css exists in public/fonts/', () => {
