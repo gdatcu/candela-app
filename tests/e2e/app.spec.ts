@@ -15,7 +15,7 @@ test.describe('Layer 3 — Core E2E User Journeys', () => {
     await page.goto('/');
     await page.getByRole('button', { name: 'Rugăciuni' }).click();
 
-    const search = page.getByPlaceholder(/Caută rugăciuni/i);
+    const search = page.getByPlaceholder(/Caută o rugăciune/i);
     await search.fill('tatal nostru');
     await page.getByRole('button', { name: /Tatăl Nostru/i }).first().click();
 

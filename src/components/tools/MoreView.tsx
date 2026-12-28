@@ -170,14 +170,14 @@ export function MoreView({
   }[] = [
     {
       id: 'radio',
-      title: 'Radio Ortodox Live',
-      subtitle: 'Radio Trinitas, Doxologia, Renașterea, Reîntregirea + Sleep Timer',
+      title: 'Radio Ortodox în direct',
+      subtitle: 'Radio Trinitas, Doxologia, Renașterea, Reîntregirea, cu oprire automată',
       icon: Radio,
     },
     {
       id: 'audio',
       title: 'Rugăciuni & Psaltire Audio',
-      subtitle: 'Ascultare offline (-15s / +30s, viteză) + bibliotecă MP3 locală',
+      subtitle: 'Ascultare fără internet, derulare înapoi și înainte, viteză și fișierele tale audio',
       icon: Headphones,
     },
     {
@@ -242,8 +242,8 @@ export function MoreView({
     },
     {
       id: 'setari',
-      title: 'Setări, Biblie Offline & Backup',
-      subtitle: 'Temă, Mod Lizibilitate Mare, Biblie offline, Backup și APK',
+      title: 'Setări, Biblie și copie de siguranță',
+      subtitle: 'Temă, text mare, Biblia fără internet, copie de siguranță și aplicația Android',
       icon: Settings,
     },
   ];

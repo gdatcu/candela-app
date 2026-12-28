@@ -8,7 +8,7 @@
 - **Cost:** $0/month permanently. Zero paid APIs, zero Firebase, no backend: the app is static files on shared hosting.
 - **Privacy:** Zero authentication, zero user accounts, zero analytics/tracking. All personal data (Pomelnic, Confession Guide, Bookmarks, Notes, Preferences) stays strictly on-device (`localStorage` / `IndexedDB`).
 - **Offline-First:** Must work 100% offline immediately after first load (PWA Service Worker precache + bundled JSON chunks).
-- **Language:** All UI labels, calendar dates, prayers, and content MUST be in **Romanian with proper diacritics (`ă, â, î, ș, ț`)**.
+- **Language:** All UI labels, calendar dates, prayers, and content MUST be in **Romanian with proper diacritics (`ă, â, î, ș, ț`)**. Plain words, no English or technical jargon in labels (*Oprire automată*, not *Sleep Timer*; *copie de siguranță*, not *Backup*); *offline* is accepted. Search boxes keep a short placeholder and put examples in the hint below the box.
 - **Accessibility:** Many users are elderly. Large tap targets (min 44x44px, enforced by `tests/e2e/accessibility.spec.ts`), minimum UI text 14px (`text-xs`; never hard-code smaller sizes), high contrast in both themes, adjustable font size (`A- / A+`), and **NEVER** set `user-scalable=no` or `maximum-scale=1.0` in `<meta name="viewport">`.
 
 ---
@@ -40,7 +40,7 @@ The source of truth for colours and type sizes is `tailwind.config.js`; the valu
   - UI controls & labels: `Inter`
 - **Type scale:** `text-xs` = 14px (smallest allowed), `text-sm` = 15px; Tailwind defaults above that.
 - **Theme 1 — Pergament (Default Light):**
-  - Background: `#F7F3EA` (warm parchment, also `theme_color` in the manifest)
+  - Background: `#F7F3EA` (warm parchment, also `theme_color` in the manifest). The browser `theme-color` follows the theme chosen in the app (`src/services/themeColors.ts`; a test keeps it equal to both backgrounds).
   - Card / surface: `#FFFFFF` / `#EFE9DC`, border `#DFD6C3`
   - Primary text: `#241D18`, muted `#61564A`
   - Accent (Red Cross / Liturgical Bordeaux): `#8F1D21`
@@ -63,7 +63,7 @@ The source of truth for colours and type sizes is `tailwind.config.js`; the valu
 2. **Rugăciuni (Carte de Rugăciuni):**
    - Categorized list (Dimineață, Seară, Împărtășanie, Acatiste, Paraclise, Diverse).
    - Diacritic-insensitive search (`sfantul` matches `Sfântul`).
-   - Favorites & reusable `TextReader` component: one-row sticky toolbar (*Înapoi*, `A− / A+`, *Opțiuni*); the *Opțiuni* panel holds Serif/Sans, auto-scroll, keep screen on, offline voice, theme and favourite, each with a plain Romanian label and its state. Auto-scroll and voice show a visible stop button while they run.
+   - Favorites & reusable `TextReader` component: one-row sticky toolbar (*Înapoi*, `A− / A+`, *Opțiuni*); the *Opțiuni* panel holds Serif/Sans, auto-scroll, keep screen on, offline voice and favourite (the theme switch is the one in the header, one per screen), each with a plain Romanian label and its state. Auto-scroll and voice show a visible stop button while they run.
 3. **Biblie (Sfânta Scriptură):**
    - Hierarchy: `Testament (VT/NT) -> Book -> Chapter -> Verses`.
    - Lazy-loaded per-book JSON files to keep initial bundle tiny.

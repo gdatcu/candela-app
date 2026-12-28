@@ -134,10 +134,10 @@ export function RadioView({ onBack }: RadioViewProps) {
           </div>
           <div>
             <h2 className="font-display text-2xl font-semibold text-pergament-text dark:text-nocturn-text">
-              Radio Ortodox Live
+              Radio Ortodox în direct
             </h2>
             <p className="text-xs text-pergament-muted dark:text-nocturn-muted">
-              Redare cu control pe ecranul blocat (MediaSession), suport HLS și Sleep Timer.
+              Poți opri sau porni redarea și din ecranul blocat, iar oprirea automată închide radioul când adormi.
             </p>
           </div>
         </div>
@@ -231,7 +231,7 @@ export function RadioView({ onBack }: RadioViewProps) {
           <div className="flex items-center justify-between text-xs font-semibold text-pergament-muted dark:text-nocturn-muted">
             <span className="inline-flex items-center gap-1.5">
               <Moon className="h-3.5 w-3.5" aria-hidden="true" />
-              Oprire automată (Sleep Timer)
+              Oprire automată
             </span>
             {playerState.sleepRemainingSeconds !== null && (
               <span className="text-pergament-accent dark:text-nocturn-gold">

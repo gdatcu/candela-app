@@ -765,7 +765,7 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
           <div className="space-y-2.5">
             {filteredCatalog.length === 0 ? (
               <p className="rounded-2xl border border-pergament-border bg-pergament-card p-5 text-center text-xs text-pergament-muted dark:border-nocturn-border dark:bg-nocturn-card dark:text-nocturn-muted">
-                Nu există încă înregistrări în această categorie. Alege „Toate” sau adaugă fișiere MP3 în fila Offline.
+                Nu există încă înregistrări în această categorie. Alege „Toate” sau adaugă fișiere audio în fila Offline.
               </p>
             ) : (
               filteredCatalog.map((prayer) => {
@@ -969,7 +969,7 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
 
           {tracks.length === 0 ? (
             <p className="rounded-2xl border border-pergament-border bg-pergament-card p-5 text-center text-xs text-pergament-muted dark:border-nocturn-border dark:bg-nocturn-card dark:text-nocturn-muted">
-              Nu ai salvat încă fișiere audio offline. Poți salva rugăciuni din fila Candela Audio sau importa propriile fișiere MP3 pentru ascultare fără internet.
+              Nu ai salvat încă fișiere audio offline. Poți salva rugăciuni din fila Candela Audio sau importa propriile fișiere audio pentru ascultare fără internet.
             </p>
           ) : (
             <div className="space-y-2">

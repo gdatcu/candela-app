@@ -54,7 +54,6 @@ interface BibleViewProps {
   initialTarget?: BibleDeepLink | null;
   onChangeFontSize: (delta: number) => void;
   onToggleReadingFont: () => void;
-  onToggleTheme: () => void;
   onSaveProgress: (progress: ReadingProgress) => void;
   onUpsertBookmark: (bookmark: Omit<VerseBookmark, 'id' | 'createdAt'>) => void;
   onRemoveBookmark: (bookmarkId: string) => void;
@@ -67,7 +66,6 @@ export function BibleView({
   initialTarget,
   onChangeFontSize,
   onToggleReadingFont,
-  onToggleTheme,
   onSaveProgress,
   onUpsertBookmark,
   onRemoveBookmark,
@@ -284,7 +282,6 @@ export function BibleView({
           onBack={() => setScreen('chapters')}
           onChangeFontSize={onChangeFontSize}
           onToggleReadingFont={onToggleReadingFont}
-          onToggleTheme={onToggleTheme}
           footer={
             <div className="flex items-center justify-between gap-2">
               <button
@@ -592,8 +589,9 @@ export function BibleView({
       <SearchBar
         value={bookQuery}
         onChange={setBookQuery}
-        placeholder="Caută o carte (ex: Psalmi, Matei, Ioan, Facerea)..."
+        placeholder="Caută o carte"
         ariaLabel="Caută cărțile Bibliei"
+        hint="De exemplu: Psalmi, Matei, Ioan, Facerea."
       />
 
       {/* Testament & Catisme Switcher */}
