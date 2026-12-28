@@ -103,9 +103,19 @@ test.describe('Layer 3 — Mai multe sections, ranked search and Bible loading',
         .getByRole('button', { name: 'Mai multe', exact: true })
     ).toHaveAttribute('aria-current', 'page');
 
-    // The bottom bar still opens Mai multe at its list
+    // The bottom bar opens Mai multe at its list, also when tapped while already inside Setări
+    const moreTab = page
+      .getByRole('navigation', { name: 'Navigare principală' })
+      .getByRole('button', { name: 'Mai multe', exact: true });
+    await moreTab.click();
+    await expect(page.getByRole('heading', { name: 'Calendar și tradiție' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Aspect și Lectură' })).toHaveCount(0);
+
+    // And from another tab
+    await page.getByRole('button', { name: 'Setări', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Aspect și Lectură' })).toBeVisible();
     await page.getByRole('button', { name: 'Azi', exact: true }).click();
-    await page.getByRole('button', { name: 'Mai multe', exact: true }).click();
+    await moreTab.click();
     await expect(page.getByRole('heading', { name: 'Calendar și tradiție' })).toBeVisible();
   });
 

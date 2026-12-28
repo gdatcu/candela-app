@@ -29,6 +29,12 @@ const GROUP_IDS: Record<GlobalSearchCategory, string> = {
   Dicționar: 'global-search-dictionar',
 };
 
+/** Romanian puts "de" after 20 and up (and after round hundreds): "3 rezultate", "20 de rezultate". */
+function needsDe(n: number): boolean {
+  const lastTwo = n % 100;
+  return n >= 20 && (lastTwo === 0 || lastTwo >= 20);
+}
+
 export function GlobalSearchModal({ onClose, onSelect }: GlobalSearchModalProps) {
   const [query, setQuery] = useState('');
 
@@ -145,7 +151,7 @@ export function GlobalSearchModal({ onClose, onSelect }: GlobalSearchModalProps)
               ? ''
               : resultCount === 1
                 ? 'Un rezultat'
-                : `${resultCount} rezultate`}
+                : `${resultCount}${needsDe(resultCount) ? ' de' : ''} rezultate`}
           </p>
         </div>
       </div>
