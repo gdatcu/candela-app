@@ -64,8 +64,10 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 ## v2.6.18 — Security headers live
 - [x] `.htaccess` reaches the server (the CI artifact had dropped dotfiles), checked after every deploy
 
+## v2.6.19 — Reader toolbar
+- [x] Reader toolbar on one row (*Înapoi*, A−, A+, *Opțiuni*), with a plain label and state for every control and a visible stop button for auto-scroll and voice
+
 ## Next
-- [ ] Reader toolbar on one row, with clear labels for every control
 - [ ] *Mai multe* grouped into sections; better search ranking; loading feedback for Bible books
 - [ ] A-/A+ scaling for the whole app, not only the reader
 - [ ] Credits and sources page (`CREDITS.md`)
