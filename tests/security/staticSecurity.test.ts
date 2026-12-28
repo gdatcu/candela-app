@@ -48,6 +48,31 @@ describe('Layer 4 — Static Security & Privacy Policy Checks', () => {
     expect(htaccess).toContain('Content-Security-Policy');
     expect(htaccess).toContain("default-src 'self'");
     expect(htaccess).toContain("frame-ancestors 'none'");
+    expect(htaccess).toMatch(/Strict-Transport-Security "max-age=\d{8,}/);
+  });
+
+  it('sends nothing to third-party font services and never allows CORS from any origin', () => {
+    const htaccess = fs.readFileSync(path.join(ROOT_DIR, 'public/.htaccess'), 'utf8');
+    const html = fs.readFileSync(path.join(ROOT_DIR, 'index.html'), 'utf8');
+    const viteConfig = fs.readFileSync(path.join(ROOT_DIR, 'vite.config.ts'), 'utf8');
+    const sources: Array<[string, string]> = [
+      ['public/.htaccess', htaccess],
+      ['index.html', html],
+      ['vite.config.ts', viteConfig],
+    ];
+    for (const [name, content] of sources) {
+      expect(content, `Google Fonts reference in ${name}`).not.toMatch(/fonts\.(googleapis|gstatic)\.com/);
+    }
+    expect(htaccess).not.toMatch(/Access-Control-Allow-Origin "\*"/);
+  });
+
+  it('every self-hosted font in src/fonts.css exists in public/fonts/', () => {
+    const css = fs.readFileSync(path.join(SRC_DIR, 'fonts.css'), 'utf8');
+    const urls = [...css.matchAll(/url\('(\/fonts\/[^']+\.woff2)'\)/g)].map((m) => m[1]);
+    expect(urls.length).toBeGreaterThanOrEqual(10);
+    for (const url of urls) {
+      expect(fs.existsSync(path.join(ROOT_DIR, 'public', url)), `Missing font file public${url}`).toBe(true);
+    }
   });
 
   it('index.html viewport never blocks pinch-to-zoom (accessibility rule)', () => {

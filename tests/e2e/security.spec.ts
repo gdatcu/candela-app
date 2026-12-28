@@ -1,11 +1,7 @@
 import { expect, test } from '@playwright/test';
 
-const ALLOWED_EXTERNAL_HOSTS = new Set([
-  '127.0.0.1',
-  'localhost',
-  'fonts.googleapis.com',
-  'fonts.gstatic.com',
-]);
+// Only the local test server: fonts are self-hosted, so no third-party origin is allowed.
+const ALLOWED_EXTERNAL_HOSTS = new Set(['127.0.0.1', 'localhost']);
 
 test.describe('Layer 4 — Runtime Security & Zero-Tracking Privacy', () => {
   test('makes zero outbound requests to analytics, trackers, or unauthorized origins', async ({
@@ -31,6 +27,30 @@ test.describe('Layer 4 — Runtime Security & Zero-Tracking Privacy', () => {
     await page.getByRole('button', { name: 'Mai multe' }).click();
 
     expect(unauthorized, `Unauthorized outbound requests: ${unauthorized.join(', ')}`).toEqual([]);
+  });
+
+  test('loads Inter, Lora and Playfair Display from the app itself, Romanian letters included', async ({
+    page,
+  }) => {
+    const fontRequests: string[] = [];
+    page.on('request', (req) => {
+      if (req.resourceType() === 'font') fontRequests.push(req.url());
+    });
+
+    await page.goto('/');
+    const loaded = await page.evaluate(async () => {
+      const sample = 'Rugăciuni Îndreptar Știință Țară';
+      const fonts = ['400 16px Inter', '600 16px Lora', 'italic 400 16px Lora', '600 16px "Playfair Display"'];
+      const results = await Promise.all(fonts.map((font) => document.fonts.load(font, sample)));
+      return results.map((faces) => faces.length > 0 && faces.every((face) => face.status === 'loaded'));
+    });
+    expect(loaded).toEqual([true, true, true, true]);
+
+    const appOrigin = new URL(page.url()).origin;
+    expect(fontRequests.length).toBeGreaterThan(0);
+    for (const url of fontRequests) {
+      expect(new URL(url).origin, `Font loaded from another origin: ${url}`).toBe(appOrigin);
+    }
   });
 
   test('neutralizes XSS payloads entered into Pomelnic and persists safely as text', async ({

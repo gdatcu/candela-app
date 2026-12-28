@@ -34,7 +34,7 @@ Warm, quiet, reverent aesthetic inspired by traditional liturgical books — no 
 
 The source of truth for colours and type sizes is `tailwind.config.js`; the values below mirror it.
 
-- **Fonts (currently from Google Fonts; self-hosting planned):**
+- **Fonts (self-hosted in `public/fonts/`, declared in `src/fonts.css`; latin + latin-ext subsets from Fontsource, SIL OFL 1.1, licence files next to them; never load fonts from a CDN):**
   - Headings & Liturgical titles: `Playfair Display` (serif)
   - Body / Reading mode: `Lora` (serif, switchable with `Inter` sans-serif)
   - UI controls & labels: `Inter`
