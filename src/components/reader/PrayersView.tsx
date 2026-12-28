@@ -441,7 +441,7 @@ export function PrayersView({
         {filteredPrayers.length === 0 ? (
           <div className="rounded-2xl border border-pergament-border bg-pergament-card p-6 text-center text-sm text-pergament-muted dark:border-nocturn-border dark:bg-nocturn-card dark:text-nocturn-muted">
             {onlyFavorites
-              ? 'Nu ai adăugat încă nicio rugăciune la favorite. Apasă pe inimă în timpul lecturii pentru a o salva.'
+              ? 'Nu ai adăugat încă nicio rugăciune la favorite. Apasă pe inima de lângă o rugăciune sau, în timpul lecturii, deschide „Opțiuni” și alege „Adaugă la favorite”.'
               : 'Nu am găsit rugăciuni care să corespundă căutării tale.'}
           </div>
         ) : (
