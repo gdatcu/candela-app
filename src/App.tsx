@@ -10,7 +10,7 @@ import {
 import { Header } from './components/layout/Header';
 import { BibleView, type BibleDeepLink } from './components/reader/BibleView';
 import { PrayersView } from './components/reader/PrayersView';
-import { MoreView } from './components/tools/MoreView';
+import { MoreView, type MoreDeepLink } from './components/tools/MoreView';
 import {
   checkForAppUpdate,
   isNativeAndroid,
@@ -26,6 +26,7 @@ import {
   requestScreenWakeLock,
   type WakeLockController,
 } from './services/readerFeatures';
+import { warmPriorityBibleBooks } from './services/bibleLoader';
 import { applyThemeColor } from './services/themeColors';
 import { syncAndroidHomeWidget } from './services/widgetBridge';
 import {
@@ -78,12 +79,22 @@ export function App() {
   const churchWakeLockRef = useRef<WakeLockController | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [bibleTarget, setBibleTarget] = useState<BibleDeepLink | null>(null);
+  const [moreTarget, setMoreTarget] = useState<MoreDeepLink | null>(null);
   const [radioState, setRadioState] = useState<RadioPlayerState>(() =>
     radioPlayer.getState()
   );
 
   useEffect(() => {
     return radioPlayer.subscribe(setRadioState);
+  }, []);
+
+  useEffect(() => {
+    // Cache the 4 Gospels and the Psalms in the background once the first screen has settled,
+    // so opening them later is instant and works offline (UI/UX review, finding 10)
+    const timer = window.setTimeout(() => {
+      void warmPriorityBibleBooks();
+    }, 4000);
+    return () => window.clearTimeout(timer);
   }, []);
 
   useEffect(() => {
@@ -240,6 +251,20 @@ export function App() {
     setActiveTab('biblie');
   };
 
+  const handleSelectTab = (tab: AppTab) => {
+    // The bottom bar always opens a tab at its start, never at a screen opened from elsewhere.
+    // Mai multe gets an explicit "menu" target, so tapping it while already inside Setări
+    // (same tab, MoreView stays mounted) still goes back to the list.
+    setMoreTarget(tab === 'mai-multe' ? { section: 'menu', nonce: Date.now() } : null);
+    setActiveTab(tab);
+  };
+
+  const handleOpenMoreSection = (section: MoreDeepLink['section']) => {
+    setMoreTarget({ section, nonce: Date.now() });
+    setActiveTab('mai-multe');
+    window.scrollTo({ top: 0 });
+  };
+
   const handleGlobalSearchSelect = (action: GlobalSearchAction) => {
     switch (action.type) {
       case 'date': {
@@ -259,7 +284,11 @@ export function App() {
         setActiveTab('rugaciuni');
         break;
       case 'more':
-        setActiveTab('mai-multe');
+        if (action.section) {
+          handleOpenMoreSection(action.section);
+        } else {
+          handleSelectTab('mai-multe');
+        }
         break;
     }
   };
@@ -271,6 +300,7 @@ export function App() {
         theme={preferences.theme}
         onToggleTheme={handleToggleTheme}
         onOpenSearch={() => setSearchOpen(true)}
+        onOpenSettings={() => handleOpenMoreSection('setari')}
       />
 
       <main className="mx-auto max-w-2xl px-4 pb-24 pt-4">
@@ -434,6 +464,7 @@ export function App() {
 
         {activeTab === 'mai-multe' && (
           <MoreView
+            openTarget={moreTarget}
             preferences={preferences}
             pomelnic={pomelnic}
             confession={confession}
@@ -512,7 +543,7 @@ export function App() {
         </div>
       )}
 
-      <BottomNav activeTab={activeTab} onSelectTab={setActiveTab} />
+      <BottomNav activeTab={activeTab} onSelectTab={handleSelectTab} />
 
       {searchOpen && (
         <GlobalSearchModal

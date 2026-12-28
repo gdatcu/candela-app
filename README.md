@@ -18,7 +18,7 @@ The app is built for everyday prayer and for older users in particular: large te
 Across the app:
 - **Candela Audio:** read recordings (*Citit*) for 35 prayers and sung versions (*Cântat*) for 21 of them, with speed control, -15 s / +30 s, sleep timer, lock-screen controls and an optional offline cache.
 - **Reader:** adjustable font size, serif or sans-serif text, auto-scroll, keep-screen-on, offline text-to-speech and a "În Biserică" mode.
-- **Global search** across calendar days, prayers, Bible books, dictionary terms and monasteries.
+- **Global search** across saints, prayers, Bible books, monasteries and dictionary terms, with exact names first and results grouped by type.
 - **Android home-screen widget** with the saint of the day, the cross type and the fasting rule.
 
 ## Privacy

@@ -1,9 +1,12 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import bibleIndex from '../data/bible/index.json';
 import {
   clearBibleMemoryCache,
   getBibleBookUrl,
   loadBibleBook,
+  PRIORITY_BIBLE_BOOK_IDS,
   unpackCompactBibleBook,
+  warmPriorityBibleBooks,
 } from './bibleLoader';
 
 describe('bibleLoader service', () => {
@@ -51,5 +54,52 @@ describe('bibleLoader service', () => {
     expect(mockFetch).toHaveBeenCalledWith(getBibleBookUrl('rut'));
     expect(first).toBe(second);
     expect(first.chapters[0].verses[0].number).toBe(1);
+  });
+});
+
+describe('warmPriorityBibleBooks', () => {
+  const put = vi.fn();
+  const fetchMock = vi.fn(async (_url: string) => ({ ok: true }) as Response);
+
+  beforeEach(() => {
+    put.mockReset();
+    fetchMock.mockClear();
+    vi.stubGlobal('caches', {
+      open: vi.fn(async () => ({ match: vi.fn(async () => undefined), put })),
+    });
+    vi.stubGlobal('fetch', fetchMock);
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('lists the 4 Gospels and the Psalms, all real books', () => {
+    const ids = new Set((bibleIndex as { id: string }[]).map((b) => b.id));
+    expect(PRIORITY_BIBLE_BOOK_IDS).toEqual(['matei', 'marcu', 'luca', 'ioan', 'psalmi']);
+    expect(PRIORITY_BIBLE_BOOK_IDS.every((id) => ids.has(id))).toBe(true);
+  });
+
+  it('caches exactly those 5 books', async () => {
+    await expect(warmPriorityBibleBooks()).resolves.toBe(true);
+    expect(fetchMock.mock.calls.map((c) => c[0]).sort()).toEqual(
+      PRIORITY_BIBLE_BOOK_IDS.map((id) => getBibleBookUrl(id)).sort()
+    );
+    expect(put).toHaveBeenCalledTimes(5);
+  });
+
+  it('downloads nothing when offline or when the browser asks to save data', async () => {
+    Object.defineProperty(navigator, 'onLine', { configurable: true, get: () => false });
+    await expect(warmPriorityBibleBooks()).resolves.toBe(false);
+    delete (navigator as { onLine?: boolean }).onLine;
+
+    Object.defineProperty(navigator, 'connection', {
+      configurable: true,
+      value: { saveData: true },
+    });
+    await expect(warmPriorityBibleBooks()).resolves.toBe(false);
+    delete (navigator as Navigator & { connection?: unknown }).connection;
+
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 });

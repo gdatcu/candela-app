@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   Bookmark,
@@ -9,6 +9,7 @@ import {
   Copy,
   Loader2,
   NotebookPen,
+  RefreshCw,
   Trash2,
 } from 'lucide-react';
 import bibleIndexRaw from '../../data/bible/index.json';
@@ -37,6 +38,47 @@ interface CatismaEntry {
 
 const bibleIndex = bibleIndexRaw as BibleBookMeta[];
 const catismeList = catismeRaw as CatismaEntry[];
+
+/** Shown while a book file loads (1–2 s on a slow connection), so a tap never looks ignored. */
+function BookLoading({ bookName }: { bookName: string }) {
+  return (
+    <div
+      role="status"
+      className="flex flex-col items-center justify-center gap-3 py-10 text-center font-sans text-sm text-pergament-muted dark:text-nocturn-muted"
+    >
+      <Loader2
+        className="h-7 w-7 text-pergament-accent motion-safe:animate-spin dark:text-nocturn-gold"
+        aria-hidden="true"
+      />
+      <span>Se încarcă {bookName}…</span>
+    </div>
+  );
+}
+
+function BookLoadError({ onRetry }: { onRetry: () => void }) {
+  return (
+    <div
+      role="alert"
+      className="rounded-xl bg-pergament-surface/75 p-5 text-center font-sans text-sm leading-relaxed text-pergament-muted dark:bg-nocturn-elevated/70 dark:text-nocturn-muted"
+    >
+      <p className="font-semibold text-pergament-text dark:text-nocturn-text">
+        Cartea nu s-a putut încărca.
+      </p>
+      <p className="mt-1">
+        Verifică legătura la internet și încearcă din nou. Pentru citire fără internet, descarcă
+        Biblia din Setări.
+      </p>
+      <button
+        type="button"
+        onClick={onRetry}
+        className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-pergament-border bg-pergament-card px-4 text-sm font-semibold text-pergament-text transition-colors hover:border-pergament-gold dark:border-nocturn-border dark:bg-nocturn-card dark:text-nocturn-text dark:hover:border-nocturn-gold"
+      >
+        <RefreshCw className="h-4 w-4" aria-hidden="true" />
+        <span>Încearcă din nou</span>
+      </button>
+    </div>
+  );
+}
 
 type BibleScreen = 'books' | 'chapters' | 'reader' | 'bookmarks';
 type BibleDirectoryTab = Testament | 'CATISME';
@@ -79,7 +121,11 @@ export function BibleView({
     null
   );
   const [loadedBook, setLoadedBook] = useState<BibleBook | null>(null);
+  const [loadedBookId, setLoadedBookId] = useState<string | null>(null);
   const [loadingBook, setLoadingBook] = useState(false);
+  const [loadFailed, setLoadFailed] = useState(false);
+  // Only the latest request may update the screen (a quick Back + another book must not show the first one)
+  const loadRequestRef = useRef(0);
   const [selectedChapterNum, setSelectedChapterNum] = useState<number>(1);
 
   const [selectedVerseNum, setSelectedVerseNum] = useState<number | null>(null);
@@ -104,16 +150,27 @@ export function BibleView({
   }, [directoryTab, bookQuery]);
 
   const loadBookData = async (meta: BibleBookMeta): Promise<BibleBook | null> => {
+    const request = ++loadRequestRef.current;
+    setLoadFailed(false);
+    if (loadedBook && loadedBookId === meta.id) {
+      setLoadingBook(false);
+      return loadedBook;
+    }
     setLoadingBook(true);
     try {
       const book = await loadBibleBook(meta.id);
+      if (request !== loadRequestRef.current) return null;
       setLoadedBook(book);
+      setLoadedBookId(meta.id);
       return book;
     } catch {
+      if (request !== loadRequestRef.current) return null;
       setLoadedBook(null);
+      setLoadedBookId(null);
+      setLoadFailed(true);
       return null;
     } finally {
-      setLoadingBook(false);
+      if (request === loadRequestRef.current) setLoadingBook(false);
     }
   };
 
@@ -121,26 +178,22 @@ export function BibleView({
     if (!initialTarget) return;
     const meta = bibleIndex.find((b) => b.id === initialTarget.bookId);
     if (!meta) return;
-    let active = true;
     setSelectedBookMeta(meta);
     setSelectedChapterNum(Math.max(1, Math.min(meta.chaptersCount, initialTarget.chapter)));
     setSelectedVerseNum(null);
-    void loadBibleBook(meta.id).then((book) => {
-      if (!active) return;
-      setLoadedBook(book);
-      setScreen('reader');
-    });
-    return () => {
-      active = false;
-    };
+    // Open the reader at once; it shows the loading state until the book arrives
+    setScreen('reader');
+    void loadBookData(meta);
+    // Runs once per deep link: each one carries a new nonce
   }, [initialTarget]);
 
-  const handleOpenBook = async (meta: BibleBookMeta) => {
+  const handleOpenBook = (meta: BibleBookMeta) => {
     setSelectedBookMeta(meta);
     setSelectedVerseNum(null);
-    await loadBookData(meta);
+    // Switch screens first so the tap answers at once; the chapter list shows the loading state
     setScreen('chapters');
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    void loadBookData(meta);
   };
 
   const handleOpenChapter = (meta: BibleBookMeta, chapterNum: number) => {
@@ -160,9 +213,9 @@ export function BibleView({
   const handleJumpToChapter = async (bookId: string, chapterNum: number) => {
     const meta = bibleIndex.find((b) => b.id === bookId);
     if (!meta) return;
-    setSelectedBookMeta(meta);
-    await loadBookData(meta);
+    const loading = loadBookData(meta);
     handleOpenChapter(meta, chapterNum);
+    await loading;
   };
 
   const handleCopyVerse = async (reference: string, text: string, key: string) => {
@@ -267,9 +320,10 @@ export function BibleView({
 
   // --- SCREEN 3: CHAPTER VERSE READER ---
   if (screen === 'reader' && selectedBookMeta) {
-    const chapterData = loadedBook?.chapters.find(
-      (c) => c.number === selectedChapterNum
-    );
+    const bookReady = loadedBook !== null && loadedBookId === selectedBookMeta.id;
+    const chapterData = bookReady
+      ? loadedBook.chapters.find((c) => c.number === selectedChapterNum)
+      : undefined;
     const hasPrev = selectedChapterNum > 1;
     const hasNext = selectedChapterNum < selectedBookMeta.chaptersCount;
 
@@ -310,7 +364,11 @@ export function BibleView({
             </div>
           }
         >
-          {!chapterData ? (
+          {!bookReady && loadFailed ? (
+            <BookLoadError onRetry={() => void loadBookData(selectedBookMeta)} />
+          ) : !bookReady ? (
+            <BookLoading bookName={selectedBookMeta.name} />
+          ) : !chapterData ? (
             <div className="rounded-xl bg-pergament-surface/75 p-5 text-center font-sans text-sm leading-relaxed text-pergament-muted dark:bg-nocturn-elevated/70 dark:text-nocturn-muted">
               <p className="font-semibold text-pergament-text dark:text-nocturn-text">
                 Capitolul {selectedChapterNum} nu a fost importat încă în ediția offline.
@@ -478,8 +536,9 @@ export function BibleView({
 
   // --- SCREEN 2: CHAPTER GRID ---
   if (screen === 'chapters' && selectedBookMeta) {
+    const bookReady = loadedBook !== null && loadedBookId === selectedBookMeta.id;
     const importedChapterNums = new Set(
-      loadedBook?.chapters.map((c) => c.number) ?? []
+      bookReady ? loadedBook.chapters.map((c) => c.number) : []
     );
 
     return (
@@ -502,16 +561,20 @@ export function BibleView({
           <h2 className="font-display text-xl font-semibold text-pergament-text dark:text-nocturn-text">
             {selectedBookMeta.name}
           </h2>
-          <p className="mt-1 text-xs text-pergament-muted dark:text-nocturn-muted">
-            {importedChapterNums.size > 0
-              ? `Capitole evidențiate sunt disponibile integral offline (${Array.from(importedChapterNums).join(', ')}).`
-              : 'Alege un capitol. Textul acestei cărți va fi importat în pachetul complet offline.'}
-          </p>
+          {bookReady && (
+            <p className="mt-1 text-xs text-pergament-muted dark:text-nocturn-muted">
+              {importedChapterNums.size > 0
+                ? `Capitole evidențiate sunt disponibile integral offline (${Array.from(importedChapterNums).join(', ')}).`
+                : 'Alege un capitol. Textul acestei cărți va fi importat în pachetul complet offline.'}
+            </p>
+          )}
 
-          {loadingBook ? (
-            <div className="flex items-center justify-center py-10 text-pergament-muted dark:text-nocturn-muted">
-              <Loader2 className="h-6 w-6 animate-spin" />
+          {!bookReady && loadFailed ? (
+            <div className="mt-4">
+              <BookLoadError onRetry={() => void loadBookData(selectedBookMeta)} />
             </div>
+          ) : !bookReady || loadingBook ? (
+            <BookLoading bookName={selectedBookMeta.name} />
           ) : (
             <div className="mt-4 grid grid-cols-5 gap-2 sm:grid-cols-7">
               {Array.from(

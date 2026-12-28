@@ -8,134 +8,42 @@ import {
   Search,
   X,
 } from 'lucide-react';
-import bibleIndexRaw from '../../data/bible/index.json';
-import calendarFixedRaw from '../../data/calendar-fixed.json';
-import orthodoxDictionaryRaw from '../../data/orthodox-dictionary.json';
-import prayersIndexRaw from '../../data/prayers-index.json';
-import { MONASTERIES } from '../../services/pilgrimageStore';
-import { matchesRomanianQuery } from '../../services/textSearch';
-import type { BibleBookMeta, FixedCalendarEntry } from '../../types/orthodox';
+import {
+  searchEverything,
+  type GlobalSearchAction,
+  type GlobalSearchCategory,
+} from '../../services/globalSearch';
 
-export type GlobalSearchAction =
-  | { type: 'date'; month: number; day: number }
-  | { type: 'bible'; bookId: string; chapter: number }
-  | { type: 'prayers' }
-  | { type: 'more' };
+export type { GlobalSearchAction } from '../../services/globalSearch';
 
 interface GlobalSearchModalProps {
   onClose: () => void;
   onSelect: (action: GlobalSearchAction) => void;
 }
 
-interface SearchHit {
-  id: string;
-  category: 'Calendar' | 'Rugăciuni' | 'Biblie' | 'Dicționar' | 'Mănăstiri';
-  title: string;
-  subtitle: string;
-  action: GlobalSearchAction;
-}
-
-const bibleBooks = bibleIndexRaw as BibleBookMeta[];
-const fixedCalendar = calendarFixedRaw as Record<string, FixedCalendarEntry>;
-const prayersIndex = prayersIndexRaw as {
-  prayers: { id: string; title: string; category: string }[];
+const GROUP_IDS: Record<GlobalSearchCategory, string> = {
+  Sfinți: 'global-search-sfinti',
+  Rugăciuni: 'global-search-rugaciuni',
+  Biblie: 'global-search-biblie',
+  Mănăstiri: 'global-search-manastiri',
+  Dicționar: 'global-search-dictionar',
 };
-const dictionary = orthodoxDictionaryRaw as { term: string; definition: string }[];
 
-const MONTHS_RO = [
-  'ian.', 'feb.', 'mar.', 'apr.', 'mai', 'iun.',
-  'iul.', 'aug.', 'sep.', 'oct.', 'nov.', 'dec.',
-];
+/** Romanian puts "de" after 20 and up (and after round hundreds): "3 rezultate", "20 de rezultate". */
+function needsDe(n: number): boolean {
+  const lastTwo = n % 100;
+  return n >= 20 && (lastTwo === 0 || lastTwo >= 20);
+}
 
 export function GlobalSearchModal({ onClose, onSelect }: GlobalSearchModalProps) {
   const [query, setQuery] = useState('');
 
-  const results = useMemo<SearchHit[]>(() => {
-    const q = query.trim();
-    if (q.length < 2) return [];
-    const hits: SearchHit[] = [];
+  const groups = useMemo(() => searchEverything(query), [query]);
+  const resultCount = groups.reduce((sum, group) => sum + group.hits.length, 0);
 
-    for (const [key, entry] of Object.entries(fixedCalendar)) {
-      if (hits.length >= 6) break;
-      const joined = entry.saints.join(' ');
-      if (matchesRomanianQuery(joined, q)) {
-        const [mm, dd] = key.split('-').map(Number);
-        hits.push({
-          id: `cal-${key}`,
-          category: 'Calendar',
-          title: entry.saints[0],
-          subtitle: `${dd} ${MONTHS_RO[mm - 1]}`,
-          action: { type: 'date', month: mm - 1, day: dd },
-        });
-      }
-    }
-
-    let prayerCount = 0;
-    for (const p of prayersIndex.prayers) {
-      if (prayerCount >= 5) break;
-      if (matchesRomanianQuery(p.title, q)) {
-        prayerCount += 1;
-        hits.push({
-          id: `prayer-${p.id}`,
-          category: 'Rugăciuni',
-          title: p.title,
-          subtitle: 'Carte de Rugăciuni',
-          action: { type: 'prayers' },
-        });
-      }
-    }
-
-    let bibleCount = 0;
-    for (const b of bibleBooks) {
-      if (bibleCount >= 5) break;
-      if (matchesRomanianQuery(`${b.name} ${b.shortName}`, q)) {
-        bibleCount += 1;
-        hits.push({
-          id: `bible-${b.id}`,
-          category: 'Biblie',
-          title: b.name,
-          subtitle: `${b.testament === 'VT' ? 'Vechiul' : 'Noul'} Testament · ${b.chaptersCount} cap.`,
-          action: { type: 'bible', bookId: b.id, chapter: 1 },
-        });
-      }
-    }
-
-    let monCount = 0;
-    for (const m of MONASTERIES) {
-      if (monCount >= 4) break;
-      if (matchesRomanianQuery(`${m.name} ${m.county} ${m.patronSaint}`, q)) {
-        monCount += 1;
-        hits.push({
-          id: `mon-${m.id}`,
-          category: 'Mănăstiri',
-          title: m.name,
-          subtitle: `${m.county} · Hram: ${m.patronSaint}`,
-          action: { type: 'more' },
-        });
-      }
-    }
-
-    let dictCount = 0;
-    for (const d of dictionary) {
-      if (dictCount >= 4) break;
-      if (matchesRomanianQuery(`${d.term} ${d.definition}`, q)) {
-        dictCount += 1;
-        hits.push({
-          id: `dict-${d.term}`,
-          category: 'Dicționar',
-          title: d.term,
-          subtitle: d.definition.slice(0, 90) + (d.definition.length > 90 ? '…' : ''),
-          action: { type: 'more' },
-        });
-      }
-    }
-
-    return hits;
-  }, [query]);
-
-  const iconFor = (cat: SearchHit['category']) => {
+  const iconFor = (cat: GlobalSearchCategory) => {
     switch (cat) {
-      case 'Calendar':
+      case 'Sfinți':
         return Calendar;
       case 'Rugăciuni':
         return ScrollText;
@@ -189,47 +97,62 @@ export function GlobalSearchModal({ onClose, onSelect }: GlobalSearchModalProps)
             <p className="py-8 text-center text-xs text-pergament-muted dark:text-nocturn-muted">
               Caută sfinți, rugăciuni, cărți din Biblie, mănăstiri și termeni din dicționar. Scrie cel puțin 2 litere; diacriticele nu sunt obligatorii. De exemplu: „Nicolae”, „Psaltire”, „Putna”, „Tropar”.
             </p>
-          ) : results.length === 0 ? (
+          ) : groups.length === 0 ? (
             <p className="py-8 text-center text-xs text-pergament-muted dark:text-nocturn-muted">
               Niciun rezultat pentru „{query}”.
             </p>
           ) : (
-            <ul className="space-y-1.5">
-              {results.map((hit) => {
-                const Icon = iconFor(hit.category);
+            <div className="space-y-3">
+              {groups.map((group) => {
+                const Icon = iconFor(group.category);
+                const headingId = GROUP_IDS[group.category];
                 return (
-                  <li key={hit.id}>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        onSelect(hit.action);
-                        onClose();
-                      }}
-                      className="flex min-h-[56px] w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-pergament-surface dark:hover:bg-nocturn-elevated"
+                  <section key={group.category} aria-labelledby={headingId}>
+                    <h2
+                      id={headingId}
+                      className="flex items-center gap-2 px-3 pb-1 text-xs font-semibold text-pergament-muted dark:text-nocturn-muted"
                     >
                       <Icon
-                        className="mt-0.5 h-4 w-4 shrink-0 text-pergament-accent dark:text-nocturn-gold"
+                        className="h-4 w-4 shrink-0 text-pergament-accent dark:text-nocturn-gold"
                         aria-hidden="true"
                       />
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-2">
-                          <span className="truncate text-sm font-semibold text-pergament-text dark:text-nocturn-text">
-                            {hit.title}
-                          </span>
-                          <span className="shrink-0 rounded-full bg-pergament-surface px-2 py-0.5 text-xs font-semibold text-pergament-muted dark:bg-nocturn-bg dark:text-nocturn-muted">
-                            {hit.category}
-                          </span>
-                        </div>
-                        <p className="truncate text-xs text-pergament-muted dark:text-nocturn-muted">
-                          {hit.subtitle}
-                        </p>
-                      </div>
-                    </button>
-                  </li>
+                      <span>
+                        {group.category} ({group.hits.length})
+                      </span>
+                    </h2>
+                    <ul className="space-y-1">
+                      {group.hits.map((hit) => (
+                        <li key={hit.id}>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              onSelect(hit.action);
+                              onClose();
+                            }}
+                            className="flex min-h-[56px] w-full flex-col justify-center rounded-xl px-3 py-2.5 text-left transition-colors hover:bg-pergament-surface dark:hover:bg-nocturn-elevated"
+                          >
+                            <span className="block text-sm font-semibold text-pergament-text dark:text-nocturn-text">
+                              {hit.title}
+                            </span>
+                            <span className="block max-w-full truncate text-xs text-pergament-muted dark:text-nocturn-muted">
+                              {hit.subtitle}
+                            </span>
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
                 );
               })}
-            </ul>
+            </div>
           )}
+          <p className="sr-only" aria-live="polite">
+            {query.trim().length < 2
+              ? ''
+              : resultCount === 1
+                ? 'Un rezultat'
+                : `${resultCount}${needsDe(resultCount) ? ' de' : ''} rezultate`}
+          </p>
         </div>
       </div>
     </div>
