@@ -25,8 +25,8 @@ Across the app:
 
 - No accounts, no login, no analytics and no advertising.
 - Personal data (pomelnic, confession list, journal, bookmarks, preferences) is stored only on the device, in `localStorage` and `IndexedDB`. It can be exported and imported as a JSON backup from Settings.
-- Network use is limited to the app's own server (app files, audio, Bible books on first open), the Google Fonts service for the typefaces, and the radio streams the user chooses to play. Self-hosting the fonts is planned.
-- The site sends a strict Content-Security-Policy and related security headers (`public/.htaccess`).
+- Network use is limited to the app's own server (app files, fonts, audio, Bible books on first open) and the radio streams the user chooses to play. The fonts (Inter, Lora, Playfair Display, SIL Open Font License) are served by the app itself, so no request goes to Google or any other third party by default.
+- The site is HTTPS only (redirect and HSTS) and sends a strict Content-Security-Policy and related security headers (`public/.htaccess`).
 
 ## Install
 
