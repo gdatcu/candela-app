@@ -66,9 +66,9 @@ The source of truth for colours and type sizes is `tailwind.config.js`; the valu
    - Favorites & reusable `TextReader` component: one-row sticky toolbar (*Înapoi*, `A− / A+`, *Opțiuni*); the *Opțiuni* panel holds Serif/Sans, auto-scroll, keep screen on, offline voice and favourite (the theme switch is the one in the header, one per screen), each with a plain Romanian label and its state. Auto-scroll and voice show a visible stop button while they run.
 3. **Biblie (Sfânta Scriptură):**
    - Hierarchy: `Testament (VT/NT) -> Book -> Chapter -> Verses`.
-   - Lazy-loaded per-book JSON files to keep initial bundle tiny.
+   - Lazy-loaded per-book JSON files to keep initial bundle tiny. Opening a book switches screens at once and shows *Se încarcă …* until the file arrives (*Încearcă din nou* if it fails); the 4 Gospels and the Psalms are cached in the background a few seconds after start (web only, skipped offline or with Save-Data; the APK bundles the whole Bible).
    - Save favorite verses + personal notes (stored in `IndexedDB`), plus "Continuă lectura" (resume last read chapter).
-4. **Mai multe (Utile & Setări):**
+4. **Mai multe (Utile & Setări):** Modul „În Biserică” on top, then four sections with compact rows: *Rugăciune personală* (Pravila, Pomelnic, Spovedanie, Jurnal), *Ascultă* (Radio, Candela Audio), *Calendar și tradiție* (Onomastici, Parastas, Nunți, Pelerinaje, Dicționar) and *Setări*. *Setări* also opens from the gear button in the header.
    - **Pomelnic:** Manage "Vii" and "Adormiți" lists strictly offline, with quick copy/share and reorder.
    - **Ghid de Spovedanie:** Categorized private checklist (stored locally), with optional simple PIN lock and a one-tap **"Șterge lista după spovedanie"** button with confirmation.
    - **Setări:** Theme (Pergament / Nocturn), default reading font size, daily local notification time (via `@capacitor/local-notifications` when running natively, graceful fallback on web), offline Bible download, JSON backup & restore, APK updates.
