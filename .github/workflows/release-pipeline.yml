@@ -60,6 +60,9 @@ jobs:
           name: candela-web-dist
           path: dist/
           retention-days: 7
+          # upload-artifact v4.4+ skips dotfiles by default; without this dist/.htaccess
+          # (security headers, HTTPS redirect, SPA fallback, CORS) never reaches Hostico.
+          include-hidden-files: true
 
       - name: Upload coverage report
         if: always()
@@ -246,6 +249,9 @@ jobs:
           name: candela-web-dist
           path: dist/
 
+      - name: Check dist/.htaccess is in the artifact
+        run: test -s dist/.htaccess || { echo "dist/.htaccess missing from the artifact"; exit 1; }
+
       - name: Download signed APK release
         uses: actions/download-artifact@v4
         with:
@@ -278,3 +284,22 @@ jobs:
           local-dir: ./apk-release/
           server-dir: ${{ secrets.FTP_SERVER_DIR }}downloads/
           dangerous-clean-slate: true
+
+      - name: Verify live security headers, HTTPS redirect, SPA fallback and CORS
+        run: |
+          set -euo pipefail
+          URL="https://candela.qualiadept.eu"
+          sleep 10
+          h=$(curl -sSI --retry 3 --retry-delay 5 "$URL/" | tr -d '\r')
+          for want in "content-security-policy:" "strict-transport-security: max-age=" "x-content-type-options: nosniff" "x-frame-options: deny" "referrer-policy: no-referrer"; do
+            grep -qi "^$want" <<<"$h" || { echo "Missing header: $want"; echo "$h"; exit 1; }
+          done
+          redirect=$(curl -sS -o /dev/null -w '%{http_code} %{redirect_url}' "http://candela.qualiadept.eu/")
+          [[ "$redirect" == 301\ https://candela.qualiadept.eu/* ]] || { echo "HTTP does not redirect to HTTPS: $redirect"; exit 1; }
+          spa=$(curl -sS -o /dev/null -w '%{http_code}' "$URL/verificare-ruta-spa")
+          [ "$spa" = "200" ] || { echo "SPA fallback returned $spa"; exit 1; }
+          v=$(curl -sSI "$URL/downloads/version.json" | tr -d '\r')
+          grep -qi '^access-control-allow-origin: https://localhost$' <<<"$v" || { echo "version.json has no CORS header for the APK"; echo "$v"; exit 1; }
+          sw=$(curl -sS "$URL/sw.js")
+          if grep -q 'htaccess' <<<"$sw"; then echo "sw.js precaches .htaccess (Apache 403 breaks the Service Worker install)"; exit 1; fi
+          echo "Live headers OK"

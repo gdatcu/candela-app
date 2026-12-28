@@ -14,7 +14,8 @@ export default defineConfig({
         'icon-192.png',
         'icon-512.png',
         'icon-512-maskable.png',
-        '.htaccess',
+        // Never list the .htaccess file here: Vite already copies it to dist/, and in the precache list
+        // Apache answers 403 for /.htaccess, which aborts the Service Worker install.
       ],
       manifest: {
         name: 'Candela — Calendar Ortodox, Rugăciuni și Biblie',
