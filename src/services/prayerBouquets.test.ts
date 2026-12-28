@@ -68,4 +68,13 @@ describe('Structured Prayer Bouquets (Rânduieli complete)', () => {
 
     expect(communionAudioIds).toContain('inainte-de-impartasanie');
   });
+
+  it('keeps the step count in one place: one numbered heading per step, no count in the subtitle', async () => {
+    for (const bouquet of PRAYER_BOUQUETS) {
+      expect(bouquet.subtitle).not.toMatch(/\d+\s*pași|cap-coadă/);
+      const composed = await composePrayerBouquet(bouquet, testLoaders);
+      const numbered = composed.sections.filter((s) => /^\d+\. /.test(s.heading ?? ''));
+      expect(numbered.map((s) => s.heading)).toHaveLength(bouquet.steps.length);
+    }
+  });
 });

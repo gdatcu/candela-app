@@ -15,7 +15,7 @@ describe('Candela App integration flows', () => {
     // Switch to Rugăciuni
     await user.click(screen.getByRole('button', { name: 'Rugăciuni' }));
     expect(screen.getByRole('button', { name: 'Rugăciuni' })).toHaveAttribute('aria-current', 'page');
-    expect(screen.getByPlaceholderText(/Caută rugăciuni/i)).toBeInTheDocument();
+    expect(screen.getByPlaceholderText(/Caută o rugăciune/i)).toBeInTheDocument();
 
     // Switch to Biblie
     await user.click(screen.getByRole('button', { name: 'Biblie' }));
@@ -62,7 +62,7 @@ describe('Candela App integration flows', () => {
     render(<App />);
 
     await user.click(screen.getByRole('button', { name: 'Rugăciuni' }));
-    const searchInput = screen.getByPlaceholderText(/Caută rugăciuni/i);
+    const searchInput = screen.getByPlaceholderText(/Caută o rugăciune/i);
     await user.type(searchInput, 'tatal nostru');
 
     const prayerButtons = screen.getAllByRole('button', { name: /Tatăl Nostru/i });

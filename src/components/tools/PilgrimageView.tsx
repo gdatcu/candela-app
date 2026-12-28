@@ -214,11 +214,15 @@ export function PilgrimageView({ onBack }: PilgrimageViewProps) {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Caută mănăstire, județ sau hram (ex: Putna, Parascheva)..."
+            placeholder="Caută o mănăstire"
             aria-label="Caută mănăstiri"
+            aria-describedby="pilgrimage-search-hint"
             className="min-h-[44px] w-full rounded-xl border border-pergament-border bg-pergament-bg pl-10 pr-3 text-sm text-pergament-text dark:border-nocturn-border dark:bg-nocturn-bg dark:text-nocturn-text"
           />
         </div>
+        <p id="pilgrimage-search-hint" className="mt-1.5 px-1 text-xs text-pergament-muted dark:text-nocturn-muted">
+          După nume, județ sau hram. De exemplu: Putna, Parascheva.
+        </p>
 
         {/* Region filters */}
         <div className="mt-3 flex flex-wrap gap-1.5">

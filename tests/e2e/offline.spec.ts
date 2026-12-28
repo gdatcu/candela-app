@@ -27,7 +27,7 @@ test.describe('Layer 3 — Offline-First PWA Verification', () => {
     await expect(page.getByRole('navigation', { name: /Navigare principală/i })).toBeVisible();
 
     await page.getByRole('button', { name: 'Rugăciuni' }).click();
-    await expect(page.getByPlaceholder(/Caută rugăciuni/i)).toBeVisible();
+    await expect(page.getByPlaceholder(/Caută o rugăciune/i)).toBeVisible();
 
     await page.getByRole('button', { name: 'Biblie' }).click();
     await expect(page.getByText(/Noul Testament/i)).toBeVisible();

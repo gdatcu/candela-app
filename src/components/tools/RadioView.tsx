@@ -79,7 +79,7 @@ export function RadioView({ onBack }: RadioViewProps) {
       id: `custom-${Date.now()}`,
       name,
       diocese: 'Post adăugat personal',
-      frequency: 'Flux HTTPS / HLS',
+      frequency: 'Post adăugat de tine',
       description: 'Flux audio personal salvat local pe dispozitivul tău.',
       streamUrl,
       websiteUrl: streamUrl,
@@ -134,10 +134,10 @@ export function RadioView({ onBack }: RadioViewProps) {
           </div>
           <div>
             <h2 className="font-display text-2xl font-semibold text-pergament-text dark:text-nocturn-text">
-              Radio Ortodox Live
+              Radio Ortodox în direct
             </h2>
             <p className="text-xs text-pergament-muted dark:text-nocturn-muted">
-              Redare cu control pe ecranul blocat (MediaSession), suport HLS și Sleep Timer.
+              Poți opri sau porni redarea și din ecranul blocat, iar oprirea automată închide radioul când adormi.
             </p>
           </div>
         </div>
@@ -231,7 +231,7 @@ export function RadioView({ onBack }: RadioViewProps) {
           <div className="flex items-center justify-between text-xs font-semibold text-pergament-muted dark:text-nocturn-muted">
             <span className="inline-flex items-center gap-1.5">
               <Moon className="h-3.5 w-3.5" aria-hidden="true" />
-              Oprire automată (Sleep Timer)
+              Oprire automată
             </span>
             {playerState.sleepRemainingSeconds !== null && (
               <span className="text-pergament-accent dark:text-nocturn-gold">
@@ -268,7 +268,7 @@ export function RadioView({ onBack }: RadioViewProps) {
           className="space-y-3 rounded-2xl border border-pergament-border bg-pergament-card p-4 shadow-sm dark:border-nocturn-border dark:bg-nocturn-card"
         >
           <h3 className="font-display text-base font-semibold text-pergament-text dark:text-nocturn-text">
-            Adaugă flux radio ortodox (MP3 / HLS .m3u8)
+            Adaugă un post de radio ortodox
           </h3>
           <div>
             <label

@@ -207,7 +207,7 @@ export function AudioPlayerControls({
                 : 'border-pergament-border text-pergament-muted dark:border-nocturn-border dark:text-nocturn-muted'
             }`}
           >
-            {mins === 0 ? 'Oprit' : `${mins}m`}
+            {mins === 0 ? 'Oprit' : `${mins} min`}
           </button>
         ))}
       </div>

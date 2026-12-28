@@ -9,6 +9,7 @@ export interface BouquetStepRef {
 export interface PrayerBouquetDef {
   id: string;
   title: string;
+  // No step count here: the card shows steps.length, so the number can't drift.
   subtitle: string;
   category: PrayerCategory;
   durationLabel: string;
@@ -49,7 +50,7 @@ export const PRAYER_BOUQUETS: PrayerBouquetDef[] = [
   {
     id: 'randuiala-diminetii',
     title: 'Rânduiala Rugăciunilor Dimineții',
-    subtitle: 'Buchet complet de dimineață, în ordine tradițională (8 pași · cap-coadă)',
+    subtitle: 'Toate rugăciunile dimineții, în ordinea tradițională',
     category: 'dimineata',
     durationLabel: '~10 min',
     steps: [
@@ -67,7 +68,7 @@ export const PRAYER_BOUQUETS: PrayerBouquetDef[] = [
   {
     id: 'randuiala-serii',
     title: 'Rânduiala Rugăciunilor de Seară',
-    subtitle: 'Buchet complet înainte de somn, în ordine tradițională (8 pași · cap-coadă)',
+    subtitle: 'Toate rugăciunile de seară, înainte de somn, în ordinea tradițională',
     category: 'seara',
     durationLabel: '~10 min',
     steps: [
@@ -85,7 +86,7 @@ export const PRAYER_BOUQUETS: PrayerBouquetDef[] = [
   {
     id: 'randuiala-impartasaniei',
     title: 'Rânduiala Sfintei Împărtășanii',
-    subtitle: 'Pregătirea, mărturisirea și mulțumirea după Sfintele Taine (5 pași · cap-coadă)',
+    subtitle: 'Pregătirea, mărturisirea și mulțumirea după Sfintele Taine',
     category: 'impartasanie',
     durationLabel: '~12 min',
     steps: [
