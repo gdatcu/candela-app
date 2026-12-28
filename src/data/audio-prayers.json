@@ -408,6 +408,11 @@
       "url": "/audio/sfanta-liturghie-sf-ioan-citit.mp3",
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "3.5 MB"
+    },
+    "cantat": {
+      "url": "/audio/sfanta-liturghie-sf-ioan-cantat.mp3",
+      "voice": "Cântare psaltică ortodoxă",
+      "sizeLabel": "9.0 MB"
     }
   },
   {
@@ -575,6 +580,103 @@
       "url": "/audio/acatistul-domnului-iisus-hristos-citit.mp3",
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "15.5 MB"
+    },
+    "cantat": {
+      "url": "/audio/acatist-intro-part-01.mp3",
+      "voice": "Cântare psaltică ortodoxă",
+      "sizeLabel": "62.9 MB",
+      "parts": [
+        {
+          "id": "intro-01",
+          "label": "Rugăciunile începătoare și Veniți să ne închinăm",
+          "url": "/audio/acatist-intro-part-01.mp3",
+          "sizeLabel": "6.2 MB"
+        },
+        {
+          "id": "intro-02",
+          "label": "Simbolul de Credință (Crezul)",
+          "url": "/audio/acatist-intro-part-02.mp3",
+          "sizeLabel": "4.3 MB"
+        },
+        {
+          "id": "part-01",
+          "label": "Condacul 1 și Icosul 1",
+          "url": "/audio/acatistul-domnului-iisus-hristos-cantat-part-01.mp3",
+          "sizeLabel": "4.4 MB"
+        },
+        {
+          "id": "part-02",
+          "label": "Condacul 2 și Icosul 2",
+          "url": "/audio/acatistul-domnului-iisus-hristos-cantat-part-02.mp3",
+          "sizeLabel": "4.4 MB"
+        },
+        {
+          "id": "part-03",
+          "label": "Condacul 3 și Icosul 3",
+          "url": "/audio/acatistul-domnului-iisus-hristos-cantat-part-03.mp3",
+          "sizeLabel": "4.0 MB"
+        },
+        {
+          "id": "part-04",
+          "label": "Condacul 4 și Icosul 4",
+          "url": "/audio/acatistul-domnului-iisus-hristos-cantat-part-04.mp3",
+          "sizeLabel": "3.9 MB"
+        },
+        {
+          "id": "part-05",
+          "label": "Condacul 5 și Icosul 5",
+          "url": "/audio/acatistul-domnului-iisus-hristos-cantat-part-05.mp3",
+          "sizeLabel": "3.7 MB"
+        },
+        {
+          "id": "part-06",
+          "label": "Condacul 6 și Icosul 6",
+          "url": "/audio/acatistul-domnului-iisus-hristos-cantat-part-06.mp3",
+          "sizeLabel": "4.6 MB"
+        },
+        {
+          "id": "part-07",
+          "label": "Condacul 7 și Icosul 7",
+          "url": "/audio/acatistul-domnului-iisus-hristos-cantat-part-07.mp3",
+          "sizeLabel": "3.9 MB"
+        },
+        {
+          "id": "part-08",
+          "label": "Condacul 8 și Icosul 8",
+          "url": "/audio/acatistul-domnului-iisus-hristos-cantat-part-08.mp3",
+          "sizeLabel": "3.7 MB"
+        },
+        {
+          "id": "part-09",
+          "label": "Condacul 9 și Icosul 9",
+          "url": "/audio/acatistul-domnului-iisus-hristos-cantat-part-09.mp3",
+          "sizeLabel": "3.8 MB"
+        },
+        {
+          "id": "part-10",
+          "label": "Condacul 10 și Icosul 10",
+          "url": "/audio/acatistul-domnului-iisus-hristos-cantat-part-10.mp3",
+          "sizeLabel": "4.2 MB"
+        },
+        {
+          "id": "part-11",
+          "label": "Condacul 11 și Icosul 11",
+          "url": "/audio/acatistul-domnului-iisus-hristos-cantat-part-11.mp3",
+          "sizeLabel": "4.3 MB"
+        },
+        {
+          "id": "part-12",
+          "label": "Condacul 12 și Icosul 12",
+          "url": "/audio/acatistul-domnului-iisus-hristos-cantat-part-12.mp3",
+          "sizeLabel": "4.4 MB"
+        },
+        {
+          "id": "part-13",
+          "label": "Condacul 13 și Rugăciunea finală",
+          "url": "/audio/acatistul-domnului-iisus-hristos-cantat-part-13.mp3",
+          "sizeLabel": "2.9 MB"
+        }
+      ]
     }
   },
   {
@@ -586,6 +688,103 @@
       "url": "/audio/acatistul-sfantului-nicolae-citit.mp3",
       "voice": "Eusebiu Voinea · Citire calmă",
       "sizeLabel": "15.6 MB"
+    },
+    "cantat": {
+      "url": "/audio/acatist-intro-part-01.mp3",
+      "voice": "Cântare psaltică ortodoxă",
+      "sizeLabel": "63.7 MB",
+      "parts": [
+        {
+          "id": "intro-01",
+          "label": "Rugăciunile începătoare și Veniți să ne închinăm",
+          "url": "/audio/acatist-intro-part-01.mp3",
+          "sizeLabel": "6.2 MB"
+        },
+        {
+          "id": "intro-02",
+          "label": "Simbolul de Credință (Crezul)",
+          "url": "/audio/acatist-intro-part-02.mp3",
+          "sizeLabel": "4.3 MB"
+        },
+        {
+          "id": "part-01",
+          "label": "Condacul 1 și Icosul 1",
+          "url": "/audio/acatistul-sfantului-nicolae-cantat-part-01.mp3",
+          "sizeLabel": "4.2 MB"
+        },
+        {
+          "id": "part-02",
+          "label": "Condacul 2 și Icosul 2",
+          "url": "/audio/acatistul-sfantului-nicolae-cantat-part-02.mp3",
+          "sizeLabel": "4.2 MB"
+        },
+        {
+          "id": "part-03",
+          "label": "Condacul 3 și Icosul 3",
+          "url": "/audio/acatistul-sfantului-nicolae-cantat-part-03.mp3",
+          "sizeLabel": "3.7 MB"
+        },
+        {
+          "id": "part-04",
+          "label": "Condacul 4 și Icosul 4",
+          "url": "/audio/acatistul-sfantului-nicolae-cantat-part-04.mp3",
+          "sizeLabel": "4.0 MB"
+        },
+        {
+          "id": "part-05",
+          "label": "Condacul 5 și Icosul 5",
+          "url": "/audio/acatistul-sfantului-nicolae-cantat-part-05.mp3",
+          "sizeLabel": "4.3 MB"
+        },
+        {
+          "id": "part-06",
+          "label": "Condacul 6 și Icosul 6",
+          "url": "/audio/acatistul-sfantului-nicolae-cantat-part-06.mp3",
+          "sizeLabel": "4.1 MB"
+        },
+        {
+          "id": "part-07",
+          "label": "Condacul 7 și Icosul 7",
+          "url": "/audio/acatistul-sfantului-nicolae-cantat-part-07.mp3",
+          "sizeLabel": "4.3 MB"
+        },
+        {
+          "id": "part-08",
+          "label": "Condacul 8 și Icosul 8",
+          "url": "/audio/acatistul-sfantului-nicolae-cantat-part-08.mp3",
+          "sizeLabel": "4.1 MB"
+        },
+        {
+          "id": "part-09",
+          "label": "Condacul 9 și Icosul 9",
+          "url": "/audio/acatistul-sfantului-nicolae-cantat-part-09.mp3",
+          "sizeLabel": "4.1 MB"
+        },
+        {
+          "id": "part-10",
+          "label": "Condacul 10 și Icosul 10",
+          "url": "/audio/acatistul-sfantului-nicolae-cantat-part-10.mp3",
+          "sizeLabel": "4.4 MB"
+        },
+        {
+          "id": "part-11",
+          "label": "Condacul 11 și Icosul 11",
+          "url": "/audio/acatistul-sfantului-nicolae-cantat-part-11.mp3",
+          "sizeLabel": "4.4 MB"
+        },
+        {
+          "id": "part-12",
+          "label": "Condacul 12 și Icosul 12",
+          "url": "/audio/acatistul-sfantului-nicolae-cantat-part-12.mp3",
+          "sizeLabel": "4.2 MB"
+        },
+        {
+          "id": "part-13",
+          "label": "Condacul 13 și Rugăciunea finală",
+          "url": "/audio/acatistul-sfantului-nicolae-cantat-part-13.mp3",
+          "sizeLabel": "3.2 MB"
+        }
+      ]
     }
   }
 ]
