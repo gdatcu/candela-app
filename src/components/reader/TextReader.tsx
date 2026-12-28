@@ -5,14 +5,13 @@ import {
   Eye,
   Headphones,
   Heart,
-  Moon,
   SlidersHorizontal,
   Square,
-  Sun,
   Volume2,
   VolumeX,
 } from 'lucide-react';
 import { MAX_FONT_SIZE, MIN_FONT_SIZE } from '../../services/localStore';
+import { countWithNoun } from '../../services/romanianText';
 import {
   isSpeechSynthesisSupported,
   isWakeLockSupported,
@@ -78,7 +77,6 @@ interface TextReaderProps {
   onBack: () => void;
   onChangeFontSize: (delta: number) => void;
   onToggleReadingFont: () => void;
-  onToggleTheme: () => void;
   isFavorite?: boolean;
   onToggleFavorite?: () => void;
   footer?: ReactNode;
@@ -95,12 +93,10 @@ export function TextReader({
   onBack,
   onChangeFontSize,
   onToggleReadingFont,
-  onToggleTheme,
   isFavorite,
   onToggleFavorite,
   footer,
 }: TextReaderProps) {
-  const isDark = preferences.theme === 'nocturn';
   const fontClass =
     preferences.readingFont === 'serif' ? 'font-serif' : 'font-sans';
 
@@ -132,6 +128,9 @@ export function TextReader({
     setSpeaking(false);
     setAutoScrolling(false);
     setOptionsOpen(false);
+    // The cleanup below releases the screen lock when the text changes, so the
+    // Opțiuni panel must say "Oprit" again instead of keeping the old state.
+    setWakeLockActive(false);
     return () => {
       stopSpeaking();
       void wakeLockRef.current?.release();
@@ -224,7 +223,7 @@ export function TextReader({
 
   return (
     <div className="space-y-4">
-      {/* Sticky reader toolbar: one row (Înapoi, A−, A+, Opțiuni); everything else in the Opțiuni panel */}
+      {/* Sticky reader toolbar: one row (Înapoi, A−, A+, Opțiuni); everything else in the Opțiuni panel. The theme switch is the one in the header. */}
       <div
         ref={toolbarRef}
         className="sticky top-[68px] z-20 rounded-2xl border border-pergament-border bg-pergament-card/95 p-1.5 shadow-sm backdrop-blur-sm dark:border-nocturn-border dark:bg-nocturn-card/95"
@@ -385,20 +384,6 @@ export function TextReader({
               />
             )}
 
-            <OptionRow
-              icon={
-                isDark ? (
-                  <Sun className="h-5 w-5 text-nocturn-gold" />
-                ) : (
-                  <Moon className="h-5 w-5 text-pergament-accent" />
-                )
-              }
-              label="Temă întunecată (Nocturn)"
-              state={isDark ? 'Pornită' : 'Oprită'}
-              pressed={isDark}
-              onClick={onToggleTheme}
-            />
-
             {onToggleFavorite && (
               <OptionRow
                 icon={
@@ -441,7 +426,7 @@ export function TextReader({
             sections.filter((s) => Boolean(s.heading)).length >= 5 && (
               <details className="mt-4 rounded-xl border border-pergament-border bg-pergament-surface/65 p-3 text-left dark:border-nocturn-border dark:bg-nocturn-elevated/70">
                 <summary className="min-h-[44px] cursor-pointer select-none py-3 text-xs font-semibold uppercase tracking-wider text-pergament-accent dark:text-nocturn-gold">
-                  Cuprins rânduială ({sections.filter((s) => Boolean(s.heading)).length} pași)
+                  Cuprins ({countWithNoun(sections.filter((s) => Boolean(s.heading)).length, 'secțiuni')})
                 </summary>
                 <ol className="mt-2.5 grid grid-cols-1 gap-1 sm:grid-cols-2">
                   {sections.map((sec, idx) =>

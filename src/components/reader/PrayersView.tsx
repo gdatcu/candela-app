@@ -16,6 +16,7 @@ import {
   PRAYER_BOUQUETS,
   type PrayerBouquetDef,
 } from '../../services/prayerBouquets';
+import { countWithNoun } from '../../services/romanianText';
 import { matchesRomanianQuery } from '../../services/textSearch';
 import type {
   Prayer,
@@ -58,7 +59,6 @@ interface PrayersViewProps {
   preferences: UserPreferences;
   onChangeFontSize: (delta: number) => void;
   onToggleReadingFont: () => void;
-  onToggleTheme: () => void;
   onToggleFavoritePrayer: (prayerId: string) => void;
 }
 
@@ -66,7 +66,6 @@ export function PrayersView({
   preferences,
   onChangeFontSize,
   onToggleReadingFont,
-  onToggleTheme,
   onToggleFavoritePrayer,
 }: PrayersViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
@@ -175,7 +174,6 @@ export function PrayersView({
         onBack={() => setActivePrayer(null)}
         onChangeFontSize={onChangeFontSize}
         onToggleReadingFont={onToggleReadingFont}
-        onToggleTheme={onToggleTheme}
         isFavorite={isFav}
         onToggleFavorite={() => onToggleFavoritePrayer(activePrayer.id)}
         footer={
@@ -236,8 +234,9 @@ export function PrayersView({
       <SearchBar
         value={searchQuery}
         onChange={setSearchQuery}
-        placeholder="Caută rugăciuni (ex: Tatal Nostru, Efrem, Psalmul 50)..."
+        placeholder="Caută o rugăciune"
         ariaLabel="Caută în cartea de rugăciuni"
+        hint="De exemplu: Tatăl Nostru, Efrem Sirul, Psalmul 50."
       />
 
       {/* Filter Pills: Favorites + Categories */}
@@ -292,7 +291,7 @@ export function PrayersView({
         })}
       </div>
 
-      {/* Structured Prayer Bouquets (Rânduieli complete cap-coadă) */}
+      {/* Structured Prayer Bouquets (Rânduieli complete) */}
       {!searchQuery.trim() && !onlyFavorites && (() => {
         const visibleBouquets =
           selectedCategory === 'all'
@@ -303,7 +302,7 @@ export function PrayersView({
         return (
           <section className="space-y-2.5">
             <h2 className="px-1 text-xs font-semibold uppercase tracking-wider text-pergament-accent dark:text-nocturn-gold">
-              Rânduieli complete (buchet cap-coadă)
+              Rânduieli complete
             </h2>
             <div className="space-y-2.5">
               {visibleBouquets.map((bouquet) => {
@@ -341,7 +340,7 @@ export function PrayersView({
                               {bouquet.title}
                             </span>
                             <span className="rounded-full bg-pergament-surface px-2 py-0.5 text-xs font-semibold text-pergament-muted dark:bg-nocturn-elevated dark:text-nocturn-muted">
-                              {bouquet.durationLabel}
+                              {countWithNoun(bouquet.steps.length, 'pași')} · {bouquet.durationLabel}
                             </span>
                             {audioStepCount > 0 && (
                               <span className="inline-flex items-center gap-1 rounded-full bg-pergament-accent/10 px-2 py-0.5 text-xs font-semibold text-pergament-accent dark:bg-nocturn-gold/15 dark:text-nocturn-gold">

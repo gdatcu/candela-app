@@ -26,6 +26,7 @@ import {
   requestScreenWakeLock,
   type WakeLockController,
 } from './services/readerFeatures';
+import { applyThemeColor } from './services/themeColors';
 import { syncAndroidHomeWidget } from './services/widgetBridge';
 import {
   clampFontSize,
@@ -92,6 +93,7 @@ export function App() {
     } else {
       root.classList.remove('dark');
     }
+    applyThemeColor(preferences.theme);
     savePreferences(preferences);
   }, [preferences]);
 
@@ -412,7 +414,6 @@ export function App() {
             preferences={preferences}
             onChangeFontSize={handleChangeFontSize}
             onToggleReadingFont={handleToggleReadingFont}
-            onToggleTheme={handleToggleTheme}
             onToggleFavoritePrayer={handleToggleFavoritePrayer}
           />
         )}
@@ -425,7 +426,6 @@ export function App() {
             initialTarget={bibleTarget}
             onChangeFontSize={handleChangeFontSize}
             onToggleReadingFont={handleToggleReadingFont}
-            onToggleTheme={handleToggleTheme}
             onSaveProgress={handleSaveProgress}
             onUpsertBookmark={handleUpsertBookmark}
             onRemoveBookmark={handleRemoveBookmark}

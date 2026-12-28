@@ -51,8 +51,9 @@ export function OrthodoxDictionaryView({ onBack }: OrthodoxDictionaryViewProps) 
       <SearchBar
         value={query}
         onChange={setQuery}
-        placeholder="Caută un termen (ex: catisma, tropar, heruvic, harti)..."
+        placeholder="Caută un termen"
         ariaLabel="Caută în dicționarul ortodox"
+        hint="De exemplu: catisma, tropar, heruvic, Harți."
       />
 
       <div className="space-y-2.5">
