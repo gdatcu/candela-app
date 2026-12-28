@@ -79,7 +79,7 @@ export function RadioView({ onBack }: RadioViewProps) {
       id: `custom-${Date.now()}`,
       name,
       diocese: 'Post adăugat personal',
-      frequency: 'Flux HTTPS / HLS',
+      frequency: 'Post adăugat de tine',
       description: 'Flux audio personal salvat local pe dispozitivul tău.',
       streamUrl,
       websiteUrl: streamUrl,
@@ -268,7 +268,7 @@ export function RadioView({ onBack }: RadioViewProps) {
           className="space-y-3 rounded-2xl border border-pergament-border bg-pergament-card p-4 shadow-sm dark:border-nocturn-border dark:bg-nocturn-card"
         >
           <h3 className="font-display text-base font-semibold text-pergament-text dark:text-nocturn-text">
-            Adaugă flux radio ortodox (MP3 / HLS .m3u8)
+            Adaugă un post de radio ortodox
           </h3>
           <div>
             <label
