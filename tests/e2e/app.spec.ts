@@ -96,10 +96,12 @@ test.describe('Layer 3 — Mai multe sections, ranked search and Bible loading',
     await page.getByRole('button', { name: 'Azi', exact: true }).click();
     await page.getByRole('button', { name: 'Setări', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Aspect și Lectură' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Mai multe', exact: true })).toHaveAttribute(
-      'aria-current',
-      'page'
-    );
+    // Setări has its own back button called "Mai multe", so check the bottom bar tab itself
+    await expect(
+      page
+        .getByRole('navigation', { name: 'Navigare principală' })
+        .getByRole('button', { name: 'Mai multe', exact: true })
+    ).toHaveAttribute('aria-current', 'page');
 
     // The bottom bar still opens Mai multe at its list
     await page.getByRole('button', { name: 'Azi', exact: true }).click();
