@@ -73,7 +73,14 @@ describe('Layer 4 — Static Security & Privacy Policy Checks', () => {
     const steps = workflow.split(/\n\s*- name:/);
     const upload = steps.filter((s) => s.includes('upload-artifact') && s.includes('name: candela-web-dist'));
     expect(upload).toHaveLength(1);
-    expect(upload[0]).toMatch(/include-hidden-files:\s*true/);
+    expect(upload[0]).toMatch(/^\s*include-hidden-files:\s*true\b/m);
+  });
+
+  it('never precaches .htaccess in the Service Worker (Apache answers 403 and the install fails)', () => {
+    const viteConfig = fs.readFileSync(path.join(ROOT_DIR, 'vite.config.ts'), 'utf8');
+    const includeAssets = viteConfig.match(/includeAssets:\s*\[([\s\S]*?)\]/);
+    expect(includeAssets).not.toBeNull();
+    expect(includeAssets![1]).not.toMatch(/['"]\.htaccess['"]/);
   });
 
   it('every self-hosted font in src/fonts.css exists in public/fonts/', () => {
