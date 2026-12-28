@@ -87,6 +87,26 @@ test.describe('Layer 3 — Accessibility & Elderly UX Checks', () => {
     await expect(page.locator('#root details[open] a[href^="#reader-sec-"]').first()).toBeVisible();
     expect(await smallTapTargets(page), 'Rânduiala Rugăciunilor Dimineții').toEqual([]);
 
+    // The reader toolbar is one row of 44 px controls (it used to take two rows, ~240 px on a phone)
+    const toolbarRow = await page.getByRole('group', { name: 'Unelte de citire' }).boundingBox();
+    expect(toolbarRow).not.toBeNull();
+    expect(toolbarRow!.height, 'reader toolbar row height').toBeLessThanOrEqual(52);
+
+    // Everything in the Opțiuni panel is a full-size target with no serious WCAG issue
+    await page.getByRole('button', { name: 'Opțiuni' }).click();
+    await expect(page.getByRole('region', { name: 'Opțiuni de citire' })).toBeVisible();
+    expect(await smallTapTargets(page), 'Rânduiala, Opțiuni').toEqual([]);
+    const optionsScan = await new AxeBuilder({ page })
+      .include('#reader-options')
+      .withTags(['wcag2a', 'wcag2aa'])
+      .analyze();
+    const optionsSevere = optionsScan.violations.filter(
+      (v) => v.impact === 'critical' || v.impact === 'serious'
+    );
+    expect(optionsSevere, JSON.stringify(optionsSevere, null, 2)).toEqual([]);
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('region', { name: 'Opțiuni de citire' })).toBeHidden();
+
     await page.getByRole('button', { name: 'Biblie', exact: true }).click();
     await expect(page.getByRole('tab', { name: 'Noul Testament' })).toBeVisible();
     expect(await smallTapTargets(page), 'Biblie').toEqual([]);
