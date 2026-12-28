@@ -23,6 +23,18 @@ test.describe('Layer 3 — Core E2E User Journeys', () => {
     // Increase font size via A+
     const increaseFont = page.getByRole('button', { name: /Mărește textul/i });
     await increaseFont.click();
+
+    // The other reader controls live in Opțiuni, each with a plain label and its state
+    await page.getByRole('button', { name: 'Opțiuni' }).click();
+    const options = page.getByRole('region', { name: 'Opțiuni de citire' });
+    await expect(options.getByRole('button', { name: /Derulare automată/ })).toBeVisible();
+    await expect(options.getByText('Font: Serif')).toBeVisible();
+    const sans = options.getByRole('button', { name: 'Sans', exact: true });
+    await sans.click();
+    await expect(sans).toHaveAttribute('aria-pressed', 'true');
+    await expect(options.getByText('Font: Sans')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(options).toBeHidden();
   });
 
   test('Bible: opens a book, reads a chapter, and navigates Psaltirea (20 Catisme)', async ({ page }) => {

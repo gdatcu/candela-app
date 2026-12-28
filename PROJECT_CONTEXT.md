@@ -63,7 +63,7 @@ The source of truth for colours and type sizes is `tailwind.config.js`; the valu
 2. **Rugăciuni (Carte de Rugăciuni):**
    - Categorized list (Dimineață, Seară, Împărtășanie, Acatiste, Paraclise, Diverse).
    - Diacritic-insensitive search (`sfantul` matches `Sfântul`).
-   - Favorites & reusable `TextReader` component (`A- / A+`, Serif/Sans toggle, line height, theme toggle).
+   - Favorites & reusable `TextReader` component: one-row sticky toolbar (*Înapoi*, `A− / A+`, *Opțiuni*); the *Opțiuni* panel holds Serif/Sans, auto-scroll, keep screen on, offline voice, theme and favourite, each with a plain Romanian label and its state. Auto-scroll and voice show a visible stop button while they run.
 3. **Biblie (Sfânta Scriptură):**
    - Hierarchy: `Testament (VT/NT) -> Book -> Chapter -> Verses`.
    - Lazy-loaded per-book JSON files to keep initial bundle tiny.
