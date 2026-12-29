@@ -92,5 +92,8 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 ## v2.6.25 — Calendar lunar on narrow phones
 - [x] Day cells at least 44 px wide at 100% on 360-375 px phones (px padding, no column gap), full-size *Azi* button in the month header; *Calendar lunar* added to the tap-target tests at 100% (360 and 375 px) and 150%
 
+## v2.6.26 — Bible chapter buttons
+- [x] No *Cap. 0* button on chapter 1 and no button past the last chapter (also in the *Psaltire*); one-chapter books show no chapter buttons
+
 ## Next
 - [ ] Audio files moved out of the git repository

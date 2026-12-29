@@ -343,31 +343,42 @@ export function BibleView({
           onChangeFontSize={onChangeFontSize}
           onToggleReadingFont={onToggleReadingFont}
           footer={
-            <div className="flex items-center justify-between gap-2">
-              <button
-                type="button"
-                disabled={!hasPrev}
-                onClick={() =>
-                  handleOpenChapter(selectedBookMeta, selectedChapterNum - 1)
-                }
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-pergament-border px-3.5 text-sm font-semibold text-pergament-text transition-colors hover:bg-pergament-surface disabled:opacity-35 dark:border-nocturn-border dark:text-nocturn-text dark:hover:bg-nocturn-elevated"
-              >
-                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                <span>Cap. {selectedChapterNum - 1}</span>
-              </button>
+            // Only chapters that exist: chapter 1 used to show a disabled "Cap. 0" button and the
+            // last chapter "Cap. N+1"; a one-chapter book gets no chapter buttons at all
+            hasPrev || hasNext ? (
+              <div className="flex items-center justify-between gap-2">
+                {hasPrev ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleOpenChapter(selectedBookMeta, selectedChapterNum - 1)
+                    }
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-pergament-border px-3.5 text-sm font-semibold text-pergament-text transition-colors hover:bg-pergament-surface dark:border-nocturn-border dark:text-nocturn-text dark:hover:bg-nocturn-elevated"
+                  >
+                    <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                    <span>Cap. {selectedChapterNum - 1}</span>
+                  </button>
+                ) : (
+                  // Keeps the next-chapter button on the right
+                  <span aria-hidden="true" />
+                )}
 
-              <button
-                type="button"
-                disabled={!hasNext}
-                onClick={() =>
-                  handleOpenChapter(selectedBookMeta, selectedChapterNum + 1)
-                }
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-pergament-border px-3.5 text-sm font-semibold text-pergament-text transition-colors hover:bg-pergament-surface disabled:opacity-35 dark:border-nocturn-border dark:text-nocturn-text dark:hover:bg-nocturn-elevated"
-              >
-                <span>Cap. {selectedChapterNum + 1}</span>
-                <ChevronRight className="h-4 w-4" aria-hidden="true" />
-              </button>
-            </div>
+                {hasNext ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      handleOpenChapter(selectedBookMeta, selectedChapterNum + 1)
+                    }
+                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-pergament-border px-3.5 text-sm font-semibold text-pergament-text transition-colors hover:bg-pergament-surface dark:border-nocturn-border dark:text-nocturn-text dark:hover:bg-nocturn-elevated"
+                  >
+                    <span>Cap. {selectedChapterNum + 1}</span>
+                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                ) : (
+                  <span aria-hidden="true" />
+                )}
+              </div>
+            ) : undefined
           }
         >
           {!bookReady && loadFailed ? (
