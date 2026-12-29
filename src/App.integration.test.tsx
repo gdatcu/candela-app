@@ -1,6 +1,6 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import App from './App';
 import { loadPreferences } from './services/localStore';
 
@@ -74,6 +74,33 @@ describe('Candela App integration flows', () => {
     expect(root.style.fontSize).toBe('125%');
     await user.click(largeMode);
     expect(root.style.fontSize).toBe('');
+  });
+
+  it('shows the release note when Setări finds a newer version', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => ({
+          version: '9.9.9',
+          buildNumber: 999,
+          apkUrl: 'https://candela.qualiadept.eu/downloads/candela-latest.apk',
+          releasedAt: '2026-12-29T09:00:00Z',
+          notes: 'Anunțul de actualizare spune acum ce s-a schimbat.',
+        }),
+      })
+    );
+    try {
+      const user = userEvent.setup();
+      render(<App />);
+      await user.click(screen.getByRole('button', { name: 'Setări' }));
+      await user.click(screen.getByRole('button', { name: /Verifică actualizări/ }));
+      expect(await screen.findByText(/Versiunea nouă 9\.9\.9/)).toBeInTheDocument();
+      expect(screen.getByText('Anunțul de actualizare spune acum ce s-a schimbat.')).toBeInTheDocument();
+      expect(screen.getByText('Ce este nou:')).toBeInTheDocument();
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it('adds and displays a Pomelnic entry strictly offline', async () => {

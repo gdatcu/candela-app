@@ -2,6 +2,8 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   APK_LATEST_URL,
   checkForAppUpdate,
+  cleanReleaseNotes,
+  MAX_RELEASE_NOTES_LENGTH,
   compareSemver,
   isUpdateAvailable,
   isValidApkUrl,
@@ -63,5 +65,31 @@ describe('appUpdater service', () => {
     const mockFetchOffline = vi.fn().mockRejectedValue(new Error('Network down'));
     const res3 = await checkForAppUpdate(mockFetchOffline as unknown as typeof fetch);
     expect(res3.status).toBe('offline');
+  });
+
+  it('keeps a real release note, drops the old generic one and caps long text', async () => {
+    expect(cleanReleaseNotes('  Textul se poate\n mări  în toată aplicația. ')).toBe(
+      'Textul se poate mări în toată aplicația.'
+    );
+    expect(cleanReleaseNotes('Cea mai nouă versiune Candela')).toBeUndefined();
+    expect(cleanReleaseNotes('   ')).toBeUndefined();
+    expect(cleanReleaseNotes(42)).toBeUndefined();
+    const long = cleanReleaseNotes('a'.repeat(MAX_RELEASE_NOTES_LENGTH + 50));
+    expect(long).toHaveLength(MAX_RELEASE_NOTES_LENGTH);
+    expect(long?.endsWith('…')).toBe(true);
+
+    const withNote = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        version: '9.9.9',
+        buildNumber: 999,
+        apkUrl: APK_LATEST_URL,
+        releasedAt: '2026-12-29T09:00:00Z',
+        notes: 'Anunțul de actualizare spune ce s-a schimbat.',
+      }),
+    });
+    const res = await checkForAppUpdate(withNote as unknown as typeof fetch);
+    expect(res.status).toBe('available');
+    expect(res.manifest?.notes).toBe('Anunțul de actualizare spune ce s-a schimbat.');
   });
 });

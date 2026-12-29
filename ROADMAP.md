@@ -80,7 +80,9 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 - [x] Pomelnic: each name on its own row with the 4 actions below it, and *Adaugă* on its own row
 - [x] The tap-target test also measures text boxes, selects, date pickers and text areas, and covers every *Mai multe* screen; a second test checks every screen at 150% for sideways scrolling
 
+## v2.6.23 — Release notes
+- [x] A short Romanian note for every version, shown in the update prompt; a git tag and a GitHub Release for every version, published by CI after a successful deploy
+
 ## Next
 - [ ] Credits and sources page (`CREDITS.md`)
-- [ ] Git tags, GitHub Releases and real release notes in the update prompt
 - [ ] Audio files moved out of the git repository
