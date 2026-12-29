@@ -74,3 +74,72 @@ describe('CI pipeline — caches without dropping a check', () => {
     expect(field(cache[0], 'key')).toContain(device.join('-'));
   });
 });
+
+// Each job's text, from its `  <job>:` line to the next job
+const job = (name: string) => {
+  const start = workflow.indexOf(`\n  ${name}:\n`);
+  expect(start, name).toBeGreaterThan(0);
+  const next = workflow.slice(start + 1).search(/\n  [a-z0-9-]+:\n/);
+  return next < 0 ? workflow.slice(start) : workflow.slice(start, start + 1 + next);
+};
+const jobSteps = (name: string) => job(name).split(/\n\s*- name:/);
+
+describe('CI pipeline — the MP3s travel only where they are needed', () => {
+  const DEPLOY_IF = "if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'";
+
+  it('keeps the full checkout in the unit job (the catalog test and the build need every MP3)', () => {
+    const checkout = jobSteps('unit-integration-security').filter((s) => s.includes('actions/checkout@'));
+    expect(checkout).toHaveLength(1);
+    expect(checkout[0]).not.toContain('sparse-checkout');
+  });
+
+  it('checks out the other jobs without public/audio', () => {
+    for (const name of ['playwright-e2e-offline-a11y-security', 'android-apk-and-appium-e2e', 'github-release']) {
+      const checkout = jobSteps(name).filter((s) => s.includes('actions/checkout@'));
+      expect(checkout, name).toHaveLength(1);
+      expect(checkout[0], name).toMatch(/sparse-checkout: \|\n\s*\/\*\n\s*!\/public\/audio\/\n/);
+      expect(field(checkout[0], 'sparse-checkout-cone-mode'), name).toBe('false');
+    }
+  });
+
+  it('uploads the web build without audio, and the audio with its checksums only for a deploy', () => {
+    const unit = jobSteps('unit-integration-security');
+    const sums = unit.filter((s) => s.includes('> audio.sha256'));
+    expect(sums).toHaveLength(1);
+    expect(sums[0]).toContain('sha256sum');
+    const web = unit.filter((s) => s.includes('name: candela-web-dist'));
+    expect(web).toHaveLength(1);
+    expect(web[0]).toMatch(/path: \|\n\s*dist\/\n\s*!dist\/audio\/\*\*\n/);
+    expect(field(web[0], 'include-hidden-files')).toBe('true');
+    const audio = unit.filter((s) => s.includes('name: candela-web-audio'));
+    expect(audio).toHaveLength(1);
+    expect(audio[0]).toContain(DEPLOY_IF);
+    expect(audio[0]).toMatch(/path: \|\n\s*dist\/audio\/\n\s*audio\.sha256\n/);
+    // Same condition as the deploy job, so a deploy never runs without its audio
+    expect(job('deploy-hostico')).toContain(DEPLOY_IF);
+    // Playwright proves the artifact it tests has no audio
+    expect(job('playwright-e2e-offline-a11y-security')).toContain('test ! -e dist/audio');
+  });
+
+  it('checks every MP3 against its SHA-256 after both downloads and before the first FTP upload', () => {
+    const deploy = job('deploy-hostico');
+    const webAt = deploy.indexOf('name: candela-web-dist');
+    const audioAt = deploy.indexOf('name: candela-web-audio');
+    const guardAt = deploy.indexOf('sha256sum --check --strict');
+    const ftpAt = deploy.indexOf('SamKirkland/FTP-Deploy-Action');
+    expect(webAt).toBeGreaterThan(0);
+    expect(audioAt).toBeGreaterThan(webAt);
+    expect(guardAt).toBeGreaterThan(audioAt);
+    expect(ftpAt).toBeGreaterThan(guardAt);
+    const guard = jobSteps('deploy-hostico').filter((s) => s.includes('sha256sum --check'));
+    expect(guard).toHaveLength(1);
+    expect(guard[0]).toContain('set -euo pipefail');
+    expect(guard[0]).toMatch(/-ne "\$HAVE"/);
+    // The audio artifact unpacks at the workspace root (./dist/audio + ./audio.sha256), where the guard reads it
+    const download = jobSteps('deploy-hostico').filter((s) => s.includes('name: candela-web-audio'));
+    expect(download).toHaveLength(1);
+    expect(download[0]).toContain('actions/download-artifact@');
+    expect(field(download[0], 'path')).toBe('.');
+    expect(guard[0]).toContain('(cd dist/audio && sha256sum --check --strict --quiet ../../audio.sha256)');
+  });
+});
