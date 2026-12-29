@@ -111,6 +111,11 @@ export interface BibleVerse {
 
 export interface BibleChapter {
   number: number;
+  /**
+   * Text printed before verse 1 (verse 0 in the source): a psalm title, or a longer opening such as
+   * Estera 1. It is not a verse: no number, no bookmark.
+   */
+  heading?: string;
   verses: BibleVerse[];
 }
 

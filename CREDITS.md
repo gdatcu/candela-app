@@ -6,11 +6,12 @@ If you hold rights to any of this content and want it credited differently, chan
 
 ## Bible text (`public/data/bible/`)
 
-- **Text:** *Biblia sau Sfânta Scriptură*, the Synodal edition of the Romanian Orthodox Church, Editura Institutului Biblic și de Misiune al Bisericii Ortodoxe Române (EIBMBOR), București, 1988, published with the blessing of Patriarch Teoctist.
-- **How the edition was identified:** the repository did not record its source, so it was identified from the text itself: the wording of verses such as Facerea 1, 2 and Ioan 1, 1; the 80 books of the Orthodox canon, including 3 Ezdra, 3 Macabei, Rugăciunea lui Manase, Cântarea celor trei tineri, Susana and Bel și balaurul; and verse counts that are specific to this edition (2 Corinteni 13 has 13 verses, Apocalipsa 12 has 18).
-- **Changes in Candela:** verse text only (no cross references, notes or chapter summaries), one file per book, Romanian letters written with comma below (ș, ț).
-- **Rights:** all rights to this translation belong to EIBMBOR.
-- **Psaltirea pe catisme** (`src/data/bible/catisme.json`): the traditional division of the Psalter into 20 kathismata, used with the Psalms from the same edition.
+- **Text:** *Biblia*, the edition of the Holy Synod of the Romanian Orthodox Church (ediția Sfântului Sinod), Tipografia Cărților Bisericești, București, 1914, translated from the Septuagint. The text is in the public domain.
+- **Transcription:** Romanian Wikisource, [*Biblia 1914*](https://ro.wikisource.org/wiki/Biblia_1914), made by its volunteers from the printed edition (scan: [archive.org/details/Biblia1914](https://archive.org/details/Biblia1914)). Wikisource texts are shared under the Creative Commons Attribution-ShareAlike license ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
+- **Digital edition:** [only.bible](https://only.bible/ro/bible/sinod1914/), *Biblia Sfântului Sinod, ediția 1914*, JSON build of 25 November 2026, which leaves out the subheadings and footnotes.
+- **Changes in Candela:** verse text only, one file per book; a light spelling update: the stress marks are removed (*erà* → *era*), the apostrophe used as a hyphen is written as a hyphen (*s’a* → *s-a*) and *’nainte* is written *înainte*; the old words and forms are kept as printed (*pre*, *carele*, *întunerec*). The psalm titles and the opening lines of Estera 1 and Plângerile 1 (verse 0 in the transcription) are shown above verse 1, not as verses. Candela's version of the text is shared under the same CC BY-SA 4.0 license.
+- **Earlier versions:** up to 2.6.23 Candela shipped the 1988 Synodal edition (EIBMBOR); since 2.6.24 it ships this public-domain edition.
+- **Psaltirea pe catisme** (`src/data/bible/catisme.json`): the traditional division of the Psalter into 20 kathismata, used with the Psalms of the same 1914 edition.
 
 ## Prayers (`src/data/prayers/`)
 

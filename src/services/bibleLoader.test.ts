@@ -36,6 +36,24 @@ describe('bibleLoader service', () => {
     ]);
   });
 
+  it('keeps a chapter heading (verse 0 of the source) apart from the numbered verses', () => {
+    const unpacked = unpackCompactBibleBook({
+      id: 'psalmi',
+      name: 'Psalmii',
+      testament: 'VT',
+      chapters: [
+        { n: 1, h: 'Psalmul lui David.', v: ['Fericit bărbatul, care n-a umblat în sfatul necredincioșilor.'] },
+        { n: 2, v: ['Pentru ce s-au întărâtat neamurile?'] },
+      ],
+    });
+
+    expect(unpacked.chapters[0].heading).toBe('Psalmul lui David.');
+    expect(unpacked.chapters[0].verses).toEqual([
+      { number: 1, text: 'Fericit bărbatul, care n-a umblat în sfatul necredincioșilor.' },
+    ]);
+    expect('heading' in unpacked.chapters[1]).toBe(false);
+  });
+
   it('loads a book once and caches it in memory', async () => {
     const mockFetch = vi.fn().mockResolvedValue({
       ok: true,
