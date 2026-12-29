@@ -80,13 +80,13 @@ export function GlobalSearchModal({ onClose, onSelect }: GlobalSearchModalProps)
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Caută în toată aplicația"
             aria-label="Căutare globală"
-            className="min-h-[44px] flex-1 bg-transparent text-sm text-pergament-text outline-none dark:text-nocturn-text"
+            className="min-h-[44px] min-w-0 flex-1 bg-transparent text-sm text-pergament-text outline-none dark:text-nocturn-text"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Închide căutarea"
-            className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-pergament-muted hover:bg-pergament-surface dark:text-nocturn-muted dark:hover:bg-nocturn-elevated"
+            className="flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-xl text-pergament-muted hover:bg-pergament-surface dark:text-nocturn-muted dark:hover:bg-nocturn-elevated"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>

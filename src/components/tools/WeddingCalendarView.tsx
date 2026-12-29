@@ -21,7 +21,7 @@ export function WeddingCalendarView({ onBack }: WeddingCalendarViewProps) {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between gap-2 rounded-2xl border border-pergament-border bg-pergament-card p-2 shadow-sm dark:border-nocturn-border dark:bg-nocturn-card">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-pergament-border bg-pergament-card p-2 shadow-sm dark:border-nocturn-border dark:bg-nocturn-card">
         <button
           type="button"
           onClick={onBack}

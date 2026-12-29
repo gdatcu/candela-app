@@ -9,7 +9,7 @@
 - **Privacy:** Zero authentication, zero user accounts, zero analytics/tracking. All personal data (Pomelnic, Confession Guide, Bookmarks, Notes, Preferences) stays strictly on-device (`localStorage` / `IndexedDB`).
 - **Offline-First:** Must work 100% offline immediately after first load (PWA Service Worker precache + bundled JSON chunks).
 - **Language:** All UI labels, calendar dates, prayers, and content MUST be in **Romanian with proper diacritics (`ă, â, î, ș, ț`)**. Plain words, no English or technical jargon in labels (*Oprire automată*, not *Sleep Timer*; *copie de siguranță*, not *Backup*); *offline* is accepted. Search boxes keep a short placeholder and put examples in the hint below the box.
-- **Accessibility:** Many users are elderly. Large tap targets (min 44x44px, enforced by `tests/e2e/accessibility.spec.ts`), minimum UI text 14px (`text-xs`; never hard-code smaller sizes), high contrast in both themes, adjustable font size (`A- / A+`), and **NEVER** set `user-scalable=no` or `maximum-scale=1.0` in `<meta name="viewport">`.
+- **Accessibility:** Many users are elderly. Large tap targets (min 44x44px, enforced by `tests/e2e/accessibility.spec.ts`), minimum UI text 14px (`text-xs`; never hard-code smaller sizes), high contrast in both themes, adjustable text size (`A- / A+` in the reader, and *Text în toată aplicația* in *Setări*, 100% to 150%, which scales the root font size; so use rem-based Tailwind sizes, never `px` for text, and check new screens at 150% too), and **NEVER** set `user-scalable=no` or `maximum-scale=1.0` in `<meta name="viewport">`.
 
 ---
 
@@ -38,7 +38,7 @@ The source of truth for colours and type sizes is `tailwind.config.js`; the valu
   - Headings & Liturgical titles: `Playfair Display` (serif)
   - Body / Reading mode: `Lora` (serif, switchable with `Inter` sans-serif)
   - UI controls & labels: `Inter`
-- **Type scale:** `text-xs` = 14px (smallest allowed), `text-sm` = 15px; Tailwind defaults above that.
+- **Type scale:** `text-xs` = 14px (smallest allowed), `text-sm` = 15px; Tailwind defaults above that. All of these are rem, so they grow with *Text în toată aplicația* (`appTextScale`, applied to `<html>` in `App.tsx`); only the reader text uses its own px size.
 - **Theme 1 — Pergament (Default Light):**
   - Background: `#F7F3EA` (warm parchment, also `theme_color` in the manifest). The browser `theme-color` follows the theme chosen in the app (`src/services/themeColors.ts`; a test keeps it equal to both backgrounds).
   - Card / surface: `#FFFFFF` / `#EFE9DC`, border `#DFD6C3`

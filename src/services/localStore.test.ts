@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import {
+  APP_TEXT_SCALES,
+  clampAppTextScale,
   clampFontSize,
+  DEFAULT_APP_TEXT_SCALE,
   DEFAULT_PREFERENCES,
   exportAllCandelaData,
   hashLocalPin,
@@ -17,6 +20,7 @@ import {
   savePomelnic,
   savePreferences,
   saveReadingProgress,
+  stepAppTextScale,
   toggleFavoritePrayer,
   upsertBookmark,
 } from './localStore';
@@ -26,6 +30,43 @@ describe('localStore service', () => {
     expect(clampFontSize(5)).toBe(MIN_FONT_SIZE);
     expect(clampFontSize(100)).toBe(MAX_FONT_SIZE);
     expect(clampFontSize(20.4)).toBe(20);
+  });
+
+  it('keeps the whole-app text size on one of the tested steps', () => {
+    expect(DEFAULT_PREFERENCES.appTextScale).toBe(DEFAULT_APP_TEXT_SCALE);
+    expect(APP_TEXT_SCALES[0]).toBe(100);
+    expect(APP_TEXT_SCALES[APP_TEXT_SCALES.length - 1]).toBe(150);
+    expect(clampAppTextScale(130)).toBe(125);
+    expect(clampAppTextScale(131.25)).toBe(125);
+    expect(clampAppTextScale(500)).toBe(150);
+    expect(clampAppTextScale(10)).toBe(100);
+    expect(clampAppTextScale(Number.NaN)).toBe(DEFAULT_APP_TEXT_SCALE);
+    expect(clampAppTextScale('150')).toBe(DEFAULT_APP_TEXT_SCALE);
+    expect(clampAppTextScale(undefined)).toBe(DEFAULT_APP_TEXT_SCALE);
+
+    expect(stepAppTextScale(100, 1)).toBe(112.5);
+    expect(stepAppTextScale(112.5, -1)).toBe(100);
+    expect(stepAppTextScale(100, -1)).toBe(100);
+    expect(stepAppTextScale(150, 1)).toBe(150);
+    // 118 is nearest to 112.5 (the midpoint to 125 is 118.75), so one step up is 125
+    expect(stepAppTextScale(118, 1)).toBe(125);
+  });
+
+  it('saves the whole-app text size and repairs a bad stored value', () => {
+    savePreferences({ ...DEFAULT_PREFERENCES, appTextScale: 137.5 });
+    expect(loadPreferences().appTextScale).toBe(137.5);
+
+    localStorage.setItem(
+      'candela_preferences_v1',
+      JSON.stringify({ version: 1, data: { ...DEFAULT_PREFERENCES, appTextScale: 999 } })
+    );
+    expect(loadPreferences().appTextScale).toBe(150);
+
+    // Preferences saved before 2.6.22 have no appTextScale
+    const older: Record<string, unknown> = { ...DEFAULT_PREFERENCES };
+    delete older.appTextScale;
+    localStorage.setItem('candela_preferences_v1', JSON.stringify({ version: 1, data: older }));
+    expect(loadPreferences().appTextScale).toBe(DEFAULT_APP_TEXT_SCALE);
   });
 
   it('saves, loads, and toggles favorite prayers in preferences', () => {

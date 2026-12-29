@@ -25,9 +25,18 @@ const LEGACY_THEME_KEY = 'candela_theme';
 export const MIN_FONT_SIZE = 14;
 export const MAX_FONT_SIZE = 28;
 
+/**
+ * Text size steps for the whole app, in percent of the root font size (100% = 16px).
+ * Tailwind sizes are in rem, so text and spacing grow together; 44px tap targets stay at least 44px.
+ * 150% is the largest step the layout is tested at (tests/e2e/accessibility.spec.ts).
+ */
+export const APP_TEXT_SCALES = [100, 112.5, 125, 137.5, 150] as const;
+export const DEFAULT_APP_TEXT_SCALE = 100;
+
 export const DEFAULT_PREFERENCES: UserPreferences = {
   theme: 'pergament',
   fontSize: 18,
+  appTextScale: DEFAULT_APP_TEXT_SCALE,
   readingFont: 'serif',
   lineHeight: 1.75,
   dailyNotificationEnabled: false,
@@ -75,6 +84,22 @@ export function clampFontSize(size: number): number {
   return Math.min(MAX_FONT_SIZE, Math.max(MIN_FONT_SIZE, Math.round(size)));
 }
 
+/** The allowed step closest to `scale`; anything that is not a finite number gives the default. */
+export function clampAppTextScale(scale: unknown): number {
+  if (typeof scale !== 'number' || !Number.isFinite(scale)) return DEFAULT_APP_TEXT_SCALE;
+  return APP_TEXT_SCALES.reduce<number>(
+    (best, step) => (Math.abs(step - scale) < Math.abs(best - scale) ? step : best),
+    APP_TEXT_SCALES[0]
+  );
+}
+
+/** One step up (`direction` 1) or down (-1) from `scale`, stopping at the smallest and largest steps. */
+export function stepAppTextScale(scale: number, direction: 1 | -1): number {
+  const steps: readonly number[] = APP_TEXT_SCALES;
+  const index = steps.indexOf(clampAppTextScale(scale));
+  return steps[Math.min(steps.length - 1, Math.max(0, index + direction))];
+}
+
 export function loadPreferences(): UserPreferences {
   const stored = safeRead<Partial<UserPreferences>>(PREFS_KEY);
   let fallbackTheme: AppTheme = DEFAULT_PREFERENCES.theme;
@@ -106,6 +131,7 @@ export function loadPreferences(): UserPreferences {
     theme,
     readingFont,
     fontSize: clampFontSize(stored?.fontSize ?? DEFAULT_PREFERENCES.fontSize),
+    appTextScale: clampAppTextScale(stored?.appTextScale ?? DEFAULT_APP_TEXT_SCALE),
     lineHeight:
       typeof stored?.lineHeight === 'number' &&
       stored.lineHeight >= 1.4 &&
@@ -122,6 +148,7 @@ export function savePreferences(prefs: UserPreferences): void {
   const sanitized: UserPreferences = {
     ...prefs,
     fontSize: clampFontSize(prefs.fontSize),
+    appTextScale: clampAppTextScale(prefs.appTextScale),
   };
   safeWrite(PREFS_KEY, sanitized);
   try {

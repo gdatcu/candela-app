@@ -192,7 +192,10 @@ export type AppTab = 'azi' | 'rugaciuni' | 'biblie' | 'mai-multe';
 
 export interface UserPreferences {
   theme: AppTheme;
+  /** Reader text size in px (A− / A+ in the reader). */
   fontSize: number;
+  /** Text size of the whole app, in percent of the browser's base size (one of APP_TEXT_SCALES). */
+  appTextScale: number;
   readingFont: ReadingFont;
   lineHeight: number;
   dailyNotificationEnabled: boolean;

@@ -223,10 +223,11 @@ export function TextReader({
 
   return (
     <div className="space-y-4">
-      {/* Sticky reader toolbar: one row (Înapoi, A−, A+, Opțiuni); everything else in the Opțiuni panel. The theme switch is the one in the header. */}
+      {/* Sticky reader toolbar: one row (Înapoi, A−, A+, Opțiuni); everything else in the Opțiuni panel. The theme switch is the one in the header.
+          The offset is in rem so it follows the header when the app text size grows (68px at 100%). */}
       <div
         ref={toolbarRef}
-        className="sticky top-[68px] z-20 rounded-2xl border border-pergament-border bg-pergament-card/95 p-1.5 shadow-sm backdrop-blur-sm dark:border-nocturn-border dark:bg-nocturn-card/95"
+        className="sticky top-[4.25rem] z-20 rounded-2xl border border-pergament-border bg-pergament-card/95 p-1.5 shadow-sm backdrop-blur-sm dark:border-nocturn-border dark:bg-nocturn-card/95"
       >
         <div
           role="group"
