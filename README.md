@@ -80,7 +80,7 @@ Only `main` is deployed, and only after all five layers pass: the web app goes t
 
 ### How changes are made
 
-`main` is protected: every change goes through a `feat/*` branch and a pull request, with one commit per change and CI green before merge. A user-visible change bumps `version` in `package.json`, which drives the in-app update prompt, and adds a short Romanian note to `src/data/release-notes.json` (shown in that prompt) and a section to `CHANGELOG.md`. After a successful deploy, CI tags `v<version>` and publishes a [GitHub Release](https://github.com/gdatcu/candela-app/releases). Automated reviewers follow [`AGENTS.md`](AGENTS.md).
+`main` is protected: every change goes through a `feat/*` branch and a pull request, with one commit per change and CI green before merge. A user-visible change bumps `version` in `package.json`, which drives the in-app update prompt, and adds a short Romanian note to `src/data/release-notes.json` (shown in that prompt, and once in a *Ce este nou* card after the web app updates itself) and a section to `CHANGELOG.md`. After a successful deploy, CI tags `v<version>` and publishes a [GitHub Release](https://github.com/gdatcu/candela-app/releases). Automated reviewers follow [`AGENTS.md`](AGENTS.md).
 
 ## Project structure
 
