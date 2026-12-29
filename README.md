@@ -6,6 +6,23 @@ Candela is a free, ad-free Romanian Orthodox companion app. It works as a web ap
 
 The app is built for everyday prayer and for older users in particular: large text and tap targets, two calm themes for day and evening, and no account, no login and no tracking.
 
+## Screenshots
+
+Taken from the live app (version 2.6.25, 29 December 2026) at phone width (390 px). *Pergament* is the day theme and *Nocturn* the evening theme; the moon / sun button in the header switches between them.
+
+<table>
+<tr>
+<td align="center" width="33%"><img src="docs/screenshots/azi.png" width="234" alt="Tab-ul Azi: sfinții zilei, rânduiala postului și lecturile zilei"><br><sub><b>Azi</b>: saints, fasting rule and the day's readings</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/calendar-lunar.png" width="234" alt="Calendar lunar pe decembrie 2026, cu tipul de cruce și postul pentru fiecare zi"><br><sub><b>Calendar lunar</b>: cross type and fasting for every day</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/rugaciuni.png" width="234" alt="Tab-ul Rugăciuni: căutare, categorii și rânduieli complete"><br><sub><b>Rugăciuni</b>: search, categories and complete rule sequences</sub></td>
+</tr>
+<tr>
+<td align="center" width="33%"><img src="docs/screenshots/rugaciune-nocturn.png" width="234" alt="Psalmul 50 în cititor, tema Nocturn, cu Candela Audio"><br><sub><b>Reader</b> (Nocturn): Psalmul 50 with Candela Audio</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/biblie-nocturn.png" width="234" alt="Evanghelia după Ioan, capitolul 1, tema Nocturn"><br><sub><b>Biblie</b> (Nocturn): Ioan 1, 1914 Synodal text</sub></td>
+<td align="center" width="33%"><img src="docs/screenshots/mai-multe.png" width="234" alt="Tab-ul Mai multe: modul În Biserică, pravila, pomelnic, spovedanie, jurnal"><br><sub><b>Mai multe</b>: În Biserică mode, prayer rule, pomelnic and more</sub></td>
+</tr>
+</table>
+
 ## Features
 
 | Tab | What it offers |
@@ -77,6 +94,7 @@ public/
   data/bible/   one JSON file per Bible book
   audio/        prayer recordings (MP3)
 android-extras/ native widget sources copied into the generated Android project
+docs/           screenshots/ for this README (PNG, 468 x 914 px)
 tests/          e2e (Playwright), security, appium
 scripts/        icon generation, Android extras, agent and CI check scripts
 ```
