@@ -2,6 +2,11 @@
 
 All notable changes to Candela. Versions follow `version` in `package.json`, which also drives the in-app update prompt. Dates are when the change reached `main`. Each version also has a short Romanian note in `src/data/release-notes.json`, which the update prompt shows; the section below becomes the text of the version's GitHub Release.
 
+## 2.6.26 (29 Dec 2026)
+### Biblie: no "Cap. 0" button on the first chapter
+- The previous and next chapter buttons under a chapter are now shown only when that chapter exists. Before, chapter 1 showed a faded, disabled *Cap. 0* button and the last chapter a *Cap. N+1* one (for example *Cap. 29* under Matei 28, and *Cap. 0* / *Cap. 152* at Psalms 1 and 151, also when a psalm is opened from the *Psaltire*); the 11 one-chapter books (Avdie, Filimon, Iuda, 2 and 3 Ioan and others) showed both *Cap. 0* and *Cap. 2*. Now chapter 1 shows only the next button (still on the right), the last chapter only the previous one, and a one-chapter book has no chapter buttons.
+- Tests: new BibleView unit tests for chapter 1 and a middle chapter, the last chapter (Matei 28), Psalm 1 opened from Catisma 1, Psalm 151, and a one-chapter book (Avdie).
+
 ## 2.6.25 (29 Dec 2026)
 ### Calendar lunar: full-size day cells on narrow phones
 - On phones the month grid has a 6 px side padding and no gap between columns, in px rather than rem, so it no longer grows with the app text size. A day cell is now 45 px wide on a 360 px screen and 47 px on 375 px at 100% (was 40 and 42 px), and still 45 px on 375 px at 150% (was 36 px). Only 360 px at 150% stays a little under 44 px (43 px, was 34 px), as decided. Screens of 640 px and wider keep the roomier grid; the weekday row now lines up with the day columns there too.
