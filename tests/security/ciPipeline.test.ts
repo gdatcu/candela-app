@@ -135,5 +135,11 @@ describe('CI pipeline — the MP3s travel only where they are needed', () => {
     expect(guard).toHaveLength(1);
     expect(guard[0]).toContain('set -euo pipefail');
     expect(guard[0]).toMatch(/-ne "\$HAVE"/);
+    // The audio artifact unpacks at the workspace root (./dist/audio + ./audio.sha256), where the guard reads it
+    const download = jobSteps('deploy-hostico').filter((s) => s.includes('name: candela-web-audio'));
+    expect(download).toHaveLength(1);
+    expect(download[0]).toContain('actions/download-artifact@');
+    expect(field(download[0], 'path')).toBe('.');
+    expect(guard[0]).toContain('(cd dist/audio && sha256sum --check --strict --quiet ../../audio.sha256)');
   });
 });
