@@ -230,6 +230,18 @@ jobs:
             ~/.android/adb*
           key: avd-34-google_apis-x86_64-pixel_6-v1
 
+      # The emulator's x86_64 system image (a 1.56 GB zip) was downloaded and unzipped on every run
+      # (25-42 s). Restore the newest cached revision; sdkmanager in the emulator steps keeps it when it is
+      # still the latest, or installs the newer one, which is then saved under its own revision.
+      - name: Restore Android system image (cache)
+        id: sysimg-cache
+        uses: actions/cache/restore@v6
+        with:
+          path: /usr/local/lib/android/sdk/system-images/android-34/google_apis/x86_64
+          key: sysimg-34-google_apis-x86_64-r
+          restore-keys: |
+            sysimg-34-google_apis-x86_64-r
+
       - name: Create AVD and boot snapshot for the cache (only on a cache miss)
         if: steps.avd-cache.outputs.cache-hit != 'true'
         uses: reactivecircus/android-emulator-runner@v2
@@ -255,6 +267,21 @@ jobs:
           emulator-options: -no-snapshot-save -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim
           disable-animations: true
           script: bash scripts/run-appium-ci.sh
+
+      - name: Read the installed system image revision
+        id: sysimg
+        run: |
+          rev=$(sed -n 's/^Pkg\.Revision=//p' /usr/local/lib/android/sdk/system-images/android-34/google_apis/x86_64/source.properties 2>/dev/null | tr -d '[:space:]' || true)
+          echo "Installed system image revision: ${rev:-unknown}"
+          echo "revision=$rev" >> "$GITHUB_OUTPUT"
+
+      # Saved only when this revision isn't the one restored above (first run, or Google released a new one)
+      - name: Save Android system image (cache, only for a new revision)
+        if: steps.sysimg.outputs.revision != '' && steps.sysimg-cache.outputs.cache-matched-key != format('sysimg-34-google_apis-x86_64-r{0}', steps.sysimg.outputs.revision)
+        uses: actions/cache/save@v6
+        with:
+          path: /usr/local/lib/android/sdk/system-images/android-34/google_apis/x86_64
+          key: sysimg-34-google_apis-x86_64-r${{ steps.sysimg.outputs.revision }}
 
       - name: Prepare single latest APK release directory
         run: |
