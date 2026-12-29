@@ -89,5 +89,8 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 ## v2.6.24 — Bible: the 1914 Synodal edition
 - [x] The Bible text is the public-domain 1914 Synodal edition (Wikisource transcription, only.bible), with a light spelling update; psalm titles shown above verse 1
 
+## v2.6.25 — Calendar lunar on narrow phones
+- [x] Day cells at least 44 px wide at 100% on 360-375 px phones (px padding, no column gap), full-size *Azi* button in the month header; *Calendar lunar* added to the tap-target tests at 100% (360 and 375 px) and 150%
+
 ## Next
 - [ ] Audio files moved out of the git repository

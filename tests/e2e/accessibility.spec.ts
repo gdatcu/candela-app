@@ -202,6 +202,44 @@ test.describe('Layer 3 — Accessibility & Elderly UX Checks', () => {
     expect(await smallTapTargets(page), 'Mai multe').toEqual([]);
   });
 
+  test('Calendar lunar on 360 and 375 px phones at 100%: day cells and month controls >= 44x44px; Sunday readings label not clipped', async ({
+    page,
+  }) => {
+    // A fixed Sunday with no feast title, so the readings card says "Lecturi de Duminică"
+    await page.clock.setFixedTime(new Date('2027-01-03T10:00:00'));
+    await page.goto('/');
+    const dayTab = page.getByRole('tab', { name: 'Ziua', exact: true });
+    const monthTab = page.getByRole('tab', { name: 'Calendar lunar', exact: true });
+    const nextMonth = page.getByRole('button', { name: 'Luna următoare' });
+    // The month header's "Azi" (only shown for another month); the bottom bar also has an "Azi" button
+    const backToThisMonth = page.getByRole('main').getByRole('button', { name: 'Azi', exact: true });
+
+    for (const width of [360, 375]) {
+      await page.setViewportSize({ width, height: 780 });
+
+      await dayTab.click();
+      const occasion = page.getByText('Lecturi de Duminică', { exact: true });
+      await expect(occasion).toBeVisible();
+      const clipped = await occasion.evaluate((el) => {
+        const card = el.closest('section')!.getBoundingClientRect();
+        const box = el.getBoundingClientRect();
+        return el.scrollWidth > el.clientWidth + 1 || box.left < card.left || box.right > card.right;
+      });
+      expect(clipped, `"Lecturi de Duminică" cut off at ${width} px`).toBe(false);
+
+      await monthTab.click();
+      await expect(nextMonth).toBeVisible();
+      expect(await smallTapTargets(page), `Calendar lunar at ${width} px`).toEqual([]);
+      expect(await horizontalOverflow(page), `Calendar lunar at ${width} px`).toEqual([]);
+
+      await nextMonth.click();
+      await expect(backToThisMonth).toBeVisible();
+      expect(await smallTapTargets(page), `Calendar lunar, next month, at ${width} px`).toEqual([]);
+      await backToThisMonth.click();
+      await expect(backToThisMonth).toBeHidden();
+    }
+  });
+
   test('Mai multe sections and grouped search results: full-size targets, no serious WCAG issue', async ({
     page,
   }) => {
@@ -265,6 +303,12 @@ test.describe('Layer 3 — Accessibility & Elderly UX Checks', () => {
     };
 
     await checkScreen('Azi');
+    await page.getByRole('tab', { name: 'Calendar lunar', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Luna următoare' })).toBeVisible();
+    await checkScreen('Calendar lunar');
+    await page.getByRole('button', { name: 'Luna următoare' }).click();
+    await expect(page.getByRole('main').getByRole('button', { name: 'Azi', exact: true })).toBeVisible();
+    await checkScreen('Calendar lunar, next month');
     await page.getByRole('button', { name: 'Rugăciuni', exact: true }).click();
     await expect(page.getByRole('searchbox').first()).toBeVisible();
     await checkScreen('Rugăciuni');
