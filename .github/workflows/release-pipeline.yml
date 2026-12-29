@@ -57,15 +57,45 @@ jobs:
           APP_VER=$(node -p "require('./package.json').version")
           VITE_APP_VERSION="$APP_VER" VITE_BUILD_NUMBER="${{ github.run_number }}" npm run build
 
-      - name: Upload dist/ build artifact
+      # The MP3s (public/audio, ~340 MB, nearly all of the repo) leave this job only for the deploy.
+      # This job keeps the FULL checkout: the catalog test needs every MP3 and the build copies them
+      # into dist/audio. The web-dist artifact has no audio (Playwright never plays it, the APK drops
+      # it and streams from the site); on main a separate artifact carries dist/audio and its SHA-256s.
+      - name: Checksums of the built audio (for the deploy guard)
+        run: |
+          set -euo pipefail
+          SRC=$(find public/audio -type f | wc -l)
+          OUT=$(find dist/audio -type f | wc -l)
+          echo "public/audio: $SRC files, dist/audio: $OUT files"
+          if [ "$SRC" -eq 0 ] || [ "$SRC" -ne "$OUT" ]; then
+            echo "::error::dist/audio does not have every file from public/audio"
+            exit 1
+          fi
+          (cd dist/audio && find . -type f -print0 | sort -z | xargs -0 sha256sum) > audio.sha256
+
+      - name: Upload dist/ build artifact (without audio)
         uses: actions/upload-artifact@v4
         with:
           name: candela-web-dist
-          path: dist/
+          path: |
+            dist/
+            !dist/audio/**
           retention-days: 7
           # upload-artifact v4.4+ skips dotfiles by default; without this dist/.htaccess
           # (security headers, HTTPS redirect, SPA fallback, CORS) never reaches Hostico.
           include-hidden-files: true
+
+      - name: Upload dist/audio and its checksums for the deploy (main only)
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: candela-web-audio
+          path: |
+            dist/audio/
+            audio.sha256
+          retention-days: 7
+          # MP3 is already compressed
+          compression-level: 0
 
       - name: Upload coverage report
         if: always()
@@ -83,6 +113,12 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # No public/audio (~340 MB): this job never reads the MP3s
+          sparse-checkout: |
+            /*
+            !/public/audio/
+          sparse-checkout-cone-mode: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -98,6 +134,9 @@ jobs:
         with:
           name: candela-web-dist
           path: dist/
+
+      - name: Check the web-dist artifact carries no audio
+        run: test ! -e dist/audio || { echo "::error::dist/audio is in the web-dist artifact"; exit 1; }
 
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
@@ -128,6 +167,12 @@ jobs:
 
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # No public/audio (~340 MB): this job never reads the MP3s
+          sparse-checkout: |
+            /*
+            !/public/audio/
+          sparse-checkout-cone-mode: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -291,6 +336,28 @@ jobs:
       - name: Check dist/.htaccess is in the artifact
         run: test -s dist/.htaccess || { echo "dist/.htaccess missing from the artifact"; exit 1; }
 
+      - name: Download dist/audio and its checksums
+        uses: actions/download-artifact@v4
+        with:
+          name: candela-web-audio
+          path: .
+
+      # Guard: the FTP sync removes server files that are missing locally, so nothing reaches Hostico
+      # unless dist/audio has every MP3 the unit job built, byte for byte.
+      - name: Check dist/audio is complete before anything reaches Hostico
+        run: |
+          set -euo pipefail
+          test -s audio.sha256 || { echo "::error::audio.sha256 missing from the audio artifact"; exit 1; }
+          WANT=$(wc -l < audio.sha256)
+          HAVE=$(find dist/audio -type f | wc -l)
+          echo "dist/audio: $HAVE files, checksums: $WANT"
+          if [ "$WANT" -eq 0 ] || [ "$WANT" -ne "$HAVE" ]; then
+            echo "::error::dist/audio has $HAVE files, expected $WANT"
+            exit 1
+          fi
+          (cd dist/audio && sha256sum --check --strict --quiet ../../audio.sha256)
+          echo "dist/audio: all $HAVE files match their SHA-256"
+
       - name: Download signed APK release
         uses: actions/download-artifact@v4
         with:
@@ -354,6 +421,12 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          # No public/audio (~340 MB): this job never reads the MP3s
+          sparse-checkout: |
+            /*
+            !/public/audio/
+          sparse-checkout-cone-mode: false
 
       - name: Create tag v<version> and its GitHub Release (skipped when it already exists)
         env:
