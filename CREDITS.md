@@ -31,7 +31,7 @@ Short sayings of the Holy Fathers in Romanian, each shown with the name of its a
 
 Short explanations of church terms, shown in Candela. No outside source is recorded for them.
 
-## Audio recordings (`public/audio/`, `src/data/audio-prayers.json`)
+## Audio recordings (`https://candela.qualiadept.eu/audio/`, `src/data/audio-prayers.json`)
 
 - **Citit (read):** generated with [ElevenLabs](https://elevenlabs.io) text-to-speech, voice "Eusebiu Voinea". It is a synthetic voice, not a recording of a person.
 - **Cântat (sung):** generated with [Suno](https://suno.com). They are AI-generated chant, not recordings of a choir or a cantor.
