@@ -78,6 +78,8 @@ Every pull request runs `.github/workflows/release-pipeline.yml`, a five-layer g
 
 Only `main` is deployed, and only after all five layers pass: the web app goes to Hostico over FTPS, and the signed APK and `version.json` go to `downloads/`.
 
+To keep the gate fast, the Android layer caches the Gradle downloads and build outputs and a booted emulator snapshot between runs (`actions/cache`). The checks are the same; a run after the first one only skips the downloads and the emulator cold boot.
+
 ### How changes are made
 
 `main` is protected: every change goes through a `feat/*` branch and a pull request, with one commit per change and CI green before merge. A user-visible change bumps `version` in `package.json`, which drives the in-app update prompt, and adds a short Romanian note to `src/data/release-notes.json` (shown in that prompt, and once in a *Ce este nou* card after the web app updates itself) and a section to `CHANGELOG.md`. After a successful deploy, CI tags `v<version>` and publishes a [GitHub Release](https://github.com/gdatcu/candela-app/releases). Automated reviewers follow [`AGENTS.md`](AGENTS.md).
