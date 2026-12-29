@@ -75,8 +75,12 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 - [x] Global search ranks exact names first and groups results by type (Sfinți, Rugăciuni, Biblie, Mănăstiri, Dicționar); monasteries and dictionary terms open their own screen
 - [x] Loading message (and *Încearcă din nou* on failure) when a Bible book opens; the 4 Gospels and the Psalms are cached in the background
 
+## v2.6.22 — Text size for the whole app
+- [x] *Text în toată aplicația* (A− / A+ in *Setări*, 100% to 150%): menus, buttons, the calendar and every *Mai multe* screen grow together; *Mod Lizibilitate Mare* also sets at least 125%. The reader keeps its own A− / A+
+- [x] Pomelnic: each name on its own row with the 4 actions below it, and *Adaugă* on its own row
+- [x] The tap-target test also measures text boxes, selects, date pickers and text areas, and covers every *Mai multe* screen; a second test checks every screen at 150% for sideways scrolling
+
 ## Next
-- [ ] A-/A+ scaling for the whole app, not only the reader
 - [ ] Credits and sources page (`CREDITS.md`)
 - [ ] Git tags, GitHub Releases and real release notes in the update prompt
 - [ ] Audio files moved out of the git repository

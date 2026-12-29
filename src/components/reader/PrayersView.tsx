@@ -457,7 +457,7 @@ export function PrayersView({
                   type="button"
                   onClick={() => handleOpenPrayer(item)}
                   disabled={isLoading}
-                  className="flex min-h-[56px] flex-1 items-center gap-3 rounded-xl px-2 py-1.5 text-left"
+                  className="flex min-h-[56px] min-w-0 flex-1 items-center gap-3 rounded-xl px-2 py-1.5 text-left"
                 >
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-pergament-surface text-pergament-accent dark:bg-nocturn-elevated dark:text-nocturn-gold">
                     {isLoading ? (
@@ -468,7 +468,7 @@ export function PrayersView({
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <p className="font-display text-base font-semibold text-pergament-text dark:text-nocturn-text">
+                      <p className="break-words font-display text-base font-semibold text-pergament-text dark:text-nocturn-text">
                         {item.title}
                       </p>
                       {hasAudioForPrayer(item.id) && (

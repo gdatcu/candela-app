@@ -29,10 +29,14 @@ import {
   type OfflineBibleStats,
 } from '../../services/bibleLoader';
 import {
+  APP_TEXT_SCALES,
+  clampAppTextScale,
+  DEFAULT_APP_TEXT_SCALE,
   exportAllCandelaData,
   importAllCandelaData,
   MAX_FONT_SIZE,
   MIN_FONT_SIZE,
+  stepAppTextScale,
 } from '../../services/localStore';
 import {
   cancelDailyOrthodoxReminders,
@@ -48,6 +52,11 @@ import type {
 } from '../../types/orthodox';
 
 const ALL_BIBLE_BOOK_IDS = (bibleIndexRaw as BibleBookMeta[]).map((b) => b.id);
+
+/** 112.5 → "112,5%" (Romanian decimal comma). */
+function formatScale(scale: number): string {
+  return `${String(scale).replace('.', ',')}%`;
+}
 
 interface SettingsViewProps {
   preferences: UserPreferences;
@@ -68,6 +77,7 @@ export function SettingsView({
   onBack,
 }: SettingsViewProps) {
   const isNative = isNativeNotificationSupported();
+  const appTextScale = clampAppTextScale(preferences.appTextScale);
   const [notifStatus, setNotifStatus] = useState<string | null>(null);
   const [backupStatus, setBackupStatus] = useState<string | null>(null);
   const [updateStatus, setUpdateStatus] = useState<string | null>(null);
@@ -308,6 +318,8 @@ export function SettingsView({
                 fontSize: isLarge ? 18 : 24,
                 lineHeight: isLarge ? 1.75 : 2.0,
                 readingFont: isLarge ? 'serif' : 'sans',
+                // The whole app grows too (at least 125%); turning the mode off goes back to 100%
+                appTextScale: isLarge ? DEFAULT_APP_TEXT_SCALE : Math.max(prev.appTextScale, 125),
               }));
             }}
             aria-pressed={preferences.fontSize >= 24}
@@ -324,11 +336,60 @@ export function SettingsView({
           </button>
         </div>
 
-        {/* Font Size Control + Preview */}
+        {/* App-wide text size: scales the root font size, so menus, buttons and the calendar grow together */}
         <div>
-          <div className="mb-2 flex items-center justify-between">
-            <span className="text-xs font-semibold uppercase tracking-wider text-pergament-muted dark:text-nocturn-muted">
-              Mărimea textului ({preferences.fontSize}px)
+          <div className="flex items-center justify-between gap-3">
+            <span
+              id="app-text-scale-label"
+              className="min-w-0 text-xs font-semibold uppercase tracking-wider text-pergament-muted dark:text-nocturn-muted"
+            >
+              Text în toată aplicația ({formatScale(appTextScale)})
+            </span>
+            <div
+              role="group"
+              aria-labelledby="app-text-scale-label"
+              className="flex shrink-0 items-center gap-1.5"
+            >
+              <button
+                type="button"
+                disabled={appTextScale <= APP_TEXT_SCALES[0]}
+                onClick={() =>
+                  onUpdatePreferences((prev) => ({
+                    ...prev,
+                    appTextScale: stepAppTextScale(prev.appTextScale, -1),
+                  }))
+                }
+                aria-label="Text mai mic în aplicație"
+                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-pergament-border bg-pergament-surface text-sm font-semibold text-pergament-text disabled:opacity-35 dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-text"
+              >
+                A−
+              </button>
+              <button
+                type="button"
+                disabled={appTextScale >= APP_TEXT_SCALES[APP_TEXT_SCALES.length - 1]}
+                onClick={() =>
+                  onUpdatePreferences((prev) => ({
+                    ...prev,
+                    appTextScale: stepAppTextScale(prev.appTextScale, 1),
+                  }))
+                }
+                aria-label="Text mai mare în aplicație"
+                className="flex min-h-[44px] min-w-[44px] items-center justify-center rounded-xl border border-pergament-border bg-pergament-surface text-base font-semibold text-pergament-text disabled:opacity-35 dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-text"
+              >
+                A+
+              </button>
+            </div>
+          </div>
+          <p className="mt-1.5 text-xs text-pergament-muted dark:text-nocturn-muted">
+            Mărește meniurile, butoanele și calendarul. Textul rugăciunilor și al Bibliei are mărimea lui, mai jos.
+          </p>
+        </div>
+
+        {/* Reader Font Size Control + Preview */}
+        <div>
+          <div className="mb-2 flex items-center justify-between gap-3">
+            <span className="min-w-0 text-xs font-semibold uppercase tracking-wider text-pergament-muted dark:text-nocturn-muted">
+              Mărimea textului la citire ({preferences.fontSize}px)
             </span>
             <div className="flex items-center gap-1.5">
               <button

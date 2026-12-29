@@ -1,14 +1,28 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 
-// Every visible control must be at least 44x44 CSS px (WCAG 2.5.5, PROJECT_CONTEXT.md section 1).
-// Elements inside a collapsed <details> have no box and are skipped.
+// Every visible control must be at least 44x44 CSS px (WCAG 2.5.5, PROJECT_CONTEXT.md section 1):
+// buttons, links, tabs, <summary>, and the form fields (text boxes, date/time pickers, selects, text areas).
+// A checkbox or radio inside a <label> is measured by its label, which is what the finger hits.
+// Elements inside a collapsed <details> and hidden file inputs have no box and are skipped.
 async function smallTapTargets(page: Page): Promise<string[]> {
   return page.locator('#root').evaluate((root) =>
-    Array.from(root.querySelectorAll<HTMLElement>('button, a[href], [role="tab"], summary'))
+    Array.from(
+      root.querySelectorAll<HTMLElement>(
+        'button, a[href], [role="tab"], summary, input:not([type="hidden"]), select, textarea'
+      )
+    )
       .map((el) => {
-        const r = el.getBoundingClientRect();
-        const name = (el.getAttribute('aria-label') || el.innerText || el.tagName)
+        const type = el instanceof HTMLInputElement ? el.type : '';
+        const target =
+          (type === 'checkbox' || type === 'radio') && el.closest('label') ? el.closest('label')! : el;
+        const r = target.getBoundingClientRect();
+        const name = (
+          el.getAttribute('aria-label') ||
+          el.innerText ||
+          el.getAttribute('placeholder') ||
+          `${el.tagName}${type ? `[${type}]` : ''}`
+        )
           .trim()
           .replace(/\s+/g, ' ')
           .slice(0, 40);
@@ -17,6 +31,61 @@ async function smallTapTargets(page: Page): Promise<string[]> {
       .filter((t) => t.w > 0 && t.h > 0 && (t.w < 43.5 || t.h < 43.5))
       .map((t) => `${t.name} (${Math.round(t.w)}x${Math.round(t.h)})`)
   );
+}
+
+// Anything wider than the screen (outside a horizontal scroller) means sideways scrolling or clipped text.
+async function horizontalOverflow(page: Page): Promise<string[]> {
+  return page.locator('#root').evaluate((root) => {
+    const limit = Math.max(document.documentElement.clientWidth, window.innerWidth) + 1;
+    const inHorizontalScroller = (el: Element) => {
+      for (let p = el.parentElement; p && p !== root; p = p.parentElement) {
+        const overflowX = getComputedStyle(p).overflowX;
+        if (overflowX === 'auto' || overflowX === 'scroll') return true;
+      }
+      return false;
+    };
+    return Array.from(root.querySelectorAll('*'))
+      .filter((el) => !(el instanceof SVGElement))
+      .filter((el) => {
+        const r = el.getBoundingClientRect();
+        return r.width > 0 && r.right > limit && !inHorizontalScroller(el);
+      })
+      .slice(0, 5)
+      .map((el) => {
+        const text = ((el as HTMLElement).innerText || '').trim().replace(/\s+/g, ' ').slice(0, 30);
+        return `${el.tagName.toLowerCase()} "${text}" right=${Math.round(el.getBoundingClientRect().right)}`;
+      });
+  });
+}
+
+// Every screen of Mai multe, by the start of its row title in the menu
+const MORE_SCREENS = [
+  'Pravila Zilnică',
+  'Pomelnic',
+  'Ghid de Spovedanie',
+  'Jurnal Duhovnicesc',
+  'Radio Ortodox',
+  'Rugăciuni & Psaltire Audio',
+  'Onomastici',
+  'Calculator Parastas',
+  'Zile în care nu se fac nunți',
+  'Harta Mănăstirilor',
+  'Dicționar Ortodox',
+  'Setări, Biblie',
+];
+
+const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+async function openMoreScreen(page: Page, title: string): Promise<void> {
+  // The bottom-bar tab (every sub-screen also has a back button called "Mai multe")
+  await page
+    .getByRole('navigation', { name: 'Navigare principală' })
+    .getByRole('button', { name: 'Mai multe', exact: true })
+    .click();
+  const menuHeading = page.getByRole('heading', { name: 'Rugăciune personală' });
+  await expect(menuHeading).toBeVisible();
+  await page.getByRole('button', { name: new RegExp(`^${escapeRegExp(title)}`) }).click();
+  await expect(menuHeading).toBeHidden();
 }
 
 test.describe('Layer 3 — Accessibility & Elderly UX Checks', () => {
@@ -157,5 +226,81 @@ test.describe('Layer 3 — Accessibility & Elderly UX Checks', () => {
       (v) => v.impact === 'critical' || v.impact === 'serious'
     );
     expect(searchSevere, JSON.stringify(searchSevere, null, 2)).toEqual([]);
+  });
+
+  test('every Mai multe screen: text boxes, selects, date pickers and buttons are full-size targets', async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    await page.goto('/');
+    for (const title of MORE_SCREENS) {
+      await openMoreScreen(page, title);
+      expect(await smallTapTargets(page), title).toEqual([]);
+    }
+  });
+
+  test('A−/A+ for the whole app: at the largest size (150%) nothing scrolls sideways and every target stays >= 44x44px', async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    const rootFontSize = () =>
+      page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
+
+    await page.goto('/');
+    const baseSize = await rootFontSize();
+    await page.getByRole('button', { name: 'Setări', exact: true }).click();
+    const bigger = page.getByRole('button', { name: 'Text mai mare în aplicație' });
+    for (let i = 0; i < 4; i++) await bigger.click();
+    await expect(bigger).toBeDisabled();
+    await expect(page.getByText('Text în toată aplicația (150%)')).toBeVisible();
+    expect(await rootFontSize()).toBeCloseTo(baseSize * 1.5, 1);
+
+    // The choice is kept after a reload
+    await page.reload();
+    await expect.poll(rootFontSize).toBeCloseTo(baseSize * 1.5, 1);
+
+    const checkScreen = async (name: string) => {
+      expect(await smallTapTargets(page), `${name} at 150%`).toEqual([]);
+      expect(await horizontalOverflow(page), `${name} at 150%`).toEqual([]);
+    };
+
+    await checkScreen('Azi');
+    await page.getByRole('button', { name: 'Rugăciuni', exact: true }).click();
+    await expect(page.getByRole('searchbox').first()).toBeVisible();
+    await checkScreen('Rugăciuni');
+
+    await page.getByRole('button', { name: /Rânduiala Rugăciunilor Dimineții/ }).first().click();
+    await expect(page.getByRole('button', { name: 'Înapoi la listă' })).toBeVisible();
+    await checkScreen('Rânduiala Rugăciunilor Dimineții');
+    // The sticky reader toolbar stays below the (now taller) header once the text scrolls under it
+    await page.locator('[id^="reader-sec-"]').last().scrollIntoViewIfNeeded();
+    const headerBox = await page.locator('header').first().boundingBox();
+    const toolbarBox = await page.getByRole('group', { name: 'Unelte de citire' }).boundingBox();
+    expect(headerBox).not.toBeNull();
+    expect(toolbarBox).not.toBeNull();
+    expect(toolbarBox!.y, 'reader toolbar top vs header bottom').toBeGreaterThanOrEqual(
+      headerBox!.y + headerBox!.height - 1
+    );
+    await page.getByRole('button', { name: 'Opțiuni' }).click();
+    await expect(page.getByRole('region', { name: 'Opțiuni de citire' })).toBeVisible();
+    await checkScreen('Rânduiala, Opțiuni');
+    await page.keyboard.press('Escape');
+
+    await page.getByRole('button', { name: 'Biblie', exact: true }).click();
+    await expect(page.getByRole('tab', { name: 'Noul Testament' })).toBeVisible();
+    await checkScreen('Biblie');
+
+    await page.getByRole('button', { name: 'Mai multe', exact: true }).click();
+    await expect(page.getByRole('heading', { name: 'Rugăciune personală' })).toBeVisible();
+    await checkScreen('Mai multe');
+    for (const title of MORE_SCREENS) {
+      await openMoreScreen(page, title);
+      await checkScreen(title);
+    }
+
+    await page.getByRole('button', { name: 'Căutare globală', exact: true }).click();
+    await page.getByRole('searchbox', { name: 'Căutare globală' }).fill('ioan');
+    await expect(page.getByRole('region', { name: /^Biblie/ })).toBeVisible();
+    await checkScreen('Căutare globală');
   });
 });
