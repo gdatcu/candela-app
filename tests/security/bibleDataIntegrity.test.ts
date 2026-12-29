@@ -8,8 +8,9 @@ import type { BibleBookMeta } from '../../src/types/orthodox';
 const ROOT_DIR = path.resolve(__dirname, '../..');
 const BIBLE_DIR = path.join(ROOT_DIR, 'public/data/bible');
 const CEDILLA_REGEX = /[şţŞŢ]/;
-// Light spelling update of the 1914 text: no stress marks (erà, Ilí) and no apostrophe used as a hyphen (s’a)
-const OLD_SPELLING_REGEX = /[’àèìòùÀÈÌÒÙáéíóúÁÉÍÓÚ]/;
+// Light spelling update of the 1914 text: no stress marks (erà, Ilí) and no apostrophe used as a hyphen (s’a).
+// Also guards future edits: ASCII ' and ‘ as well as ’, and stress marks typed as combining characters (U+0300–U+036F).
+const OLD_SPELLING_REGEX = /['‘’àèìòùÀÈÌÒÙáéíóúÁÉÍÓÚ\u0300-\u036f]/;
 
 function readBook(id: string) {
   return JSON.parse(fs.readFileSync(path.join(BIBLE_DIR, `${id}.json`), 'utf8')) as {
