@@ -2,6 +2,12 @@
 
 All notable changes to Candela. Versions follow `version` in `package.json`, which also drives the in-app update prompt. Dates are when the change reached `main`. Each version also has a short Romanian note in `src/data/release-notes.json`, which the update prompt shows; the section below becomes the text of the version's GitHub Release.
 
+## 2.6.25 (29 Dec 2026)
+### Calendar lunar: full-size day cells on narrow phones
+- On phones the month grid has a 6 px side padding and no gap between columns, in px rather than rem, so it no longer grows with the app text size. A day cell is now 45 px wide on a 360 px screen and 47 px on 375 px at 100% (was 40 and 42 px), and still 45 px on 375 px at 150% (was 36 px). Only 360 px at 150% stays a little under 44 px (43 px, was 34 px), as decided. Screens of 640 px and wider keep the roomier grid; the weekday row now lines up with the day columns there too.
+- The *Azi* button next to the month name (shown when another month is open) is a full 44 x 44 px target; it looks the same, and the month header is only 6 px taller.
+- Tests: a new end-to-end test opens *Calendar lunar* at 360 and 375 px (this month and the next) and checks every target is at least 44 x 44 px with no sideways scrolling, and that "Lecturi de Duminică" in the *Apostolul & Evanghelia zilei* card is not cut off (it wraps since 2.6.13; checked on a fixed Sunday). The 150% test now also covers *Calendar lunar*.
+
 ## 2.6.24 (29 Dec 2026)
 ### Bible: the 1914 Synodal edition
 - The 80 books now hold the Bible of the Holy Synod of 1914 (Tipografia Cărților Bisericești, București), translated from the Septuagint and in the public domain. The text comes from the Romanian Wikisource transcription, as prepared by only.bible. It replaces the 1988 Synodal edition (EIBMBOR); sources and licence are in `CREDITS.md`.
