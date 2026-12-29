@@ -92,7 +92,7 @@ scripts/        icon generation, Android extras, agent and CI check scripts
 
 The source code is licensed under the **GNU General Public License v3.0** ([`LICENSE`](LICENSE)). You may use, study, change and share it; versions you distribute must stay under the same license and include their source.
 
-The content is **not** covered by this license: the Bible text, prayer texts, synaxaria, patristic quotes, audio recordings, radio streams and monastery information keep their own terms. Their sources will be listed in `CREDITS.md`.
+The content is **not** covered by this license: the Bible text, prayer texts, synaxaria, patristic quotes, audio recordings, radio streams and monastery information keep their own terms. Their sources and owners are listed in [`CREDITS.md`](CREDITS.md).
 
 ## Author
 
