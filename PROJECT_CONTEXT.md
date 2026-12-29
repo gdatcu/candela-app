@@ -20,7 +20,7 @@
   - `appId`: `eu.qualiadept.candela`
   - `appName`: `Candela`
   - `android/` and `ios/` are gitignored and generated in GitHub Actions.
-- **Audio & Radio:** MP3s in `public/audio/` (indexed by `src/data/audio-prayers.json`), served from the site and cached on demand; they are excluded from the APK and from the Workbox precache. Live radio via `hls.js` / HTML audio.
+- **Audio & Radio:** MP3s served from the site (`https://candela.qualiadept.eu/audio/`, uploaded to Hostico by hand, not in git since 29 Dec 2026), indexed by `src/data/audio-prayers.json` and recorded (name, bytes, SHA-256) in `src/data/audio-manifest.json`; cached on demand; they are excluded from the APK and from the Workbox precache. The deploy checks every MP3 live before and after the FTP sync, which excludes `audio/`. Live radio via `hls.js` / HTML audio.
 - **Testing:** five layers (Vitest unit + integration, Playwright e2e/offline/axe, security, Appium on Android); see `ROADMAP.md`. Run `bash scripts/check.sh` locally.
 - **Hosting & CI/CD:**
   - Live Web/PWA: `https://candela.qualiadept.eu` (Hostico cPanel via FTPS GitHub Action + `public/.htaccess` SPA fallback)
