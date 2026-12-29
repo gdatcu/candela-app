@@ -24,7 +24,8 @@
 - **Testing:** five layers (Vitest unit + integration, Playwright e2e/offline/axe, security, Appium on Android); see `ROADMAP.md`. Run `bash scripts/check.sh` locally.
 - **Hosting & CI/CD:**
   - Live Web/PWA: `https://candela.qualiadept.eu` (Hostico cPanel via FTPS GitHub Action + `public/.htaccess` SPA fallback)
-  - Android APK: built and signed by GitHub Actions on every push to `main`, published with `downloads/version.json` (version, SHA-256) for the in-app updater.
+  - Android APK: built and signed by GitHub Actions on every push to `main`, published with `downloads/version.json` (version, SHA-256, Romanian release note) for the in-app updater.
+  - Releases: a user-visible change bumps `version` in `package.json` and adds a short Romanian note (1–3 plain sentences, warm tone) to `src/data/release-notes.json` and a section to `CHANGELOG.md`; the build fails without them. After the deploy, CI tags `v<version>` and publishes a GitHub Release with the CHANGELOG section.
   - Deploys happen only from `main` and only after all five test layers pass.
 
 ---
