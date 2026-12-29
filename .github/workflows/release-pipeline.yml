@@ -34,6 +34,16 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      # The MP3s are served from Hostico, outside git: src/data/audio-manifest.json lists them and the deploy
+      # checks each one live. src/components/audio/README.md says how to add or replace a recording.
+      - name: No audio files in the repository
+        run: |
+          found=$(find public -type f \( -iname '*.mp3' -o -iname '*.m4a' -o -iname '*.ogg' -o -iname '*.wav' \))
+          if [ -n "$found" ]; then
+            echo "::error::Audio is served from Hostico, not from git (see src/components/audio/README.md): $found"
+            exit 1
+          fi
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -57,45 +67,15 @@ jobs:
           APP_VER=$(node -p "require('./package.json').version")
           VITE_APP_VERSION="$APP_VER" VITE_BUILD_NUMBER="${{ github.run_number }}" npm run build
 
-      # The MP3s (public/audio, ~340 MB, nearly all of the repo) leave this job only for the deploy.
-      # This job keeps the FULL checkout: the catalog test needs every MP3 and the build copies them
-      # into dist/audio. The web-dist artifact has no audio (Playwright never plays it, the APK drops
-      # it and streams from the site); on main a separate artifact carries dist/audio and its SHA-256s.
-      - name: Checksums of the built audio (for the deploy guard)
-        run: |
-          set -euo pipefail
-          SRC=$(find public/audio -type f | wc -l)
-          OUT=$(find dist/audio -type f | wc -l)
-          echo "public/audio: $SRC files, dist/audio: $OUT files"
-          if [ "$SRC" -eq 0 ] || [ "$SRC" -ne "$OUT" ]; then
-            echo "::error::dist/audio does not have every file from public/audio"
-            exit 1
-          fi
-          (cd dist/audio && find . -type f -print0 | sort -z | xargs -0 sha256sum) > audio.sha256
-
-      - name: Upload dist/ build artifact (without audio)
+      - name: Upload dist/ build artifact
         uses: actions/upload-artifact@v4
         with:
           name: candela-web-dist
-          path: |
-            dist/
-            !dist/audio/**
+          path: dist/
           retention-days: 7
           # upload-artifact v4.4+ skips dotfiles by default; without this dist/.htaccess
           # (security headers, HTTPS redirect, SPA fallback, CORS) never reaches Hostico.
           include-hidden-files: true
-
-      - name: Upload dist/audio and its checksums for the deploy (main only)
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        uses: actions/upload-artifact@v4
-        with:
-          name: candela-web-audio
-          path: |
-            dist/audio/
-            audio.sha256
-          retention-days: 7
-          # MP3 is already compressed
-          compression-level: 0
 
       - name: Upload coverage report
         if: always()
@@ -113,12 +93,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          # No public/audio (~340 MB): this job never reads the MP3s
-          sparse-checkout: |
-            /*
-            !/public/audio/
-          sparse-checkout-cone-mode: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -167,12 +141,6 @@ jobs:
 
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          # No public/audio (~340 MB): this job never reads the MP3s
-          sparse-checkout: |
-            /*
-            !/public/audio/
-          sparse-checkout-cone-mode: false
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -327,6 +295,20 @@ jobs:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
 
     steps:
+      # First, because checkout cleans the workspace: only the audio manifest and its live check
+      - name: Checkout the audio manifest and its live check
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/audio-manifest.mjs
+            src/data/audio-manifest.json
+          sparse-checkout-cone-mode: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
       - name: Download built dist/
         uses: actions/download-artifact@v4
         with:
@@ -336,27 +318,11 @@ jobs:
       - name: Check dist/.htaccess is in the artifact
         run: test -s dist/.htaccess || { echo "dist/.htaccess missing from the artifact"; exit 1; }
 
-      - name: Download dist/audio and its checksums
-        uses: actions/download-artifact@v4
-        with:
-          name: candela-web-audio
-          path: .
-
-      # Guard: the FTP sync removes server files that are missing locally, so nothing reaches Hostico
-      # unless dist/audio has every MP3 the unit job built, byte for byte.
-      - name: Check dist/audio is complete before anything reaches Hostico
-        run: |
-          set -euo pipefail
-          test -s audio.sha256 || { echo "::error::audio.sha256 missing from the audio artifact"; exit 1; }
-          WANT=$(wc -l < audio.sha256)
-          HAVE=$(find dist/audio -type f | wc -l)
-          echo "dist/audio: $HAVE files, checksums: $WANT"
-          if [ "$WANT" -eq 0 ] || [ "$WANT" -ne "$HAVE" ]; then
-            echo "::error::dist/audio has $HAVE files, expected $WANT"
-            exit 1
-          fi
-          (cd dist/audio && sha256sum --check --strict --quiet ../../audio.sha256)
-          echo "dist/audio: all $HAVE files match their SHA-256"
+      # The MP3s are served from Hostico only (uploaded by hand to audio/, outside git). Before anything is
+      # uploaded, every MP3 the catalog plays must already be live with its manifest size, so a release can
+      # never point the app at a file that is missing.
+      - name: Check every MP3 in the manifest is live before the sync
+        run: node scripts/audio-manifest.mjs check-live
 
       - name: Download signed APK release
         uses: actions/download-artifact@v4
@@ -364,7 +330,9 @@ jobs:
           name: candela-apk-release
           path: apk-release/
 
-      - name: Deploy Web/PWA dist/ to Hostico (preserving downloads/)
+      # dist/ has no audio/ any more, so audio/ MUST stay excluded: the action applies `exclude` to its
+      # server-side file list as well, which is what keeps the sync from deleting the live MP3s.
+      - name: Deploy Web/PWA dist/ to Hostico (preserving downloads/ and audio/)
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -374,11 +342,16 @@ jobs:
           local-dir: ./dist/
           server-dir: ${{ secrets.FTP_SERVER_DIR }}
           dangerous-clean-slate: false
+          # First sync without audio/ in dist/: a dry run, whose log must list nothing under audio/.
+          # The real sync is switched on in the next PR, once that log is checked.
+          dry-run: true
           exclude: |
             **/.git*
             **/.git*/**
             downloads/**
             downloads/
+            audio/**
+            audio/
 
       - name: Publish latest signed APK & version.json to Hostico downloads/ (removes old APKs)
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
@@ -410,6 +383,9 @@ jobs:
           if grep -q 'htaccess' <<<"$sw"; then echo "sw.js precaches .htaccess (Apache 403 breaks the Service Worker install)"; exit 1; fi
           echo "Live headers OK"
 
+      - name: Verify every MP3 still plays from the live site (audio/mpeg, exact size, CORS for the APK)
+        run: node scripts/audio-manifest.mjs check-live
+
   github-release:
     name: Tag & GitHub Release for this version (after a successful deploy)
     runs-on: ubuntu-latest
@@ -421,12 +397,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          # No public/audio (~340 MB): this job never reads the MP3s
-          sparse-checkout: |
-            /*
-            !/public/audio/
-          sparse-checkout-cone-mode: false
 
       - name: Create tag v<version> and its GitHub Release (skipped when it already exists)
         env:

@@ -5,6 +5,10 @@ node_modules/
 dist/
 dist-ssr/
 
+# Prayer recordings: served from Hostico (candela.qualiadept.eu/audio/), not from git.
+# Local copies for development may live here; src/components/audio/README.md explains.
+public/audio/
+
 # Native mobile projects (generated via Capacitor in CI)
 android/
 ios/

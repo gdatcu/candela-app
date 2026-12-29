@@ -1,0 +1,512 @@
+[
+  {
+    "file": "acatist-buna-vestire-scurt-cantat.mp3",
+    "bytes": 2482863,
+    "sha256": "bee81cb2776c55bdaefdcf2c1b0461d9671e063f9067e7cc1675a69b0e459deb"
+  },
+  {
+    "file": "acatist-buna-vestire-scurt-citit.mp3",
+    "bytes": 648297,
+    "sha256": "00c061e05327b0af3dd0fda6ab57a98808d3dab8570727e96f68f0396fbaf281"
+  },
+  {
+    "file": "acatist-intro-part-01.mp3",
+    "bytes": 6457314,
+    "sha256": "bd656c066a03397f8a6d599cc2a0a5ed22ccc919f6bc837adde728db14292628"
+  },
+  {
+    "file": "acatist-intro-part-02.mp3",
+    "bytes": 4517787,
+    "sha256": "f3d325df9255ff3840accd3cd8cfe4e563bc55b17cf6af15fdf935d392b90eca"
+  },
+  {
+    "file": "acatistul-domnului-iisus-hristos-cantat-part-01.mp3",
+    "bytes": 4631554,
+    "sha256": "8203ceb9b2f70d1ccf300884aab05e86548ff41aaf980b5a561cf5dab2d8a46b"
+  },
+  {
+    "file": "acatistul-domnului-iisus-hristos-cantat-part-02.mp3",
+    "bytes": 4561425,
+    "sha256": "7ed9d5beaf5feb5319cff9e5d343a32e917f494bb56a6938ee9c0a4e3a595c81"
+  },
+  {
+    "file": "acatistul-domnului-iisus-hristos-cantat-part-03.mp3",
+    "bytes": 4231720,
+    "sha256": "c319a5f0ca67ab722bfef54adce2b4cf8e37d65cc8e8d03e3dd74387c4fe94cf"
+  },
+  {
+    "file": "acatistul-domnului-iisus-hristos-cantat-part-04.mp3",
+    "bytes": 4083632,
+    "sha256": "3167749d6dc2c0a842ac706e1b5cbd61281ba1984604e1bb39466e45d90b8dfd"
+  },
+  {
+    "file": "acatistul-domnului-iisus-hristos-cantat-part-05.mp3",
+    "bytes": 3903149,
+    "sha256": "10c6032ee9f8730f8e453371603db3388f1c00b5c06bef2ee684405e961d8955"
+  },
+  {
+    "file": "acatistul-domnului-iisus-hristos-cantat-part-06.mp3",
+    "bytes": 4867985,
+    "sha256": "e0bcf65b0cd3582366bdeb8fde46670df13e05bedc794c3494aa9404e32bacd3"
+  },
+  {
+    "file": "acatistul-domnului-iisus-hristos-cantat-part-07.mp3",
+    "bytes": 4135079,
+    "sha256": "06b77785da10867dff02835ee204378a5c69a53dac1d31b85369b87da41ef6b8"
+  },
+  {
+    "file": "acatistul-domnului-iisus-hristos-cantat-part-08.mp3",
+    "bytes": 3900808,
+    "sha256": "ab53d35366512edaef4a177bf1092c3bfbec7a4d21c2f30192bf9f66bcf174c0"
+  },
+  {
+    "file": "acatistul-domnului-iisus-hristos-cantat-part-09.mp3",
+    "bytes": 3965587,
+    "sha256": "625bbc4e3611c665c912aff5656cd0ac6c1a82c8930cb7b9ecf686aaa5a5cf0c"
+  },
+  {
+    "file": "acatistul-domnului-iisus-hristos-cantat-part-10.mp3",
+    "bytes": 4410407,
+    "sha256": "baee73b47451778ce45e8634ee2c41db84fb48ea778f1ea894e96cb9d09d7c0f"
+  },
+  {
+    "file": "acatistul-domnului-iisus-hristos-cantat-part-11.mp3",
+    "bytes": 4555691,
+    "sha256": "9bc6581eb1c5181f30b23b562301a2aff71285e1a81bd8e94ad6563ac6633054"
+  },
+  {
+    "file": "acatistul-domnului-iisus-hristos-cantat-part-12.mp3",
+    "bytes": 4653425,
+    "sha256": "e8e5d2a786ba3803c211eba11672510a9171909432957f332583d9f17dffff98"
+  },
+  {
+    "file": "acatistul-domnului-iisus-hristos-cantat-part-13.mp3",
+    "bytes": 3044348,
+    "sha256": "be9bbefa1d73158ad6b18dca38765a6ad85880b29dda15d353573303609c4980"
+  },
+  {
+    "file": "acatistul-domnului-iisus-hristos-citit.mp3",
+    "bytes": 16302542,
+    "sha256": "1cd6d79e8b81ad50eaec62cb7830170b2311261c954f5cbed7eb17ff32cf9fa0"
+  },
+  {
+    "file": "acatistul-sfantului-nicolae-cantat-part-01.mp3",
+    "bytes": 4392750,
+    "sha256": "8b12cfa1156011948e05202196e750cb671c88db8adf9d066c750b91fe36894a"
+  },
+  {
+    "file": "acatistul-sfantului-nicolae-cantat-part-02.mp3",
+    "bytes": 4400440,
+    "sha256": "1b8b37f9ce544b3a1deaf9623bb86a384307aba300da8b027243be5ada5db761"
+  },
+  {
+    "file": "acatistul-sfantului-nicolae-cantat-part-03.mp3",
+    "bytes": 3890846,
+    "sha256": "838b1c836c5463126fbc5be8afab2556165125ad40b6eb7146c1d235afb8cff6"
+  },
+  {
+    "file": "acatistul-sfantului-nicolae-cantat-part-04.mp3",
+    "bytes": 4197569,
+    "sha256": "ff994a04cd35984bfef5bf16fcf9819176136905dc5843a303c26324da27ab45"
+  },
+  {
+    "file": "acatistul-sfantului-nicolae-cantat-part-05.mp3",
+    "bytes": 4477877,
+    "sha256": "02b82e60357da3dc4b0189dfd2c7b8fce0edc0fd8df8eb34ffd874e57c3f9f9c"
+  },
+  {
+    "file": "acatistul-sfantului-nicolae-cantat-part-06.mp3",
+    "bytes": 4301777,
+    "sha256": "49c6f0fed97b2ba8f328281caf91e6be5108118291c4e7fa6ac76d109b8444e4"
+  },
+  {
+    "file": "acatistul-sfantului-nicolae-cantat-part-07.mp3",
+    "bytes": 4492627,
+    "sha256": "d3000ffe56e56c85c7eb47d6a89a5fa3d93a35c0813a7b6aa50c0b0b06e9f0e0"
+  },
+  {
+    "file": "acatistul-sfantului-nicolae-cantat-part-08.mp3",
+    "bytes": 4280449,
+    "sha256": "fce6d0a80d6f0d0eb3b3d3e623c5423da92948257f08da4106895a6eb8477077"
+  },
+  {
+    "file": "acatistul-sfantului-nicolae-cantat-part-09.mp3",
+    "bytes": 4330345,
+    "sha256": "1edf3f288c242e47320761fa02233c146662eedc84559056b8a9b0b06b5fa758"
+  },
+  {
+    "file": "acatistul-sfantului-nicolae-cantat-part-10.mp3",
+    "bytes": 4651242,
+    "sha256": "6699aa85ed0d6e775460e9cbffd9d9f4e4d83b71a094f661e14f6736a13c642e"
+  },
+  {
+    "file": "acatistul-sfantului-nicolae-cantat-part-11.mp3",
+    "bytes": 4629292,
+    "sha256": "4b6d5df02073205c542459dec8f546607ffeb6c57d2bec6b45372869e9444f6e"
+  },
+  {
+    "file": "acatistul-sfantului-nicolae-cantat-part-12.mp3",
+    "bytes": 4439344,
+    "sha256": "30cf6c218a9e966975fd15187121cb68fcd5c5eedbc8aa3ed0853c5c33caa2e3"
+  },
+  {
+    "file": "acatistul-sfantului-nicolae-cantat-part-13.mp3",
+    "bytes": 3374685,
+    "sha256": "3e1f5e18ea53535a819fe1c6f8abdf4f0fb346eef8041b0a8d9d2b0ff4f1e457"
+  },
+  {
+    "file": "acatistul-sfantului-nicolae-citit.mp3",
+    "bytes": 16382790,
+    "sha256": "5f97a54010d188eb1327c6eeabbf69175acd728daa05856a23a08d5c434c97f9"
+  },
+  {
+    "file": "crezul-cantat.mp3",
+    "bytes": 4576458,
+    "sha256": "48d50a73aa12fa9877b716ae6a8317b7579e13dda99fb228608aba0f3c922d33"
+  },
+  {
+    "file": "crezul-citit.mp3",
+    "bytes": 1326645,
+    "sha256": "1ce6f5eb0ae91c8fd9bbff265c3bdcb31629e2873eea6c5a1cd7f3a310e04ee8"
+  },
+  {
+    "file": "inainte-de-impartasanie-cantat.mp3",
+    "bytes": 4059305,
+    "sha256": "30d42c3b0fe698e15065ea9b8150ce63efd24839a3f9bd5f001d620b6d66d91e"
+  },
+  {
+    "file": "inainte-de-impartasanie-citit.mp3",
+    "bytes": 1087990,
+    "sha256": "b1241395bac4fe58a198ac464494ab96ea6c755e09fb3aaac0c0dfbf2176f539"
+  },
+  {
+    "file": "lumina-lina-cantat.mp3",
+    "bytes": 3479376,
+    "sha256": "f5446f29753c822eda12640b482f8b12e3d13bd7bdc87253bfb958bde4a2ea90"
+  },
+  {
+    "file": "lumina-lina-citit.mp3",
+    "bytes": 827603,
+    "sha256": "4fbb3033ca8d5cf712645b742296e9a448b3f9b3ce49c6fe548ccd68c8bad847"
+  },
+  {
+    "file": "multumire-dupa-impartasanie-cantat.mp3",
+    "bytes": 2496761,
+    "sha256": "dc833c8f429a6d9c6ec05704980327584e7475f68a67d07a3e75c51279b1cc30"
+  },
+  {
+    "file": "multumire-dupa-impartasanie-citit.mp3",
+    "bytes": 484039,
+    "sha256": "c064d695951c6cb5193d743f674a3bb60cbd81410a658e4a88d7b996eeb90907"
+  },
+  {
+    "file": "paraclis-maica-domnului-scurt-cantat.mp3",
+    "bytes": 3219024,
+    "sha256": "c69ebda88ecf117dc40c5699b6c99eb6af9750db58c0bb648b6b6659cca76dbe"
+  },
+  {
+    "file": "paraclis-maica-domnului-scurt-citit.mp3",
+    "bytes": 682988,
+    "sha256": "50fb41a1294a930df49e633ca93566aaf104e8133db20db3c6bd483bcc2b8560"
+  },
+  {
+    "file": "paraclisul-maicii-domnului-cantat-part-01.mp3",
+    "bytes": 5423618,
+    "sha256": "48ed40020467b995a6416d01c1f72d4fa739130eabb48d058e29b41124ec50af"
+  },
+  {
+    "file": "paraclisul-maicii-domnului-cantat-part-02.mp3",
+    "bytes": 5584205,
+    "sha256": "4eee35eacd5570ed8ca081525239887cdbc8d51d0f338f4e48a67f0c3981bf08"
+  },
+  {
+    "file": "paraclisul-maicii-domnului-cantat-part-03.mp3",
+    "bytes": 4989206,
+    "sha256": "32b49b5f55a619934ede61f3557194e3d8afc6762eff5af26dbbd1c321534beb"
+  },
+  {
+    "file": "paraclisul-maicii-domnului-cantat-part-04.mp3",
+    "bytes": 4073358,
+    "sha256": "019be1e761d1fc5a423bf6d80037a577955fa9323328611991ae8ffad3bc4c50"
+  },
+  {
+    "file": "paraclisul-maicii-domnului-cantat-part-05.mp3",
+    "bytes": 4291837,
+    "sha256": "947eb474466823d6e0f9b815b6acae01be896f99903d9e0bbf71df521e1558a2"
+  },
+  {
+    "file": "paraclisul-maicii-domnului-cantat-part-06.mp3",
+    "bytes": 5692312,
+    "sha256": "259686e4d606c49aeb28975809a0b2f6352649a6462127639deccb3afba8f8b8"
+  },
+  {
+    "file": "paraclisul-maicii-domnului-cantat-part-07.mp3",
+    "bytes": 5303988,
+    "sha256": "b273327780d9094eda522f423f867bb48f5a2316a13ee7530d8e485622bc7655"
+  },
+  {
+    "file": "paraclisul-maicii-domnului-citit.mp3",
+    "bytes": 10287691,
+    "sha256": "7319f2a34f4dacbd32e30c4e12c5d4ad479dc35ac1f31f0ebffc487ba89c10e0"
+  },
+  {
+    "file": "paraclisul-sfantului-nectarie-cantat.mp3",
+    "bytes": 3205999,
+    "sha256": "854e78dcd68db3933d76fb79ae149cb34c3a163e92de1de8c05734035228fedc"
+  },
+  {
+    "file": "paraclisul-sfantului-nectarie-citit.mp3",
+    "bytes": 1146923,
+    "sha256": "ef5714f8de98d783d6b68f48daa95e245df6b9cff2e5c0b7386c1aeeef472c08"
+  },
+  {
+    "file": "paraclisul-sfintei-parascheva-cantat.mp3",
+    "bytes": 2491767,
+    "sha256": "1113e4f50b128a62a231c4e5dde956d98c00ed22e19ad699d8a542739e120ff2"
+  },
+  {
+    "file": "paraclisul-sfintei-parascheva-citit.mp3",
+    "bytes": 741084,
+    "sha256": "7eb16e068ba8e8058e67705d498d01b803954f8be280463f7171e47d1c77ca46"
+  },
+  {
+    "file": "psalmul-50-cantat.mp3",
+    "bytes": 5233004,
+    "sha256": "331b677bc509c79a7595c6bee66e0381dffe9fe019a7fd5ef16dde15528b08de"
+  },
+  {
+    "file": "psalmul-50-citit.mp3",
+    "bytes": 1649310,
+    "sha256": "80a9023f4a608e092c83d677d6ad58578ae6e19a8a47c2440b1db8b4b0029911"
+  },
+  {
+    "file": "randuiala-sfintei-impartasanii-cantat.mp3",
+    "bytes": 6858457,
+    "sha256": "e3bca731729a05e3ac2a77563fb3488926911fb2fbe7caac3aaed8b1f1a77737"
+  },
+  {
+    "file": "randuiala-sfintei-impartasanii-citit.mp3",
+    "bytes": 2242812,
+    "sha256": "9f4c73c5ad47989fcc26806a9be7bc30bd284f4db70e0da390359bd2d10fed59"
+  },
+  {
+    "file": "rugaciune-calatorie-cantat.mp3",
+    "bytes": 2247165,
+    "sha256": "c87e03f39140efc22237d84dced7f01f9d0744d0e3c7899d91ae6b90b3d876a3"
+  },
+  {
+    "file": "rugaciune-calatorie-citit.mp3",
+    "bytes": 507863,
+    "sha256": "ec6fa20f7274102dc96ffe045a8dd20f343820276ccd3b7c326795c8b6750cfd"
+  },
+  {
+    "file": "rugaciune-dimineata-scurta-cantat.mp3",
+    "bytes": 2991594,
+    "sha256": "53febfef645d5a4fda2a47d6a4f5d5c4e29c7bb15182c1e5b88f6aaf1c7c929d"
+  },
+  {
+    "file": "rugaciune-dimineata-scurta-citit.mp3",
+    "bytes": 675047,
+    "sha256": "df613afda272d0ff1a48b1de22e6c33ce9b98052b6bbeec9058385c9c338cbc0"
+  },
+  {
+    "file": "rugaciune-inainte-de-masa-cantat.mp3",
+    "bytes": 3447715,
+    "sha256": "f69f02e948387f05d863c8ac3715c695071030a0dbe25f650519487859c5e296"
+  },
+  {
+    "file": "rugaciune-inainte-de-masa-citit.mp3",
+    "bytes": 1085901,
+    "sha256": "5bb796ddc24ecf6904d0db3b4fb1ba4e60205492da42131b3629ad3b0619d619"
+  },
+  {
+    "file": "rugaciune-inainte-de-spovedanie-cantat.mp3",
+    "bytes": 2226649,
+    "sha256": "fd3d45ed95d5762687cb8007365d879d4abace4da3a104dcd6549bb8fc2a14df"
+  },
+  {
+    "file": "rugaciune-inainte-de-spovedanie-citit.mp3",
+    "bytes": 559272,
+    "sha256": "9fb1b53594d52408662c386faf861138eae945e3adfa5cb389db898096e3ffde"
+  },
+  {
+    "file": "rugaciune-la-inceputul-lucrului-cantat.mp3",
+    "bytes": 2205227,
+    "sha256": "c06f76323d9417c0f4d21d87d589ac6f7daf900cc90b82fb88bfc2783efc768c"
+  },
+  {
+    "file": "rugaciune-la-inceputul-lucrului-citit.mp3",
+    "bytes": 553838,
+    "sha256": "eeba49ec0d780d22d41603512f7c3f452afc0a7f0a4b950eafbaa0ab103685d7"
+  },
+  {
+    "file": "rugaciune-pentru-adormiti-cantat.mp3",
+    "bytes": 1964005,
+    "sha256": "ceefe3e62052703e196af62734d8014e6e43d0618912500ae0fe40af371f1b0a"
+  },
+  {
+    "file": "rugaciune-pentru-adormiti-citit.mp3",
+    "bytes": 515386,
+    "sha256": "aa9e8d9be368e45f7a0bd472b47780173bf1b180bf2495399b5b838e3ae61d74"
+  },
+  {
+    "file": "rugaciune-pentru-bolnavi-cantat.mp3",
+    "bytes": 1788256,
+    "sha256": "a0c90b1f3c3cdd47e9c4aca7b067ca0509e9ac87912ed56e98116924a9e51736"
+  },
+  {
+    "file": "rugaciune-pentru-bolnavi-citit.mp3",
+    "bytes": 514550,
+    "sha256": "64adf9f4093a0b513e8a7dbb785f760ec751d3db5dd31eceb4a56b7848f273db"
+  },
+  {
+    "file": "rugaciune-pentru-familie-cantat.mp3",
+    "bytes": 1852063,
+    "sha256": "e474744912f64f16b88e211b328b01c7123906870968e84f7308bd76870cc0bd"
+  },
+  {
+    "file": "rugaciune-pentru-familie-citit.mp3",
+    "bytes": 455200,
+    "sha256": "99d6dcd4c316298161676c19660234601f5aa9057ce433723354e351e74b8a19"
+  },
+  {
+    "file": "rugaciune-seara-somn-cantat.mp3",
+    "bytes": 3268241,
+    "sha256": "d26074693d68ebcec5f7068d98b460491bd6624108ff54d63d81811e4fc2e9fe"
+  },
+  {
+    "file": "rugaciune-seara-somn-citit.mp3",
+    "bytes": 666270,
+    "sha256": "929449e0a72b2d97a250e7fdffa90bf29b50745632f29d2d6c043b77bd0e6c58"
+  },
+  {
+    "file": "rugaciunea-catre-ingerul-pazitor-cantat.mp3",
+    "bytes": 2966542,
+    "sha256": "7bab1b6fd93890b08eb1cc1a80c4d7c9ad3696bf5daf8b1fd45599693e1c18c0"
+  },
+  {
+    "file": "rugaciunea-catre-ingerul-pazitor-citit.mp3",
+    "bytes": 765744,
+    "sha256": "860cc66d6d1afd0e0ca2a5ce486f16eef41a4739791c0e87a7cced474594650e"
+  },
+  {
+    "file": "rugaciunea-catre-maica-domnului-dimineata-cantat.mp3",
+    "bytes": 2774561,
+    "sha256": "3db407c7988153c9bce77bc9a04be86012341d429d94538a83fbc2c88836689c"
+  },
+  {
+    "file": "rugaciunea-catre-maica-domnului-dimineata-citit.mp3",
+    "bytes": 658746,
+    "sha256": "e0660d9687f6976d56dd33f6156a618740dde75b654378fc8b48cebd99066a7a"
+  },
+  {
+    "file": "rugaciunea-lui-iisus-cantat.mp3",
+    "bytes": 3617168,
+    "sha256": "ffd75a2fb83f52e4623396fa275b29b7d706033fe4936ae25130cc1f4aec84d2"
+  },
+  {
+    "file": "rugaciunea-lui-iisus-citit.mp3",
+    "bytes": 678808,
+    "sha256": "143c9a2328cd3835b6594dbababd303164e9c17185774b8c8c2b52bb4e5f3f5c"
+  },
+  {
+    "file": "rugaciunea-sf-efrem-sirul-cantat.mp3",
+    "bytes": 2131965,
+    "sha256": "a1163a7e9116e30621caa9ec338a492ee117ec6aa08d72a61eec3b22f7b31445"
+  },
+  {
+    "file": "rugaciunea-sf-efrem-sirul-citit.mp3",
+    "bytes": 446841,
+    "sha256": "7bd3be6923fd67413b3fcc45f5002ba4b49e3b7ecaff0328799ff2ea8866d0b2"
+  },
+  {
+    "file": "rugaciunea-sf-ioan-gura-de-aur-seara-cantat.mp3",
+    "bytes": 4439889,
+    "sha256": "e110e64ffed72c5771c089945cc4399d075b24ac7c7e58e5ade37e6c67d2da3b"
+  },
+  {
+    "file": "rugaciunea-sf-ioan-gura-de-aur-seara-citit.mp3",
+    "bytes": 1004816,
+    "sha256": "a520c767d6ee70471e31f83a85d3b276f8dca55e2d22e072aa28e40fdcf27408"
+  },
+  {
+    "file": "rugaciunea-sf-macarie-dimineata-cantat.mp3",
+    "bytes": 2800016,
+    "sha256": "e0e3ea4d7e11f9acaaf9febf6baefafa3a5cb10ff11531a472f532cde1e8c159"
+  },
+  {
+    "file": "rugaciunea-sf-macarie-dimineata-citit.mp3",
+    "bytes": 606208,
+    "sha256": "8df0d7f04ca912b8578335209ba742b528cbe5d3749981c83146c899a7c60a2a"
+  },
+  {
+    "file": "rugaciunea-sf-macarie-seara-cantat.mp3",
+    "bytes": 4160568,
+    "sha256": "469f6e9aabde59fc4bbe41568fa90e8e07ffa329a74b61a16f79006b01aa1335"
+  },
+  {
+    "file": "rugaciunea-sf-macarie-seara-citit.mp3",
+    "bytes": 990606,
+    "sha256": "8bf725e11edd560c6312c0d7739e3008ace552a773440224ac0c6d39bfa56a59"
+  },
+  {
+    "file": "rugaciunea-sf-vasile-dimineata-cantat.mp3",
+    "bytes": 3512937,
+    "sha256": "6c45baf6367167a73ca8e5c8c29e9f3dad1c99562582aebba4704b76000d0d57"
+  },
+  {
+    "file": "rugaciunea-sf-vasile-dimineata-citit.mp3",
+    "bytes": 840141,
+    "sha256": "aaf81a4a84514fcdd0ad0264b8db751ad561b7f8c085387ae81271fd1fd058ae"
+  },
+  {
+    "file": "rugaciunea-sf-vasile-dupa-impartasanie-cantat.mp3",
+    "bytes": 2257932,
+    "sha256": "617b1f23a85f8eefcc05d440e9d746c8585ea2e3378679ab3bb6cf4c9595b020"
+  },
+  {
+    "file": "rugaciunea-sf-vasile-dupa-impartasanie-citit.mp3",
+    "bytes": 553838,
+    "sha256": "e49aa163e9008d2e94a25081443033dadfcd67dd91fad7034f6bd1048967c19b"
+  },
+  {
+    "file": "rugaciunea-sfintei-cruci-seara-cantat.mp3",
+    "bytes": 2941195,
+    "sha256": "d5a01c8eda184508c77fcd60df5d831b96b57a137d5e726c84f6864da5499f2c"
+  },
+  {
+    "file": "rugaciunea-sfintei-cruci-seara-citit.mp3",
+    "bytes": 629489,
+    "sha256": "73c389a9fa72df44066a744f11bd877aff6b0eee36ccc100dbfcd02cad06b9f5"
+  },
+  {
+    "file": "rugaciunile-incepatoare-cantat.mp3",
+    "bytes": 5639164,
+    "sha256": "491cef223a3b2bae364ba3043e4ef9212140c4007c28b836c1a975b29c703a01"
+  },
+  {
+    "file": "rugaciunile-incepatoare-citit.mp3",
+    "bytes": 1618798,
+    "sha256": "5bb37eaa3dfca4aaa4bc364c469988a0aaf9b8910aa0dbb4bda9995b4679d9df"
+  },
+  {
+    "file": "sfanta-liturghie-sf-ioan-cantat.mp3",
+    "bytes": 9476519,
+    "sha256": "8332f2b3f38ef5a94b54c8ebc7bfbb7ef2abff1339c45f768ed67b593c3c8752"
+  },
+  {
+    "file": "sfanta-liturghie-sf-ioan-citit.mp3",
+    "bytes": 3622077,
+    "sha256": "e612d51a99f07d4cbeb7f31ffedf91f808bf9af15e47f2c9c6039d6b1b11c715"
+  },
+  {
+    "file": "tatal-nostru-cantat.mp3",
+    "bytes": 2079218,
+    "sha256": "4a508b59ea04c729d4f4f1cccf210812ff7f365c86861ed49829067ccd73381d"
+  },
+  {
+    "file": "tatal-nostru-citit.mp3",
+    "bytes": 603751,
+    "sha256": "fb82c01a29ec06f0553926a7959ff6f33999cdc3b3dd8d347b69fad41115c05d"
+  }
+]
