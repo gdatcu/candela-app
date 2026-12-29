@@ -84,7 +84,10 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 - [x] A short Romanian note for every version, shown in the update prompt; a git tag and a GitHub Release for every version, published by CI after a successful deploy
 
 ## Docs — Credits
-- [x] Credits and sources page (`CREDITS.md`): Bible edition (Synodal 1988, EIBMBOR), prayers, calendar, quotes, audio (ElevenLabs, Suno), radio stations, monasteries, fonts, software
+- [x] Credits and sources page (`CREDITS.md`): Bible edition, prayers, calendar, quotes, audio (ElevenLabs, Suno), radio stations, monasteries, fonts, software
+
+## v2.6.24 — Bible: the 1914 Synodal edition
+- [x] The Bible text is the public-domain 1914 Synodal edition (Wikisource transcription, only.bible), with a light spelling update; psalm titles shown above verse 1
 
 ## Next
 - [ ] Audio files moved out of the git repository

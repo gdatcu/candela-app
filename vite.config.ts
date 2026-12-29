@@ -77,7 +77,7 @@ export default defineConfig({
             urlPattern: /\/data\/bible\/.*\.json$/i,
             handler: 'CacheFirst',
             options: {
-              cacheName: 'candela-bible-v1',
+              cacheName: 'candela-bible-v2',
               expiration: {
                 maxEntries: 100,
                 maxAgeSeconds: 60 * 60 * 24 * 365,
