@@ -2,12 +2,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-// The CI caches (Gradle, emulator snapshot) must only make the pipeline faster: every layer and check stays.
+// The CI caches (Gradle, emulator snapshot, system image) must only make the pipeline faster: every layer and check stays.
 const ROOT_DIR = path.resolve(__dirname, '../..');
 const workflow = fs.readFileSync(path.join(ROOT_DIR, '.github/workflows/release-pipeline.yml'), 'utf8');
 const steps = workflow.split(/\n\s*- name:/);
 const stepsWith = (needle: string) => steps.filter((s) => s.includes(needle));
-const field = (step: string, key: string) => step.match(new RegExp(`^\\s*${key}:\\s*(\\S+)\\s*$`, 'm'))?.[1];
+// The whole value of `key:` on one line (a value may contain spaces); never reads on into the next line
+const field = (step: string, key: string) =>
+  step.match(new RegExp(`^[ \\t]*${key}:[ \\t]*(.*\\S)[ \\t]*$`, 'm'))?.[1];
 
 describe('CI pipeline — caches without dropping a check', () => {
   it('keeps all five layers and deploys only after Playwright and Appium pass', () => {
@@ -39,12 +41,23 @@ describe('CI pipeline — caches without dropping a check', () => {
     expect(workflow.indexOf('./gradlew assembleDebug')).toBeGreaterThan(cacheAt);
   });
 
+  it('stops the Gradle daemon and removes its lock files after both builds, so the cache is saved clean', () => {
+    const build = stepsWith('./gradlew assembleDebug')[0];
+    // After the `if` that builds the signed release APK, so it also runs when there is no keystore
+    expect(build).toMatch(/\n\s*fi\n[\s\S]*\n\s*\.\/gradlew --stop\n/);
+    const stop = build.indexOf('./gradlew --stop');
+    expect(stop).toBeGreaterThan(build.lastIndexOf('./gradlew assembleRelease'));
+    const cleanup = build.slice(stop);
+    expect(cleanup).toMatch(/^\s*rm -f [^\n]*~\/\.gradle\/caches\/modules-2\/modules-2\.lock\b/m);
+    expect(cleanup).toMatch(/^\s*rm -f [^\n]*~\/\.gradle\/caches\/modules-2\/gc\.properties\b/m);
+  });
+
   it('runs the Appium suite on the emulator and never saves the test run into the cached snapshot', () => {
     const run = stepsWith('script: bash scripts/run-appium-ci.sh');
     expect(run).toHaveLength(1);
     expect(run[0]).toContain('reactivecircus/android-emulator-runner@v2');
     expect(field(run[0], 'disable-animations')).toBe('true');
-    expect(run[0]).toMatch(/^\s*emulator-options:.*\s-no-snapshot-save\b/m);
+    expect(field(run[0], 'emulator-options')?.split(/\s+/)).toContain('-no-snapshot-save');
   });
 
   it('creates the snapshot only on a cache miss, for the same device as the test run', () => {
@@ -59,5 +72,32 @@ describe('CI pipeline — caches without dropping a check', () => {
       return field(run, key);
     });
     expect(field(cache[0], 'key')).toContain(device.join('-'));
+  });
+
+  it('restores the system image of the test device before the emulator starts, and saves only a new revision', () => {
+    const run = stepsWith('script: bash scripts/run-appium-ci.sh')[0];
+    const imageDir = `/usr/local/lib/android/sdk/system-images/android-${field(run, 'api-level')}/${field(run, 'target')}/${field(run, 'arch')}`;
+    const restore = stepsWith('actions/cache/restore@');
+    expect(restore).toHaveLength(1);
+    expect(field(restore[0], 'path')).toBe(imageDir);
+    const prefix = field(restore[0], 'key');
+    expect(prefix).toMatch(/-r$/);
+    expect(restore[0]).toMatch(new RegExp(`restore-keys: \\|\\n\\s*${prefix}\\s*$`));
+
+    const save = stepsWith('actions/cache/save@');
+    expect(save).toHaveLength(1);
+    expect(field(save[0], 'path')).toBe(imageDir);
+    expect(field(save[0], 'key')).toBe(`${prefix}\${{ steps.sysimg.outputs.revision }}`);
+    // Not saved again when the restored revision is the installed one
+    expect(field(save[0], 'if')).toContain(`steps.sysimg-cache.outputs.cache-matched-key != format('${prefix}{0}', steps.sysimg.outputs.revision)`);
+    const revision = stepsWith('id: sysimg\n');
+    expect(revision).toHaveLength(1);
+    expect(revision[0]).toContain(`${imageDir}/source.properties`);
+
+    const at = (needle: string) => workflow.indexOf(needle);
+    expect(at('actions/cache/restore@')).toBeLessThan(at("if: steps.avd-cache.outputs.cache-hit != 'true'"));
+    expect(at('actions/cache/restore@')).toBeLessThan(at('script: bash scripts/run-appium-ci.sh'));
+    expect(at('id: sysimg\n')).toBeGreaterThan(at('script: bash scripts/run-appium-ci.sh'));
+    expect(at('actions/cache/save@')).toBeGreaterThan(at('id: sysimg\n'));
   });
 });
