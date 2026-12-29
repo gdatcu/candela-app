@@ -55,6 +55,24 @@ test.describe('Layer 3 — Core E2E User Journeys', () => {
     await expect(page.getByText(/Fericit bărbatul/i)).toBeVisible();
   });
 
+  test('Bible: Psalmul 50 shows its title as a heading above verse 1, not as a verse', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Biblie', exact: true }).click();
+    await page.getByRole('tab', { name: 'Vechiul Testament' }).click();
+    await page.getByRole('button', { name: /^Psalmii/ }).click();
+    await page.getByRole('button', { name: '50', exact: true }).click();
+
+    const title = page.getByRole('heading', { level: 3, name: /^Întru sfârșit\. Psalmul lui David\./ });
+    await expect(title).toBeVisible();
+    await expect(page.getByRole('button', { name: /Întru sfârșit/ })).toHaveCount(0);
+
+    const firstVerse = page.getByRole('button', { name: /^1\s*Miluește-mă Dumnezeule/ });
+    await expect(firstVerse).toBeVisible();
+    const titleBox = await title.boundingBox();
+    const verseBox = await firstVerse.boundingBox();
+    expect(titleBox!.y).toBeLessThan(verseBox!.y);
+  });
+
   test('More: Pomelnic CRUD persists across reload and Confession Guide opens cleanly', async ({
     page,
   }) => {

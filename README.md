@@ -12,7 +12,7 @@ The app is built for everyday prayer and for older users in particular: large te
 |---|---|
 | **Azi** | Orthodox calendar for every day of the year: saints, cross type (red, black, blue), fasting rule, synaxarion, the day's Apostol and Evanghelie with a link into the Bible, a patristic quote that can be shared as an image, and a month view for any year. |
 | **Rugăciuni** | A prayer book of 36 prayers in 6 categories (Dimineață, Seară, Împărtășanie, Acatiste, Paraclise, Liturghie și diverse), complete morning and evening rule sequences, favourites and diacritic-insensitive search. |
-| **Biblie** | The Bible in 80 books (Old and New Testament) and the Psalter in 20 kathismata, loaded per book, with bookmarks, notes and "Continuă lectura". |
+| **Biblie** | The Bible in 80 books (Old and New Testament, the 1914 Synodal edition, in the public domain) and the Psalter in 20 kathismata, loaded per book, with bookmarks, notes and "Continuă lectura". |
 | **Mai multe** | Pomelnic (living and departed), private confession checklist with optional PIN, spiritual journal, daily prayer rule and reading plans, name days, memorial (parastas) calculator, days without weddings, Orthodox dictionary (40 terms), a map of 25 monasteries and cathedrals, live Orthodox radio, Candela Audio and settings with backup and restore. |
 
 Across the app:

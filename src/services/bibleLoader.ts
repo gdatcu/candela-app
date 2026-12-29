@@ -1,10 +1,13 @@
 import { Capacitor } from '@capacitor/core';
 import type { BibleBook, Testament } from '../types/orthodox';
 
-export const BIBLE_CACHE_NAME = 'candela-bible-v1';
+// v2 since 2.6.24 (1914 Synodal text): the old cache held the 1988 text and is deleted at start (main.tsx).
+export const BIBLE_CACHE_NAME = 'candela-bible-v2';
 
 interface CompactBibleChapter {
   n: number;
+  /** Optional chapter heading (verse 0 in the source), kept apart from the numbered verses. */
+  h?: string;
   v: string[];
 }
 
@@ -24,6 +27,7 @@ export function unpackCompactBibleBook(raw: CompactBibleBook): BibleBook {
     testament: raw.testament,
     chapters: raw.chapters.map((ch) => ({
       number: ch.n,
+      ...(ch.h ? { heading: ch.h } : {}),
       verses: ch.v.map((text, idx) => ({
         number: idx + 1,
         text,

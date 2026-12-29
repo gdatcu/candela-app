@@ -19,6 +19,34 @@ const MATEI: BibleBook = {
   chapters: [{ number: 1, verses: [{ number: 1, text: 'Cartea neamului lui Iisus Hristos.' }] }],
 };
 
+const PSALMI: BibleBook = {
+  id: 'psalmi',
+  name: 'Psalmii',
+  testament: 'VT',
+  chapters: [
+    {
+      number: 1,
+      heading: 'Psalmul lui David.',
+      verses: [{ number: 1, text: 'Fericit bărbatul, care n-a umblat în sfatul necredincioșilor.' }],
+    },
+  ],
+};
+
+const LONG_OPENING = `În anul al doilea al împărăției lui Artaxercs cel mare, vis a văzut Mardoheu. ${'Și iată glas și tulburare, tunete și cutremur. '.repeat(8)}`;
+
+const ESTERA: BibleBook = {
+  id: 'estera',
+  name: 'Cartea Esterei',
+  testament: 'VT',
+  chapters: [
+    {
+      number: 1,
+      heading: LONG_OPENING,
+      verses: [{ number: 1, text: 'Și a fost după cuvintele acestea în zilele lui Artaxercs.' }],
+    },
+  ],
+};
+
 function deferred<T>() {
   let resolve!: (value: T) => void;
   let reject!: (reason?: unknown) => void;
@@ -110,5 +138,43 @@ describe('BibleView loading feedback', () => {
 
     pending.resolve(MATEI);
     expect(await screen.findByText('Cartea neamului lui Iisus Hristos.')).toBeInTheDocument();
+  });
+});
+
+describe('BibleView chapter headings (verse 0 of the 1914 text)', () => {
+  beforeEach(() => {
+    mockedLoad.mockReset();
+  });
+
+  async function openFirstChapter(bookName: RegExp, book: BibleBook) {
+    const user = userEvent.setup();
+    mockedLoad.mockResolvedValueOnce(book);
+    renderBible();
+    await user.click(screen.getByRole('tab', { name: 'Vechiul Testament' }));
+    await user.click(screen.getByRole('button', { name: bookName }));
+    await user.click(await screen.findByRole('button', { name: '1' }));
+  }
+
+  it('shows a psalm title as a small heading above verse 1, not as a numbered verse', async () => {
+    await openFirstChapter(/^Psalmii/, PSALMI);
+
+    const title = screen.getByRole('heading', { level: 3, name: 'Psalmul lui David.' });
+    expect(title.closest('button')).toBeNull();
+    expect(screen.queryByRole('button', { name: /Psalmul lui David/ })).not.toBeInTheDocument();
+
+    const firstVerse = screen.getByRole('button', { name: /Fericit bărbatul/ });
+    expect(firstVerse.querySelector('sup')).toHaveTextContent('1');
+    // The heading comes before verse 1 in the reading order
+    expect(title.compareDocumentPosition(firstVerse) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('shows a long opening (Estera 1) as an unnumbered paragraph, not as a heading', async () => {
+    await openFirstChapter(/^Cartea Esterei/, ESTERA);
+
+    const opening = screen.getByText(LONG_OPENING.trim());
+    expect(opening.tagName).toBe('P');
+    expect(opening.closest('button')).toBeNull();
+    expect(screen.queryByRole('heading', { level: 3 })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Și a fost după cuvintele acestea/ })).toBeInTheDocument();
   });
 });
