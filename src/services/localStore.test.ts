@@ -48,7 +48,8 @@ describe('localStore service', () => {
     expect(stepAppTextScale(112.5, -1)).toBe(100);
     expect(stepAppTextScale(100, -1)).toBe(100);
     expect(stepAppTextScale(150, 1)).toBe(150);
-    expect(stepAppTextScale(119, 1)).toBe(125);
+    // 118 is nearest to 112.5 (the midpoint to 125 is 118.75), so one step up is 125
+    expect(stepAppTextScale(118, 1)).toBe(125);
   });
 
   it('saves the whole-app text size and repairs a bad stored value', () => {
