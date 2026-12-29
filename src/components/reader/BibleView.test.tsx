@@ -178,3 +178,98 @@ describe('BibleView chapter headings (verse 0 of the 1914 text)', () => {
     expect(screen.getByRole('button', { name: /Și a fost după cuvintele acestea/ })).toBeInTheDocument();
   });
 });
+
+/** A book file with one short verse in each of the given chapters (the footer only needs the numbers). */
+function bookWithChapters(
+  id: string,
+  name: string,
+  testament: BibleBook['testament'],
+  numbers: number[]
+): BibleBook {
+  return {
+    id,
+    name,
+    testament,
+    chapters: numbers.map((number) => ({
+      number,
+      verses: [{ number: 1, text: `Versetul 1 din capitolul ${number}.` }],
+    })),
+  };
+}
+
+/** The labels of the previous/next chapter buttons under the chapter, in page order. */
+function chapterButtonLabels() {
+  return screen
+    .queryAllByRole('button', { name: /^Cap\. \d+$/ })
+    .map((button) => button.textContent);
+}
+
+describe('BibleView previous/next chapter buttons (no "Cap. 0")', () => {
+  beforeEach(() => {
+    mockedLoad.mockReset();
+  });
+
+  async function openChapter(book: BibleBook, bookName: RegExp, chapter: number, tab?: string) {
+    const user = userEvent.setup();
+    mockedLoad.mockResolvedValue(book);
+    renderBible();
+    if (tab) await user.click(screen.getByRole('tab', { name: tab }));
+    await user.click(screen.getByRole('button', { name: bookName }));
+    await user.click(await screen.findByRole('button', { name: String(chapter) }));
+    expect(await screen.findByText(`Versetul 1 din capitolul ${chapter}.`)).toBeInTheDocument();
+    return user;
+  }
+
+  it('chapter 1 shows only the next-chapter button, a middle chapter shows both', async () => {
+    const user = await openChapter(
+      bookWithChapters('matei', 'Sfânta Evanghelie după Matei', 'NT', [1, 2, 3]),
+      /Sfânta Evanghelie după Matei/,
+      1
+    );
+    expect(chapterButtonLabels()).toEqual(['Cap. 2']);
+    expect(screen.queryByText('Cap. 0')).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Cap. 2' }));
+    expect(await screen.findByText('Versetul 1 din capitolul 2.')).toBeInTheDocument();
+    expect(chapterButtonLabels()).toEqual(['Cap. 1', 'Cap. 3']);
+  });
+
+  it('the last chapter (Matei 28) shows only the previous-chapter button', async () => {
+    await openChapter(
+      bookWithChapters('matei', 'Sfânta Evanghelie după Matei', 'NT', [27, 28]),
+      /Sfânta Evanghelie după Matei/,
+      28
+    );
+    expect(chapterButtonLabels()).toEqual(['Cap. 27']);
+    expect(screen.queryByText('Cap. 29')).not.toBeInTheDocument();
+  });
+
+  it('Psaltire: Ps. 1 opened from Catisma 1 has no "Cap. 0"', async () => {
+    const user = userEvent.setup();
+    mockedLoad.mockResolvedValue(bookWithChapters('psalmi', 'Psalmii', 'VT', [1, 2]));
+    renderBible();
+    await user.click(screen.getByRole('tab', { name: 'Psaltire (20 Catisme)' }));
+    // Catisma 1 is open at first
+    await user.click(screen.getByRole('button', { name: 'Ps. 1' }));
+    expect(await screen.findByText('Versetul 1 din capitolul 1.')).toBeInTheDocument();
+    expect(chapterButtonLabels()).toEqual(['Cap. 2']);
+    expect(screen.queryByText('Cap. 0')).not.toBeInTheDocument();
+  });
+
+  it('Psalm 151, the last psalm, has no "Cap. 152"', async () => {
+    await openChapter(
+      bookWithChapters('psalmi', 'Psalmii', 'VT', [150, 151]),
+      /^Psalmii/,
+      151,
+      'Vechiul Testament'
+    );
+    expect(chapterButtonLabels()).toEqual(['Cap. 150']);
+    expect(screen.queryByText('Cap. 152')).not.toBeInTheDocument();
+  });
+
+  it('a one-chapter book (Avdie) shows no chapter buttons at all', async () => {
+    await openChapter(bookWithChapters('avdie', 'Avdie', 'VT', [1]), /^Avdie/, 1, 'Vechiul Testament');
+    expect(chapterButtonLabels()).toEqual([]);
+    expect(screen.queryByText(/^Cap\. \d+$/)).not.toBeInTheDocument();
+  });
+});
