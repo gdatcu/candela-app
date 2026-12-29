@@ -78,7 +78,7 @@ Every pull request runs `.github/workflows/release-pipeline.yml`, a five-layer g
 
 Only `main` is deployed, and only after all five layers pass: the web app goes to Hostico over FTPS, and the signed APK and `version.json` go to `downloads/`.
 
-To keep the gate fast, the Android layer caches the Gradle downloads and build outputs and a booted emulator snapshot between runs (`actions/cache`). The checks are the same; a run after the first one only skips the downloads and the emulator cold boot. The MP3s in `public/audio` (about 340 MB, nearly all of the repository) are checked out only by the unit and build job: the Playwright, Android and release jobs use a sparse checkout without them, the build artifact they download has no audio, and on `main` the audio travels in its own artifact to the deploy, which checks every file against its SHA-256 before the FTP upload.
+To keep the gate fast, the Android layer caches the Gradle downloads and build outputs and a booted emulator snapshot between runs (`actions/cache`). The checks are the same; a run after the first one only skips the downloads and the emulator cold boot. The prayer recordings (102 MP3s, about 340 MB) are not in the repository: they are served from Hostico (`https://candela.qualiadept.eu/audio/`) and `src/data/audio-manifest.json` records each file's name, size and SHA-256. The unit job fails if an audio file is committed, the FTP sync excludes `audio/` so it never deletes them, and the deploy checks every MP3 on the live site (audio/mpeg, exact size, the CORS header the Android app needs) before and after the sync. How to add or replace a recording: [`src/components/audio/README.md`](src/components/audio/README.md).
 
 ### How changes are made
 
@@ -94,7 +94,7 @@ src/
   types/
 public/
   data/bible/   one JSON file per Bible book
-  audio/        prayer recordings (MP3)
+  audio/        not in git: the MP3s are served from Hostico (src/data/audio-manifest.json)
 android-extras/ native widget sources copied into the generated Android project
 docs/           screenshots/ for this README (PNG, 468 x 914 px)
 tests/          e2e (Playwright), security, appium

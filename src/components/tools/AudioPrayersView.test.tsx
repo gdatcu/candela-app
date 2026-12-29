@@ -1,9 +1,8 @@
-import fs from 'node:fs';
-import path from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { AudioPrayersView } from './AudioPrayersView';
 import audioCatalog from '../../data/audio-prayers.json';
+import audioManifest from '../../data/audio-manifest.json';
 import { resolveAudioUrl } from '../../services/offlineAudioStore';
 import {
   getCatalogCacheId,
@@ -45,8 +44,23 @@ describe('AudioPrayersView & audio catalog integrity', () => {
       'https://example.com/custom.mp3'
     );
   });
-  it('verifies every catalog MP3 exists in public/audio and is non-empty', () => {
+  it('verifies every catalog MP3 is in the audio manifest with its size and SHA-256 (the files are served from Hostico)', () => {
     expect(audioCatalog.length).toBeGreaterThan(0);
+    // src/data/audio-manifest.json lists the MP3s on candela.qualiadept.eu/audio/ (not in git); the deploy
+    // checks each one live (audio/mpeg, this exact size, CORS for the APK) before and after the FTP sync
+    const manifest = new Map(
+      (audioManifest as { file: string; bytes: number; sha256: string }[]).map((entry) => [entry.file, entry])
+    );
+    const played = new Set<string>();
+    const expectInManifest = (url: string) => {
+      expect(url.startsWith('/audio/')).toBe(true);
+      const name = url.slice('/audio/'.length);
+      const entry = manifest.get(name);
+      expect(entry, `${name} is not in src/data/audio-manifest.json`).toBeDefined();
+      expect(entry!.bytes).toBeGreaterThan(10_000);
+      expect(entry!.sha256).toMatch(/^[0-9a-f]{64}$/);
+      played.add(name);
+    };
 
     for (const item of audioCatalog as CatalogAudioPrayer[]) {
       expect(item.id).toBeTruthy();
@@ -55,23 +69,19 @@ describe('AudioPrayersView & audio catalog integrity', () => {
 
       for (const variant of [item.citit, item.cantat]) {
         if (!variant) continue;
-        expect(variant.url.startsWith('/audio/')).toBe(true);
-        const filePath = path.resolve(process.cwd(), 'public', variant.url.slice(1));
-        expect(fs.existsSync(filePath)).toBe(true);
-        const stat = fs.statSync(filePath);
-        expect(stat.size).toBeGreaterThan(10_000);
+        expectInManifest(variant.url);
 
         if (variant.parts) {
           for (const part of variant.parts) {
             expect(part.id).toBeTruthy();
-            expect(part.url.startsWith('/audio/')).toBe(true);
-            const partPath = path.resolve(process.cwd(), 'public', part.url.slice(1));
-            expect(fs.existsSync(partPath)).toBe(true);
-            expect(fs.statSync(partPath).size).toBeGreaterThan(10_000);
+            expectInManifest(part.url);
           }
         }
       }
     }
+
+    // And nothing in the manifest that the app never plays, so the live check covers exactly the catalog
+    expect([...manifest.keys()].filter((name) => !played.has(name))).toEqual([]);
   });
 
   it('renders Candela Audio by default and switches between Citit and Cântat', () => {
