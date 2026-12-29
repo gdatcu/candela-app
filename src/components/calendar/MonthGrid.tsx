@@ -77,13 +77,17 @@ export function MonthGrid({
             {ROMANIAN_MONTHS_CAPITALIZED[monthIndex]} {year}
           </h2>
           {!isCurrentMonth && (
+            // The whole 44 x 44 px box is the target and the pill inside keeps its small look;
+            // the -6 px margins keep the month header only 6 px taller than with the bare pill
             <button
               type="button"
               onClick={onResetToday}
-              className="mt-0.5 inline-flex items-center gap-1 rounded-full bg-pergament-surface px-2.5 py-0.5 text-xs font-medium text-pergament-accent dark:bg-nocturn-elevated dark:text-nocturn-gold"
+              className="group -my-[6px] inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-1"
             >
-              <RotateCcw className="h-3 w-3" aria-hidden="true" />
-              <span>Azi</span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-pergament-surface px-2.5 py-0.5 text-xs font-medium text-pergament-accent transition-colors group-hover:bg-pergament-border/60 dark:bg-nocturn-elevated dark:text-nocturn-gold dark:group-hover:bg-nocturn-border/60">
+                <RotateCcw className="h-3 w-3" aria-hidden="true" />
+                <span>Azi</span>
+              </span>
             </button>
           )}
         </div>
@@ -98,9 +102,11 @@ export function MonthGrid({
         </button>
       </div>
 
-      {/* Calendar Grid */}
-      <div className="rounded-2xl border border-pergament-border bg-pergament-card p-3 shadow-sm dark:border-nocturn-border dark:bg-nocturn-card">
-        <div className="mb-2 grid grid-cols-7 text-center">
+      {/* Calendar Grid. On phones the side padding is in px and there is no gap between columns,
+          so the padding doesn't grow with the app text size and a day cell stays >= 44 px wide
+          at 100% on a 360 px screen (45 px; 47 px on 375 px). Wider screens keep the roomier grid. */}
+      <div className="rounded-2xl border border-pergament-border bg-pergament-card px-[6px] py-3 shadow-sm dark:border-nocturn-border dark:bg-nocturn-card sm:p-3">
+        <div className="mb-2 grid grid-cols-7 text-center sm:gap-x-1">
           {ROMANIAN_WEEKDAYS_SHORT.map((label, idx) => (
             <div
               key={label}
@@ -115,7 +121,7 @@ export function MonthGrid({
           ))}
         </div>
 
-        <div className="grid grid-cols-7 gap-1">
+        <div className="grid grid-cols-7 gap-x-0 gap-y-1 sm:gap-x-1">
           {Array.from({ length: firstWeekdayOffset }).map((_, i) => (
             <div key={`empty-${i}`} aria-hidden="true" />
           ))}
