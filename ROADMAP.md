@@ -83,6 +83,8 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 ## v2.6.23 — Release notes
 - [x] A short Romanian note for every version, shown in the update prompt; a git tag and a GitHub Release for every version, published by CI after a successful deploy
 
+## Docs — Credits
+- [x] Credits and sources page (`CREDITS.md`): Bible edition (Synodal 1988, EIBMBOR), prayers, calendar, quotes, audio (ElevenLabs, Suno), radio stations, monasteries, fonts, software
+
 ## Next
-- [ ] Credits and sources page (`CREDITS.md`)
 - [ ] Audio files moved out of the git repository
