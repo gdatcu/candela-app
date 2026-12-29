@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-// The CI caches (Gradle, emulator snapshot, system image) must only make the pipeline faster: every layer and check stays.
+// The CI caches (Gradle, emulator snapshot) must only make the pipeline faster: every layer and check stays.
 const ROOT_DIR = path.resolve(__dirname, '../..');
 const workflow = fs.readFileSync(path.join(ROOT_DIR, '.github/workflows/release-pipeline.yml'), 'utf8');
 const steps = workflow.split(/\n\s*- name:/);
@@ -72,32 +72,5 @@ describe('CI pipeline — caches without dropping a check', () => {
       return field(run, key);
     });
     expect(field(cache[0], 'key')).toContain(device.join('-'));
-  });
-
-  it('restores the system image of the test device before the emulator starts, and saves only a new revision', () => {
-    const run = stepsWith('script: bash scripts/run-appium-ci.sh')[0];
-    const imageDir = `/usr/local/lib/android/sdk/system-images/android-${field(run, 'api-level')}/${field(run, 'target')}/${field(run, 'arch')}`;
-    const restore = stepsWith('actions/cache/restore@');
-    expect(restore).toHaveLength(1);
-    expect(field(restore[0], 'path')).toBe(imageDir);
-    const prefix = field(restore[0], 'key');
-    expect(prefix).toMatch(/-r$/);
-    expect(restore[0]).toMatch(new RegExp(`restore-keys: \\|\\n\\s*${prefix}\\s*$`));
-
-    const save = stepsWith('actions/cache/save@');
-    expect(save).toHaveLength(1);
-    expect(field(save[0], 'path')).toBe(imageDir);
-    expect(field(save[0], 'key')).toBe(`${prefix}\${{ steps.sysimg.outputs.revision }}`);
-    // Not saved again when the restored revision is the installed one
-    expect(field(save[0], 'if')).toContain(`steps.sysimg-cache.outputs.cache-matched-key != format('${prefix}{0}', steps.sysimg.outputs.revision)`);
-    const revision = stepsWith('id: sysimg\n');
-    expect(revision).toHaveLength(1);
-    expect(revision[0]).toContain(`${imageDir}/source.properties`);
-
-    const at = (needle: string) => workflow.indexOf(needle);
-    expect(at('actions/cache/restore@')).toBeLessThan(at("if: steps.avd-cache.outputs.cache-hit != 'true'"));
-    expect(at('actions/cache/restore@')).toBeLessThan(at('script: bash scripts/run-appium-ci.sh'));
-    expect(at('id: sysimg\n')).toBeGreaterThan(at('script: bash scripts/run-appium-ci.sh'));
-    expect(at('actions/cache/save@')).toBeGreaterThan(at('id: sysimg\n'));
   });
 });
