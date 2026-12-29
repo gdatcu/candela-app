@@ -39,6 +39,12 @@ interface CatismaEntry {
 const bibleIndex = bibleIndexRaw as BibleBookMeta[];
 const catismeList = catismeRaw as CatismaEntry[];
 
+/**
+ * Chapter headings up to this length (every psalm title, Plângerile 1) show as a small heading;
+ * longer openings (Estera 1) as an unnumbered paragraph in the reading type.
+ */
+const SHORT_HEADING_MAX_CHARS = 300;
+
 /** Shown while a book file loads (1–2 s on a slow connection), so a tap never looks ignored. */
 function BookLoading({ bookName }: { bookName: string }) {
   return (
@@ -387,6 +393,15 @@ export function BibleView({
               <p className="font-sans text-xs text-pergament-muted dark:text-nocturn-muted">
                 Atinge orice verset pentru a-l copia, salva la favorite sau adăuga o notiță.
               </p>
+
+              {chapterData.heading &&
+                (chapterData.heading.length <= SHORT_HEADING_MAX_CHARS ? (
+                  <h3 className="px-2.5 font-display text-[0.92em] font-semibold italic leading-snug text-pergament-accent dark:text-nocturn-accent">
+                    {chapterData.heading}
+                  </h3>
+                ) : (
+                  <p className="px-2.5 text-pretty">{chapterData.heading}</p>
+                ))}
 
               {chapterData.verses.map((verse) => {
                 const verseId = `${selectedBookMeta.id}:${selectedChapterNum}:${verse.number}`;

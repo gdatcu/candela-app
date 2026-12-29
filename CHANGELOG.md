@@ -2,6 +2,16 @@
 
 All notable changes to Candela. Versions follow `version` in `package.json`, which also drives the in-app update prompt. Dates are when the change reached `main`. Each version also has a short Romanian note in `src/data/release-notes.json`, which the update prompt shows; the section below becomes the text of the version's GitHub Release.
 
+## 2.6.24 (29 Dec 2026)
+### Bible: the 1914 Synodal edition
+- The 80 books now hold the Bible of the Holy Synod of 1914 (Tipografia Cărților Bisericești, București), translated from the Septuagint and in the public domain. The text comes from the Romanian Wikisource transcription, as prepared by only.bible. It replaces the 1988 Synodal edition (EIBMBOR); sources and licence are in `CREDITS.md`.
+- Light spelling update: no stress marks (*erà* → *era*), the apostrophe used as a hyphen written as a hyphen (*s’a* → *s-a*), *’nainte* → *înainte*. Old words and forms stay as printed (*pre*, *carele*).
+- Psalm titles, and the openings of Estera 1 and Plângerile 1, appear above verse 1: short ones as a small heading, the long opening of Estera 1 as a paragraph. They have no verse number and can't be bookmarked.
+- Chapter counts follow the 1914 text: Ioil has 3 chapters (was 4), Maleahi 4 (was 3).
+- In the Old Testament some verses are numbered differently than in 1988, so a saved bookmark or note can now point to a nearby verse. The New Testament is almost unchanged.
+- The offline Bible cache has a new name (`candela-bible-v2`), and the old one is deleted at start, so books saved for offline reading also get the new text.
+- Tests: every chapter heading and verse is checked for cedillas, stress marks and stray apostrophes; chapter counts and the 153 headings are checked; reader tests for both heading styles and an end-to-end check on Psalmul 50.
+
 ## 2.6.23 (29 Dec 2026)
 ### Release notes
 - Every version has a short Romanian note in `src/data/release-notes.json`. CI writes it into `downloads/version.json`, and the Android update banner and the update check in *Setări* show it under "Ce este nou". The old fixed note ("Cea mai nouă versiune Candela") is no longer shown.
