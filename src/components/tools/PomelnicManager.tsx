@@ -311,29 +311,28 @@ export function PomelnicManager({
             aria-label="Nume de botez"
             className="min-h-[46px] w-full rounded-xl border border-pergament-border bg-pergament-bg px-3.5 text-base text-pergament-text placeholder:text-pergament-muted/75 focus:border-pergament-gold focus:outline-none dark:border-nocturn-border dark:bg-nocturn-bg dark:text-nocturn-text dark:placeholder:text-nocturn-muted/75"
           />
-          <div className="flex gap-2">
-            <input
-              type="text"
-              value={noteInput}
-              onChange={(e) => setNoteInput(e.target.value)}
-              placeholder={
-                activeGroup === 'vii'
-                  ? 'Mențiune opțională (ex: cu familia, bolnav)'
-                  : 'Mențiune opțională (ex: bunicul, cu tot neamul)'
-              }
-              aria-label="Mențiune opțională"
-              className="min-h-[46px] min-w-0 flex-1 rounded-xl border border-pergament-border bg-pergament-bg px-3.5 text-sm text-pergament-text placeholder:text-pergament-muted/75 focus:border-pergament-gold focus:outline-none dark:border-nocturn-border dark:bg-nocturn-bg dark:text-nocturn-text dark:placeholder:text-nocturn-muted/75"
-            />
-            <button
-              type="submit"
-              disabled={!nameInput.trim()}
-              aria-label="Adaugă în pomelnic"
-              className="inline-flex min-h-[46px] shrink-0 items-center gap-1.5 rounded-xl bg-pergament-accent px-4 text-sm font-semibold text-white transition-opacity hover:opacity-95 disabled:opacity-40 dark:bg-nocturn-gold dark:text-nocturn-bg"
-            >
-              <Plus className="h-4 w-4" aria-hidden="true" />
-              <span>Adaugă</span>
-            </button>
-          </div>
+          <input
+            type="text"
+            value={noteInput}
+            onChange={(e) => setNoteInput(e.target.value)}
+            placeholder={
+              activeGroup === 'vii'
+                ? 'Mențiune opțională (ex: cu familia, bolnav)'
+                : 'Mențiune opțională (ex: bunicul, cu tot neamul)'
+            }
+            aria-label="Mențiune opțională"
+            className="min-h-[46px] w-full rounded-xl border border-pergament-border bg-pergament-bg px-3.5 text-sm text-pergament-text placeholder:text-pergament-muted/75 focus:border-pergament-gold focus:outline-none dark:border-nocturn-border dark:bg-nocturn-bg dark:text-nocturn-text dark:placeholder:text-nocturn-muted/75"
+          />
+          {/* Own row: the note box keeps the full width on a phone, also with larger text */}
+          <button
+            type="submit"
+            disabled={!nameInput.trim()}
+            aria-label="Adaugă în pomelnic"
+            className="inline-flex min-h-[46px] w-full items-center justify-center gap-1.5 rounded-xl bg-pergament-accent px-4 text-sm font-semibold text-white transition-opacity hover:opacity-95 disabled:opacity-40 dark:bg-nocturn-gold dark:text-nocturn-bg"
+          >
+            <Plus className="h-4 w-4" aria-hidden="true" />
+            <span>Adaugă</span>
+          </button>
         </div>
       </form>
 
@@ -397,22 +396,27 @@ export function PomelnicManager({
                     </div>
                   </div>
                 ) : (
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="min-w-0 flex-1 pl-1">
-                      <p className="font-serif text-base font-medium text-pergament-text dark:text-nocturn-text">
+                  <div className="space-y-1">
+                    {/* The name gets the full width and the 4 actions sit on a second row, so long names and larger app text don't squeeze into a narrow column */}
+                    <div className="min-w-0 px-1 pt-0.5">
+                      <p className="break-words font-serif text-base font-medium text-pergament-text dark:text-nocturn-text">
                         <span className="mr-2 font-sans text-xs font-semibold text-pergament-muted dark:text-nocturn-muted">
                           {idx + 1}.
                         </span>
                         {entry.name}
                       </p>
                       {entry.note && (
-                        <p className="mt-0.5 pl-5 text-xs italic text-pergament-muted dark:text-nocturn-muted">
+                        <p className="mt-0.5 break-words pl-5 text-xs italic text-pergament-muted dark:text-nocturn-muted">
                           {entry.note}
                         </p>
                       )}
                     </div>
 
-                    <div className="flex items-center gap-0.5">
+                    <div
+                      role="group"
+                      aria-label={`Acțiuni pentru ${entry.name}`}
+                      className="flex items-center justify-end gap-1 border-t border-pergament-border/70 pt-1 dark:border-nocturn-border/70"
+                    >
                       <button
                         type="button"
                         disabled={idx === 0}

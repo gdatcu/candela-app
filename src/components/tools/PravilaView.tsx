@@ -156,7 +156,7 @@ export function PravilaView({ onBack }: PravilaViewProps) {
           </div>
 
           <details className="rounded-2xl border border-pergament-border bg-pergament-card p-4 shadow-sm dark:border-nocturn-border dark:bg-nocturn-card">
-            <summary className="cursor-pointer font-display text-sm font-semibold text-pergament-text dark:text-nocturn-text">
+            <summary className="min-h-[44px] cursor-pointer py-2.5 font-display text-sm font-semibold text-pergament-text dark:text-nocturn-text">
               Personalizează rugăciunile din Pravilă ({state.pinnedPrayerIds.length} alese)
             </summary>
             <div className="mt-3 space-y-1.5">

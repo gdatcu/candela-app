@@ -30,7 +30,9 @@ import { warmPriorityBibleBooks } from './services/bibleLoader';
 import { applyThemeColor } from './services/themeColors';
 import { syncAndroidHomeWidget } from './services/widgetBridge';
 import {
+  clampAppTextScale,
   clampFontSize,
+  DEFAULT_APP_TEXT_SCALE,
   loadBookmarks,
   loadConfessionState,
   loadOnomastici,
@@ -105,6 +107,10 @@ export function App() {
       root.classList.remove('dark');
     }
     applyThemeColor(preferences.theme);
+    // A−/A+ for the whole app: every Tailwind size is in rem, so the root font size scales text and spacing.
+    // 100% leaves the browser's own base size (and the user's system setting) untouched.
+    const appScale = clampAppTextScale(preferences.appTextScale);
+    root.style.fontSize = appScale === DEFAULT_APP_TEXT_SCALE ? '' : `${appScale}%`;
     savePreferences(preferences);
   }, [preferences]);
 
@@ -487,7 +493,7 @@ export function App() {
         <div
           role="region"
           aria-label="Player Radio Ortodox"
-          className="fixed bottom-[72px] left-0 right-0 z-30 mx-auto max-w-2xl px-4"
+          className="fixed bottom-[4.5rem] left-0 right-0 z-30 mx-auto max-w-2xl px-4"
         >
           <div className="flex items-center justify-between gap-2.5 rounded-2xl border border-pergament-gold/50 bg-pergament-card/95 px-3.5 py-2 shadow-lg backdrop-blur dark:border-nocturn-gold/40 dark:bg-nocturn-card/95">
             <div className="flex min-w-0 flex-1 items-center gap-2.5">

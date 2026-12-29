@@ -2,6 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 import App from './App';
+import { loadPreferences } from './services/localStore';
 
 describe('Candela App integration flows', () => {
   it('renders Today calendar by default and navigates across all 4 bottom tabs', async () => {
@@ -41,6 +42,38 @@ describe('Candela App integration flows', () => {
 
     await user.click(themeBtn);
     expect(document.documentElement.classList.contains('dark')).toBe(false);
+  });
+
+  it('scales the whole app with A−/A+ in Setări and keeps the choice', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+    const root = document.documentElement;
+    expect(root.style.fontSize).toBe('');
+
+    await user.click(screen.getByRole('button', { name: 'Setări' }));
+    const bigger = screen.getByRole('button', { name: 'Text mai mare în aplicație' });
+    const smaller = screen.getByRole('button', { name: 'Text mai mic în aplicație' });
+    expect(smaller).toBeDisabled();
+
+    await user.click(bigger);
+    expect(root.style.fontSize).toBe('112.5%');
+    expect(screen.getByText('Text în toată aplicația (112,5%)')).toBeInTheDocument();
+
+    for (let i = 0; i < 3; i++) await user.click(bigger);
+    expect(root.style.fontSize).toBe('150%');
+    expect(bigger).toBeDisabled();
+    expect(loadPreferences().appTextScale).toBe(150);
+
+    // Back to 100%: the root font size is left to the browser again
+    for (let i = 0; i < 4; i++) await user.click(smaller);
+    expect(root.style.fontSize).toBe('');
+
+    // Mod Lizibilitate Mare also enlarges the whole app, and turning it off goes back to 100%
+    const largeMode = screen.getByRole('button', { name: /Mod Lizibilitate Mare/ });
+    await user.click(largeMode);
+    expect(root.style.fontSize).toBe('125%');
+    await user.click(largeMode);
+    expect(root.style.fontSize).toBe('');
   });
 
   it('adds and displays a Pomelnic entry strictly offline', async () => {
