@@ -2,6 +2,13 @@
 
 All notable changes to Candela. Versions follow `version` in `package.json`, which also drives the in-app update prompt. Dates are when the change reached `main`. Each version also has a short Romanian note in `src/data/release-notes.json`, which the update prompt shows; the section below becomes the text of the version's GitHub Release.
 
+## 2.6.27 (29 Dec 2026)
+### "Ce este nou" after a silent update
+- The web app updates itself in the background through its Service Worker, so people never saw what had changed: the Romanian note appeared only in the Android update banner and in *Setări → Verifică actualizări*. Now, on the first start of a newer version, a small card at the top says *Ce este nou în versiunea …* with that version's note from `src/data/release-notes.json`. It stays until it is closed (44 x 44 px button) and then doesn't come back for that version.
+- Not on a new install: a device that has never run Candela stores the current version and shows nothing. A device that used Candela before this card existed (it has saved preferences) sees the 2.6.27 note once. Not in the Android app, whose update banner already shows the note before installing.
+- Privacy: only the last version seen is kept, in `localStorage` on the device (`candela_whats_new_v1`); nothing is sent anywhere.
+- Tests: unit tests for the decision (new install, update, install from before the card, same version, older version, missing note, corrupted value) and for the card in the app (not on a new install, shown after an update, closed, not shown again); a new end-to-end test on the production build (`tests/e2e/whats-new.spec.ts`), including the 44 px close button and an axe scan of the card in both themes.
+
 ## 2.6.26 (29 Dec 2026)
 ### Biblie: no "Cap. 0" button on the first chapter
 - The previous and next chapter buttons under a chapter are now shown only when that chapter exists. Before, chapter 1 showed a faded, disabled *Cap. 0* button and the last chapter a *Cap. N+1* one (for example *Cap. 29* under Matei 28, and *Cap. 0* / *Cap. 152* at Psalms 1 and 151, also when a psalm is opened from the *Psaltire*); the 11 one-chapter books (Avdie, Filimon, Iuda, 2 and 3 Ioan and others) showed both *Cap. 0* and *Cap. 2*. Now chapter 1 shows only the next button (still on the right), the last chapter only the previous one, and a one-chapter book has no chapter buttons.

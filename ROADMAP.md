@@ -95,5 +95,8 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 ## v2.6.26 — Bible chapter buttons
 - [x] No *Cap. 0* button on chapter 1 and no button past the last chapter (also in the *Psaltire*); one-chapter books show no chapter buttons
 
+## v2.6.27 — Ce este nou
+- [x] After a silent web update, a one-time *Ce este nou* card with the new version's Romanian note: not on a new install, once per version, the last version seen kept on the device only
+
 ## Next
 - [ ] Audio files moved out of the git repository

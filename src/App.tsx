@@ -8,6 +8,7 @@ import {
   type GlobalSearchAction,
 } from './components/layout/GlobalSearchModal';
 import { Header } from './components/layout/Header';
+import { WhatsNewCard } from './components/layout/WhatsNewCard';
 import { BibleView, type BibleDeepLink } from './components/reader/BibleView';
 import { PrayersView } from './components/reader/PrayersView';
 import { MoreView, type MoreDeepLink } from './components/tools/MoreView';
@@ -29,6 +30,11 @@ import {
 import { warmPriorityBibleBooks } from './services/bibleLoader';
 import { applyThemeColor } from './services/themeColors';
 import { syncAndroidHomeWidget } from './services/widgetBridge';
+import {
+  saveLastSeenVersion,
+  whatsNewOnStart,
+  type WhatsNewNote,
+} from './services/whatsNew';
 import {
   clampAppTextScale,
   clampFontSize,
@@ -85,6 +91,17 @@ export function App() {
   const [radioState, setRadioState] = useState<RadioPlayerState>(() =>
     radioPlayer.getState()
   );
+  // "Ce este nou" after a silent web update. Read during the first render, before the effect below
+  // saves the preferences (which would make a new install look like an earlier one). The Android
+  // app already shows the note in its update banner, before the new version is installed.
+  const [whatsNewStart] = useState(() => (isNativeAndroid() ? null : whatsNewOnStart()));
+  const [whatsNew, setWhatsNew] = useState<WhatsNewNote | null>(
+    () => whatsNewStart?.show ?? null
+  );
+
+  useEffect(() => {
+    if (whatsNewStart?.remember) saveLastSeenVersion(whatsNewStart.remember);
+  }, [whatsNewStart]);
 
   useEffect(() => {
     return radioPlayer.subscribe(setRadioState);
@@ -139,6 +156,11 @@ export function App() {
     () => getCalendarDay(selectedDate),
     [selectedDate]
   );
+
+  const handleCloseWhatsNew = () => {
+    if (whatsNew) saveLastSeenVersion(whatsNew.version);
+    setWhatsNew(null);
+  };
 
   const handleToggleTheme = () => {
     setPreferences((prev) => ({
@@ -344,6 +366,14 @@ export function App() {
               </button>
             </div>
           </div>
+        )}
+
+        {whatsNew && (
+          <WhatsNewCard
+            version={whatsNew.version}
+            note={whatsNew.note}
+            onClose={handleCloseWhatsNew}
+          />
         )}
 
         {availableUpdate && (
