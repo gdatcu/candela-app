@@ -358,6 +358,11 @@ export function App() {
               <p className="mt-0.5 text-xs text-pergament-muted dark:text-nocturn-muted">
                 Descarcă și instalează cea mai nouă versiune Android (build #{availableUpdate.buildNumber}).
               </p>
+              {availableUpdate.notes && (
+                <p className="mt-1.5 text-sm text-pergament-text dark:text-nocturn-text">
+                  <span className="font-semibold">Ce este nou:</span> {availableUpdate.notes}
+                </p>
+              )}
             </div>
             <div className="flex shrink-0 items-center gap-1.5">
               <button

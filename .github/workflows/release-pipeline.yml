@@ -46,6 +46,9 @@ jobs:
       - name: Run Vitest suite with coverage
         run: npm run test:coverage
 
+      - name: Release note and CHANGELOG entry for this version
+        run: node scripts/release.mjs check
+
       - name: Production dependency security audit
         run: npm audit --omit=dev --audit-level=high
 
@@ -213,19 +216,10 @@ jobs:
           mkdir -p apk-release
           cp candela-built.apk apk-release/candela-latest.apk
           SHA256=$(sha256sum apk-release/candela-latest.apk | awk '{print $1}')
-          APP_VER=$(node -p "require('./package.json').version")
           RELEASED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
-          cat <<EOF > apk-release/version.json
-          {
-            "version": "${APP_VER}",
-            "buildNumber": ${{ github.run_number }},
-            "sha256": "${SHA256}",
-            "apkUrl": "https://candela.qualiadept.eu/downloads/candela-latest.apk",
-            "releasedAt": "${RELEASED_AT}",
-            "notes": "Cea mai nouă versiune Candela"
-          }
-          EOF
-          cat apk-release/version.json
+          # version.json carries this version's Romanian note (src/data/release-notes.json), shown in the update prompt
+          SHA256="$SHA256" RELEASED_AT="$RELEASED_AT" BUILD_NUMBER="${{ github.run_number }}" \
+            node scripts/release.mjs version-json apk-release/version.json
 
       - name: Upload Candela APK release artifact
         uses: actions/upload-artifact@v4
@@ -303,3 +297,31 @@ jobs:
           sw=$(curl -sS "$URL/sw.js")
           if grep -q 'htaccess' <<<"$sw"; then echo "sw.js precaches .htaccess (Apache 403 breaks the Service Worker install)"; exit 1; fi
           echo "Live headers OK"
+
+  github-release:
+    name: Tag & GitHub Release for this version (after a successful deploy)
+    runs-on: ubuntu-latest
+    needs: deploy-hostico
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Create tag v<version> and its GitHub Release (skipped when it already exists)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          VER=$(node -p "require('./package.json').version")
+          TAG="v$VER"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists (this push did not bump the version); nothing to do"
+            exit 0
+          fi
+          node scripts/release.mjs changelog "$VER" > release-body.md
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "Candela $VER" --notes-file release-body.md
+          echo "Published $TAG on $GITHUB_SHA"

@@ -81,6 +81,7 @@ export function SettingsView({
   const [notifStatus, setNotifStatus] = useState<string | null>(null);
   const [backupStatus, setBackupStatus] = useState<string | null>(null);
   const [updateStatus, setUpdateStatus] = useState<string | null>(null);
+  const [updateNotes, setUpdateNotes] = useState<string | null>(null);
   const [checkingUpdate, setCheckingUpdate] = useState(false);
   const [updateApkUrl, setUpdateApkUrl] = useState<string | null>(null);
   const [bibleStats, setBibleStats] = useState<OfflineBibleStats>({
@@ -125,8 +126,10 @@ export function SettingsView({
   const handleCheckUpdates = async () => {
     setCheckingUpdate(true);
     setUpdateStatus(null);
+    setUpdateNotes(null);
     const result = await checkForAppUpdate();
     setUpdateStatus(result.message);
+    setUpdateNotes(result.status === 'available' ? result.manifest?.notes ?? null : null);
     setUpdateApkUrl(result.status === 'available' ? result.manifest?.apkUrl ?? APK_LATEST_URL : null);
     setCheckingUpdate(false);
   };
@@ -667,6 +670,11 @@ export function SettingsView({
         {updateStatus && (
           <p className="rounded-xl bg-pergament-surface px-3.5 py-2.5 text-xs font-medium text-pergament-text dark:bg-nocturn-elevated dark:text-nocturn-text">
             {updateStatus}
+          </p>
+        )}
+        {updateNotes && (
+          <p className="rounded-xl border border-pergament-gold/40 px-3.5 py-2.5 text-sm text-pergament-text dark:border-nocturn-gold/30 dark:text-nocturn-text">
+            <span className="font-semibold">Ce este nou:</span> {updateNotes}
           </p>
         )}
       </section>
