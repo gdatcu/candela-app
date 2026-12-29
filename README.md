@@ -16,7 +16,7 @@ The app is built for everyday prayer and for older users in particular: large te
 | **Mai multe** | Pomelnic (living and departed), private confession checklist with optional PIN, spiritual journal, daily prayer rule and reading plans, name days, memorial (parastas) calculator, days without weddings, Orthodox dictionary (40 terms), a map of 25 monasteries and cathedrals, live Orthodox radio, Candela Audio and settings with backup and restore. |
 
 Across the app:
-- **Candela Audio:** read recordings (*Citit*) for 35 prayers and sung versions (*Cântat*) for 21 of them, with speed control, -15 s / +30 s, sleep timer, lock-screen controls and an optional offline cache.
+- **Candela Audio:** read recordings (*Citit*) for 35 prayers and sung versions (*Cântat*) for all 35, with speed control, -15 s / +30 s, sleep timer, lock-screen controls and an optional offline cache.
 - **Reader:** adjustable font size, serif or sans-serif text, auto-scroll, keep-screen-on, offline text-to-speech and a "În Biserică" mode.
 - **Global search** across saints, prayers, Bible books, monasteries and dictionary terms, with exact names first and results grouped by type.
 - **Android home-screen widget** with the saint of the day, the cross type and the fasting rule.
@@ -63,7 +63,7 @@ Only `main` is deployed, and only after all five layers pass: the web app goes t
 
 ### How changes are made
 
-`main` is protected: every change goes through a `feat/*` branch and a pull request, with one commit per change and CI green before merge. A user-visible change bumps `version` in `package.json`, which drives the in-app update prompt. Automated reviewers follow [`AGENTS.md`](AGENTS.md).
+`main` is protected: every change goes through a `feat/*` branch and a pull request, with one commit per change and CI green before merge. A user-visible change bumps `version` in `package.json`, which drives the in-app update prompt, and adds a short Romanian note to `src/data/release-notes.json` (shown in that prompt) and a section to `CHANGELOG.md`. After a successful deploy, CI tags `v<version>` and publishes a [GitHub Release](https://github.com/gdatcu/candela-app/releases). Automated reviewers follow [`AGENTS.md`](AGENTS.md).
 
 ## Project structure
 

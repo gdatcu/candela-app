@@ -1,6 +1,55 @@
 # Changelog
 
-All notable changes to Candela. Versions follow `version` in `package.json`, which also drives the in-app update prompt. Dates are when the change reached `main`.
+All notable changes to Candela. Versions follow `version` in `package.json`, which also drives the in-app update prompt. Dates are when the change reached `main`. Each version also has a short Romanian note in `src/data/release-notes.json`, which the update prompt shows; the section below becomes the text of the version's GitHub Release.
+
+## 2.6.23 (29 Dec 2026)
+### Release notes
+- Every version has a short Romanian note in `src/data/release-notes.json`. CI writes it into `downloads/version.json`, and the Android update banner and the update check in *Setări* show it under "Ce este nou". The old fixed note ("Cea mai nouă versiune Candela") is no longer shown.
+- After a successful deploy, CI tags `v<version>` and publishes a GitHub Release whose text is this CHANGELOG section. A push that doesn't bump the version publishes nothing.
+- The build fails when the version in `package.json` has no Romanian note or no CHANGELOG section (`scripts/release.mjs check` and a Vitest test).
+- CHANGELOG filled in for 2.6.14 to 2.6.22; README counts all 35 sung recordings.
+
+## 2.6.22 (29 Dec 2026)
+### Text size for the whole app
+- *Setări* → "Text în toată aplicația" (A− / A+, 100% to 150%): menus, buttons, the calendar and every *Mai multe* screen grow together. The reader keeps its own A− / A+ ("Mărimea textului la citire"). *Mod Lizibilitate Mare* also sets the app to at least 125%.
+- Pomelnic: each name has the full width with its 4 buttons on a second row; *Adaugă* has its own row.
+- Fixes for large text: the year switcher on *Zile în care nu se fac nunți*, prayer rows on *Rugăciuni*, the Pravila prayer picker, the global search box, the sticky reader toolbar and the radio bar.
+- Tests: the tap-target check also covers text boxes, selects, date pickers and text areas on every *Mai multe* screen, and every screen is checked at 150% for sideways scrolling and small targets.
+
+## 2.6.21 (28 Dec 2026)
+### Mai multe and search
+- *Mai multe* in four sections (Rugăciune personală, Ascultă, Calendar și tradiție, Setări) with compact rows; a *Setări* button in the header.
+- Global search ranks exact names first and groups results by type (Sfinți, Rugăciuni, Biblie, Mănăstiri, Dicționar); monasteries and dictionary terms open their own screen.
+- Opening a Bible book shows a loading message at once, and *Încearcă din nou* on failure; the 4 Gospels and the Psalms are cached in the background.
+
+## 2.6.20 (28 Dec 2026)
+### Content polish
+- Plain Romanian labels (no *Sleep Timer*, *Backup* or *buchet cap-coadă*); short search placeholders with the examples below the box.
+- One step count per rule, one theme switch (in the header), and a browser bar colour that follows the chosen theme.
+
+## 2.6.19 (28 Dec 2026)
+### Reader toolbar
+- The reader toolbar is one row (*Înapoi*, A−, A+, *Opțiuni*). The *Opțiuni* panel holds font, auto-scroll, keep screen on, offline voice, theme and favourite, each with a plain label and its state; auto-scroll and voice show a visible stop button.
+
+## 2.6.18 (28 Dec 2026)
+### Security headers live
+- `.htaccess` now reaches the server (the CI artifact had dropped dotfiles), so the security headers, HTTPS redirect, SPA fallback and CORS rules are live; the deploy checks them every time.
+- Offline mode works again: `.htaccess` is no longer in the Service Worker precache, where Apache's 403 stopped the Service Worker from installing.
+- The content security policy allows the radio streams.
+
+## 2.6.17 (28 Dec 2026)
+### Privacy
+- Fonts are self-hosted (no requests to Google Fonts), with `font-src 'self'`.
+- HTTPS redirect and HSTS; CORS for audio and `version.json` limited to the Android app.
+
+## 2.6.16 (28 Dec 2026)
+- Candela Audio: the last sung (*Cântat*) recordings; all 35 prayers now have a sung version.
+
+## 2.6.15 (28 Dec 2026)
+- Candela Audio: 3 more sung recordings and the Paraclesis of the Mother of God in 7 parts.
+
+## 2.6.14 (28 Dec 2026)
+- Candela Audio: 7 more sung recordings, and multi-part playback (long prayers play part after part).
 
 ## 2.6.13 (27 Dec 2026)
 ### Accessibility

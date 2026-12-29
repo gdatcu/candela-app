@@ -16,6 +16,20 @@ export interface RemoteApkManifest {
   notes?: string;
 }
 
+/** The fixed text version.json carried before 2.6.23; it says nothing, so it is not shown. */
+const GENERIC_RELEASE_NOTE = 'Cea mai nouă versiune Candela';
+export const MAX_RELEASE_NOTES_LENGTH = 400;
+
+/** The release note to show in the update prompt: plain text on one line, capped; undefined when there is nothing to say. */
+export function cleanReleaseNotes(raw: unknown): string | undefined {
+  if (typeof raw !== 'string') return undefined;
+  const text = raw.replace(/\s+/g, ' ').trim();
+  if (!text || text === GENERIC_RELEASE_NOTE) return undefined;
+  return text.length > MAX_RELEASE_NOTES_LENGTH
+    ? `${text.slice(0, MAX_RELEASE_NOTES_LENGTH - 1).trimEnd()}…`
+    : text;
+}
+
 export interface UpdateCheckResult {
   status: 'available' | 'up-to-date' | 'offline';
   manifest?: RemoteApkManifest;
@@ -100,7 +114,7 @@ export async function checkForAppUpdate(
       sha256: typeof data.sha256 === 'string' ? data.sha256 : undefined,
       apkUrl: data.apkUrl,
       releasedAt: typeof data.releasedAt === 'string' ? data.releasedAt : '',
-      notes: typeof data.notes === 'string' ? data.notes : undefined,
+      notes: cleanReleaseNotes(data.notes),
     };
 
     if (isUpdateAvailable(APP_VERSION, APP_BUILD_NUMBER, manifest)) {
