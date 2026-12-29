@@ -38,7 +38,7 @@ jobs:
       # checks each one live. src/components/audio/README.md says how to add or replace a recording.
       - name: No audio files in the repository
         run: |
-          found=$(find public -type f \( -iname '*.mp3' -o -iname '*.m4a' -o -iname '*.ogg' -o -iname '*.wav' \))
+          found=$(git ls-files | grep -iE '\.(mp3|m4a|ogg|wav|flac|aac)$' || true)
           if [ -n "$found" ]; then
             echo "::error::Audio is served from Hostico, not from git (see src/components/audio/README.md): $found"
             exit 1
@@ -342,9 +342,6 @@ jobs:
           local-dir: ./dist/
           server-dir: ${{ secrets.FTP_SERVER_DIR }}
           dangerous-clean-slate: false
-          # First sync without audio/ in dist/: a dry run, whose log must list nothing under audio/.
-          # The real sync is switched on in the next PR, once that log is checked.
-          dry-run: true
           exclude: |
             **/.git*
             **/.git*/**
