@@ -96,8 +96,9 @@ describe('CI pipeline — the MP3s are served from Hostico, outside git', () => 
     const unit = jobSteps('unit-integration-security');
     const guard = unit.filter((s) => s.includes('No audio files in the repository'));
     expect(guard).toHaveLength(1);
-    expect(guard[0]).toMatch(/find public -type f/);
-    expect(guard[0]).toContain("-iname '*.mp3'");
+    // Every tracked file, not only public/ (review nit on PR #21)
+    expect(guard[0]).toContain('git ls-files');
+    expect(guard[0]).toMatch(/mp3\|m4a\|ogg\|wav/);
     expect(guard[0]).toContain('exit 1');
     expect(unit.findIndex((s) => s.includes('No audio files'))).toBeLessThan(unit.findIndex((s) => s.includes('npm ci')));
     // The audio artifact and its checksum guard went with the MP3s
@@ -113,6 +114,9 @@ describe('CI pipeline — the MP3s are served from Hostico, outside git', () => 
     // FTP-Deploy-Action applies `exclude` to the server's file list too: excluded files are never deleted
     expect(lines(web[0], 'exclude')).toEqual(expect.arrayContaining(['audio/**', 'audio/', 'downloads/**', 'downloads/']));
     expect(field(web[0], 'dangerous-clean-slate')).toBe('false');
+    // A real sync again: the first one without audio/ ran as a dry run on main (run 52609275490) and
+    // listed nothing under audio/
+    expect(field(web[0], 'dry-run') ?? 'false').toBe('false');
   });
 
   it('runs the clean-slate sync only on downloads/ (it empties its folder first)', () => {
