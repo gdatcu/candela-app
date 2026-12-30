@@ -230,6 +230,125 @@ async function openMoreScreen(page: Page, title: string): Promise<void> {
   await expect(menuHeading).toBeHidden();
 }
 
+// The screens that show saved data (item 21), at 137,5% and then 150%: Azi on the longest feast with a name day,
+// Pomelnic (both lists, editing a name), Spovedanie with a PIN (locked, unlocked, PIN options), Jurnal, Onomastici,
+// Parastas, Harta with a monastery selected, the reader's audio bar with its controls, search and the radio bar.
+// `at` names the width in the messages ("at 360 px"). Call it first on a fresh page whose viewport is already set:
+// it refuses https, fixes the clock, seeds the data and opens the app.
+async function checkSavedDataScreens(page: Page, at: string): Promise<void> {
+  // Nothing leaves the test machine: the radio streams (and anything else on https) are refused
+  await page.context().route(/^https:\/\//, (route) => route.abort());
+  await page.clock.setFixedTime(SAVED_DATA_DAY);
+  // Set once, before the app starts (a later reload keeps what the app saved)
+  await page.addInitScript((data) => {
+    for (const [key, value] of Object.entries(data)) {
+      if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
+    }
+  }, SAVED_DATA);
+  await page.goto('/');
+  const nav = page.getByRole('navigation', { name: 'Navigare principală' });
+  const bigger = page.getByRole('button', { name: 'Text mai mare în aplicație' });
+  const backToList = page.getByRole('button', { name: 'Înapoi la listă' });
+  let clicks = 0;
+
+  // On 2.6.31 at 360 px: the reader's audio bar while a prayer plays stuck out of its card and the screen
+  // already at 100% (Controale 70 px, up to 218 px at 150%), the player's previous/next buttons 29-62 px,
+  // Anulează while editing a Pomelnic name 9/42 px and the map's OSM link 9 px at 150%
+  for (const [label, steps] of [
+    ['137,5%', 3],
+    ['150%', 4],
+  ] as const) {
+    const checkScreen = async (name: string) => {
+      const where = `${name} ${at} and ${label}, with saved data`;
+      expect(await horizontalOverflow(page), `${where}: wider than the screen`).toEqual([]);
+      expect(await cardOverflow(page), `${where}: sticks out of its card`).toEqual([]);
+    };
+
+    await page.getByRole('button', { name: 'Setări', exact: true }).click();
+    for (; clicks < steps; clicks++) await bigger.click();
+    await expect(page.getByText(`Text în toată aplicația (${label})`)).toBeVisible();
+
+    // Azi on the day of the longest feast title, with today's name day
+    await nav.getByRole('button', { name: 'Azi', exact: true }).click();
+    await page.getByRole('tab', { name: 'Ziua', exact: true }).click();
+    await expect(page.getByText('Mama Elena-Alexandra Constantinescu')).toBeVisible();
+    await checkScreen('Azi');
+
+    await openMoreScreen(page, 'Pomelnic');
+    await expect(page.getByText('Arhimandritul Teofil cu toată obștea mănăstirii')).toBeVisible();
+    await checkScreen('Pomelnic, Vii');
+    await page.getByRole('button', { name: 'Editează Arhimandritul Teofil cu toată obștea mănăstirii' }).click();
+    await expect(page.getByRole('button', { name: 'Salvează', exact: true })).toBeVisible();
+    await checkScreen('Pomelnic, editing a name');
+    await page.getByRole('button', { name: 'Anulează', exact: true }).click();
+    await page.getByRole('tab', { name: /^Adormiți/ }).click();
+    await expect(page.getByText('Constantin-Alexandru')).toBeVisible();
+    await checkScreen('Pomelnic, Adormiți');
+
+    await openMoreScreen(page, 'Ghid de Spovedanie');
+    await expect(page.getByRole('heading', { name: 'Ghid de Spovedanie protejat' })).toBeVisible();
+    await checkScreen('Ghid de Spovedanie, locked');
+    // A password box has no textbox role, so find it by its label
+    await page.getByLabel('Cod PIN din 4 cifre').fill('1234');
+    await page.getByRole('button', { name: 'Deblochează', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'PIN activ', exact: true })).toBeVisible();
+    await checkScreen('Ghid de Spovedanie, PIN set');
+    await page.getByRole('button', { name: 'PIN activ', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Blochează acum', exact: true })).toBeVisible();
+    await checkScreen('Ghid de Spovedanie, PIN options');
+
+    await openMoreScreen(page, 'Jurnal Duhovnicesc');
+    await expect(page.getByText('Gânduri după Sfânta Liturghie de la Mănăstirea Sihăstria Putnei')).toBeVisible();
+    await checkScreen('Jurnal Duhovnicesc');
+
+    await openMoreScreen(page, 'Onomastici');
+    await expect(page.getByText('Astăzi! La mulți ani!')).toBeVisible();
+    await checkScreen('Onomastici');
+
+    await openMoreScreen(page, 'Calculator Parastas');
+    await expect(page.getByText('Ioan-Constantin Popescu-Vlădescu (tata)').first()).toBeVisible();
+    await checkScreen('Calculator Parastas');
+
+    await openMoreScreen(page, 'Harta Mănăstirilor');
+    await page.getByRole('button', { name: /^Mănăstirea Peștera Sfântului Apostol Andrei/ }).first().click();
+    await expect(page.getByRole('link', { name: 'OSM' })).toBeVisible();
+    await checkScreen('Harta Mănăstirilor, a monastery selected');
+
+    // The reader's audio bar while a sung prayer in 7 parts "plays" (there are no MP3s here, so it stops
+    // with an error, but the time line, the parts and Controale stay, as on a phone)
+    await nav.getByRole('button', { name: 'Rugăciuni', exact: true }).click();
+    await page.getByRole('button', { name: /^Paraclisul Preasfintei Născătoare de Dumnezeu/ }).first().click();
+    await expect(backToList).toBeVisible();
+    await page
+      .getByRole('group', { name: 'Stil audio rugăciune' })
+      .getByRole('button', { name: 'Cântat', exact: true })
+      .click();
+    await page.getByRole('button', { name: /^Ascultă .*\(Cântat\)$/ }).click();
+    await page.getByRole('button', { name: 'Controale', exact: true }).click();
+    await expect(page.getByRole('button', { name: 'Înapoi 15 secunde' })).toBeVisible();
+    await expect(page.getByRole('button', { name: /Redare continuă/ })).toBeVisible();
+    await checkScreen('Paraclis, audio bar with its controls');
+    await backToList.click();
+    await expect(page.getByRole('searchbox').first()).toBeVisible();
+
+    await page.getByRole('button', { name: 'Căutare globală', exact: true }).click();
+    await page.getByRole('searchbox', { name: 'Căutare globală' }).fill('sfântul');
+    await expect(page.getByRole('region', { name: /^Sfinți/ })).toBeVisible();
+    await checkScreen('Căutare globală, many results');
+    await page.getByRole('button', { name: 'Închide căutarea' }).click();
+    await expect(page.getByRole('searchbox', { name: 'Căutare globală' })).toBeHidden();
+
+    // Last, and closed again: the radio bar sits above the bottom bar on every screen
+    await openMoreScreen(page, 'Radio Ortodox');
+    await page.getByRole('button', { name: 'Ascultă Radio Trinitas', exact: true }).click();
+    const radioBar = page.getByRole('region', { name: 'Player Radio Ortodox' });
+    await expect(radioBar).toBeVisible();
+    await checkScreen('Radio Ortodox, a station on');
+    await radioBar.getByRole('button', { name: 'Închide player radio' }).click();
+    await expect(radioBar).toBeHidden();
+  }
+}
+
 test.describe('Layer 3 — Accessibility & Elderly UX Checks', () => {
   test('has zero critical or serious WCAG violations in Pergament and Nocturn themes', async ({
     page,
@@ -419,7 +538,7 @@ test.describe('Layer 3 — Accessibility & Elderly UX Checks', () => {
     }
   });
 
-  test('A−/A+ for the whole app: at the largest size (150%) nothing scrolls sideways and every target stays >= 44x44px', async ({
+  test('A−/A+ for the whole app: at the largest size (150%) nothing scrolls sideways or sticks out of its card and every target stays >= 44x44px', async ({
     page,
   }) => {
     test.setTimeout(120_000);
@@ -439,9 +558,11 @@ test.describe('Layer 3 — Accessibility & Elderly UX Checks', () => {
     await page.reload();
     await expect.poll(rootFontSize).toBeCloseTo(baseSize * 1.5, 1);
 
+    // On this profile's own screen (desktop 1280 px, Pixel 5 393 px); the 360 px tests below cover the narrowest phone
     const checkScreen = async (name: string) => {
       expect(await smallTapTargets(page), `${name} at 150%`).toEqual([]);
       expect(await horizontalOverflow(page), `${name} at 150%`).toEqual([]);
+      expect(await cardOverflow(page), `${name} at 150%: sticks out of its card`).toEqual([]);
     };
 
     await checkScreen('Azi');
@@ -639,117 +760,17 @@ test.describe('Layer 3 — Accessibility & Elderly UX Checks', () => {
     page,
   }) => {
     test.setTimeout(240_000);
-    // Nothing leaves the test machine: the radio streams (and anything else on https) are refused
-    await page.context().route(/^https:\/\//, (route) => route.abort());
-    await page.clock.setFixedTime(SAVED_DATA_DAY);
-    // Set once, before the app starts (a later reload keeps what the app saved)
-    await page.addInitScript((data) => {
-      for (const [key, value] of Object.entries(data)) {
-        if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify(value));
-      }
-    }, SAVED_DATA);
     await page.setViewportSize({ width: 360, height: 740 });
-    await page.goto('/');
-    const nav = page.getByRole('navigation', { name: 'Navigare principală' });
-    const bigger = page.getByRole('button', { name: 'Text mai mare în aplicație' });
-    const backToList = page.getByRole('button', { name: 'Înapoi la listă' });
-    let clicks = 0;
+    await checkSavedDataScreens(page, 'at 360 px');
+  });
 
-    // On 2.6.31 at 360 px: the reader's audio bar while a prayer plays stuck out of its card and the screen
-    // already at 100% (Controale 70 px, up to 218 px at 150%), the player's previous/next buttons 29-62 px,
-    // Anulează while editing a Pomelnic name 9/42 px and the map's OSM link 9 px at 150%
-    for (const [label, steps] of [
-      ['137,5%', 3],
-      ['150%', 4],
-    ] as const) {
-      const checkScreen = async (name: string) => {
-        const where = `${name} at 360 px and ${label}, with saved data`;
-        expect(await horizontalOverflow(page), `${where}: wider than the screen`).toEqual([]);
-        expect(await cardOverflow(page), `${where}: sticks out of its card`).toEqual([]);
-      };
-
-      await page.getByRole('button', { name: 'Setări', exact: true }).click();
-      for (; clicks < steps; clicks++) await bigger.click();
-      await expect(page.getByText(`Text în toată aplicația (${label})`)).toBeVisible();
-
-      // Azi on the day of the longest feast title, with today's name day
-      await nav.getByRole('button', { name: 'Azi', exact: true }).click();
-      await page.getByRole('tab', { name: 'Ziua', exact: true }).click();
-      await expect(page.getByText('Mama Elena-Alexandra Constantinescu')).toBeVisible();
-      await checkScreen('Azi');
-
-      await openMoreScreen(page, 'Pomelnic');
-      await expect(page.getByText('Arhimandritul Teofil cu toată obștea mănăstirii')).toBeVisible();
-      await checkScreen('Pomelnic, Vii');
-      await page.getByRole('button', { name: 'Editează Arhimandritul Teofil cu toată obștea mănăstirii' }).click();
-      await expect(page.getByRole('button', { name: 'Salvează', exact: true })).toBeVisible();
-      await checkScreen('Pomelnic, editing a name');
-      await page.getByRole('button', { name: 'Anulează', exact: true }).click();
-      await page.getByRole('tab', { name: /^Adormiți/ }).click();
-      await expect(page.getByText('Constantin-Alexandru')).toBeVisible();
-      await checkScreen('Pomelnic, Adormiți');
-
-      await openMoreScreen(page, 'Ghid de Spovedanie');
-      await expect(page.getByRole('heading', { name: 'Ghid de Spovedanie protejat' })).toBeVisible();
-      await checkScreen('Ghid de Spovedanie, locked');
-      // A password box has no textbox role, so find it by its label
-      await page.getByLabel('Cod PIN din 4 cifre').fill('1234');
-      await page.getByRole('button', { name: 'Deblochează', exact: true }).click();
-      await expect(page.getByRole('button', { name: 'PIN activ', exact: true })).toBeVisible();
-      await checkScreen('Ghid de Spovedanie, PIN set');
-      await page.getByRole('button', { name: 'PIN activ', exact: true }).click();
-      await expect(page.getByRole('button', { name: 'Blochează acum', exact: true })).toBeVisible();
-      await checkScreen('Ghid de Spovedanie, PIN options');
-
-      await openMoreScreen(page, 'Jurnal Duhovnicesc');
-      await expect(page.getByText('Gânduri după Sfânta Liturghie de la Mănăstirea Sihăstria Putnei')).toBeVisible();
-      await checkScreen('Jurnal Duhovnicesc');
-
-      await openMoreScreen(page, 'Onomastici');
-      await expect(page.getByText('Astăzi! La mulți ani!')).toBeVisible();
-      await checkScreen('Onomastici');
-
-      await openMoreScreen(page, 'Calculator Parastas');
-      await expect(page.getByText('Ioan-Constantin Popescu-Vlădescu (tata)').first()).toBeVisible();
-      await checkScreen('Calculator Parastas');
-
-      await openMoreScreen(page, 'Harta Mănăstirilor');
-      await page.getByRole('button', { name: /^Mănăstirea Peștera Sfântului Apostol Andrei/ }).first().click();
-      await expect(page.getByRole('link', { name: 'OSM' })).toBeVisible();
-      await checkScreen('Harta Mănăstirilor, a monastery selected');
-
-      // The reader's audio bar while a sung prayer in 7 parts "plays" (there are no MP3s here, so it stops
-      // with an error, but the time line, the parts and Controale stay, as on a phone)
-      await nav.getByRole('button', { name: 'Rugăciuni', exact: true }).click();
-      await page.getByRole('button', { name: /^Paraclisul Preasfintei Născătoare de Dumnezeu/ }).first().click();
-      await expect(backToList).toBeVisible();
-      await page
-        .getByRole('group', { name: 'Stil audio rugăciune' })
-        .getByRole('button', { name: 'Cântat', exact: true })
-        .click();
-      await page.getByRole('button', { name: /^Ascultă .*\(Cântat\)$/ }).click();
-      await page.getByRole('button', { name: 'Controale', exact: true }).click();
-      await expect(page.getByRole('button', { name: 'Înapoi 15 secunde' })).toBeVisible();
-      await expect(page.getByRole('button', { name: /Redare continuă/ })).toBeVisible();
-      await checkScreen('Paraclis, audio bar with its controls');
-      await backToList.click();
-      await expect(page.getByRole('searchbox').first()).toBeVisible();
-
-      await page.getByRole('button', { name: 'Căutare globală', exact: true }).click();
-      await page.getByRole('searchbox', { name: 'Căutare globală' }).fill('sfântul');
-      await expect(page.getByRole('region', { name: /^Sfinți/ })).toBeVisible();
-      await checkScreen('Căutare globală, many results');
-      await page.getByRole('button', { name: 'Închide căutarea' }).click();
-      await expect(page.getByRole('searchbox', { name: 'Căutare globală' })).toBeHidden();
-
-      // Last, and closed again: the radio bar sits above the bottom bar on every screen
-      await openMoreScreen(page, 'Radio Ortodox');
-      await page.getByRole('button', { name: 'Ascultă Radio Trinitas', exact: true }).click();
-      const radioBar = page.getByRole('region', { name: 'Player Radio Ortodox' });
-      await expect(radioBar).toBeVisible();
-      await checkScreen('Radio Ortodox, a station on');
-      await radioBar.getByRole('button', { name: 'Închide player radio' }).click();
-      await expect(radioBar).toBeHidden();
-    }
+  test('desktop (1280 px) and Pixel 5 (393 px) at 137,5% and 150% with saved data: no screen is wider than the screen and nothing sticks out of its card', async ({
+    page,
+  }) => {
+    test.setTimeout(240_000);
+    // Each profile at its own width (the desktop one has the sm: layouts). Measured on live 2.6.32 before this test
+    // was added: nothing past the screen or a card on either width, at 137,5% or 150%
+    const width = page.viewportSize()!.width;
+    await checkSavedDataScreens(page, `at ${width} px`);
   });
 });
