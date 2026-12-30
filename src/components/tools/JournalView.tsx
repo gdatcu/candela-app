@@ -110,11 +110,11 @@ export function JournalView({ onBack }: JournalViewProps) {
       </div>
 
       <section className="rounded-2xl border border-pergament-border bg-pergament-card p-5 shadow-sm dark:border-nocturn-border dark:bg-nocturn-card">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-pergament-surface text-pergament-accent dark:bg-nocturn-elevated dark:text-nocturn-gold">
             <NotebookPen className="h-6 w-6" aria-hidden="true" />
           </div>
-          <div>
+          <div className="min-w-[9rem] flex-1">
             <h2 className="font-display text-2xl font-semibold text-pergament-text dark:text-nocturn-text">
               Jurnal Duhovnicesc
             </h2>

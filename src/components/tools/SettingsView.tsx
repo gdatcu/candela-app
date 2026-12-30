@@ -239,14 +239,14 @@ export function SettingsView({
           <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-pergament-muted dark:text-nocturn-muted">
             Temă vizuală
           </p>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={() =>
                 onUpdatePreferences((prev) => ({ ...prev, theme: 'pergament' }))
               }
               aria-pressed={preferences.theme === 'pergament'}
-              className={`flex min-h-[48px] items-center justify-center gap-2 rounded-xl border text-sm font-semibold transition-colors ${
+              className={`flex min-h-[48px] min-w-[6.25rem] flex-1 items-center justify-center gap-2 rounded-xl border text-sm font-semibold transition-colors ${
                 preferences.theme === 'pergament'
                   ? 'border-pergament-accent bg-pergament-accent/10 text-pergament-accent dark:border-nocturn-gold dark:bg-nocturn-gold/15 dark:text-nocturn-gold'
                   : 'border-pergament-border bg-pergament-surface/60 text-pergament-muted dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-muted'
@@ -261,7 +261,7 @@ export function SettingsView({
                 onUpdatePreferences((prev) => ({ ...prev, theme: 'nocturn' }))
               }
               aria-pressed={preferences.theme === 'nocturn'}
-              className={`flex min-h-[48px] items-center justify-center gap-2 rounded-xl border text-sm font-semibold transition-colors ${
+              className={`flex min-h-[48px] min-w-[6.25rem] flex-1 items-center justify-center gap-2 rounded-xl border text-sm font-semibold transition-colors ${
                 preferences.theme === 'nocturn'
                   ? 'border-pergament-accent bg-pergament-accent/10 text-pergament-accent dark:border-nocturn-gold dark:bg-nocturn-gold/15 dark:text-nocturn-gold'
                   : 'border-pergament-border bg-pergament-surface/60 text-pergament-muted dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-muted'
@@ -326,14 +326,14 @@ export function SettingsView({
               }));
             }}
             aria-pressed={preferences.fontSize >= 24}
-            className={`flex min-h-[48px] w-full items-center justify-between gap-3 rounded-xl border px-4 py-2.5 text-left text-sm font-semibold transition-colors ${
+            className={`flex min-h-[48px] w-full flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-2.5 text-left text-sm font-semibold transition-colors ${
               preferences.fontSize >= 24
                 ? 'border-pergament-accent bg-pergament-accent/10 text-pergament-accent dark:border-nocturn-gold dark:bg-nocturn-gold/15 dark:text-nocturn-gold'
                 : 'border-pergament-border bg-pergament-surface/60 text-pergament-text dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-text'
             }`}
           >
-            <span>Mod Lizibilitate Mare (text mărit și spațiat)</span>
-            <span className="text-xs">
+            <span className="min-w-[7rem] flex-1">Mod Lizibilitate Mare (text mărit și spațiat)</span>
+            <span className="ml-auto text-xs">
               {preferences.fontSize >= 24 ? 'Activ' : 'Activează'}
             </span>
           </button>

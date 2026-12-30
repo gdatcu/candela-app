@@ -336,14 +336,14 @@ export function BibleView({
 
                   {now && (
                     <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-pergament-gold/50 px-3.5 py-2 text-sm text-pergament-text dark:border-nocturn-gold/40 dark:text-nocturn-text">
-                      <p className="min-w-0 flex-1 break-words">
+                      <p className="min-w-[7rem] flex-1 break-words">
                         Salvat din ediția 1988. În ediția 1914, versetul este probabil {nowRef}.
                       </p>
                       <button
                         type="button"
                         onClick={() => handleJumpToChapter(bm.bookId, now.chapter)}
                         aria-label={`Deschide ${nowRef}`}
-                        className="inline-flex min-h-[44px] shrink-0 items-center rounded-xl px-3 font-semibold text-pergament-accent hover:bg-pergament-surface dark:text-nocturn-gold dark:hover:bg-nocturn-elevated"
+                        className="ml-auto inline-flex min-h-[44px] shrink-0 items-center rounded-xl px-3 font-semibold text-pergament-accent hover:bg-pergament-surface dark:text-nocturn-gold dark:hover:bg-nocturn-elevated"
                       >
                         Deschide
                       </button>

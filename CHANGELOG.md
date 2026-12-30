@@ -2,6 +2,19 @@
 
 All notable changes to Candela. Versions follow `version` in `package.json`, which also drives the in-app update prompt. Dates are when the change reached `main`. Each version also has a short Romanian note in `src/data/release-notes.json`, which the update prompt shows; the section below becomes the text of the version's GitHub Release.
 
+## 2.6.31 (30 Dec 2026)
+### Large text on narrow phones: every screen measured
+- Every screen was measured on the live 2.6.30 at 360 px with the text at 137,5% and 150% (*Text în toată aplicația*): Azi, Calendar lunar (this and next month), Rugăciuni, the reader and its *Opțiuni*, Biblie (both testaments, a chapter list, Matei 2, the Psaltire, the bookmarks), the Mai multe menu and all 12 of its screens, and the global search. At 137,5% only the map legend was cut off; at 150% seven places stuck out, all now fixed with the same pattern as 2.6.30 (the row wraps, the right-hand item keeps `ml-auto`, a text block keeps at least a set width):
+  - *Azi → Cuvânt de folos*: *Distribuie* was 30 px past the card (and the screen); it now goes to a second row on the right.
+  - *Pomelnic*: *Copiază pomelnicul* in the top bar was 30 px past the screen, and *Exportă* / *Importă* 11 px past their row; both rows wrap.
+  - *Ghid de Spovedanie*: *Protejează cu PIN* was 18 px past the top bar; it wraps.
+  - *Jurnal Duhovnicesc* and *Harta Mănăstirilor*: the title block next to the icon was 20 / 14 px too wide for the card; it now goes under the icon when it doesn't fit (at least 9rem wide).
+  - *Harta Mănăstirilor*: the legend under the map (*Lăcaș*, *Salvat*, *Vizitat*) was cut off by the card, 20 px at 137,5% and 54 px at 150%; it wraps.
+  - *Setări*: the *Pergament* label was 6 px wider than its button and *Activează* 4 px wider than the *Mod Lizibilitate Mare* button; the two theme buttons now stack when they don't fit side by side, and *Activează* goes under its label.
+- Also, without a measurement (it needs a bookmark from the 1988 text): the "probably verse ..." line under such a bookmark kept *Deschide* beside a text column that would shrink to about 75 px at 150%; the text now keeps at least 7rem and *Deschide* moves below it on the right.
+- At 100% nothing changes: every changed row stays on one line on a 360 px phone (checked in the live page with the new classes applied).
+- Tests: a new e2e test at 360 px goes through all these screens at 137,5% and 150% (with two seeded Bible bookmarks) and checks that nothing is wider than the screen and nothing sticks out of its card (a new `cardOverflow` check: the nearest rounded box with a border or a background).
+
 ## 2.6.30 (30 Dec 2026)
 ### Bible and Setări: nothing sticks out on narrow phones with large text
 - Under a chapter, the previous/next buttons no longer stick out of the reader card on a 360 px phone with the text at 125-150% (*Text în toată aplicația*). Measured on the live 2.6.29 at 360 px and 150%: every pair was too wide for its 251 px row, even inside a book (*Cap. 1* / *Cap. 3* by 14.5 px, *Cap. 150* / *Pilde 1* by 17.9 px), with each label already squeezed onto 2-3 lines (buttons 67-100 px high).
