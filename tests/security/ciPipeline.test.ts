@@ -234,7 +234,7 @@ describe('CI pipeline — test once, ship what was tested', () => {
     );
   });
 
-  it('deploys either the tested PR run's build or a build that passed every layer in this run', () => {
+  it("deploys either the tested PR run's build or a build that passed every layer in this run", () => {
     const deploy = job('deploy-hostico');
     expect(deploy).toContain("needs.tested-build.result == 'success'");
     expect(deploy).toContain(USE_PR_RUN);
