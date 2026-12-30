@@ -82,6 +82,8 @@ To keep the gate fast, the Android layer caches the Gradle downloads and build o
 
 The Android layer starts at once (it builds the web app itself and checks that its build matches the unit job's, file for file), every job has a time limit, the Appium spec gets one retry in a fresh app session, and each FTP upload one retry after a connection error.
 
+**Test once, ship what was tested.** After a merge, `scripts/tested-build.mjs` looks for the green pull-request run that tested exactly the merge commit's tree (GitHub tests a PR as its merge into `main`) with a signed APK and a newer build number. If there is one, the run on `main` skips the five layers and deploys that run's web app and APK, then checks the live site as always (about 1.5 min from merge to live instead of about 6). If `main` moved in between, or anything is in doubt, the full pipeline runs. The lookup and the deploy have read-only access to the repository's runs and artifacts.
+
 ### How changes are made
 
 `main` is protected: every change goes through a `feat/*` branch and a pull request, with one commit per change and CI green before merge. A user-visible change bumps `version` in `package.json`, which drives the in-app update prompt, and adds a short Romanian note to `src/data/release-notes.json` (shown in that prompt, and once in a *Ce este nou* card after the web app updates itself) and a section to `CHANGELOG.md`. After a successful deploy, CI tags `v<version>` and publishes a [GitHub Release](https://github.com/gdatcu/candela-app/releases). Automated reviewers follow [`AGENTS.md`](AGENTS.md).
