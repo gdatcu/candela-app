@@ -15,6 +15,12 @@ import {
 import bibleIndexRaw from '../../data/bible/index.json';
 import catismeRaw from '../../data/bible/catisme.json';
 import { loadBibleBook } from '../../services/bibleLoader';
+import {
+  findShiftedBookmarks,
+  loadBible1914NoticeClosed,
+  saveBible1914NoticeClosed,
+  type VerseRef,
+} from '../../services/bibleEditionNotice';
 import { matchesRomanianQuery } from '../../services/textSearch';
 import type {
   BibleBook,
@@ -25,6 +31,7 @@ import type {
   UserPreferences,
   VerseBookmark,
 } from '../../types/orthodox';
+import { BibleEditionNotice } from './BibleEditionNotice';
 import { BookmarkModal } from './BookmarkModal';
 import { SearchBar } from './SearchBar';
 import { TextReader } from './TextReader';
@@ -142,6 +149,18 @@ export function BibleView({
     () => new Map<string, VerseBookmark>(bookmarks.map((b) => [b.id, b])),
     [bookmarks]
   );
+
+  // Bookmarks saved on the 1988 text whose verse has another number in the 1914 text (since 2.6.24)
+  const shiftedBookmarks = useMemo(() => findShiftedBookmarks(bookmarks), [bookmarks]);
+  const shiftedById = useMemo(
+    () => new Map<string, VerseRef>(shiftedBookmarks.map((s) => [s.bookmark.id, s.now])),
+    [shiftedBookmarks]
+  );
+  const [editionNoticeClosed, setEditionNoticeClosed] = useState(loadBible1914NoticeClosed);
+  const closeEditionNotice = () => {
+    saveBible1914NoticeClosed();
+    setEditionNoticeClosed(true);
+  };
 
   const filteredBooks = useMemo(() => {
     return bibleIndex.filter((book) => {
@@ -266,6 +285,8 @@ export function BibleView({
           <div className="space-y-3">
             {bookmarks.map((bm) => {
               const ref = `${bm.bookName} ${bm.chapter}:${bm.verse}`;
+              const now = shiftedById.get(bm.id);
+              const nowRef = now ? `${bm.bookName} ${now.chapter}:${now.verse}` : '';
               return (
                 <article
                   key={bm.id}
@@ -275,7 +296,7 @@ export function BibleView({
                     <button
                       type="button"
                       onClick={() => handleJumpToChapter(bm.bookId, bm.chapter)}
-                      className="text-left font-display text-base font-semibold text-pergament-accent hover:underline dark:text-nocturn-gold"
+                      className="min-h-[44px] min-w-0 break-words text-left font-display text-base font-semibold text-pergament-accent hover:underline dark:text-nocturn-gold"
                     >
                       {ref}
                     </button>
@@ -306,6 +327,22 @@ export function BibleView({
                   <p className="mt-2 font-serif text-base leading-relaxed text-pergament-text dark:text-nocturn-text">
                     „{bm.text}”
                   </p>
+
+                  {now && (
+                    <div className="mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-pergament-gold/50 px-3.5 py-2 text-sm text-pergament-text dark:border-nocturn-gold/40 dark:text-nocturn-text">
+                      <p className="min-w-0 flex-1 break-words">
+                        Salvat din ediția 1988. În ediția 1914, versetul este probabil {nowRef}.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => handleJumpToChapter(bm.bookId, now.chapter)}
+                        aria-label={`Deschide ${nowRef}`}
+                        className="inline-flex min-h-[44px] shrink-0 items-center rounded-xl px-3 font-semibold text-pergament-accent hover:bg-pergament-surface dark:text-nocturn-gold dark:hover:bg-nocturn-elevated"
+                      >
+                        Deschide
+                      </button>
+                    </div>
+                  )}
 
                   {bm.note && (
                     <div className="mt-3 rounded-xl bg-pergament-surface/75 px-3.5 py-2.5 text-sm text-pergament-text/90 dark:bg-nocturn-elevated/80 dark:text-nocturn-text/90">
@@ -647,6 +684,18 @@ export function BibleView({
           <span>Semne de carte ({bookmarks.length})</span>
         </button>
       </div>
+
+      {/* Once, for bookmarks saved on the 1988 text that now point at another verse */}
+      {shiftedBookmarks.length > 0 && !editionNoticeClosed && (
+        <BibleEditionNotice
+          count={shiftedBookmarks.length}
+          onOpenBookmarks={() => {
+            closeEditionNotice();
+            setScreen('bookmarks');
+          }}
+          onClose={closeEditionNotice}
+        />
+      )}
 
       {/* Continue Reading Card */}
       {readingProgress && (

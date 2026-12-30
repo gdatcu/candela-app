@@ -98,5 +98,8 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 ## v2.6.27 — Ce este nou
 - [x] After a silent web update, a one-time *Ce este nou* card with the new version's Romanian note: not on a new install, once per version, the last version seen kept on the device only
 
+## v2.6.28 — Bookmarks from the 1988 Bible
+- [x] A one-time notice on *Biblie* for bookmarks saved before 2.6.24 whose verse has another number in the 1914 text, and a line under each one with the verse where it probably is now (verse map 1988 → 1914, numbers only)
+
 ## Next
 - [ ] Audio files moved out of the git repository
