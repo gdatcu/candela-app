@@ -114,5 +114,8 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 ## v2.6.31 — Large text on narrow phones (every screen)
 - [x] Every screen measured at 360 px with 137,5% and 150% text; *Azi*, *Pomelnic*, *Ghid de Spovedanie*, *Jurnal*, *Harta Mănăstirilor* and *Setări* rows wrap instead of sticking out of their card; e2e check of every screen at 360 px for both sizes (wider than the screen, or past its card)
 
+## v2.6.32 — Large text on narrow phones (screens with saved data)
+- [x] Screens with saved data measured at 360 px with 137,5% and 150% text (and the audio bar at 100%): the reader's *Candela Audio* bar, the audio player controls, editing a *Pomelnic* name and the selected monastery on the map now wrap instead of sticking out; e2e check with seeded data (Pomelnic, Spovedanie with a PIN, Jurnal, Onomastici, Parastas, Harta, radio, audio bar, search)
+
 ## Audio outside git (29–30 Dec 2026)
 - [x] The MP3s are served from the site only, listed with size and SHA-256 in `src/data/audio-manifest.json` and checked live before and after every deploy; since 30 Dec they are also gone from the git history

@@ -93,7 +93,7 @@ export function AudioPlayerControls({
             value={currentTime}
             onChange={(e) => onSeekTo(Number(e.target.value))}
             aria-label={scrubAriaLabel}
-            className={`flex-1 accent-pergament-accent dark:accent-nocturn-gold ${
+            className={`min-w-0 flex-1 accent-pergament-accent dark:accent-nocturn-gold ${
               compact ? 'h-1.5' : 'h-2'
             }`}
           />
@@ -101,8 +101,8 @@ export function AudioPlayerControls({
         </div>
       )}
 
-      {/* Transport row */}
-      <div className="flex items-center justify-center gap-2">
+      {/* Transport row: wraps on a narrow phone or with larger text instead of sticking out of the player */}
+      <div className="flex flex-wrap items-center justify-center gap-2">
         {onPrev && (
           <button
             type="button"
