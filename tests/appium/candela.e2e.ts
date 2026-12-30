@@ -1,21 +1,27 @@
 import { strict as assert } from 'node:assert';
 
+// The WebView context can be listed before its window is ready, or replaced while the app starts
+// (CI, 29-30 Dec: "No such context found" and "no such window: target window already closed" right
+// after the switch). Switch, prove the window answers, and try again for up to 30 s.
 async function switchToCapacitorWebView(): Promise<void> {
-  await browser.waitUntil(
-    async () => {
-      const contexts = (await browser.getContexts()) as string[];
-      return contexts.some((ctx) => ctx.includes('WEBVIEW_eu.qualiadept.candela'));
-    },
-    {
-      timeout: 30_000,
-      timeoutMsg: 'Capacitor WebView context did not appear within 30s',
+  const deadline = Date.now() + 30_000;
+  let lastError: unknown = 'no WEBVIEW_eu.qualiadept.candela context';
+  while (Date.now() < deadline) {
+    const contexts = (await browser.getContexts()) as string[];
+    const webview = contexts.find((ctx) => ctx.includes('WEBVIEW_eu.qualiadept.candela'));
+    if (webview) {
+      try {
+        await browser.switchContext(webview);
+        await browser.getUrl();
+        return;
+      } catch (error) {
+        lastError = error;
+        await browser.switchContext('NATIVE_APP').catch(() => undefined);
+      }
     }
-  );
-
-  const contexts = (await browser.getContexts()) as string[];
-  const webview = contexts.find((ctx) => ctx.includes('WEBVIEW_eu.qualiadept.candela'));
-  assert.ok(webview, 'Expected WEBVIEW_eu.qualiadept.candela context');
-  await browser.switchContext(webview);
+    await browser.pause(1000);
+  }
+  throw new Error(`Capacitor WebView not usable within 30s: ${String(lastError)}`);
 }
 
 describe('Layer 5 — Candela Android APK (Appium + Capacitor WebView)', () => {

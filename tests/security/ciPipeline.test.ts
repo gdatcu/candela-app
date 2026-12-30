@@ -110,20 +110,26 @@ describe('CI pipeline — the MP3s are served from Hostico, outside git', () => 
 
   it('never lets the web sync touch audio/ on the server', () => {
     const web = ftpSteps().filter((s) => field(s, 'local-dir') === './dist/');
-    expect(web).toHaveLength(1);
-    // FTP-Deploy-Action applies `exclude` to the server's file list too: excluded files are never deleted
-    expect(lines(web[0], 'exclude')).toEqual(expect.arrayContaining(['audio/**', 'audio/', 'downloads/**', 'downloads/']));
-    expect(field(web[0], 'dangerous-clean-slate')).toBe('false');
-    // A real sync again: the first one without audio/ ran as a dry run on main (run 52609275490) and
-    // listed nothing under audio/
-    expect(field(web[0], 'dry-run') ?? 'false').toBe('false');
+    // The sync and its one retry (connection timeouts to Hostico)
+    expect(web).toHaveLength(2);
+    for (const step of web) {
+      // FTP-Deploy-Action applies `exclude` to the server's file list too: excluded files are never deleted
+      expect(lines(step, 'exclude')).toEqual(expect.arrayContaining(['audio/**', 'audio/', 'downloads/**', 'downloads/']));
+      expect(field(step, 'dangerous-clean-slate')).toBe('false');
+      // A real sync again: the first one without audio/ ran as a dry run on main (run 52609275490) and
+      // listed nothing under audio/
+      expect(field(step, 'dry-run') ?? 'false').toBe('false');
+    }
   });
 
   it('runs the clean-slate sync only on downloads/ (it empties its folder first)', () => {
     const clean = ftpSteps().filter((s) => field(s, 'dangerous-clean-slate') === 'true');
-    expect(clean).toHaveLength(1);
-    expect(field(clean[0], 'local-dir')).toBe('./apk-release/');
-    expect(field(clean[0], 'server-dir')).toMatch(/\}\}downloads\/$/);
+    // The upload and its one retry
+    expect(clean).toHaveLength(2);
+    for (const step of clean) {
+      expect(field(step, 'local-dir')).toBe('./apk-release/');
+      expect(field(step, 'server-dir')).toMatch(/\}\}downloads\/$/);
+    }
   });
 
   it('checks every MP3 live before the first FTP upload and again after the last one', () => {
@@ -141,5 +147,57 @@ describe('CI pipeline — the MP3s are served from Hostico, outside git', () => 
     expect(steps[checkout]).toMatch(/sparse-checkout: \|\n\s*scripts\/audio-manifest\.mjs\n\s*src\/data\/audio-manifest\.json\n/);
     expect(checkout).toBeLessThan(steps.findIndex((s) => s.includes('actions/download-artifact@')));
     expect(steps.findIndex((s) => s.includes('actions/setup-node@'))).toBeLessThan(steps.findIndex((s) => s.includes(CHECK_LIVE)));
+  });
+});
+
+describe('CI pipeline — hardening and a shorter critical path, every check kept', () => {
+  const JOBS = [
+    'unit-integration-security',
+    'playwright-e2e-offline-a11y-security',
+    'android-apk-and-appium-e2e',
+    'deploy-hostico',
+    'github-release',
+  ];
+
+  it('gives every job a time limit, so a hung step fails instead of waiting 6 hours', () => {
+    for (const name of JOBS) expect(job(name), name).toMatch(/\n    timeout-minutes: \d+\n/);
+  });
+
+  it('starts the Android job at once: it builds the web app itself with the unit job\'s command and inputs', () => {
+    const android = job('android-apk-and-appium-e2e');
+    expect(android).not.toMatch(/\n    needs:/);
+    const build = 'VITE_APP_VERSION="$APP_VER" VITE_BUILD_NUMBER="${{ github.run_number }}" npm run build';
+    expect(job('unit-integration-security')).toContain(build);
+    expect(android).toContain(build);
+    expect(android).not.toContain('name: candela-web-dist');
+  });
+
+  it('proves the APK carries exactly the web app the other layers tested', () => {
+    const fingerprint = '(cd dist && find . -type f -print0 | sort -z | xargs -0 sha256sum) >';
+    expect(job('unit-integration-security')).toContain(`${fingerprint} web-dist.sha256`);
+    const android = jobSteps('android-apk-and-appium-e2e');
+    const check = android.findIndex((s) => s.includes('diff unit-fingerprint/web-dist.sha256 apk-web-dist.sha256'));
+    expect(check).toBeGreaterThan(0);
+    expect(android[check]).toContain('exit 1');
+    // Before the APK artifact goes anywhere
+    expect(check).toBeLessThan(android.findIndex((s) => s.includes('name: candela-apk-release')));
+  });
+
+  it('retries each FTP upload once, only after a failure', () => {
+    const steps = jobSteps('deploy-hostico');
+    for (const id of ['web-sync', 'apk-sync']) {
+      const first = steps.findIndex((s) => s.includes(`id: ${id}`));
+      expect(first, id).toBeGreaterThan(0);
+      expect(steps[first]).toContain('continue-on-error: true');
+      const retries = steps.filter((s) => s.includes(`if: steps.${id}.outcome == 'failure'`));
+      expect(retries.some((s) => s.includes('SamKirkland/FTP-Deploy-Action')), id).toBe(true);
+      // The retry has no continue-on-error: a second failure fails the deploy
+      for (const s of retries) expect(s).not.toContain('continue-on-error');
+    }
+  });
+
+  it('retries the Appium spec once in a fresh session', () => {
+    const wdio = fs.readFileSync(path.join(ROOT_DIR, 'tests/appium/wdio.conf.ts'), 'utf8');
+    expect(wdio).toMatch(/specFileRetries: 1,/);
   });
 });
