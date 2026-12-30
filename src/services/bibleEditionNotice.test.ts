@@ -53,7 +53,7 @@ describe('verseIn1914 (1988 verse numbers in the 1914 text)', () => {
   });
 
   it('reads a run with step 0 as verses joined into one', () => {
-    const map = { carte: [[5, 10, 12, 5, 9, 0] as [number, number, number, number, number, number]] };
+    const map = { carte: [[5, 10, 12, 5, 9, 0]] };
     expect(verseIn1914('carte', 5, 10, map)).toEqual({ chapter: 5, verse: 9 });
     expect(verseIn1914('carte', 5, 12, map)).toEqual({ chapter: 5, verse: 9 });
     expect(verseIn1914('carte', 5, 13, map)).toBeNull();

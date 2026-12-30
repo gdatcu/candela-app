@@ -14,10 +14,11 @@ export const BIBLE_1914_NOTICE_KEY = 'candela_bible_1914_notice_v1';
 export const BIBLE_1914_LIVE_AT = '2026-12-29T13:05:25Z';
 
 /** [chapter1988, verseFrom, verseTo, chapter1914, verse1914, step]; step 0 = joined into one 1914 verse. */
-export type VerseRun = [number, number, number, number, number, number];
+export type VerseRun = number[];
 export type VerseMap = Record<string, VerseRun[]>;
 
-const VERSE_MAP: VerseMap = (verseMapRaw as { books: VerseMap }).books;
+// The JSON's own type ({ facerea: number[][], ... }) fits VerseMap as is, so no cast is needed
+const VERSE_MAP: VerseMap = verseMapRaw.books;
 
 export interface VerseRef {
   chapter: number;
