@@ -58,6 +58,46 @@ async function horizontalOverflow(page: Page): Promise<string[]> {
   });
 }
 
+// Anything that sticks out of its card by more than 1 px. On a 360 px phone with large text a button or a
+// title block too wide for its row pokes out of the rounded box it sits in (or is clipped by it) even when
+// the page itself doesn't scroll sideways. The card is the nearest rounded box with a border or a
+// background; things inside a horizontal scroller and positioned overlays are skipped.
+async function cardOverflow(page: Page): Promise<string[]> {
+  return page.locator('#root').evaluate((root) => {
+    const isCard = (el: Element) => {
+      const style = getComputedStyle(el);
+      const background = style.backgroundColor !== 'rgba(0, 0, 0, 0)' && style.backgroundColor !== 'transparent';
+      return parseFloat(style.borderTopLeftRadius) >= 6 && (parseFloat(style.borderLeftWidth) > 0 || background);
+    };
+    const inHorizontalScroller = (el: Element) => {
+      for (let p = el.parentElement; p && p !== root; p = p.parentElement) {
+        const overflowX = getComputedStyle(p).overflowX;
+        if (overflowX === 'auto' || overflowX === 'scroll') return true;
+      }
+      return false;
+    };
+    const describe = (el: Element) =>
+      `${el.tagName.toLowerCase()} "${((el as HTMLElement).innerText || '').trim().replace(/\s+/g, ' ').slice(0, 30)}"`;
+    const found: string[] = [];
+    for (const el of Array.from(root.querySelectorAll('*'))) {
+      if (el instanceof SVGElement) continue;
+      const box = el.getBoundingClientRect();
+      if (box.width <= 1 || box.height <= 1) continue;
+      const style = getComputedStyle(el);
+      if (style.visibility === 'hidden' || style.position === 'absolute' || style.position === 'fixed') continue;
+      if (inHorizontalScroller(el)) continue;
+      let card = el.parentElement;
+      while (card && card !== root && !isCard(card)) card = card.parentElement;
+      if (!card || card === root) continue;
+      const cardBox = card.getBoundingClientRect();
+      const past = Math.max(box.right - cardBox.right, cardBox.left - box.left);
+      if (past > 1) found.push(`${describe(el)} ${Math.round(past)} px past ${describe(card)}`);
+      if (found.length === 5) break;
+    }
+    return found;
+  });
+}
+
 // Every screen of Mai multe, by the start of its row title in the menu
 const MORE_SCREENS = [
   'Pravila Zilnică',
@@ -73,6 +113,34 @@ const MORE_SCREENS = [
   'Dicționar Ortodox',
   'Setări, Biblie',
 ];
+
+// Two Bible bookmarks for the bookmarks screen: one with the longest book name and a note, saved on the
+// 1914 text, and one from the 1988 text whose verse moved (the notice and the "probably verse ..." line)
+const BOOKMARKS_KEY = 'candela_bible_bookmarks_v1';
+const SEEDED_BOOKMARKS = {
+  version: 1,
+  data: [
+    {
+      id: '2-petru:1:19',
+      bookId: '2-petru',
+      bookName: 'Epistola a II-a sobornicească a lui Petru',
+      chapter: 1,
+      verse: 19,
+      text: 'Și avem cuvântul proorocesc mai întărit, la care bine faceți luând aminte.',
+      createdAt: '2027-01-02T09:00:00.000Z',
+      note: 'De citit în fiecare dimineață, înainte de rugăciune',
+    },
+    {
+      id: 'ioil:3:1',
+      bookId: 'ioil',
+      bookName: 'Ioil',
+      chapter: 3,
+      verse: 1,
+      text: 'Și după aceasta, voi turna Duhul Meu peste tot trupul.',
+      createdAt: '2026-12-21T09:00:00.000Z',
+    },
+  ],
+};
 
 const escapeRegExp = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -391,5 +459,105 @@ test.describe('Layer 3 — Accessibility & Elderly UX Checks', () => {
     });
     // The next chapter stays on the right, also when it has a row of its own
     expect(box.buttons[1].right, 'next button on the right').toBeGreaterThan(box.right - 1);
+  });
+
+  test('a 360 px phone at 137,5% and 150%: no screen is wider than the phone and nothing sticks out of its card', async ({
+    page,
+  }) => {
+    test.setTimeout(240_000);
+    // Set once, before the app starts (a later reload keeps what the app saved)
+    await page.addInitScript(
+      ([key, value]) => {
+        if (!localStorage.getItem(key)) localStorage.setItem(key, value);
+      },
+      [BOOKMARKS_KEY, JSON.stringify(SEEDED_BOOKMARKS)]
+    );
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/');
+    const nav = page.getByRole('navigation', { name: 'Navigare principală' });
+    const bigger = page.getByRole('button', { name: 'Text mai mare în aplicație' });
+    const backToList = page.getByRole('button', { name: 'Înapoi la listă' });
+    let clicks = 0;
+
+    // 137,5% = 3 steps up from 100%, 150% = 4 (on 2.6.30 at 150%: Distribuie on Azi, the Pomelnic and
+    // Spovedanie top bars, the Jurnal and Harta titles, the map legend and two Setări labels stuck out)
+    for (const [label, steps] of [
+      ['137,5%', 3],
+      ['150%', 4],
+    ] as const) {
+      const checkScreen = async (name: string) => {
+        const where = `${name} at 360 px and ${label}`;
+        expect(await horizontalOverflow(page), `${where}: wider than the screen`).toEqual([]);
+        expect(await cardOverflow(page), `${where}: sticks out of its card`).toEqual([]);
+      };
+
+      await page.getByRole('button', { name: 'Setări', exact: true }).click();
+      for (; clicks < steps; clicks++) await bigger.click();
+      await expect(page.getByText(`Text în toată aplicația (${label})`)).toBeVisible();
+      await checkScreen('Setări');
+
+      await nav.getByRole('button', { name: 'Azi', exact: true }).click();
+      await page.getByRole('tab', { name: 'Ziua', exact: true }).click();
+      await expect(page.getByRole('button', { name: 'Distribuie cuvântul de folos ca imagine' })).toBeVisible();
+      await checkScreen('Azi');
+      await page.getByRole('tab', { name: 'Calendar lunar', exact: true }).click();
+      await expect(page.getByRole('button', { name: 'Luna următoare' })).toBeVisible();
+      await checkScreen('Calendar lunar');
+      await page.getByRole('button', { name: 'Luna următoare' }).click();
+      const backToThisMonth = page.getByRole('main').getByRole('button', { name: 'Azi', exact: true });
+      await expect(backToThisMonth).toBeVisible();
+      await checkScreen('Calendar lunar, next month');
+      await backToThisMonth.click();
+      await page.getByRole('tab', { name: 'Ziua', exact: true }).click();
+
+      await nav.getByRole('button', { name: 'Rugăciuni', exact: true }).click();
+      await expect(page.getByRole('searchbox').first()).toBeVisible();
+      await checkScreen('Rugăciuni');
+      await page.getByRole('button', { name: /Rânduiala Rugăciunilor Dimineții/ }).first().click();
+      await expect(backToList).toBeVisible();
+      await checkScreen('Rânduiala Rugăciunilor Dimineții');
+      await page.getByRole('button', { name: 'Opțiuni' }).click();
+      await expect(page.getByRole('region', { name: 'Opțiuni de citire' })).toBeVisible();
+      await checkScreen('Rânduiala, Opțiuni');
+      await page.keyboard.press('Escape');
+      await expect(page.getByRole('region', { name: 'Opțiuni de citire' })).toBeHidden();
+      await backToList.click();
+      await expect(page.getByRole('searchbox').first()).toBeVisible();
+
+      await nav.getByRole('button', { name: 'Biblie', exact: true }).click();
+      await expect(page.getByRole('tab', { name: 'Noul Testament' })).toBeVisible();
+      await checkScreen('Biblie');
+      // Anchored: from the second size on, the Continuă lectura card also names Matei
+      await page.getByRole('button', { name: /^Sfânta Evanghelie după Matei/ }).click();
+      await expect(page.getByRole('button', { name: '2', exact: true })).toBeVisible();
+      await checkScreen('Matei, chapters');
+      await page.getByRole('button', { name: '2', exact: true }).click();
+      await expect(page.getByRole('navigation', { name: 'Alte capitole' }).getByRole('button')).toHaveCount(2);
+      await expect(page.getByRole('status').filter({ hasText: 'Se încarcă' })).toHaveCount(0);
+      await checkScreen('Matei 2');
+      await backToList.click();
+      await page.getByRole('button', { name: 'Cărți', exact: true }).click();
+      await page.getByRole('button', { name: /^Semne de carte \(2\)/ }).click();
+      await expect(page.getByRole('heading', { name: 'Semne de carte și Notițe' })).toBeVisible();
+      await expect(page.getByRole('button', { name: /^Deschide Ioil/ })).toBeVisible();
+      await checkScreen('Semne de carte');
+      await page.getByRole('button', { name: 'Înapoi la Biblie' }).click();
+      await expect(page.getByRole('tab', { name: 'Noul Testament' })).toBeVisible();
+
+      await nav.getByRole('button', { name: 'Mai multe', exact: true }).click();
+      await expect(page.getByRole('heading', { name: 'Rugăciune personală' })).toBeVisible();
+      await checkScreen('Mai multe');
+      for (const title of MORE_SCREENS) {
+        await openMoreScreen(page, title);
+        await checkScreen(title);
+      }
+
+      await page.getByRole('button', { name: 'Căutare globală', exact: true }).click();
+      await page.getByRole('searchbox', { name: 'Căutare globală' }).fill('ioan');
+      await expect(page.getByRole('region', { name: /^Biblie/ })).toBeVisible();
+      await checkScreen('Căutare globală');
+      await page.getByRole('button', { name: 'Închide căutarea' }).click();
+      await expect(page.getByRole('searchbox', { name: 'Căutare globală' })).toBeHidden();
+    }
   });
 });

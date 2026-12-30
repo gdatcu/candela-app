@@ -111,5 +111,8 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 ## v2.6.30 — Large text on narrow phones (Biblie, Setări)
 - [x] At 125-150% text on a 360 px phone the previous/next chapter buttons wrap to two rows (next one on the right) instead of sticking out of the reader card, and the daily-notification rows in *Setări* wrap instead of widening the page; e2e check at 360 px and 150%
 
+## v2.6.31 — Large text on narrow phones (every screen)
+- [x] Every screen measured at 360 px with 137,5% and 150% text; *Azi*, *Pomelnic*, *Ghid de Spovedanie*, *Jurnal*, *Harta Mănăstirilor* and *Setări* rows wrap instead of sticking out of their card; e2e check of every screen at 360 px for both sizes (wider than the screen, or past its card)
+
 ## Audio outside git (29–30 Dec 2026)
 - [x] The MP3s are served from the site only, listed with size and SHA-256 in `src/data/audio-manifest.json` and checked live before and after every deploy; since 30 Dec they are also gone from the git history

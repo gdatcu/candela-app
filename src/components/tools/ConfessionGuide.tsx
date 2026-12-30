@@ -200,7 +200,7 @@ export function ConfessionGuide({
   return (
     <div className="space-y-4">
       {/* Top Bar */}
-      <div className="flex items-center justify-between gap-2 rounded-2xl border border-pergament-border bg-pergament-card p-2 shadow-sm dark:border-nocturn-border dark:bg-nocturn-card">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-pergament-border bg-pergament-card p-2 shadow-sm dark:border-nocturn-border dark:bg-nocturn-card">
         <button
           type="button"
           onClick={onBack}
@@ -216,7 +216,7 @@ export function ConfessionGuide({
             setShowPinSetup((prev) => !prev);
             setPinError(null);
           }}
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-pergament-border bg-pergament-surface/70 px-3 text-xs font-semibold text-pergament-text hover:bg-pergament-surface dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-text"
+          className="ml-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-pergament-border bg-pergament-surface/70 px-3 text-xs font-semibold text-pergament-text hover:bg-pergament-surface dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-text"
         >
           {hasPin ? (
             <>

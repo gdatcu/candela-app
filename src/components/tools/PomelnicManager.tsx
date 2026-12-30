@@ -215,7 +215,7 @@ export function PomelnicManager({
   return (
     <div className="space-y-4">
       {/* Header Bar */}
-      <div className="flex items-center justify-between gap-2 rounded-2xl border border-pergament-border bg-pergament-card p-2 shadow-sm dark:border-nocturn-border dark:bg-nocturn-card">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-pergament-border bg-pergament-card p-2 shadow-sm dark:border-nocturn-border dark:bg-nocturn-card">
         <button
           type="button"
           onClick={onBack}
@@ -228,7 +228,7 @@ export function PomelnicManager({
         <button
           type="button"
           onClick={handleCopyPomelnic}
-          className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-pergament-accent px-3.5 text-xs font-semibold text-white transition-colors hover:opacity-95 dark:bg-nocturn-gold dark:text-nocturn-bg"
+          className="ml-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-pergament-accent px-3.5 text-xs font-semibold text-white transition-colors hover:opacity-95 dark:bg-nocturn-gold dark:text-nocturn-bg"
         >
           {copied ? (
             <>
@@ -465,7 +465,7 @@ export function PomelnicManager({
         <span className="text-xs font-medium text-pergament-muted dark:text-nocturn-muted">
           Transfer pe alt telefon (JSON):
         </span>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={handleExportJson}

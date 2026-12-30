@@ -310,7 +310,7 @@ export function TodayCard({
 
       {/* Daily Patristic Quote */}
       <aside className="rounded-2xl border border-pergament-gold/35 bg-pergament-surface/60 p-5 dark:border-nocturn-gold/25 dark:bg-nocturn-card">
-        <div className="mb-2 flex items-center justify-between gap-2">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-pergament-accent dark:text-nocturn-gold">
             <Quote className="h-4 w-4" aria-hidden="true" />
             <span>Cuvânt de folos</span>
@@ -328,7 +328,7 @@ export function TodayCard({
               })
             }
             aria-label="Distribuie cuvântul de folos ca imagine"
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-pergament-border bg-pergament-card px-3 text-xs font-semibold text-pergament-text transition-colors hover:border-pergament-gold dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-text"
+            className="ml-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-pergament-border bg-pergament-card px-3 text-xs font-semibold text-pergament-text transition-colors hover:border-pergament-gold dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-text"
           >
             <Share2 className="h-4 w-4" aria-hidden="true" />
             <span>Distribuie</span>

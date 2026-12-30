@@ -96,11 +96,11 @@ export function PilgrimageView({ onBack }: PilgrimageViewProps) {
 
       {/* Header & Summary */}
       <section className="rounded-2xl border border-pergament-border bg-pergament-card p-5 shadow-sm dark:border-nocturn-border dark:bg-nocturn-card">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-pergament-surface text-pergament-accent dark:bg-nocturn-elevated dark:text-nocturn-gold">
             <Compass className="h-6 w-6" aria-hidden="true" />
           </div>
-          <div>
+          <div className="min-w-[9rem] flex-1">
             <h2 className="font-display text-2xl font-semibold text-pergament-text dark:text-nocturn-text">
               Harta Mănăstirilor & Pelerinaje
             </h2>
@@ -162,7 +162,7 @@ export function PilgrimageView({ onBack }: PilgrimageViewProps) {
           </svg>
           <div className="flex flex-wrap items-center justify-between gap-2 px-2 pb-1 text-xs text-pergament-muted dark:text-nocturn-muted">
             <span>Atinge un punct pe hartă sau alege din listă · OpenStreetMap la 1 atingere</span>
-            <span className="inline-flex items-center gap-3">
+            <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-1">
               <span className="inline-flex items-center gap-1">
                 <span className="h-2.5 w-2.5 rounded-full bg-pergament-accent dark:bg-nocturn-accent" />
                 Lăcaș
