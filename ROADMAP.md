@@ -51,12 +51,16 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 - [x] **Bundle & Code-Splitting Optimization:** lazy-loaded audio prayer categories for fast initial load
 
 ## v2.5–2.6 — Candela Audio
-- [x] **Candela Audio:** library with category filters, continuous playback, repeat and sleep timer; read (*Citit*) recordings for 35 prayers and sung (*Cântat*) versions for 21
+- [x] **Candela Audio:** library with category filters, continuous playback, repeat and sleep timer; read (*Citit*) recordings for 35 prayers and sung (*Cântat*) versions for 21 (all 35 since v2.6.16)
 - [x] **Inline audio in the prayer rules**, linked both ways with the written prayers, and one playback coordinator for audio, radio and text-to-speech
 - [x] **Lighter APK:** MP3s stream from the site and are cached on demand instead of being bundled
 
 ## v2.6.13 — Accessibility pass
 - [x] Minimum UI text 14px and 44x44px tap targets across the app, enforced by an end-to-end test
+
+## v2.6.14–2.6.16 — Candela Audio: every prayer sung
+- [x] Multi-part playback (v2.6.14): long recordings in named parts that play one after another, with *Partea n/N*, a list of the parts and offline saving of every part
+- [x] Sung (*Cântat*) versions for all 35 prayers: 7 more in v2.6.14; 3 more and the *Paraclisul Maicii Domnului* in 7 parts in v2.6.15; the *Sfânta Liturghie* and the akathists of the Lord Jesus Christ and of Saint Nicholas (15 parts each) in v2.6.16
 
 ## v2.6.17 — Privacy and security headers
 - [x] Self-hosted fonts (no third-party requests by default), HTTPS redirect and HSTS, CORS limited to the Android app
@@ -101,5 +105,5 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 ## v2.6.28 — Bookmarks from the 1988 Bible
 - [x] A one-time notice on *Biblie* for bookmarks saved before 2.6.24 whose verse has another number in the 1914 text, and a line under each one with the verse where it probably is now (verse map 1988 → 1914, numbers only)
 
-## Next
-- [ ] Audio files moved out of the git repository
+## Audio outside git (29–30 Dec 2026)
+- [x] The MP3s are served from the site only, listed with size and SHA-256 in `src/data/audio-manifest.json` and checked live before and after every deploy; since 30 Dec they are also gone from the git history

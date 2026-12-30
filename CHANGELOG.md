@@ -80,13 +80,22 @@ All notable changes to Candela. Versions follow `version` in `package.json`, whi
 - HTTPS redirect and HSTS; CORS for audio and `version.json` limited to the Android app.
 
 ## 2.6.16 (28 Dec 2026)
-- Candela Audio: the last sung (*Cântat*) recordings; all 35 prayers now have a sung version.
+### Candela Audio
+- The last sung (*Cântat*) recordings: all 35 prayers now have a sung version (32 before).
+- New sung versions: *Răspunsurile și Rânduiala Sfintei Liturghii* (one recording), and *Acatistul Domnului nostru Iisus Hristos* and *Acatistul Sfântului Ierarh Nicolae* in 15 parts each. Both akathists start with the same two parts (*Rugăciunile începătoare și Veniți să ne închinăm*, *Simbolul de Credință*), then one part per kontakion, *Condacul 1* to *Condacul 13* with the final prayer.
+- 29 new MP3s.
 
 ## 2.6.15 (28 Dec 2026)
-- Candela Audio: 3 more sung recordings and the Paraclesis of the Mother of God in 7 parts.
+### Candela Audio
+- 3 more sung (*Cântat*) recordings: *Rugăciune pentru părinți, copii și familie*, *Rugăciune pentru cei adormiți*, *Rugăciune înainte și după lucru sau învățătură*.
+- *Paraclisul Preasfintei Născătoare de Dumnezeu* sung in 7 parts, from the opening troparia and Ode 1 to Ode 9, *Cuvine-se cu adevărat* and the final prayer, played with the multi-part playback from 2.6.14.
+- 10 new MP3s; 32 of the 35 prayers now have a sung version.
 
 ## 2.6.14 (28 Dec 2026)
-- Candela Audio: 7 more sung recordings, and multi-part playback (long prayers play part after part).
+### Candela Audio
+- 7 more sung (*Cântat*) recordings: *Rugăciune din Acatistul Bunei Vestiri*, *Rugăciune din Paraclisul Maicii Domnului*, *Rugăciune și Paraclis către Sfântul Nectarie din Eghina*, *Rugăciune către Sfânta Cuvioasă Parascheva de la Iași*, *Rugăciuni înainte și după masă*, *Rugăciune înainte de călătorie*, *Rugăciune pentru cel bolnav*. 28 of the 35 prayers now have a sung version.
+- Multi-part playback: a long recording can be split into named parts that play one after another. Candela Audio and the audio bar in the prayer reader show *Partea n/N* with the part's name and a list of the parts; in the prayer reader the lock-screen previous/next buttons move between parts. Saving a recording for offline use saves every part. Single-file recordings work as before.
+- The catalog test also checks that every part's MP3 exists.
 
 ## 2.6.13 (27 Dec 2026)
 ### Accessibility
