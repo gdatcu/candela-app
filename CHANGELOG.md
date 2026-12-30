@@ -2,6 +2,15 @@
 
 All notable changes to Candela. Versions follow `version` in `package.json`, which also drives the in-app update prompt. Dates are when the change reached `main`. Each version also has a short Romanian note in `src/data/release-notes.json`, which the update prompt shows; the section below becomes the text of the version's GitHub Release.
 
+## 2.6.28 (30 Dec 2026)
+### Bookmarks saved on the 1988 Bible
+- Since 2.6.24 the Bible is the 1914 Synodal text, whose verse numbers differ from the 1988 edition in some chapters. A bookmark keeps its chapter:verse and the text it was saved with, so one saved before the switch can now point at another verse (for example Facerea 8:22 is 8:21, Ioil 3:1 is Ioil 2:28, Maleahi 3:19 is Maleahi 4:1).
+- New `src/data/bible-verse-map-1988.json` (10 KB, numbers only, no 1988 text): 2,666 verses in 47 books whose chapter:verse changed, as 488 runs. Made by aligning each book of both editions in order (word overlap, no verse may move past another; on chapters with the same verse count it agrees with the plain numbering for 98.7% of verses, and the differences checked by hand there are real, such as Psalm 2:1-2 joined into one verse in 1914 or Matei 9:2-3 split differently).
+- On the *Biblie* screen, a one-time card *Semne de carte din ediția anterioară* says how many bookmarks saved before 2.6.24 (`createdAt` before the 2.6.24 upload, 29 Dec 2026 13:05 UTC) may point at another verse, with *Vezi semnele de carte* and a 44 x 44 px close button. In *Semne de carte și Notițe*, each of them says *Salvat din ediția 1988. În ediția 1914, versetul este probabil …* with a *Deschide* button for that chapter. Nothing is moved or changed: the user decides.
+- The bookmark's reference button is now at least 44 px high, and the *Notiță:* label under a bookmark is Bordeaux instead of gold in Pergament (gold on that surface was 3.45:1, below WCAG AA 4.5:1; now 7.7:1). Found by the new e2e scan, the first test that opens *Semne de carte* with a note.
+- Privacy: only that the card was closed is kept, in `localStorage` on the device (`candela_bible_1914_notice_v1`).
+- Tests: unit tests for the lookup and the date limit, a data test (every target verse exists in the 1914 files, runs in order and not overlapping), component tests for the card and the list, and an e2e test (targets at least 44 px, no serious WCAG issue in both themes, shown once, bookmarks unchanged).
+
 ## 2.6.27 (29 Dec 2026)
 ### "Ce este nou" after a silent update
 - The web app updates itself in the background through its Service Worker, so people never saw what had changed: the Romanian note appeared only in the Android update banner and in *Setări → Verifică actualizări*. Now, on the first start of a newer version, a small card at the top says *Ce este nou în versiunea …* with that version's note from `src/data/release-notes.json`. It stays until it is closed (44 x 44 px button) and then doesn't come back for that version.

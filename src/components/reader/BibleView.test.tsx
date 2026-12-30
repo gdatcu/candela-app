@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { loadBibleBook } from '../../services/bibleLoader';
 import { DEFAULT_PREFERENCES } from '../../services/localStore';
-import type { BibleBook } from '../../types/orthodox';
+import type { BibleBook, VerseBookmark } from '../../types/orthodox';
 import { BibleView } from './BibleView';
 
 vi.mock('../../services/bibleLoader', () => ({
@@ -271,5 +271,116 @@ describe('BibleView previous/next chapter buttons (no "Cap. 0")', () => {
     await openChapter(bookWithChapters('avdie', 'Avdie', 'VT', [1]), /^Avdie/, 1, 'Vechiul Testament');
     expect(chapterButtonLabels()).toEqual([]);
     expect(screen.queryByText(/^Cap\. \d+$/)).not.toBeInTheDocument();
+  });
+});
+
+describe('BibleView bookmarks saved on the 1988 text (before 2.6.24)', () => {
+  const FACEREA = 'Facerea (Geneza)';
+  const before = '2026-12-20T09:00:00.000Z';
+  const after = '2026-12-30T09:00:00.000Z';
+  const mark = (chapter: number, verse: number, createdAt = before): VerseBookmark => ({
+    id: `facerea:${chapter}:${verse}`,
+    bookId: 'facerea',
+    bookName: FACEREA,
+    chapter,
+    verse,
+    text: `Textul salvat la ${chapter}:${verse}.`,
+    createdAt,
+  });
+
+  function renderWith(bookmarks: VerseBookmark[]) {
+    return render(
+      <BibleView
+        preferences={DEFAULT_PREFERENCES}
+        bookmarks={bookmarks}
+        readingProgress={null}
+        onChangeFontSize={vi.fn()}
+        onToggleReadingFont={vi.fn()}
+        onSaveProgress={vi.fn()}
+        onUpsertBookmark={vi.fn()}
+        onRemoveBookmark={vi.fn()}
+      />
+    );
+  }
+
+  const notice = () => screen.queryByRole('region', { name: 'Semne de carte din ediția anterioară' });
+
+  beforeEach(() => {
+    mockedLoad.mockReset();
+    localStorage.clear();
+  });
+
+  it('shows a notice with the number of bookmarks that may point at another verse', () => {
+    // 8:22 and 13:7 moved in the 1914 text, 1:1 did not
+    renderWith([mark(8, 22), mark(13, 7), mark(1, 1)]);
+    expect(notice()).toBeInTheDocument();
+    expect(notice()).toHaveTextContent(
+      '2 semne de carte salvate înainte pot arăta acum alt verset'
+    );
+    expect(notice()).toHaveTextContent('ediția Sfântului Sinod din 1914');
+  });
+
+  it('says it in the singular for one bookmark', () => {
+    renderWith([mark(8, 22)]);
+    expect(notice()).toHaveTextContent('1 semn de carte salvat înainte poate arăta acum alt verset');
+  });
+
+  it('shows nothing for bookmarks saved on the 1914 text or whose verse did not move', () => {
+    renderWith([mark(8, 22, after), mark(1, 1)]);
+    expect(notice()).not.toBeInTheDocument();
+  });
+
+  it('"Vezi semnele de carte" opens the list, where each moved bookmark says where its verse is now', async () => {
+    const user = userEvent.setup();
+    renderWith([mark(8, 22), mark(1, 1)]);
+    await user.click(screen.getByRole('button', { name: 'Vezi semnele de carte' }));
+
+    expect(screen.getByRole('heading', { name: 'Semne de carte și Notițe' })).toBeInTheDocument();
+    expect(
+      screen.getByText(`Salvat din ediția 1988. În ediția 1914, versetul este probabil ${FACEREA} 8:21.`)
+    ).toBeInTheDocument();
+    // Only the moved one gets the line; the saved text stays as it was
+    expect(screen.getAllByText(/Salvat din ediția 1988/)).toHaveLength(1);
+    expect(screen.getByText('„Textul salvat la 8:22.”')).toBeInTheDocument();
+    expect(localStorage.getItem('candela_bible_1914_notice_v1')).toBe('closed');
+
+    await user.click(screen.getByRole('button', { name: 'Înapoi la Biblie' }));
+    expect(notice()).not.toBeInTheDocument();
+  });
+
+  it('"Deschide" opens the chapter where the verse is now', async () => {
+    const user = userEvent.setup();
+    // Ioil 3:1 of 1988 is Ioil 2:28 in the 1914 text
+    mockedLoad.mockResolvedValue(bookWithChapters('ioil', 'Ioil', 'VT', [1, 2, 3]));
+    renderWith([
+      {
+        id: 'ioil:3:1',
+        bookId: 'ioil',
+        bookName: 'Ioil',
+        chapter: 3,
+        verse: 1,
+        text: 'Textul salvat.',
+        createdAt: before,
+      },
+    ]);
+    await user.click(screen.getByRole('button', { name: 'Vezi semnele de carte' }));
+    await user.click(screen.getByRole('button', { name: 'Deschide Ioil 2:28' }));
+    expect(await screen.findByText('Versetul 1 din capitolul 2.')).toBeInTheDocument();
+    expect(mockedLoad).toHaveBeenCalledWith('ioil');
+  });
+
+  it('closing the notice keeps it closed on this device', async () => {
+    const user = userEvent.setup();
+    const { unmount } = renderWith([mark(8, 22)]);
+    await user.click(screen.getByRole('button', { name: 'Închide anunțul despre semnele de carte' }));
+    expect(notice()).not.toBeInTheDocument();
+    expect(localStorage.getItem('candela_bible_1914_notice_v1')).toBe('closed');
+
+    unmount();
+    renderWith([mark(8, 22)]);
+    expect(notice()).not.toBeInTheDocument();
+    // The line under the bookmark stays
+    await user.click(screen.getByRole('button', { name: /^Semne de carte \(1\)$/ }));
+    expect(screen.getByText(/Salvat din ediția 1988/)).toBeInTheDocument();
   });
 });
