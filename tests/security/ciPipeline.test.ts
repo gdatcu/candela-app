@@ -15,6 +15,7 @@ describe('CI pipeline — caches without dropping a check', () => {
   it('keeps all five layers and deploys only after Playwright and Appium pass', () => {
     for (const job of [
       'tested-build',
+      'changes',
       'unit-integration-security',
       'playwright-e2e-offline-a11y-security',
       'android-apk-and-appium-e2e',
@@ -156,6 +157,7 @@ describe('CI pipeline — the MP3s are served from Hostico, outside git', () => 
 describe('CI pipeline — hardening and a shorter critical path, every check kept', () => {
   const JOBS = [
     'tested-build',
+    'changes',
     'unit-integration-security',
     'playwright-e2e-offline-a11y-security',
     'android-apk-and-appium-e2e',
@@ -170,7 +172,7 @@ describe('CI pipeline — hardening and a shorter critical path, every check kep
   it('starts the Android job at once: it builds the web app itself with the unit job\'s command and inputs', () => {
     const android = job('android-apk-and-appium-e2e');
     // Only the lookup of a tested PR run (skipped on pull requests), never the unit job
-    expect(android).toMatch(/\n    needs: tested-build\n/);
+    expect(android).toMatch(/\n    needs:\n      - tested-build\n      - changes\n/);
     expect(android).not.toContain('needs: unit-integration-security');
     const build = 'VITE_APP_VERSION="$APP_VER" VITE_BUILD_NUMBER="${{ github.run_number }}" npm run build';
     expect(job('unit-integration-security')).toContain(build);
@@ -211,6 +213,7 @@ describe('CI pipeline — hardening and a shorter critical path, every check kep
 describe('CI pipeline — test once, ship what was tested', () => {
   const USE_PR_RUN = "needs.tested-build.outputs.run_id != ''";
   const NO_PR_RUN = "needs.tested-build.outputs.run_id == ''";
+  const CODE = "needs.changes.outputs.code != 'false'";
 
   it('looks for a tested PR run only on main, with read-only permissions', () => {
     const lookup = job('tested-build');
@@ -225,9 +228,9 @@ describe('CI pipeline — test once, ship what was tested', () => {
     expect(lookup).not.toMatch(/: write\b/);
   });
 
-  it('skips the layers on main only when a PR run tested this exact code; pull requests always run them', () => {
-    expect(job('unit-integration-security')).toContain(`if: \${{ !cancelled() && ${NO_PR_RUN} }}`);
-    expect(job('android-apk-and-appium-e2e')).toContain(`if: \${{ !cancelled() && ${NO_PR_RUN} }}`);
+  it('skips the layers on main only when a PR run tested this exact code; pull requests run them unless only docs changed', () => {
+    expect(job('unit-integration-security')).toContain(`if: \${{ !cancelled() && ${NO_PR_RUN} && ${CODE} }}`);
+    expect(job('android-apk-and-appium-e2e')).toContain(`if: \${{ !cancelled() && ${NO_PR_RUN} && ${CODE} }}`);
     // Playwright still runs only after the unit job passed
     expect(job('playwright-e2e-offline-a11y-security')).toContain(
       "if: ${{ !cancelled() && needs.unit-integration-security.result == 'success' }}"
@@ -267,5 +270,31 @@ describe('CI pipeline — test once, ship what was tested', () => {
 
   it('publishes the GitHub Release only after a successful deploy', () => {
     expect(job('github-release')).toContain("needs.deploy-hostico.result == 'success'");
+  });
+});
+
+describe('CI pipeline — every pull request reports the required checks', () => {
+  // main's ruleset requires these checks: a workflow skipped by a path filter never reports them
+  const pullRequest = workflow.slice(workflow.indexOf('\n  pull_request:'), workflow.indexOf('\n  workflow_dispatch:'));
+
+  it('runs on every pull request to main, with no path filter', () => {
+    expect(pullRequest).toContain('- main');
+    expect(pullRequest).not.toContain('paths-ignore');
+    expect(pullRequest).not.toMatch(/\n    paths:/);
+  });
+
+  it('skips the layers only when every changed file is docs, and fails closed', () => {
+    const changes = job('changes');
+    expect(changes).toContain('fetch-depth: 2');
+    expect(changes).toContain('git diff --name-only --no-renames HEAD^1 HEAD');
+    expect(changes).toContain('*.md|LICENSE|.agents/*) ;;');
+    expect(changes).toContain('*) code=true ;;');
+    expect(changes).toContain('[ -n "$files" ] || code=true');
+    expect(changes).toMatch(/if \[ "\$EVENT" != "pull_request" \]; then\n\s*echo "code=true"/);
+    // A failed job or a missing answer runs every layer: only an explicit 'false' skips them
+    for (const name of ['unit-integration-security', 'android-apk-and-appium-e2e']) {
+      expect(job(name), name).toContain("needs.changes.outputs.code != 'false'");
+      expect(job(name), name).not.toContain("needs.changes.outputs.code == 'true'");
+    }
   });
 });
