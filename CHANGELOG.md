@@ -2,11 +2,19 @@
 
 All notable changes to Candela. Versions follow `version` in `package.json`, which also drives the in-app update prompt. Dates are when the change reached `main`. Each version also has a short Romanian note in `src/data/release-notes.json`, which the update prompt shows; the section below becomes the text of the version's GitHub Release.
 
+## 2.6.30 (30 Dec 2026)
+### Bible and Setări: nothing sticks out on narrow phones with large text
+- Under a chapter, the previous/next buttons no longer stick out of the reader card on a 360 px phone with the text at 125-150% (*Text în toată aplicația*). Measured on the live 2.6.29 at 360 px and 150%: every pair was too wide for its 251 px row, even inside a book (*Cap. 1* / *Cap. 3* by 14.5 px, *Cap. 150* / *Pilde 1* by 17.9 px), with each label already squeezed onto 2-3 lines (buttons 67-100 px high).
+- Now the row wraps: when the two buttons don't fit side by side, the next one goes to a second row and stays on the right; each button keeps its label on one line and is 44 px high. At 100% and 112.5% nothing changes (both on one row). The empty placeholders that kept the next button on the right are gone (`ml-auto` does it).
+- *Setări → Notificare zilnică offline*: the *Doar APK* / *Oprit* / *Activat* badge and the *Ora notificării* time box stuck out of the card at 137.5-150% (360 px: 52 and 60 px at 150%, so the whole page scrolled sideways; 393 px: 19 and 27 px). Both rows now wrap (the description keeps at least 9rem); at 100% nothing changes. Found when the new e2e test could not tap the bottom bar on the Android Playwright profile: the wider page pushed it under the content.
+- Tests: a component test pins the wrap and the right-hand next button, and a new e2e test at 360 px and 150% checks that *Setări* has nothing wider than the screen and every target is 44 px, then opens Matei 2 and checks that both chapter buttons stay inside their row and are at least 44 px high.
+- Docs: the 2.6.26 and 2.6.29 sections (and their GitHub Releases) said "11 one-chapter books"; there are 10.
+
 ## 2.6.29 (30 Dec 2026)
 ### Bible: chapter buttons continue into the next book
 - Under a chapter, the previous/next buttons now go on past the ends of a book: on a book's last chapter the next button opens the next book's first chapter (Matei 28 -> *Mc. 1*), and on its first chapter the previous button opens the previous book's last chapter (Marcu 1 -> *Mt. 28*). The order is the canon order of `src/data/bible/index.json`, the same as the book list, across the testaments too (Rugăciunea regelui Manase 1 -> Matei 1). There is nothing before Facerea 1 or after Apocalipsa 22.
 - Inside a book the buttons still say *Cap. N*; a button into another book shows that book's short name and chapter (*Ioil 3*, *Ion. 1*), and screen readers hear the full name first (*Cartea următoare: Iona, Ion. 1*). The buttons sit in a `nav` named *Alte capitole* and stay 44 px high.
-- The 11 one-chapter books (Avdie, Filimon, Iuda, 2 and 3 Ioan, Epistola lui Ieremia, Cântarea celor trei tineri, Susana, Bel și Balaurul, Rugăciunea regelui Manase) now get both buttons, so reading on passes through them like any other book (2.6.26 had removed their buttons, which were for chapters 0 and 2).
+- The 10 one-chapter books (Avdie, Filimon, Iuda, 2 and 3 Ioan, Epistola lui Ieremia, Cântarea celor trei tineri, Susana, Bel și Balaurul, Rugăciunea regelui Manase) now get both buttons, so reading on passes through them like any other book (2.6.26 had removed their buttons, which were for chapters 0 and 2).
 - The *Psaltire* keeps its own ends: a psalm opened from the 20 Catisme moves only between psalms (no button before Ps. 1 or after Ps. 151). The Psalms opened from the book list are a book like any other (Ps. 1 <- Iov 42, Ps. 151 -> Pilde 1).
 - Moving into another book loads it like opening it from the list (loading message, *Continuă lectura* follows), and the reader's voice, auto-scroll and screen lock stop as for any new book.
 - New `src/services/bibleNavigation.ts` (`adjacentChapter`), with unit tests that walk all 80 books chapter by chapter in both directions, and component tests for Matei 28 <-> Marcu 1, Matei 1, Apocalipsa 22, Avdie, the Psaltire and the Psalms from the book list.
@@ -29,7 +37,7 @@ All notable changes to Candela. Versions follow `version` in `package.json`, whi
 
 ## 2.6.26 (29 Dec 2026)
 ### Biblie: no "Cap. 0" button on the first chapter
-- The previous and next chapter buttons under a chapter are now shown only when that chapter exists. Before, chapter 1 showed a faded, disabled *Cap. 0* button and the last chapter a *Cap. N+1* one (for example *Cap. 29* under Matei 28, and *Cap. 0* / *Cap. 152* at Psalms 1 and 151, also when a psalm is opened from the *Psaltire*); the 11 one-chapter books (Avdie, Filimon, Iuda, 2 and 3 Ioan and others) showed both *Cap. 0* and *Cap. 2*. Now chapter 1 shows only the next button (still on the right), the last chapter only the previous one, and a one-chapter book has no chapter buttons.
+- The previous and next chapter buttons under a chapter are now shown only when that chapter exists. Before, chapter 1 showed a faded, disabled *Cap. 0* button and the last chapter a *Cap. N+1* one (for example *Cap. 29* under Matei 28, and *Cap. 0* / *Cap. 152* at Psalms 1 and 151, also when a psalm is opened from the *Psaltire*); the 10 one-chapter books (Avdie, Filimon, Iuda, 2 and 3 Ioan and others) showed both *Cap. 0* and *Cap. 2*. Now chapter 1 shows only the next button (still on the right), the last chapter only the previous one, and a one-chapter book has no chapter buttons.
 - Tests: new BibleView unit tests for chapter 1 and a middle chapter, the last chapter (Matei 28), Psalm 1 opened from Catisma 1, Psalm 151, and a one-chapter book (Avdie).
 
 ## 2.6.25 (29 Dec 2026)

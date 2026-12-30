@@ -407,9 +407,12 @@ export function BibleView({
           onChangeFontSize={onChangeFontSize}
           onToggleReadingFont={onToggleReadingFont}
           footer={
-            // Only chapters that exist: no "Cap. 0" on Facerea 1 and nothing after the last book
+            // Only chapters that exist: no "Cap. 0" on Facerea 1 and nothing after the last book.
+            // Wraps: at 125-150% text on a 360 px phone two buttons don't fit side by side, so the next
+            // one goes to a second row, kept on the right by ml-auto (measured on 2.6.29: 5-18 px too wide);
+            // ml-auto also keeps it on the right on Facerea 1, where there is no previous button
             prevTarget || nextTarget ? (
-              <nav aria-label="Alte capitole" className="flex items-center justify-between gap-2">
+              <nav aria-label="Alte capitole" className="flex flex-wrap items-center justify-between gap-2">
                 {prevTarget ? (
                   <button
                     type="button"
@@ -419,23 +422,18 @@ export function BibleView({
                     <ChevronLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
                     {targetLabel(prevTarget, 'Cartea anterioară')}
                   </button>
-                ) : (
-                  // Keeps the next-chapter button on the right
-                  <span aria-hidden="true" />
-                )}
+                ) : null}
 
                 {nextTarget ? (
                   <button
                     type="button"
                     onClick={() => openTarget(nextTarget)}
-                    className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-pergament-border px-3.5 text-sm font-semibold text-pergament-text transition-colors hover:bg-pergament-surface dark:border-nocturn-border dark:text-nocturn-text dark:hover:bg-nocturn-elevated"
+                    className="ml-auto inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-pergament-border px-3.5 text-sm font-semibold text-pergament-text transition-colors hover:bg-pergament-surface dark:border-nocturn-border dark:text-nocturn-text dark:hover:bg-nocturn-elevated"
                   >
                     {targetLabel(nextTarget, 'Cartea următoare')}
                     <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                   </button>
-                ) : (
-                  <span aria-hidden="true" />
-                )}
+                ) : null}
               </nav>
             ) : undefined
           }

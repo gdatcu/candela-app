@@ -43,7 +43,7 @@ describe('adjacentChapter (previous/next chapter buttons in the Bible reader)', 
   it('passes through one-chapter books in both directions', () => {
     expect(where('avdie', 1, -1)).toBe('ioil 3 (other book)');
     expect(where('avdie', 1, 1)).toBe('iona 1 (other book)');
-    // Three one-chapter books in a row: Susana, Bel și Balaurul ... and Epistola lui Ieremia, Cântarea celor trei tineri
+    // One-chapter books next to each other: Epistola lui Ieremia -> Cântarea celor trei tineri, Susana <-> Bel și Balaurul, 2 Ioan -> 3 Ioan
     expect(where('epistola-ieremia', 1, 1)).toBe('cantarea-trei-tineri 1 (other book)');
     expect(where('cantarea-trei-tineri', 1, 1)).toBe('3-ezdra 1 (other book)');
     expect(where('susana', 1, 1)).toBe('bel-si-balaurul 1 (other book)');
