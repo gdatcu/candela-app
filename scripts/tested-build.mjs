@@ -20,6 +20,16 @@ export function testedArtifactName(tree, signed) {
   return `candela-tested-${tree}-${signed ? 'signed' : 'unsigned'}`;
 }
 
+/**
+ * The newest build that can be live: the run number of the latest successful run on main (a deploy ships
+ * that run's build or an older PR run's, never a newer one), or the live version.json's buildNumber when
+ * it could be read and is higher. NaN when neither is known (then nothing is shipped).
+ */
+export function liveBuildBound(mainRunNumbers, siteBuildNumber) {
+  const known = [...mainRunNumbers, siteBuildNumber].filter((n) => Number.isInteger(n) && n > 0);
+  return known.length ? Math.max(...known) : Number.NaN;
+}
+
 /** The PR run to ship (newest first), or none, with the reasons for each run left out. */
 export function pickTestedRun({ repo, tree, prHeadSha, runs, artifactsByRun, liveBuildNumber }) {
   const reasons = [];
@@ -69,14 +79,24 @@ async function main() {
     for (const run of runs.filter((r) => r.conclusion === 'success')) {
       artifactsByRun[run.id] = (await api(`/actions/runs/${run.id}/artifacts?per_page=100`)).artifacts;
     }
-    const live = await fetch(`https://candela.qualiadept.eu/downloads/version.json?t=${Date.now()}`, {
-      cache: 'no-store',
-      signal: AbortSignal.timeout(15_000),
-    });
-    if (!live.ok) throw new Error(`live version.json -> ${live.status}`);
-    const rawBuild = (await live.json()).buildNumber;
-    if (typeof rawBuild !== 'number') throw new Error('live version.json has no numeric buildNumber');
-    const liveBuildNumber = rawBuild;
+    // The live build number, without depending on the site: Hostico sometimes answers runners with an
+    // HTML challenge page (30 Dec 2026, PR #25's merge). The latest successful run on main is a safe upper
+    // bound; version.json is used too when it reads as JSON.
+    const mainRuns = (await api('/actions/workflows/release-pipeline.yml/runs?branch=main&status=success&per_page=5'))
+      .workflow_runs.map((r) => r.run_number);
+    let siteBuildNumber = Number.NaN;
+    try {
+      const live = await fetch(`https://candela.qualiadept.eu/downloads/version.json?t=${Date.now()}`, {
+        headers: { Accept: 'application/json', 'Cache-Control': 'no-cache' },
+        cache: 'no-store',
+        signal: AbortSignal.timeout(15_000),
+      });
+      const raw = JSON.parse(await live.text()).buildNumber;
+      if (typeof raw === 'number') siteBuildNumber = raw;
+    } catch (error) {
+      console.log(`- live version.json not readable (${String(error?.message || error).slice(0, 80)}); using GitHub only`);
+    }
+    const liveBuildNumber = liveBuildBound(mainRuns, siteBuildNumber);
     console.log(`Merge of PR #${pr.number} (head ${prHeadSha.slice(0, 7)}), tree ${tree.slice(0, 7)}, live build ${liveBuildNumber}`);
     result = pickTestedRun({ repo, tree, prHeadSha, runs, artifactsByRun, liveBuildNumber });
   } catch (error) {
