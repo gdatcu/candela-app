@@ -106,7 +106,7 @@ jobs:
     needs:
       - tested-build
       - changes
-    # Pull requests always; on main only when no PR run tested this exact code
+    # Pull requests unless every changed file is docs (the changes job); on main only when no PR run tested this exact code
     if: ${{ !cancelled() && needs.tested-build.outputs.run_id == '' && needs.changes.outputs.code != 'false' }}
 
     steps:

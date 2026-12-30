@@ -243,6 +243,22 @@ describe('BibleView previous/next chapter buttons (no "Cap. 0", on into the next
     expect(chapterButtonLabels()).toEqual(['Cap. 1', 'Cap. 3']);
   });
 
+  it('lets the chapter buttons wrap on a narrow screen with large text, the next one staying on the right', async () => {
+    await openChapter(
+      bookWithChapters('facerea', 'Facerea (Geneza)', 'VT', [1, 2, 3]),
+      /^Facerea \(Geneza\)/,
+      2,
+      'Vechiul Testament'
+    );
+    const nav = screen.getByRole('navigation', { name: 'Alte capitole' });
+    // At 150% on a 360 px phone "Cap. 1" and "Cap. 3" don't fit side by side (the e2e test measures it)
+    expect(nav).toHaveClass('flex-wrap');
+    const [previous, next] = within(nav).getAllByRole('button');
+    expect(previous).toHaveTextContent('Cap. 1');
+    expect(next).toHaveTextContent('Cap. 3');
+    expect(next).toHaveClass('ml-auto');
+  });
+
   it('the last chapter (Matei 28) opens Marcu 1, and Marcu 1 goes back to Matei 28', async () => {
     const onSaveProgress = vi.fn();
     loaderFor({

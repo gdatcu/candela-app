@@ -293,6 +293,8 @@ describe('CI pipeline — every pull request reports the required checks', () =>
     expect(changes).toMatch(/if \[ "\$EVENT" != "pull_request" \]; then\n\s*echo "code=true"/);
     // A failed job or a missing answer runs every layer: only an explicit 'false' skips them
     for (const name of ['unit-integration-security', 'android-apk-and-appium-e2e']) {
+      // Without changes in needs:, needs.changes.outputs.code is empty and the layers always run
+      expect(job(name), name).toMatch(/\n    needs:\n(?:      - [\w-]+\n)*      - changes\n/);
       expect(job(name), name).toContain("needs.changes.outputs.code != 'false'");
       expect(job(name), name).not.toContain("needs.changes.outputs.code == 'true'");
     }

@@ -347,4 +347,46 @@ test.describe('Layer 3 — Accessibility & Elderly UX Checks', () => {
     await expect(page.getByRole('region', { name: /^Biblie/ })).toBeVisible();
     await checkScreen('Căutare globală');
   });
+
+  test('Bible chapter buttons on a 360 px phone at 150%: they wrap to a second row instead of sticking out', async ({
+    page,
+  }) => {
+    test.setTimeout(60_000);
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto('/');
+    await page.getByRole('button', { name: 'Setări', exact: true }).click();
+    const bigger = page.getByRole('button', { name: 'Text mai mare în aplicație' });
+    for (let i = 0; i < 4; i++) await bigger.click();
+    await expect(page.getByText('Text în toată aplicația (150%)')).toBeVisible();
+
+    // Matei 2: "Cap. 1" and "Cap. 3", an ordinary pair (on 2.6.29 it was 14.5 px too wide for its row here)
+    await page.getByRole('button', { name: 'Biblie', exact: true }).click();
+    await page.getByRole('button', { name: /Sfânta Evanghelie după Matei/ }).click();
+    await page.getByRole('button', { name: '2', exact: true }).click();
+    const nav = page.getByRole('navigation', { name: 'Alte capitole' });
+    await expect(nav.getByRole('button')).toHaveCount(2);
+    await expect(page.getByRole('status').filter({ hasText: 'Se încarcă' })).toHaveCount(0);
+
+    const box = await nav.evaluate((el) => {
+      const n = el.getBoundingClientRect();
+      return {
+        left: n.left,
+        right: n.right,
+        scrollWidth: el.scrollWidth,
+        clientWidth: el.clientWidth,
+        buttons: Array.from(el.querySelectorAll('button')).map((b) => {
+          const r = b.getBoundingClientRect();
+          return { left: r.left, right: r.right, height: r.height };
+        }),
+      };
+    });
+    expect(box.scrollWidth, 'chapter buttons wider than their row').toBeLessThanOrEqual(box.clientWidth);
+    box.buttons.forEach((b, i) => {
+      expect(b.left, `button ${i + 1} left edge`).toBeGreaterThanOrEqual(box.left - 0.5);
+      expect(b.right, `button ${i + 1} right edge`).toBeLessThanOrEqual(box.right + 0.5);
+      expect(b.height, `button ${i + 1} height`).toBeGreaterThanOrEqual(43.5);
+    });
+    // The next chapter stays on the right, also when it has a row of its own
+    expect(box.buttons[1].right, 'next button on the right').toBeGreaterThan(box.right - 1);
+  });
 });
