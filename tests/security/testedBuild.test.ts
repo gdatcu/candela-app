@@ -58,6 +58,9 @@ describe('Ship what was tested — choosing the PR run', () => {
   it('needs a build number newer than the live one (the app compares build numbers)', () => {
     expect(pick([run()], { 100: artifacts(ALL) }, 300).runId).toBe('');
     expect(pick([run()], { 100: artifacts(ALL) }, Number.NaN).runId).toBe('');
+    // A missing live build number must not read as 0 and let any run through (review, PR #25)
+    expect(pick([run()], { 100: artifacts(ALL) }, 0).runId).toBe('');
+    expect(pick([run()], { 100: artifacts(ALL) }, -1).runId).toBe('');
   });
 
   it('ignores runs of other events, other heads and PRs from forks', () => {

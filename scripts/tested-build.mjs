@@ -29,7 +29,8 @@ export function pickTestedRun({ repo, tree, prHeadSha, runs, artifactsByRun, liv
     if (run.status !== 'completed' || run.conclusion !== 'success') why.push(`run is ${run.conclusion || run.status}`);
     if (run.head_sha !== prHeadSha) why.push('another PR head');
     if (run.head_repository?.full_name !== repo) why.push('PR from another repository');
-    if (!Number.isInteger(liveBuildNumber) || !(run.run_number > liveBuildNumber)) {
+    // A missing or broken live build number never counts as "older" (Number(null) is 0)
+    if (!Number.isInteger(liveBuildNumber) || liveBuildNumber <= 0 || !(run.run_number > liveBuildNumber)) {
       why.push(`build ${run.run_number} is not newer than the live build ${liveBuildNumber}`);
     }
     const names = new Set((artifactsByRun[run.id] || []).filter((a) => !a.expired).map((a) => a.name));
@@ -49,6 +50,7 @@ async function main() {
     const api = async (path) => {
       const res = await fetch(`https://api.github.com/repos/${repo}${path}`, {
         headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' },
+        signal: AbortSignal.timeout(15_000),
       });
       if (!res.ok) throw new Error(`GET ${path.split('?')[0]} -> ${res.status}`);
       return res.json();
@@ -67,8 +69,14 @@ async function main() {
     for (const run of runs.filter((r) => r.conclusion === 'success')) {
       artifactsByRun[run.id] = (await api(`/actions/runs/${run.id}/artifacts?per_page=100`)).artifacts;
     }
-    const live = await fetch(`https://candela.qualiadept.eu/downloads/version.json?t=${Date.now()}`, { cache: 'no-store' });
-    const liveBuildNumber = Number((await live.json()).buildNumber);
+    const live = await fetch(`https://candela.qualiadept.eu/downloads/version.json?t=${Date.now()}`, {
+      cache: 'no-store',
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (!live.ok) throw new Error(`live version.json -> ${live.status}`);
+    const rawBuild = (await live.json()).buildNumber;
+    if (typeof rawBuild !== 'number') throw new Error('live version.json has no numeric buildNumber');
+    const liveBuildNumber = rawBuild;
     console.log(`Merge of PR #${pr.number} (head ${prHeadSha.slice(0, 7)}), tree ${tree.slice(0, 7)}, live build ${liveBuildNumber}`);
     result = pickTestedRun({ repo, tree, prHeadSha, runs, artifactsByRun, liveBuildNumber });
   } catch (error) {

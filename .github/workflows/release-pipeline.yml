@@ -380,10 +380,10 @@ jobs:
       - playwright-e2e-offline-a11y-security
       - android-apk-and-appium-e2e
     # Either a PR run tested exactly this code (its artifacts are shipped), or every layer passed here
+    # (also when the lookup itself failed: then the full pipeline ran)
     if: >-
       ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' &&
-      needs.tested-build.result == 'success' &&
-      (needs.tested-build.outputs.run_id != '' ||
+      ((needs.tested-build.result == 'success' && needs.tested-build.outputs.run_id != '') ||
       (needs.playwright-e2e-offline-a11y-security.result == 'success' &&
       needs.android-apk-and-appium-e2e.result == 'success')) }}
     timeout-minutes: 15

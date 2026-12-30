@@ -236,8 +236,8 @@ describe('CI pipeline — test once, ship what was tested', () => {
 
   it("deploys either the tested PR run's build or a build that passed every layer in this run", () => {
     const deploy = job('deploy-hostico');
-    expect(deploy).toContain("needs.tested-build.result == 'success'");
-    expect(deploy).toContain(USE_PR_RUN);
+    // Reuse needs a successful lookup; otherwise every layer must have passed in this run
+    expect(deploy).toContain(`(needs.tested-build.result == 'success' && ${USE_PR_RUN})`);
     expect(deploy).toContain("needs.playwright-e2e-offline-a11y-security.result == 'success'");
     expect(deploy).toContain("needs.android-apk-and-appium-e2e.result == 'success'");
     const perms = deploy.match(/\n    permissions:\n((?:      [a-z-]+: \w+\n)+)/)?.[1] ?? '';
