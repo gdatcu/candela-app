@@ -527,7 +527,8 @@ test.describe('Layer 3 — Accessibility & Elderly UX Checks', () => {
       await nav.getByRole('button', { name: 'Biblie', exact: true }).click();
       await expect(page.getByRole('tab', { name: 'Noul Testament' })).toBeVisible();
       await checkScreen('Biblie');
-      await page.getByRole('button', { name: /Sfânta Evanghelie după Matei/ }).click();
+      // Anchored: from the second size on, the Continuă lectura card also names Matei
+      await page.getByRole('button', { name: /^Sfânta Evanghelie după Matei/ }).click();
       await expect(page.getByRole('button', { name: '2', exact: true })).toBeVisible();
       await checkScreen('Matei, chapters');
       await page.getByRole('button', { name: '2', exact: true }).click();
