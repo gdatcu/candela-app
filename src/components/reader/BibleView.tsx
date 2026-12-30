@@ -346,7 +346,8 @@ export function BibleView({
 
                   {bm.note && (
                     <div className="mt-3 rounded-xl bg-pergament-surface/75 px-3.5 py-2.5 text-sm text-pergament-text/90 dark:bg-nocturn-elevated/80 dark:text-nocturn-text/90">
-                      <span className="font-semibold text-pergament-gold dark:text-nocturn-gold">
+                      {/* Bordeaux, not gold, in Pergament: gold on this surface is only 3.45:1 */}
+                      <span className="font-semibold text-pergament-accent dark:text-nocturn-gold">
                         Notiță:{' '}
                       </span>
                       {bm.note}
