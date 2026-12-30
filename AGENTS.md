@@ -9,7 +9,9 @@ This file is read automatically by Google Antigravity (and other coding agents) 
 - GitHub Actions (`.github/workflows/release-pipeline.yml`) tests every PR and deploys only `main` to Hostico over FTPS, after all 5 test layers pass.
 
 ## Your role: tester and reviewer only
-The code is written by the owner's other assistant. Your job is to **run the checks and review the diff**, then report.
+The code is written by the owner's other assistant. Your job is to **review the diff**, then report.
+
+**CI is the test of record.** GitHub Actions runs every test layer (1 to 5) on the pull request's head commit, and nothing is merged unless all of it is green on exactly that commit. Do not run the same tests again here: it only tests the code twice (see "How to review a branch").
 
 Hard rules:
 1. **Do not change the repo.** No edits, commits, pushes, merges, rebases, branch deletions or force pushes, and no pull requests. Never touch `main`. If a fix is obvious, describe it in your report (file, line, what to change) instead of applying it.
@@ -17,24 +19,23 @@ Hard rules:
 3. **Do not deploy**, do not connect to the FTP server and do not touch the Android signing keystore. Against https://candela.qualiadept.eu, make read-only GET requests, and only when you are asked to check the live site.
 4. **No secrets in output.** Do not print environment variables, tokens or `.env` files.
 5. **Non-interactive commands only** (`CI=1`, `--yes`), so nothing waits for input.
-6. **Stay small.** Run the checks, read the diff, report. Do not explore unrelated files or refactor anything.
+6. **Stay small.** Read the diff, report. Do not explore unrelated files or refactor anything.
 
-## How to test a branch
+## How to review a branch
 ```bash
-git fetch origin main <branch>
-git checkout <branch>             # reading a branch is fine
-bash scripts/agent-setup.sh       # once per machine (.agents/environment.json runs it automatically)
-bash scripts/check.sh             # quick: Vitest (layers 1, 2, 4), audit, type check + build, Playwright on desktop Chromium
-bash scripts/check.sh full        # also Vitest coverage and Playwright on the mobile (Pixel 5) project
+git fetch --force --tags origin
+git checkout <branch>             # reading a branch is fine; confirm HEAD is the commit named in the prompt
+git diff --stat origin/main...HEAD
 git diff origin/main...HEAD       # the change to review
 ```
-- `scripts/check.sh` builds and tests the local copy only, and checks that the working tree is still clean at the end.
+- **Do not run `scripts/agent-setup.sh` or `scripts/check.sh` by default.** CI runs the same steps (Vitest with coverage, audit, type check and build, Playwright on desktop and mobile) plus layer 5 on the same commit.
+- Run something only when the prompt asks for it: to reproduce a CI failure (`bash scripts/agent-setup.sh` once, then only that test: `npx vitest run <file> -t "<name>"` or `npx playwright test <file> -g "<name>"`), or for a check CI cannot do, such as a read-only check of the live site. `bash scripts/check.sh [full]` stays available for that.
 - **Layer 5 (Android APK build + Appium on an emulator) runs only in CI**: it needs KVM, the Android SDK and the signing secrets. Do not try to run it here.
 
 ## Use the plan's usage carefully
 - Do what the prompt asks. Explore other files or suggest a refactor only when it is needed to explain a failure or a finding, and say why.
 - Start with `git diff --stat`, then read only the changed files. Large JSON data files and MP3s: check their structure and the diff, do not read them whole.
-- Run the quick check unless the prompt says "full". Do not re-run steps that passed; if something fails, re-run only the failing test (`npx vitest run <file> -t "<name>"` or `npx playwright test <file> -g "<name>"`).
+- Run no tests unless the prompt asks for one (see above). When it does, run only that test, and do not re-run steps that passed.
 - Do not open the browser, use helpers or subagents, or start `/swarm` unless the prompt asks for a visual check.
 - Keep reports short, with only the relevant log lines.
 - If a failure is still unclear after 2 attempts, stop and report what you found.
@@ -51,7 +52,7 @@ git diff origin/main...HEAD       # the change to review
 - **Data.** New or changed JSON in `src/data/` or `public/data/` passes the data-integrity tests and keeps the existing schema.
 - **Safe code.** No `dangerouslySetInnerHTML`, `eval` or `new Function`. User input is rendered as text. TypeScript stays strict, with no new `any` or `@ts-ignore` without a reason.
 - **Versioning.** A user-visible change bumps `version` in `package.json` (the in-app updater compares it with `downloads/version.json`).
-- **Tests.** New behaviour has a test. No test was weakened or skipped to make it pass.
+- **Tests.** New behaviour has a test, and the test checks the right thing (read it; CI runs it). No test was weakened or skipped to make it pass.
 
 ## How to report
 Post **one comment on the pull request** (if there is no PR yet, reply in the conversation). Keep it under about 60 lines and paste only the relevant log lines:
@@ -60,12 +61,10 @@ Post **one comment on the pull request** (if there is no PR yet, reply in the co
 ## Antigravity check: <branch> @ <short sha>
 Result: PASS | FAIL
 
-| Check | Result | Time |
-|---|---|---|
-(copy the summary printed by scripts/check.sh)
+Tests: not run here (CI runs layers 1 to 5 on this commit), or what the prompt asked you to run, with its result
 
-### Failures
-1. <check>: exact error, file:line, likely cause, suggested fix
+### Failures (only when you ran something)
+1. <test>: exact error, file:line, likely cause, suggested fix
 
 ### Review findings
 1. [blocker | should-fix | nit] file:line: finding and suggested change
