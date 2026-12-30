@@ -2,6 +2,15 @@
 
 All notable changes to Candela. Versions follow `version` in `package.json`, which also drives the in-app update prompt. Dates are when the change reached `main`. Each version also has a short Romanian note in `src/data/release-notes.json`, which the update prompt shows; the section below becomes the text of the version's GitHub Release.
 
+## 2.6.29 (30 Dec 2026)
+### Bible: chapter buttons continue into the next book
+- Under a chapter, the previous/next buttons now go on past the ends of a book: on a book's last chapter the next button opens the next book's first chapter (Matei 28 -> *Mc. 1*), and on its first chapter the previous button opens the previous book's last chapter (Marcu 1 -> *Mt. 28*). The order is the canon order of `src/data/bible/index.json`, the same as the book list, across the testaments too (Rugăciunea regelui Manase 1 -> Matei 1). There is nothing before Facerea 1 or after Apocalipsa 22.
+- Inside a book the buttons still say *Cap. N*; a button into another book shows that book's short name and chapter (*Ioil 3*, *Ion. 1*), and screen readers hear the full name first (*Cartea următoare: Iona, Ion. 1*). The buttons sit in a `nav` named *Alte capitole* and stay 44 px high.
+- The 11 one-chapter books (Avdie, Filimon, Iuda, 2 and 3 Ioan, Epistola lui Ieremia, Cântarea celor trei tineri, Susana, Bel și Balaurul, Rugăciunea regelui Manase) now get both buttons, so reading on passes through them like any other book (2.6.26 had removed their buttons, which were for chapters 0 and 2).
+- The *Psaltire* keeps its own ends: a psalm opened from the 20 Catisme moves only between psalms (no button before Ps. 1 or after Ps. 151). The Psalms opened from the book list are a book like any other (Ps. 1 <- Iov 42, Ps. 151 -> Pilde 1).
+- Moving into another book loads it like opening it from the list (loading message, *Continuă lectura* follows), and the reader's voice, auto-scroll and screen lock stop as for any new book.
+- New `src/services/bibleNavigation.ts` (`adjacentChapter`), with unit tests that walk all 80 books chapter by chapter in both directions, and component tests for Matei 28 <-> Marcu 1, Matei 1, Apocalipsa 22, Avdie, the Psaltire and the Psalms from the book list.
+
 ## 2.6.28 (30 Dec 2026)
 ### Bookmarks saved on the 1988 Bible
 - Since 2.6.24 the Bible is the 1914 Synodal text, whose verse numbers differ from the 1988 edition in some chapters. A bookmark keeps its chapter:verse and the text it was saved with, so one saved before the switch can now point at another verse (for example Facerea 8:22 is 8:21, Ioil 3:1 is Ioil 2:28, Maleahi 3:19 is Maleahi 4:1).
