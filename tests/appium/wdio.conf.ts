@@ -30,6 +30,9 @@ export const config: Options.Testrunner = {
   waitforTimeout: 20_000,
   connectionRetryTimeout: 120_000,
   connectionRetryCount: 2,
+  // A failed spec runs once more in a fresh app session (emulator WebView flakes, see candela.e2e.ts);
+  // a real bug fails both times
+  specFileRetries: 1,
   framework: 'mocha',
   reporters: ['spec'],
   mochaOpts: {

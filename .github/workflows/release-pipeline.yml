@@ -29,6 +29,7 @@ jobs:
   unit-integration-security:
     name: Layers 1, 2 & 4 — Unit, Data Integrity, Integration & Static Security
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
       - name: Checkout repository
@@ -67,6 +68,18 @@ jobs:
           APP_VER=$(node -p "require('./package.json').version")
           VITE_APP_VERSION="$APP_VER" VITE_BUILD_NUMBER="${{ github.run_number }}" npm run build
 
+      # The Android job builds the web app itself (it no longer waits for this job); its last step
+      # checks that its build has exactly these files, byte for byte.
+      - name: Fingerprint the built web app
+        run: (cd dist && find . -type f -print0 | sort -z | xargs -0 sha256sum) > web-dist.sha256
+
+      - name: Upload the web app fingerprint
+        uses: actions/upload-artifact@v4
+        with:
+          name: candela-web-fingerprint
+          path: web-dist.sha256
+          retention-days: 7
+
       - name: Upload dist/ build artifact
         uses: actions/upload-artifact@v4
         with:
@@ -88,6 +101,7 @@ jobs:
   playwright-e2e-offline-a11y-security:
     name: Layers 3 & 4 — Playwright E2E, Offline PWA, A11y & Runtime Security
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     needs: unit-integration-security
 
     steps:
@@ -129,7 +143,8 @@ jobs:
   android-apk-and-appium-e2e:
     name: Layer 5 — Android APK Build (Signed) & Appium Emulator E2E
     runs-on: ubuntu-latest
-    needs: unit-integration-security
+    # Starts at once instead of waiting about 1 min for the unit job: it builds the web app itself
+    # (same command and inputs) and proves at the end that both builds are identical.
     timeout-minutes: 25
 
     steps:
@@ -157,11 +172,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Download built dist/
-        uses: actions/download-artifact@v4
-        with:
-          name: candela-web-dist
-          path: dist/
+      - name: Build the web app for the APK (same command and inputs as the unit job)
+        run: |
+          APP_VER=$(node -p "require('./package.json').version")
+          VITE_APP_VERSION="$APP_VER" VITE_BUILD_NUMBER="${{ github.run_number }}" npm run build
+          (cd dist && find . -type f -print0 | sort -z | xargs -0 sha256sum) > apk-web-dist.sha256
 
       - name: Add Android platform, apply Candela launcher icons & sync Capacitor
         run: |
@@ -279,6 +294,19 @@ jobs:
           SHA256="$SHA256" RELEASED_AT="$RELEASED_AT" BUILD_NUMBER="${{ github.run_number }}" \
             node scripts/release.mjs version-json apk-release/version.json
 
+      # By now the unit job (about 1 min) has long uploaded its fingerprint
+      - name: Download the unit job's web app fingerprint
+        uses: actions/download-artifact@v4
+        with:
+          name: candela-web-fingerprint
+          path: unit-fingerprint/
+
+      - name: The APK carries exactly the web app the other layers tested
+        run: |
+          diff unit-fingerprint/web-dist.sha256 apk-web-dist.sha256 \
+            || { echo "::error::The Android job's web build differs from the unit job's build"; exit 1; }
+          echo "Same $(wc -l < apk-web-dist.sha256) files, byte for byte"
+
       - name: Upload Candela APK release artifact
         uses: actions/upload-artifact@v4
         with:
@@ -293,6 +321,7 @@ jobs:
       - playwright-e2e-offline-a11y-security
       - android-apk-and-appium-e2e
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    timeout-minutes: 15
 
     steps:
       # First, because checkout cleans the workspace: only the audio manifest and its live check
@@ -321,8 +350,15 @@ jobs:
       # The MP3s are served from Hostico only (uploaded by hand to audio/, outside git). Before anything is
       # uploaded, every MP3 the catalog plays must already be live with its manifest size, so a release can
       # never point the app at a file that is missing.
+      # Hostico once answered every runner request with an HTML challenge page for a few minutes (30 Dec);
+      # one more try after a minute, and nothing is uploaded unless a check passes.
       - name: Check every MP3 in the manifest is live before the sync
-        run: node scripts/audio-manifest.mjs check-live
+        run: |
+          node scripts/audio-manifest.mjs check-live || {
+            echo "::warning::MP3 check failed, trying once more in 60 s"
+            sleep 60
+            node scripts/audio-manifest.mjs check-live
+          }
 
       - name: Download signed APK release
         uses: actions/download-artifact@v4
@@ -332,7 +368,35 @@ jobs:
 
       # dist/ has no audio/ any more, so audio/ MUST stay excluded: the action applies `exclude` to its
       # server-side file list as well, which is what keeps the sync from deleting the live MP3s.
+      # FTP connections to Hostico can time out before anything is sent (ETIMEDOUT, 29 Dec): one retry.
+      # Both syncs are safe to repeat (the web sync compares with the server's state file, downloads/
+      # is emptied and refilled).
       - name: Deploy Web/PWA dist/ to Hostico (preserving downloads/ and audio/)
+        id: web-sync
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./dist/
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          dangerous-clean-slate: false
+          exclude: |
+            **/.git*
+            **/.git*/**
+            downloads/**
+            downloads/
+            audio/**
+            audio/
+
+      - name: Wait before retrying the web sync
+        if: steps.web-sync.outcome == 'failure'
+        run: sleep 30
+
+      - name: Retry the web sync once
+        if: steps.web-sync.outcome == 'failure'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -351,6 +415,24 @@ jobs:
             audio/
 
       - name: Publish latest signed APK & version.json to Hostico downloads/ (removes old APKs)
+        id: apk-sync
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./apk-release/
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}downloads/
+          dangerous-clean-slate: true
+
+      - name: Wait before retrying the APK upload
+        if: steps.apk-sync.outcome == 'failure'
+        run: sleep 30
+
+      - name: Retry the APK upload once
+        if: steps.apk-sync.outcome == 'failure'
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
@@ -388,6 +470,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: deploy-hostico
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    timeout-minutes: 5
     permissions:
       contents: write
 
