@@ -376,7 +376,7 @@ export function PomelnicManager({
                       aria-label="Editează mențiunea"
                       className="min-h-[44px] w-full rounded-xl border border-pergament-border bg-pergament-bg px-3 text-sm text-pergament-text dark:border-nocturn-border dark:bg-nocturn-bg dark:text-nocturn-text"
                     />
-                    <div className="flex justify-end gap-2">
+                    <div className="flex flex-wrap justify-end gap-2">
                       <button
                         type="button"
                         onClick={() => setEditingId(null)}

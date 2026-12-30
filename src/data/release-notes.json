@@ -1,4 +1,5 @@
 {
+  "2.6.32": "Pe un telefon îngust, bara audio din rugăciuni și playerul din Rugăciuni & Psaltire Audio nu mai ies din chenar, nici cu textul mărit: bara de timp și butoanele trec pe rândul următor. La fel, butoanele Anulează și Salvează din Pomelnic și OSM din Harta Mănăstirilor.",
   "2.6.31": "Cu textul mărit pe un telefon îngust, nimic nu mai iese din chenar pe Azi, în Pomelnic, Ghidul de Spovedanie, Jurnal, Harta Mănăstirilor și Setări: butoanele și titlurile trec pe rândul următor când nu încap unul lângă altul.",
   "2.6.30": "Cu textul mărit pe un telefon îngust, nimic nu mai iese din chenar: în Biblie, butoanele de sub capitol, iar în Setări, rândurile notificării zilnice trec pe rândul următor când nu încap unul lângă altul.",
   "2.6.29": "În Biblie, la primul și la ultimul capitol al unei cărți, butoanele de sub capitol te duc acum mai departe: la ultimul capitol al cărții dinainte sau la primul capitol al cărții următoare. În Psaltire rămâi între psalmii ei.",
