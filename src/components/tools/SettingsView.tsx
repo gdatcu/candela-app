@@ -439,10 +439,11 @@ export function SettingsView({
         </div>
       </section>
 
-      {/* Offline Daily Notifications */}
+      {/* Offline Daily Notifications. Both rows wrap: at 137.5-150% text on a 360-393 px phone the
+          badge and the time box were 19-60 px wider than the card (measured on 2.6.29) */}
       <section className="space-y-3 rounded-2xl border border-pergament-border bg-pergament-card p-5 shadow-sm dark:border-nocturn-border dark:bg-nocturn-card">
-        <div className="flex items-start justify-between gap-3">
-          <div>
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="min-w-[9rem] flex-1">
             <h2 className="font-display text-lg font-semibold text-pergament-text dark:text-nocturn-text">
               Notificare zilnică offline
             </h2>
@@ -475,7 +476,7 @@ export function SettingsView({
           </button>
         </div>
 
-        <div className="flex items-center justify-between gap-3 rounded-xl bg-pergament-surface/65 px-3.5 py-2.5 dark:bg-nocturn-elevated/70">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-pergament-surface/65 px-3.5 py-2.5 dark:bg-nocturn-elevated/70">
           <label
             htmlFor="daily-notif-time"
             className="text-sm font-medium text-pergament-text dark:text-nocturn-text"

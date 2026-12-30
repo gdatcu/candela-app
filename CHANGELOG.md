@@ -3,10 +3,11 @@
 All notable changes to Candela. Versions follow `version` in `package.json`, which also drives the in-app update prompt. Dates are when the change reached `main`. Each version also has a short Romanian note in `src/data/release-notes.json`, which the update prompt shows; the section below becomes the text of the version's GitHub Release.
 
 ## 2.6.30 (30 Dec 2026)
-### Bible: chapter buttons fit on narrow phones with large text
+### Bible and Setări: nothing sticks out on narrow phones with large text
 - Under a chapter, the previous/next buttons no longer stick out of the reader card on a 360 px phone with the text at 125-150% (*Text în toată aplicația*). Measured on the live 2.6.29 at 360 px and 150%: every pair was too wide for its 251 px row, even inside a book (*Cap. 1* / *Cap. 3* by 14.5 px, *Cap. 150* / *Pilde 1* by 17.9 px), with each label already squeezed onto 2-3 lines (buttons 67-100 px high).
-- Now the row wraps: when the two buttons don't fit side by side, the next one goes to a second row and stays on the right; each button keeps its label on one line and is 44 px high. At 100% and 112.5% nothing changes (both on one row).
-- Tests: a component test pins the wrap and the right-hand next button, and a new e2e test opens Matei 2 on a 360 px screen at 150% and checks that both buttons stay inside their row and are at least 44 px high.
+- Now the row wraps: when the two buttons don't fit side by side, the next one goes to a second row and stays on the right; each button keeps its label on one line and is 44 px high. At 100% and 112.5% nothing changes (both on one row). The empty placeholders that kept the next button on the right are gone (`ml-auto` does it).
+- *Setări → Notificare zilnică offline*: the *Doar APK* / *Oprit* / *Activat* badge and the *Ora notificării* time box stuck out of the card at 137.5-150% (360 px: 52 and 60 px at 150%, so the whole page scrolled sideways; 393 px: 19 and 27 px). Both rows now wrap (the description keeps at least 9rem); at 100% nothing changes. Found when the new e2e test could not tap the bottom bar on the Android Playwright profile: the wider page pushed it under the content.
+- Tests: a component test pins the wrap and the right-hand next button, and a new e2e test at 360 px and 150% checks that *Setări* has nothing wider than the screen and every target is 44 px, then opens Matei 2 and checks that both chapter buttons stay inside their row and are at least 44 px high.
 - Docs: the 2.6.26 and 2.6.29 sections (and their GitHub Releases) said "11 one-chapter books"; there are 10.
 
 ## 2.6.29 (30 Dec 2026)

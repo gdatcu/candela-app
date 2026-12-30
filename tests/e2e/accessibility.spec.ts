@@ -348,7 +348,7 @@ test.describe('Layer 3 — Accessibility & Elderly UX Checks', () => {
     await checkScreen('Căutare globală');
   });
 
-  test('Bible chapter buttons on a 360 px phone at 150%: they wrap to a second row instead of sticking out', async ({
+  test('a 360 px phone at 150%: Setări and the Bible chapter buttons wrap to another row instead of sticking out', async ({
     page,
   }) => {
     test.setTimeout(60_000);
@@ -358,6 +358,9 @@ test.describe('Layer 3 — Accessibility & Elderly UX Checks', () => {
     const bigger = page.getByRole('button', { name: 'Text mai mare în aplicație' });
     for (let i = 0; i < 4; i++) await bigger.click();
     await expect(page.getByText('Text în toată aplicația (150%)')).toBeVisible();
+    // On 2.6.29 the Notificare zilnică offline badge and time box stuck out of Setări here by 52-60 px
+    expect(await horizontalOverflow(page), 'Setări at 360 px and 150%').toEqual([]);
+    expect(await smallTapTargets(page), 'Setări at 360 px and 150%').toEqual([]);
 
     // Matei 2: "Cap. 1" and "Cap. 3", an ordinary pair (on 2.6.29 it was 14.5 px too wide for its row here)
     await page.getByRole('button', { name: 'Biblie', exact: true }).click();
