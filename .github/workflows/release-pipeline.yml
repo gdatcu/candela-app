@@ -26,10 +26,48 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Test once, ship what was tested: after a merge to main, find the green PR run that tested exactly
+  # this commit's tree (scripts/tested-build.mjs). If there is one, the layers below are skipped and the
+  # deploy ships that run's web app and signed APK; if not (or on any doubt), the full pipeline runs.
+  tested-build:
+    name: Find the PR run that tested this exact code (main only)
+    runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    timeout-minutes: 5
+    # Read-only (George's OK, 30 Dec 2026): commits, PRs, workflow runs and their artifacts
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    outputs:
+      run_id: ${{ steps.find.outputs.run_id }}
+
+    steps:
+      - name: Checkout the lookup script
+        uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            scripts/tested-build.mjs
+          sparse-checkout-cone-mode: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Find a green PR run that tested this commit's tree with a signed APK
+        id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/tested-build.mjs
+
   unit-integration-security:
     name: Layers 1, 2 & 4 — Unit, Data Integrity, Integration & Static Security
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    needs: tested-build
+    # Pull requests always; on main only when no PR run tested this exact code
+    if: ${{ !cancelled() && needs.tested-build.outputs.run_id == '' }}
 
     steps:
       - name: Checkout repository
@@ -103,6 +141,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     needs: unit-integration-security
+    if: ${{ !cancelled() && needs.unit-integration-security.result == 'success' }}
 
     steps:
       - name: Checkout repository
@@ -146,6 +185,8 @@ jobs:
     # Starts at once instead of waiting about 1 min for the unit job: it builds the web app itself
     # (same command and inputs) and proves at the end that both builds are identical.
     timeout-minutes: 25
+    needs: tested-build
+    if: ${{ !cancelled() && needs.tested-build.outputs.run_id == '' }}
 
     steps:
       - name: Enable KVM group perms
@@ -307,6 +348,23 @@ jobs:
             || { echo "::error::The Android job's web build differs from the unit job's build"; exit 1; }
           echo "Same $(wc -l < apk-web-dist.sha256) files, byte for byte"
 
+      # Marker for "ship what was tested": the tree this run tested and whether its APK is release-signed.
+      # After a merge, scripts/tested-build.mjs ships this run's artifacts only for this exact tree, signed.
+      - name: Record the tested tree and the APK signing
+        env:
+          SIGNED: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' && 'signed' || 'unsigned' }}
+        run: |
+          TREE=$(git rev-parse 'HEAD^{tree}')
+          echo "TESTED_NAME=candela-tested-$TREE-$SIGNED" >> "$GITHUB_ENV"
+          echo "tree=$TREE apk=$SIGNED build=${{ github.run_number }} commit=$GITHUB_SHA" > tested.txt
+
+      - name: Upload the tested-tree marker
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.TESTED_NAME }}
+          path: tested.txt
+          retention-days: 7
+
       - name: Upload Candela APK release artifact
         uses: actions/upload-artifact@v4
         with:
@@ -318,10 +376,21 @@ jobs:
     name: Deploy Web/PWA & Latest Signed APK to Hostico (Only After All 5 Test Layers Pass)
     runs-on: ubuntu-latest
     needs:
+      - tested-build
       - playwright-e2e-offline-a11y-security
       - android-apk-and-appium-e2e
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    # Either a PR run tested exactly this code (its artifacts are shipped), or every layer passed here
+    # (also when the lookup itself failed: then the full pipeline ran)
+    if: >-
+      ${{ !cancelled() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' &&
+      ((needs.tested-build.result == 'success' && needs.tested-build.outputs.run_id != '') ||
+      (needs.playwright-e2e-offline-a11y-security.result == 'success' &&
+      needs.android-apk-and-appium-e2e.result == 'success')) }}
     timeout-minutes: 15
+    # Read-only: the checkout below, and the artifacts of the PR run being shipped
+    permissions:
+      contents: read
+      actions: read
 
     steps:
       # First, because checkout cleans the workspace: only the audio manifest and its live check
@@ -338,11 +407,21 @@ jobs:
         with:
           node-version: 22
 
-      - name: Download built dist/
+      - name: Download built dist/ (this run)
+        if: needs.tested-build.outputs.run_id == ''
         uses: actions/download-artifact@v4
         with:
           name: candela-web-dist
           path: dist/
+
+      - name: Download built dist/ (from the PR run that tested this exact code)
+        if: needs.tested-build.outputs.run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: candela-web-dist
+          path: dist/
+          run-id: ${{ needs.tested-build.outputs.run_id }}
+          github-token: ${{ github.token }}
 
       - name: Check dist/.htaccess is in the artifact
         run: test -s dist/.htaccess || { echo "dist/.htaccess missing from the artifact"; exit 1; }
@@ -360,11 +439,28 @@ jobs:
             node scripts/audio-manifest.mjs check-live
           }
 
-      - name: Download signed APK release
+      - name: Download signed APK release (this run)
+        if: needs.tested-build.outputs.run_id == ''
         uses: actions/download-artifact@v4
         with:
           name: candela-apk-release
           path: apk-release/
+
+      - name: Download signed APK release (from the PR run that tested this exact code)
+        if: needs.tested-build.outputs.run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: candela-apk-release
+          path: apk-release/
+          run-id: ${{ needs.tested-build.outputs.run_id }}
+          github-token: ${{ github.token }}
+
+      - name: Say what is being shipped
+        env:
+          RUN_ID: ${{ needs.tested-build.outputs.run_id }}
+        run: |
+          if [ -n "$RUN_ID" ]; then src="PR run $RUN_ID (tested exactly this tree)"; else src="this run (all 5 layers passed here)"; fi
+          echo "Shipping the build from $src: $(node -p "require('./apk-release/version.json').version") build $(node -p "require('./apk-release/version.json').buildNumber")" | tee -a "$GITHUB_STEP_SUMMARY"
 
       # dist/ has no audio/ any more, so audio/ MUST stay excluded: the action applies `exclude` to its
       # server-side file list as well, which is what keeps the sync from deleting the live MP3s.
@@ -469,7 +565,7 @@ jobs:
     name: Tag & GitHub Release for this version (after a successful deploy)
     runs-on: ubuntu-latest
     needs: deploy-hostico
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: ${{ !cancelled() && needs.deploy-hostico.result == 'success' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
     timeout-minutes: 5
     permissions:
       contents: write

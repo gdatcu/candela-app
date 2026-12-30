@@ -14,6 +14,7 @@ const field = (step: string, key: string) =>
 describe('CI pipeline — caches without dropping a check', () => {
   it('keeps all five layers and deploys only after Playwright and Appium pass', () => {
     for (const job of [
+      'tested-build',
       'unit-integration-security',
       'playwright-e2e-offline-a11y-security',
       'android-apk-and-appium-e2e',
@@ -23,7 +24,9 @@ describe('CI pipeline — caches without dropping a check', () => {
       expect(workflow, job).toMatch(new RegExp(`\\n  ${job}:\\n`));
     }
     const deploy = workflow.slice(workflow.indexOf('\n  deploy-hostico:'), workflow.indexOf('\n  github-release:'));
-    expect(deploy).toMatch(/needs:\s*\n\s*- playwright-e2e-offline-a11y-security\s*\n\s*- android-apk-and-appium-e2e\s*\n/);
+    expect(deploy).toMatch(
+      /needs:\s*\n\s*- tested-build\s*\n\s*- playwright-e2e-offline-a11y-security\s*\n\s*- android-apk-and-appium-e2e\s*\n/
+    );
   });
 
   it('still builds the debug APK for Appium and the signed release APK, after the Gradle cache is restored', () => {
@@ -152,6 +155,7 @@ describe('CI pipeline — the MP3s are served from Hostico, outside git', () => 
 
 describe('CI pipeline — hardening and a shorter critical path, every check kept', () => {
   const JOBS = [
+    'tested-build',
     'unit-integration-security',
     'playwright-e2e-offline-a11y-security',
     'android-apk-and-appium-e2e',
@@ -165,7 +169,9 @@ describe('CI pipeline — hardening and a shorter critical path, every check kep
 
   it('starts the Android job at once: it builds the web app itself with the unit job\'s command and inputs', () => {
     const android = job('android-apk-and-appium-e2e');
-    expect(android).not.toMatch(/\n    needs:/);
+    // Only the lookup of a tested PR run (skipped on pull requests), never the unit job
+    expect(android).toMatch(/\n    needs: tested-build\n/);
+    expect(android).not.toContain('needs: unit-integration-security');
     const build = 'VITE_APP_VERSION="$APP_VER" VITE_BUILD_NUMBER="${{ github.run_number }}" npm run build';
     expect(job('unit-integration-security')).toContain(build);
     expect(android).toContain(build);
@@ -199,5 +205,67 @@ describe('CI pipeline — hardening and a shorter critical path, every check kep
   it('retries the Appium spec once in a fresh session', () => {
     const wdio = fs.readFileSync(path.join(ROOT_DIR, 'tests/appium/wdio.conf.ts'), 'utf8');
     expect(wdio).toMatch(/specFileRetries: 1,/);
+  });
+});
+
+describe('CI pipeline — test once, ship what was tested', () => {
+  const USE_PR_RUN = "needs.tested-build.outputs.run_id != ''";
+  const NO_PR_RUN = "needs.tested-build.outputs.run_id == ''";
+
+  it('looks for a tested PR run only on main, with read-only permissions', () => {
+    const lookup = job('tested-build');
+    expect(lookup).toContain("if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'");
+    expect(lookup).toContain('run: node scripts/tested-build.mjs');
+    const perms = lookup.match(/\n    permissions:\n((?:      [a-z-]+: \w+\n)+)/)?.[1] ?? '';
+    expect(perms.trim().split('\n').map((l) => l.trim()).sort()).toEqual([
+      'actions: read',
+      'contents: read',
+      'pull-requests: read',
+    ]);
+    expect(lookup).not.toMatch(/: write\b/);
+  });
+
+  it('skips the layers on main only when a PR run tested this exact code; pull requests always run them', () => {
+    expect(job('unit-integration-security')).toContain(`if: \${{ !cancelled() && ${NO_PR_RUN} }}`);
+    expect(job('android-apk-and-appium-e2e')).toContain(`if: \${{ !cancelled() && ${NO_PR_RUN} }}`);
+    // Playwright still runs only after the unit job passed
+    expect(job('playwright-e2e-offline-a11y-security')).toContain(
+      "if: ${{ !cancelled() && needs.unit-integration-security.result == 'success' }}"
+    );
+  });
+
+  it("deploys either the tested PR run's build or a build that passed every layer in this run", () => {
+    const deploy = job('deploy-hostico');
+    // Reuse needs a successful lookup; otherwise every layer must have passed in this run
+    expect(deploy).toContain(`(needs.tested-build.result == 'success' && ${USE_PR_RUN})`);
+    expect(deploy).toContain("needs.playwright-e2e-offline-a11y-security.result == 'success'");
+    expect(deploy).toContain("needs.android-apk-and-appium-e2e.result == 'success'");
+    const perms = deploy.match(/\n    permissions:\n((?:      [a-z-]+: \w+\n)+)/)?.[1] ?? '';
+    expect(perms.trim().split('\n').map((l) => l.trim()).sort()).toEqual(['actions: read', 'contents: read']);
+    // Each shipped artifact comes from exactly one place: this run, or the PR run (by run id)
+    for (const name of ['candela-web-dist', 'candela-apk-release']) {
+      const downloads = jobSteps('deploy-hostico').filter(
+        (s) => s.includes('actions/download-artifact@') && field(s, 'name') === name
+      );
+      expect(downloads, name).toHaveLength(2);
+      expect(downloads.filter((s) => s.includes(`if: ${NO_PR_RUN}`) && !s.includes('run-id:'))).toHaveLength(1);
+      expect(
+        downloads.filter((s) => s.includes(`if: ${USE_PR_RUN}`) && s.includes('run-id: ${{ needs.tested-build.outputs.run_id }}'))
+      ).toHaveLength(1);
+    }
+  });
+
+  it('marks each PR run with the tree it tested and whether its APK is signed', () => {
+    const android = jobSteps('android-apk-and-appium-e2e');
+    const mark = android.findIndex((s) => s.includes("git rev-parse 'HEAD^{tree}'"));
+    expect(mark).toBeGreaterThan(0);
+    expect(android[mark]).toContain('candela-tested-$TREE-$SIGNED');
+    // Only after the APK's web app was proved identical to the tested one
+    expect(mark).toBeGreaterThan(android.findIndex((s) => s.includes('diff unit-fingerprint/web-dist.sha256')));
+    expect(android.some((s) => s.includes('name: ${{ env.TESTED_NAME }}'))).toBe(true);
+  });
+
+  it('publishes the GitHub Release only after a successful deploy', () => {
+    expect(job('github-release')).toContain("needs.deploy-hostico.result == 'success'");
   });
 });
