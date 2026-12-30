@@ -3,7 +3,11 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   APP_ORIGIN,
+  CHECK_TIME_LIMIT_MS,
+  REQUEST_TIMEOUT_MS,
   catalogFiles,
+  checkLive,
+  checkOne,
   liveProblems,
   manifestEntry,
   manifestProblems,
@@ -26,6 +30,21 @@ const liveMp3 = {
   'content-range': 'bytes 0-0/648297',
   'access-control-allow-origin': APP_ORIGIN,
 };
+
+// Stand-ins for fetch in checkOne / checkLive: `answers` gives one live MP3 per request, `stalls` never answers
+// until the request is aborted (Hostico stalling GitHub's runners on 30 Dec 2026)
+type FetchInit = { headers: Record<string, string>; redirect: string; signal: AbortSignal };
+type Call = { url: string; init: FetchInit };
+const answers = (calls: Call[] = [], values: Record<string, string> = liveMp3) => async (url: string, init: FetchInit) => {
+  calls.push({ url, init });
+  return { status: 206, headers: headers(values), body: null };
+};
+const stalls = (calls: Call[] = []) => (url: string, init: FetchInit) => {
+  calls.push({ url, init });
+  return new Promise<never>((_, reject) => init.signal.addEventListener('abort', () => reject(new Error('aborted'))));
+};
+const manyEntries = (count: number) =>
+  Array.from({ length: count }, (_, i) => ({ ...entry, file: `f${String(i).padStart(2, '0')}.mp3` }));
 
 describe('Layer 4 — Audio manifest (MP3s served from Hostico, outside git)', () => {
   it('the manifest is well formed: lower-case names, unique, sorted, real sizes and SHA-256s', () => {
@@ -99,5 +118,75 @@ describe('Layer 4 — Audio manifest (MP3s served from Hostico, outside git)', (
     ).toMatch(/no file size/);
     expect(liveProblems(entry, 404, headers({})).join()).toMatch(/HTTP 404/);
     expect(liveProblems(entry, 301, headers(liveMp3)).join()).toMatch(/HTTP 301/);
+  });
+
+  it('asks for one byte of each MP3, without redirects, with a request that can be aborted', async () => {
+    const calls: Call[] = [];
+    expect(await checkOne('https://candela.test', entry, { fetchImpl: answers(calls) })).toEqual([]);
+    expect(calls).toHaveLength(1);
+    expect(calls[0].url).toBe('https://candela.test/audio/tatal-nostru-citit.mp3');
+    expect(calls[0].init.headers).toMatchObject({ Range: 'bytes=0-0', 'Accept-Encoding': 'identity' });
+    expect(calls[0].init.redirect).toBe('manual');
+    expect(calls[0].init.signal).toBeDefined();
+  });
+
+  it('retries a failed request and passes when a later attempt answers', async () => {
+    let tries = 0;
+    const flaky = async (url: string, init: FetchInit) => {
+      tries += 1;
+      if (tries === 1) throw new Error('ECONNRESET');
+      return answers()(url, init);
+    };
+    expect(await checkOne('https://candela.test', entry, { fetchImpl: flaky, retryPauseMs: 0 })).toEqual([]);
+    expect(tries).toBe(2);
+  });
+
+  it('aborts a request that gets no answer instead of waiting for it', async () => {
+    const calls: Call[] = [];
+    const started = Date.now();
+    const problems = await checkOne('https://candela.test', entry, { fetchImpl: stalls(calls), timeoutMs: 50, retryPauseMs: 0 });
+    expect(problems).toEqual(['tatal-nostru-citit.mp3: no answer within 50 ms']);
+    expect(calls).toHaveLength(3);
+    expect(calls.every((call) => call.init.signal.aborted)).toBe(true);
+    expect(Date.now() - started).toBeLessThan(2000);
+  });
+
+  it('stops at its time limit when the server stalls, and counts the MP3s it did not reach', async () => {
+    const files = manyEntries(20);
+    const started = Date.now();
+    const problems = await checkLive(files, 'https://candela.test', {
+      fetchImpl: stalls(),
+      timeoutMs: 5000,
+      timeLimitMs: 100,
+      parallel: 2,
+      retryPauseMs: 0,
+    });
+    expect(Date.now() - started).toBeLessThan(2000);
+    const notReached = /^(\d+) of 20 MP3s not checked: the check stopped at its 100 ms time limit$/.exec(problems.at(-1) ?? '');
+    expect(notReached).not.toBeNull();
+    const unanswered = problems.filter((problem) => / no answer within \d+ ms$/.test(problem));
+    expect(unanswered.length).toBeGreaterThanOrEqual(2);
+    expect(unanswered.length + Number(notReached?.[1])).toBe(20);
+  });
+
+  it('checks every MP3 when the server answers, and fails each wrong one', async () => {
+    const files = manyEntries(20);
+    const calls: Call[] = [];
+    expect(await checkLive(files, 'https://candela.test', { fetchImpl: answers(calls) })).toEqual([]);
+    expect(calls.map((call) => call.url).sort()).toEqual(files.map((e) => `https://candela.test/audio/${e.file}`));
+    const challenge = { 'content-type': 'text/html', 'content-range': 'bytes 0-0/12034' };
+    const problems = await checkLive(files.slice(0, 3), 'https://candela.test', {
+      fetchImpl: answers([], challenge),
+      retryPauseMs: 0,
+    });
+    expect(problems.filter((problem) => problem.includes('text/html instead of audio/mpeg'))).toHaveLength(3);
+  });
+
+  it('keeps the limits short enough for the deploy job: two checks and the 60 s pause fit in a few minutes', () => {
+    expect(REQUEST_TIMEOUT_MS).toBeGreaterThanOrEqual(5_000);
+    expect(REQUEST_TIMEOUT_MS).toBeLessThanOrEqual(30_000);
+    expect(CHECK_TIME_LIMIT_MS).toBeGreaterThan(REQUEST_TIMEOUT_MS);
+    // the pre-sync step runs check-live, waits 60 s and runs it once more; deploy-hostico has timeout-minutes: 15
+    expect(2 * CHECK_TIME_LIMIT_MS + 60_000).toBeLessThanOrEqual(5 * 60_000);
   });
 });

@@ -6,7 +6,9 @@
 //   node scripts/audio-manifest.mjs check-live [base URL]
 //       checks every MP3 in the manifest on the live site (default https://candela.qualiadept.eu):
 //       it answers with audio/mpeg (a missing file gets the app's index.html), has exactly the
-//       manifest's size, and sends the CORS header the Android app needs to save it offline
+//       manifest's size, and sends the CORS header the Android app needs to save it offline. Each request
+//       waits at most REQUEST_TIMEOUT_MS and the whole check CHECK_TIME_LIMIT_MS, so a stalled server fails
+//       the deploy in minutes instead of hanging it
 import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { basename } from 'node:path';
@@ -17,6 +19,10 @@ export const LIVE_BASE_URL = 'https://candela.qualiadept.eu';
 // The Android app (Capacitor) reads the MP3s from this origin
 export const APP_ORIGIN = 'https://localhost';
 export const MIN_BYTES = 10_000;
+// Hostico sometimes stalls GitHub's runners (30 Dec 2026): without a limit, fetch waits about 5 minutes for an
+// answer that never comes. One request gets 15 s, the whole check of every MP3 2 minutes.
+export const REQUEST_TIMEOUT_MS = 15_000;
+export const CHECK_TIME_LIMIT_MS = 120_000;
 const FILE_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*\.mp3$/;
 const SHA256 = /^[0-9a-f]{64}$/;
 
@@ -98,34 +104,74 @@ export function liveProblems(entry, status, headers) {
 }
 
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const duration = (ms) => (ms < 1000 ? `${Math.round(ms)} ms` : `${Math.round(ms / 100) / 10} s`);
 
-async function checkOne(baseUrl, entry, attempts = 3) {
+/**
+ * Asks for one MP3 up to `attempts` times; returns its problems ([] when it is the right file). Each request is
+ * aborted after `timeoutMs`, or sooner when the check's `deadline` (a Date.now() value) is nearer, and no new
+ * attempt starts after the deadline. `fetchImpl` and `now` are there for the tests.
+ */
+export async function checkOne(baseUrl, entry, options = {}) {
+  const {
+    attempts = 3,
+    timeoutMs = REQUEST_TIMEOUT_MS,
+    deadline = Infinity,
+    retryPauseMs = 2000,
+    fetchImpl = fetch,
+    now = Date.now,
+  } = options;
   let problems = [];
   for (let attempt = 1; attempt <= attempts; attempt++) {
+    const limit = Math.min(timeoutMs, deadline - now());
+    if (limit <= 0) {
+      if (problems.length === 0) problems = [`${entry.file}: not checked, the check reached its time limit`];
+      break;
+    }
+    const controller = new AbortController();
+    let timedOut = false;
+    const timer = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, limit);
     try {
-      const response = await fetch(`${baseUrl}/audio/${entry.file}`, {
+      const response = await fetchImpl(`${baseUrl}/audio/${entry.file}`, {
         headers: { Range: 'bytes=0-0', 'Accept-Encoding': 'identity', 'Cache-Control': 'no-cache' },
         redirect: 'manual',
+        signal: controller.signal,
       });
       await response.body?.cancel();
       problems = liveProblems(entry, response.status, response.headers);
     } catch (error) {
-      problems = [`${entry.file}: ${error.message}`];
+      problems = [timedOut ? `${entry.file}: no answer within ${duration(limit)}` : `${entry.file}: ${error.message}`];
+    } finally {
+      clearTimeout(timer);
     }
     if (problems.length === 0) return problems;
-    if (attempt < attempts) await pause(2000 * attempt);
+    if (attempt < attempts) await pause(Math.max(0, Math.min(retryPauseMs * attempt, deadline - now())));
   }
   return problems;
 }
 
-/** Checks every manifest entry on the live site, a few at a time; returns every problem found. */
-export async function checkLive(files, baseUrl = LIVE_BASE_URL, parallel = 6) {
+/**
+ * Checks every manifest entry on the live site, `parallel` at a time, within `timeLimitMs` overall; returns every
+ * problem found. The MP3s not reached in time are counted in one problem, so a stalled server fails the check.
+ * Other options go to checkOne.
+ */
+export async function checkLive(files, baseUrl = LIVE_BASE_URL, options = {}) {
+  const { parallel = 6, timeLimitMs = CHECK_TIME_LIMIT_MS, now = Date.now, ...requestOptions } = options;
+  const deadline = now() + timeLimitMs;
   const queue = [...files];
   const problems = [];
   const worker = async () => {
-    for (let entry = queue.shift(); entry; entry = queue.shift()) problems.push(...(await checkOne(baseUrl, entry)));
+    while (queue.length > 0 && now() < deadline) {
+      const entry = queue.shift();
+      problems.push(...(await checkOne(baseUrl, entry, { ...requestOptions, deadline, now })));
+    }
   };
   await Promise.all(Array.from({ length: parallel }, worker));
+  if (queue.length > 0) {
+    problems.push(`${queue.length} of ${files.length} MP3s not checked: the check stopped at its ${duration(timeLimitMs)} time limit`);
+  }
   return problems;
 }
 
@@ -146,14 +192,15 @@ async function main([command, ...args]) {
     console.log(`${MANIFEST_FILE}: ${next.length} files`);
   } else if (command === 'check-live') {
     const baseUrl = (args[0] || LIVE_BASE_URL).replace(/\/+$/, '');
+    const started = Date.now();
     const problems = [...manifestProblems(files), ...(await checkLive(files, baseUrl))];
     if (problems.length) {
       for (const problem of problems) console.error(`::error::${problem}`);
-      console.error(`${problems.length} problem(s) with the MP3s at ${baseUrl}/audio/`);
+      console.error(`${problems.length} problem(s) with the MP3s at ${baseUrl}/audio/ (${duration(Date.now() - started)})`);
       process.exit(1);
     }
     const total = files.reduce((sum, entry) => sum + entry.bytes, 0);
-    console.log(`All ${files.length} MP3s live at ${baseUrl}/audio/ (${total} bytes): audio/mpeg, exact size, CORS ${APP_ORIGIN}`);
+    console.log(`All ${files.length} MP3s live at ${baseUrl}/audio/ (${total} bytes): audio/mpeg, exact size, CORS ${APP_ORIGIN} (${duration(Date.now() - started)})`);
   } else {
     console.error('usage: node scripts/audio-manifest.mjs add <file.mp3> [...] | check-live [base URL]');
     process.exit(2);
