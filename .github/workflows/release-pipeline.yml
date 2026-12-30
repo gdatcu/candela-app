@@ -10,15 +10,12 @@ on:
       # Docs-only changes don't rebuild the APK or redeploy
       - '**/*.md'
       - 'LICENSE'
+  # No path filter on pull requests: main's ruleset requires the test checks, and a workflow skipped by a
+  # path filter never reports them (the PR would wait forever). The `changes` job skips the layers of a
+  # docs-only PR instead; a skipped required check counts as passed.
   pull_request:
     branches:
       - main
-    paths-ignore:
-      - 'AGENTS.md'
-      - '.agents/**'
-      # Docs-only changes don't rebuild the APK or redeploy
-      - '**/*.md'
-      - 'LICENSE'
   workflow_dispatch:
 
 concurrency:
@@ -61,13 +58,56 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/tested-build.mjs
 
+  # Docs-only pull requests (every changed file is *.md, LICENSE or .agents/) skip the test layers: there is
+  # nothing to build or test. Fails closed: any other file, an empty list or an error means "code", and the
+  # layers skip only on an explicit code=false.
+  changes:
+    name: Changed files (code or docs only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.files.outputs.code }}
+
+    steps:
+      - name: Checkout the PR merge commit and its parents
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Code or docs only
+        id: files
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if [ "$EVENT" != "pull_request" ]; then
+            echo "code=true" >> "$GITHUB_OUTPUT"; echo "Not a pull request: every layer runs"; exit 0
+          fi
+          # HEAD is the PR merge commit: ^1 = main, so this is exactly what the PR changes (renames as delete + add)
+          files="$(git diff --name-only --no-renames HEAD^1 HEAD)"
+          printf '%s\n' "$files"
+          code=false
+          [ -n "$files" ] || code=true
+          while IFS= read -r f; do
+            [ -n "$f" ] || continue
+            case "$f" in
+              *.md|LICENSE|.agents/*) ;;
+              *) code=true ;;
+            esac
+          done <<< "$files"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "code=$code"
+
   unit-integration-security:
     name: Layers 1, 2 & 4 — Unit, Data Integrity, Integration & Static Security
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    needs: tested-build
+    needs:
+      - tested-build
+      - changes
     # Pull requests always; on main only when no PR run tested this exact code
-    if: ${{ !cancelled() && needs.tested-build.outputs.run_id == '' }}
+    if: ${{ !cancelled() && needs.tested-build.outputs.run_id == '' && needs.changes.outputs.code != 'false' }}
 
     steps:
       - name: Checkout repository
@@ -185,8 +225,10 @@ jobs:
     # Starts at once instead of waiting about 1 min for the unit job: it builds the web app itself
     # (same command and inputs) and proves at the end that both builds are identical.
     timeout-minutes: 25
-    needs: tested-build
-    if: ${{ !cancelled() && needs.tested-build.outputs.run_id == '' }}
+    needs:
+      - tested-build
+      - changes
+    if: ${{ !cancelled() && needs.tested-build.outputs.run_id == '' && needs.changes.outputs.code != 'false' }}
 
     steps:
       - name: Enable KVM group perms
