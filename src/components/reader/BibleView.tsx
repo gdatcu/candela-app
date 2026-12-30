@@ -15,6 +15,7 @@ import {
 import bibleIndexRaw from '../../data/bible/index.json';
 import catismeRaw from '../../data/bible/catisme.json';
 import { loadBibleBook } from '../../services/bibleLoader';
+import { adjacentChapter, type ChapterTarget } from '../../services/bibleNavigation';
 import {
   findShiftedBookmarks,
   loadBible1914NoticeClosed,
@@ -140,6 +141,8 @@ export function BibleView({
   // Only the latest request may update the screen (a quick Back + another book must not show the first one)
   const loadRequestRef = useRef(0);
   const [selectedChapterNum, setSelectedChapterNum] = useState<number>(1);
+  // Opened from the Psaltire (20 Catisme): the chapter buttons stay inside the psalms there
+  const [inPsaltire, setInPsaltire] = useState(false);
 
   const [selectedVerseNum, setSelectedVerseNum] = useState<number | null>(null);
   const [copiedVerseKey, setCopiedVerseKey] = useState<string | null>(null);
@@ -206,6 +209,7 @@ export function BibleView({
     setSelectedBookMeta(meta);
     setSelectedChapterNum(Math.max(1, Math.min(meta.chaptersCount, initialTarget.chapter)));
     setSelectedVerseNum(null);
+    setInPsaltire(false);
     // Open the reader at once; it shows the loading state until the book arrives
     setScreen('reader');
     void loadBookData(meta);
@@ -215,6 +219,7 @@ export function BibleView({
   const handleOpenBook = (meta: BibleBookMeta) => {
     setSelectedBookMeta(meta);
     setSelectedVerseNum(null);
+    setInPsaltire(false);
     // Switch screens first so the tap answers at once; the chapter list shows the loading state
     setScreen('chapters');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -235,9 +240,10 @@ export function BibleView({
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleJumpToChapter = async (bookId: string, chapterNum: number) => {
+  const handleJumpToChapter = async (bookId: string, chapterNum: number, fromPsaltire = false) => {
     const meta = bibleIndex.find((b) => b.id === bookId);
     if (!meta) return;
+    setInPsaltire(fromPsaltire);
     const loading = loadBookData(meta);
     handleOpenChapter(meta, chapterNum);
     await loading;
@@ -368,8 +374,28 @@ export function BibleView({
     const chapterData = bookReady
       ? loadedBook.chapters.find((c) => c.number === selectedChapterNum)
       : undefined;
-    const hasPrev = selectedChapterNum > 1;
-    const hasNext = selectedChapterNum < selectedBookMeta.chaptersCount;
+    // On a book's first/last chapter the buttons continue into the previous/next book (canon order
+    // of index.json); nothing before Facerea 1 or after the last book; the Psaltire keeps its ends
+    const prevTarget = adjacentChapter(bibleIndex, selectedBookMeta.id, selectedChapterNum, -1, {
+      withinBook: inPsaltire,
+    });
+    const nextTarget = adjacentChapter(bibleIndex, selectedBookMeta.id, selectedChapterNum, 1, {
+      withinBook: inPsaltire,
+    });
+    const openTarget = (target: ChapterTarget) => {
+      if (target.otherBook) void handleJumpToChapter(target.book.id, target.chapter);
+      else handleOpenChapter(selectedBookMeta, target.chapter);
+    };
+    // Same book: "Cap. 5". Another book: its short name ("Mc. 1"), with the full name for screen readers
+    const targetLabel = (target: ChapterTarget, direction: string) =>
+      target.otherBook ? (
+        <>
+          <span className="sr-only">{`${direction}: ${target.book.name}, `}</span>
+          <span>{`${target.book.shortName} ${target.chapter}`}</span>
+        </>
+      ) : (
+        <span>Cap. {target.chapter}</span>
+      );
 
     return (
       <>
@@ -381,41 +407,36 @@ export function BibleView({
           onChangeFontSize={onChangeFontSize}
           onToggleReadingFont={onToggleReadingFont}
           footer={
-            // Only chapters that exist: chapter 1 used to show a disabled "Cap. 0" button and the
-            // last chapter "Cap. N+1"; a one-chapter book gets no chapter buttons at all
-            hasPrev || hasNext ? (
-              <div className="flex items-center justify-between gap-2">
-                {hasPrev ? (
+            // Only chapters that exist: no "Cap. 0" on Facerea 1 and nothing after the last book
+            prevTarget || nextTarget ? (
+              <nav aria-label="Alte capitole" className="flex items-center justify-between gap-2">
+                {prevTarget ? (
                   <button
                     type="button"
-                    onClick={() =>
-                      handleOpenChapter(selectedBookMeta, selectedChapterNum - 1)
-                    }
+                    onClick={() => openTarget(prevTarget)}
                     className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-pergament-border px-3.5 text-sm font-semibold text-pergament-text transition-colors hover:bg-pergament-surface dark:border-nocturn-border dark:text-nocturn-text dark:hover:bg-nocturn-elevated"
                   >
-                    <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                    <span>Cap. {selectedChapterNum - 1}</span>
+                    <ChevronLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    {targetLabel(prevTarget, 'Cartea anterioară')}
                   </button>
                 ) : (
                   // Keeps the next-chapter button on the right
                   <span aria-hidden="true" />
                 )}
 
-                {hasNext ? (
+                {nextTarget ? (
                   <button
                     type="button"
-                    onClick={() =>
-                      handleOpenChapter(selectedBookMeta, selectedChapterNum + 1)
-                    }
+                    onClick={() => openTarget(nextTarget)}
                     className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border border-pergament-border px-3.5 text-sm font-semibold text-pergament-text transition-colors hover:bg-pergament-surface dark:border-nocturn-border dark:text-nocturn-text dark:hover:bg-nocturn-elevated"
                   >
-                    <span>Cap. {selectedChapterNum + 1}</span>
-                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                    {targetLabel(nextTarget, 'Cartea următoare')}
+                    <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                   </button>
                 ) : (
                   <span aria-hidden="true" />
                 )}
-              </div>
+              </nav>
             ) : undefined
           }
         >
@@ -650,7 +671,11 @@ export function BibleView({
                   <button
                     key={chNum}
                     type="button"
-                    onClick={() => handleOpenChapter(selectedBookMeta, chNum)}
+                    onClick={() => {
+                      // The chapter list is the whole book, also after a psalm from the Psaltire
+                      setInPsaltire(false);
+                      handleOpenChapter(selectedBookMeta, chNum);
+                    }}
                     className={`flex min-h-[46px] items-center justify-center rounded-xl border text-sm font-semibold transition-colors ${
                       isImported
                         ? 'border-pergament-gold bg-pergament-gold/15 text-pergament-accent hover:bg-pergament-gold/25 dark:border-nocturn-gold/70 dark:bg-nocturn-gold/15 dark:text-nocturn-gold dark:hover:bg-nocturn-gold/25'
@@ -835,7 +860,7 @@ export function BibleView({
                               <button
                                 key={psNum}
                                 type="button"
-                                onClick={() => handleJumpToChapter('psalmi', psNum)}
+                                onClick={() => handleJumpToChapter('psalmi', psNum, true)}
                                 className="inline-flex min-h-[44px] min-w-[64px] items-center justify-center rounded-xl border border-pergament-border bg-pergament-surface px-3 text-xs font-semibold text-pergament-text transition-colors hover:border-pergament-gold hover:bg-pergament-card dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-text dark:hover:border-nocturn-gold"
                               >
                                 Ps. {psNum}
