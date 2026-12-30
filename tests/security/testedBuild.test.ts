@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pickTestedRun, testedArtifactName } from '../../scripts/tested-build.mjs';
+import { liveBuildBound, pickTestedRun, testedArtifactName } from '../../scripts/tested-build.mjs';
 
 // scripts/tested-build.mjs: after a merge, ship the PR run's build only when it tested exactly this code
 const REPO = 'gdatcu/candela-app';
@@ -76,5 +76,20 @@ describe('Ship what was tested — choosing the PR run', () => {
 
   it('says why when nothing qualifies', () => {
     expect(pick([], {}).reasons).toEqual(['no pull_request run of this workflow on the PR head']);
+  });
+});
+
+describe('Ship what was tested — the newest build that can be live', () => {
+  it('uses the latest successful main run when the site cannot be read (HTML challenge page)', () => {
+    expect(liveBuildBound([310, 305], Number.NaN)).toBe(310);
+  });
+
+  it('uses the site when it shows a higher build', () => {
+    expect(liveBuildBound([310], 312)).toBe(312);
+  });
+
+  it('is unknown when neither source gives a positive integer, so nothing is shipped', () => {
+    expect(liveBuildBound([], Number.NaN)).toBeNaN();
+    expect(liveBuildBound([0, -1], 0)).toBeNaN();
   });
 });
