@@ -71,6 +71,44 @@ export interface PrayerSection {
   audioPrayerId?: string;
 }
 
+/** One source of a saint's life (public/data/lives/MM.json). */
+export interface SaintLifeSource {
+  id: string;
+  title: string;
+  url: string;
+  kind: string;
+  /** Read for facts only, never for wording (doxologia.ro, basilica.ro, crestinortodox.ro, ziarullumina.ro, ...). */
+  readOnly?: boolean;
+  /** An old book whose edition was checked to be in the public domain (see note). */
+  publicDomain?: boolean;
+  note?: string;
+}
+
+/** A checkable claim of the text and the sources that support it (2 sites, or 1 when it is tradition). */
+export interface SaintLifeFact {
+  claim: string;
+  sources: string[];
+  tradition?: boolean;
+}
+
+export interface SaintLife {
+  /** MM-DD, the key in calendar-fixed.json */
+  day: string;
+  /** The calendar lines the life covers, exactly as in calendar-fixed.json (the first is the day's first line). */
+  saints: string[];
+  title: string;
+  /** Only years that two sources agree on; negative = before Christ. */
+  years?: { born?: number; died?: number };
+  sections: { heading: string; paragraphs: string[] }[];
+  sources: SaintLifeSource[];
+  facts: SaintLifeFact[];
+}
+
+export interface SaintLivesMonth {
+  month: number;
+  lives: SaintLife[];
+}
+
 export interface Prayer {
   id: string;
   title: string;

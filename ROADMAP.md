@@ -129,5 +129,9 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 ## v2.6.36 — Slider boxes at every text size
 - [x] The 44 px boxes of the Audio screen's time slider, the reader audio bar's time line and the radio volume use rem margins like their rem height, so with 137,5% and 150% text their rows no longer grow (measured at 1280, 393 and 360 px: rows 4,75-12 px shorter, 100% unchanged); the 2.6.35 text about the player's height is corrected
 
+## v2.6.37 — Full saints' lives, January
+- [x] *Citește viața întreagă* on *Azi* opens the full life of the day's saint or feast in the prayers' reader, with its sources and *Semnalează o greșeală*; January's 31 lives are written fresh from facts two sources agree on, each claim listed with its sources, checked by a data-integrity test, cached for offline use
+- [ ] February to December, one month per PR, then the movable feasts (Triod, Easter, Penticostar), then the other saints of each day
+
 ## Audio outside git (29–30 Dec 2026)
 - [x] The MP3s are served from the site only, listed with size and SHA-256 in `src/data/audio-manifest.json` and checked live before and after every deploy; since 30 Dec they are also gone from the git history

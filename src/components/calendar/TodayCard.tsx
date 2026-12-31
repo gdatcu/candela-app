@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import {
+  BookOpen,
   BookOpenText,
   ChevronDown,
   ChevronLeft,
@@ -28,6 +29,8 @@ interface TodayCardProps {
   onNextDay: () => void;
   onResetToday: () => void;
   onOpenBiblePassage?: (bookId: string, chapter: number) => void;
+  /** Opens the full life of the day's saint; only passed when that day has one. */
+  onOpenLife?: () => void;
 }
 
 const FASTING_STYLE: Record<
@@ -90,6 +93,7 @@ export function TodayCard({
   onNextDay,
   onResetToday,
   onOpenBiblePassage,
+  onOpenLife,
 }: TodayCardProps) {
   const [synaxarionOpen, setSynaxarionOpen] = useState(false);
 
@@ -214,6 +218,16 @@ export function TodayCard({
                 </li>
               ))}
             </ul>
+            {onOpenLife && (
+              <button
+                type="button"
+                onClick={onOpenLife}
+                className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-pergament-gold/50 bg-pergament-surface/70 px-3.5 text-left text-sm font-semibold text-pergament-accent transition-colors hover:border-pergament-gold dark:border-nocturn-gold/40 dark:bg-nocturn-elevated/80 dark:text-nocturn-gold dark:hover:border-nocturn-gold"
+              >
+                <BookOpen className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>Citește viața întreagă</span>
+              </button>
+            )}
           </div>
 
           {/* Fasting detail note */}

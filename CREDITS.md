@@ -23,6 +23,15 @@ Traditional prayers of the Orthodox Church: morning and evening prayers, the pra
 - The synaxarion lines are short summaries shown in Candela, not the full *Sinaxar* or *Viețile Sfinților*.
 - The date of Easter is calculated by the app (Julian calendar computus after Jean Meeus, plus 13 days); no outside text is used for it.
 
+## Saints' lives (`public/data/lives/`)
+
+- **Text:** the full lives of the saints (one per day; January since 2.6.37) were written for Candela, in today's Romanian and in its own words. No sentence is copied or closely rephrased from a book or website. Each life is built from facts that at least two independent sources (different websites) agree on; what only tradition records is written *după tradiție*, and where the sources disagree both versions are given or the detail is left out.
+- **Sources per life:** every life lists its sources under the text in the app and in the file (`sources[]`), and each checkable claim (names, dates, places, numbers) with the sources that support it (`facts[]`). January has 296 source links on 61 websites, most often en.wikipedia.org, oca.org (Lives of the Saints), newadvent.org, ro.wikipedia.org, doxologia.ro, orthodoxwiki.org, goarch.org and basilica.ro.
+- **Read for facts only, never for wording:** doxologia.ro, basilica.ro, crestinortodox.ro, ziarullumina.ro (marked `readOnly` in the files), Wikipedia (CC BY-SA), OrthodoxWiki, the OCA and GOARCH lives of the saints and the other modern sites listed in each life. The modern *Viețile Sfinților* in 12 volumes is not used.
+- **Public-domain books,** used only after checking the edition (author or translator, year and why it is in the public domain, in each source's `note`): *The Catholic Encyclopedia* (1907-1914), the *Nicene and Post-Nicene Fathers* and *Ante-Nicene Fathers* translations (1886-1900, on newadvent.org and ccel.org), Alban Butler's *Lives of the Saints*, the *Dictionary of Christian Biography and Literature* (1911), the *New Schaff-Herzog Encyclopedia* (1908-1914), McClintock & Strong's *Cyclopaedia* (1867-1887), *The Book of Saints* (1921) and A. J. Mason, *The Historic Martyrs of the Primitive Church* (1905).
+- **Checks:** `tests/security/livesDataIntegrity.test.ts` checks every life (name and day against `calendar-fixed.json`, length, sections, ș/ț, 3+ sources on 3+ sites, 2 sites per fact, every number in the text backed by a fact, plausible years). Before a month is added, its text is compared with every page read while writing it: no run of 8 or more words may be shared with any of them (this check reads the saved pages, which are not kept in the repository).
+- **Corrections:** *Semnalează o greșeală* under each life opens a prefilled issue at <https://github.com/gdatcu/candela-app/issues>, so readers, priests included, can correct a life with a source.
+
 ## Patristic quotes (`src/data/patristic-quotes.json`)
 
 Short sayings of the Holy Fathers in Romanian, each shown with the name of its author. The repository does not record the book or the translation each quote comes from, and some may be shortened or paraphrased forms that are widely quoted rather than exact quotations.
