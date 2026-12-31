@@ -126,5 +126,8 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 ## v2.6.35 — Rugăciuni & Psaltire Audio tap targets
 - [x] The *Rugăciuni & Psaltire Audio* player shown playing and measured at 1280, 393 and 360 px with 100%, 137,5% and 150% text: the time slider, the *1x* speed button and the part buttons in the list are now at least 44 px; the reader audio bar's time line no longer reaches into *Controale* when it wraps; the saved-data e2e walk covers the screen
 
+## v2.6.36 — Slider boxes at every text size
+- [x] The 44 px boxes of the Audio screen's time slider, the reader audio bar's time line and the radio volume use rem margins like their rem height, so with 137,5% and 150% text their rows no longer grow (measured at 1280, 393 and 360 px: rows 4,75-12 px shorter, 100% unchanged); the 2.6.35 text about the player's height is corrected
+
 ## Audio outside git (29–30 Dec 2026)
 - [x] The MP3s are served from the site only, listed with size and SHA-256 in `src/data/audio-manifest.json` and checked live before and after every deploy; since 30 Dec they are also gone from the git history

@@ -1,5 +1,6 @@
 {
-  "2.6.35": "În Rugăciuni & Psaltire Audio, bara de timp a playerului, butonul de viteză 1x și părțile fiecărei rugăciuni din listă au acum cel puțin 44 px, ca să fie ușor de atins. Playerul are aceeași înălțime ca înainte.",
+  "2.6.36": "Cu textul mărit, playerul din Rugăciuni & Psaltire Audio, bara audio din rugăciuni și volumul radioului sunt din nou mai compacte: zona de atingere de 44 px a barelor de timp și de volum nu mai adaugă spațiu gol. La mărimea obișnuită, nimic nu se schimbă.",
+  "2.6.35": "În Rugăciuni & Psaltire Audio, bara de timp a playerului, butonul de viteză 1x și părțile fiecărei rugăciuni din listă au acum cel puțin 44 px, ca să fie ușor de atins. La mărimea obișnuită a textului, playerul are aceeași înălțime ca înainte.",
   "2.6.34": "Mai ușor de atins cu textul mărit: pe un telefon îngust, capitolele din Biblie și zilele din Calendarul lunar sunt mai late, iar părțile și bara de timp din bara audio, butonul de ștergere din Calculatorul de Parastas și volumul radioului au acum cel puțin 44 px.",
   "2.6.33": "În Biblie, tot rândul unui verset răspunde acum la atingere, nu doar rândul de text: pe un ecran lat, un verset scurt era o țintă de numai 32 px cu textul mărit. Textul arată la fel ca înainte.",
   "2.6.32": "Pe un telefon îngust, bara audio din rugăciuni și playerul din Rugăciuni & Psaltire Audio nu mai ies din chenar, nici cu textul mărit: bara de timp și butoanele trec pe rândul următor. La fel, butoanele Anulează și Salvează din Pomelnic și OSM din Harta Mănăstirilor.",
