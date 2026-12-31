@@ -488,6 +488,8 @@ export function BibleView({
                           : 'hover:bg-pergament-surface/40 dark:hover:bg-nocturn-elevated/35'
                     }`}
                   >
+                    {/* The row's padding is part of the tap target (-my-2 keeps the layout as it was): with the padding
+                        on the row only, a one-line verse was a 32 px target on desktop at 150% (2.6.32) */}
                     <button
                       type="button"
                       onClick={() =>
@@ -495,7 +497,7 @@ export function BibleView({
                           prev === verse.number ? null : verse.number
                         )
                       }
-                      className="w-full text-left"
+                      className="-my-2 block min-h-[44px] w-full py-2 text-left"
                     >
                       <sup className="mr-1.5 font-sans text-[0.68em] font-bold text-pergament-accent dark:text-nocturn-gold">
                         {verse.number}

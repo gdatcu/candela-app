@@ -259,6 +259,18 @@ describe('BibleView previous/next chapter buttons (no "Cap. 0", on into the next
     expect(next).toHaveClass('ml-auto');
   });
 
+  it('makes the whole verse row the tap target: the button takes the row padding and is at least 44 px tall', async () => {
+    await openChapter(
+      bookWithChapters('facerea', 'Facerea (Geneza)', 'VT', [1, 2, 3]),
+      /^Facerea \(Geneza\)/,
+      2,
+      'Vechiul Testament'
+    );
+    // On 2.6.32 the row's py-2 sat outside the button, so a one-line verse was a 32 px target on desktop at 150%
+    const verse = screen.getByRole('button', { name: /Versetul 1 din capitolul 2\./ });
+    expect(verse).toHaveClass('-my-2', 'py-2', 'min-h-[44px]', 'block', 'w-full');
+  });
+
   it('the last chapter (Matei 28) opens Marcu 1, and Marcu 1 goes back to Matei 28', async () => {
     const onSaveProgress = vi.fn();
     loaderFor({

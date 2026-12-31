@@ -608,7 +608,8 @@ test.describe('Layer 3 — Accessibility & Elderly UX Checks', () => {
     await expect(page.getByRole('tab', { name: 'Noul Testament' })).toBeVisible();
     await checkScreen('Biblie');
     // Matei's chapter grid (7 columns on desktop, 5 on a phone), Matei 2 with its footer and the bookmarks screen.
-    // Measured on live 2.6.32 at 1280 and 393 px with 137,5% and 150%: nothing past the screen or a card.
+    // Measured on live 2.6.32 at 1280 and 393 px with 137,5% and 150%: nothing past the screen or a card. This check
+    // then found a one-line verse of Matei 2 on desktop to be a 32 px tap target (its row's padding sat outside the button)
     // Anchored: after Matei 2 the Continuă lectura card also names Matei
     await page.getByRole('button', { name: /^Sfânta Evanghelie după Matei/ }).click();
     await expect(page.getByRole('button', { name: '2', exact: true })).toBeVisible();
