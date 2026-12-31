@@ -198,7 +198,7 @@ export function RadioView({ onBack }: RadioViewProps) {
                   href={playerState.station.websiteUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-2 inline-flex items-center gap-1 font-semibold underline"
+                  className="inline-flex min-h-[44px] items-center gap-1 font-semibold underline"
                 >
                   <span>Deschide site-ul oficial</span>
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -206,7 +206,7 @@ export function RadioView({ onBack }: RadioViewProps) {
               </div>
             )}
 
-            {/* Volume slider */}
+            {/* Volume slider: a 44 px tall box for the finger (the track stays thin); -my-[12px] keeps the row's height */}
             <div className="mt-3 flex items-center gap-2.5">
               <Volume2
                 className="h-4 w-4 shrink-0 text-pergament-muted dark:text-nocturn-muted"
@@ -220,7 +220,7 @@ export function RadioView({ onBack }: RadioViewProps) {
                 value={playerState.volume}
                 onChange={(e) => radioPlayer.setVolume(Number(e.target.value))}
                 aria-label="Volum radio"
-                className="h-2 w-full cursor-pointer accent-pergament-accent dark:accent-nocturn-gold"
+                className="-my-[12px] h-11 w-full cursor-pointer accent-pergament-accent dark:accent-nocturn-gold"
               />
             </div>
           </div>

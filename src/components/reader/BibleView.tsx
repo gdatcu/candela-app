@@ -661,7 +661,9 @@ export function BibleView({
           ) : !bookReady || loadingBook ? (
             <BookLoading bookName={selectedBookMeta.name} />
           ) : (
-            <div className="mt-4 grid grid-cols-5 gap-2 sm:grid-cols-7">
+            <div className="mt-4 grid grid-cols-5 gap-x-[6px] gap-y-2 sm:grid-cols-7 sm:gap-x-2">
+              {/* On phones the column gap is in px, so it doesn't grow with the app text size: with 0.5rem a chapter
+                  button was 43 px wide at 137,5% and 41 px at 150% on a 360 px screen (now 47 / 45 px) */}
               {Array.from(
                 { length: selectedBookMeta.chaptersCount },
                 (_, i) => i + 1

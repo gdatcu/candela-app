@@ -33,6 +33,17 @@ async function smallTapTargets(page: Page): Promise<string[]> {
   );
 }
 
+// George's decision (29 Dec 2026, item 10): at 150% on a 360-375 px phone the 7 columns of Calendar lunar leave each
+// day cell just under 44 px wide (43.5 px on 360 px since 2.6.34), accepted rather than another layout. Only those
+// cells are let through, and only when they are at least 42 px wide and 44 px tall: any other small target still fails.
+const CALENDAR_DAY_CELL = /^(Luni|Marți|Miercuri|Joi|Vineri|Sâmbătă|Duminică), \d{1,2} [a-z]+ \d{4}/;
+function withoutAcceptedDayCells(targets: string[]): string[] {
+  return targets.filter((target) => {
+    const size = /\((\d+)x(\d+)\)$/.exec(target);
+    return !(CALENDAR_DAY_CELL.test(target) && size && Number(size[1]) >= 42 && Number(size[2]) >= 44);
+  });
+}
+
 // Anything wider than the screen (outside a horizontal scroller) means sideways scrolling or clipped text.
 async function horizontalOverflow(page: Page): Promise<string[]> {
   return page.locator('#root').evaluate((root) => {
@@ -253,13 +264,16 @@ async function checkSavedDataScreens(page: Page, at: string): Promise<void> {
 
   // On 2.6.31 at 360 px: the reader's audio bar while a prayer plays stuck out of its card and the screen
   // already at 100% (Controale 70 px, up to 218 px at 150%), the player's previous/next buttons 29-62 px,
-  // Anulează while editing a Pomelnic name 9/42 px and the map's OSM link 9 px at 150%
+  // Anulează while editing a Pomelnic name 9/42 px and the map's OSM link 9 px at 150%.
+  // On 2.6.33, at every width: the Parastas delete buttons 28 px (21 px next to a long name), the audio bar's
+  // parts and Redare continuă 36 px tall and its time line 8 px, the radio volume 8-12 px and its site link 20-30 px
   for (const [label, steps] of [
     ['137,5%', 3],
     ['150%', 4],
   ] as const) {
     const checkScreen = async (name: string) => {
       const where = `${name} ${at} and ${label}, with saved data`;
+      expect(await smallTapTargets(page), `${where}: tap targets under 44x44 px`).toEqual([]);
       expect(await horizontalOverflow(page), `${where}: wider than the screen`).toEqual([]);
       expect(await cardOverflow(page), `${where}: sticks out of its card`).toEqual([]);
     };
@@ -686,7 +700,7 @@ test.describe('Layer 3 — Accessibility & Elderly UX Checks', () => {
     expect(box.buttons[1].right, 'next button on the right').toBeGreaterThan(box.right - 1);
   });
 
-  test('a 360 px phone at 137,5% and 150%: no screen is wider than the phone and nothing sticks out of its card', async ({
+  test('a 360 px phone at 137,5% and 150%: no screen is wider than the phone, nothing sticks out of its card and every target is >= 44x44px', async ({
     page,
   }) => {
     test.setTimeout(240_000);
@@ -705,13 +719,19 @@ test.describe('Layer 3 — Accessibility & Elderly UX Checks', () => {
     let clicks = 0;
 
     // 137,5% = 3 steps up from 100%, 150% = 4 (on 2.6.30 at 150%: Distribuie on Azi, the Pomelnic and
-    // Spovedanie top bars, the Jurnal and Harta titles, the map legend and two Setări labels stuck out)
+    // Spovedanie top bars, the Jurnal and Harta titles, the map legend and two Setări labels stuck out;
+    // on 2.6.33 the Calendar lunar day cells were 43 px wide at 137,5% and Matei's chapter buttons 43 / 41 px)
     for (const [label, steps] of [
       ['137,5%', 3],
       ['150%', 4],
     ] as const) {
       const checkScreen = async (name: string) => {
         const where = `${name} at 360 px and ${label}`;
+        const small = await smallTapTargets(page);
+        expect(
+          label === '150%' && name.startsWith('Calendar lunar') ? withoutAcceptedDayCells(small) : small,
+          `${where}: tap targets under 44x44 px`
+        ).toEqual([]);
         expect(await horizontalOverflow(page), `${where}: wider than the screen`).toEqual([]);
         expect(await cardOverflow(page), `${where}: sticks out of its card`).toEqual([]);
       };
@@ -786,7 +806,7 @@ test.describe('Layer 3 — Accessibility & Elderly UX Checks', () => {
     }
   });
 
-  test('a 360 px phone at 137,5% and 150% with saved data: Pomelnic, Spovedanie with a PIN, Jurnal, Onomastici, Parastas, Harta, the radio and audio bars, search', async ({
+  test('a 360 px phone at 137,5% and 150% with saved data: Pomelnic, Spovedanie with a PIN, Jurnal, Onomastici, Parastas, Harta, the radio and audio bars, search (targets >= 44x44px)', async ({
     page,
   }) => {
     test.setTimeout(240_000);
@@ -794,12 +814,13 @@ test.describe('Layer 3 — Accessibility & Elderly UX Checks', () => {
     await checkSavedDataScreens(page, 'at 360 px');
   });
 
-  test('desktop (1280 px) and Pixel 5 (393 px) at 137,5% and 150% with saved data: no screen is wider than the screen and nothing sticks out of its card', async ({
+  test('desktop (1280 px) and Pixel 5 (393 px) at 137,5% and 150% with saved data: no screen is wider than the screen, nothing sticks out of its card and every target is >= 44x44px', async ({
     page,
   }) => {
     test.setTimeout(240_000);
     // Each profile at its own width (the desktop one has the sm: layouts). Measured on live 2.6.32 before this test
-    // was added: nothing past the screen or a card on either width, at 137,5% or 150%
+    // was added: nothing past the screen or a card on either width, at 137,5% or 150%. Tap targets measured on 2.6.33
+    // at 1280 and 393 px: the same small ones as at 360 px (Parastas, the audio bar, the radio), fixed in 2.6.34
     const width = page.viewportSize()!.width;
     await checkSavedDataScreens(page, `at ${width} px`);
   });

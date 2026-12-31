@@ -120,5 +120,8 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 ## v2.6.33 — Bible verse rows (desktop and Pixel 5 widths)
 - [x] Bible chapters, Matei 2, *Semne de carte* and the reader with *Cuprins* open measured at 1280 and 393 px with 137,5% and 150% text (nothing past the screen or a card); the whole verse row is now the tap target (a one-line verse was 32 px tall); the 150% e2e check on both profiles covers those screens
 
+## v2.6.34 — Tap targets in the large-text sweeps
+- [x] Every screen of the 360 px sweep and the saved-data walk (360, 393 and 1280 px) measured at 137,5% and 150% text for targets under 44 px: the *Calendar lunar* day cells and Bible chapter buttons on 360 px, the *Calculator Parastas* delete button, the reader audio bar's parts and time line, and the radio volume and site link are now at least 44 px; the large-text e2e checks also check tap targets (the *Calendar lunar* day cells at 150% on 360 px stay the accepted exception)
+
 ## Audio outside git (29–30 Dec 2026)
 - [x] The MP3s are served from the site only, listed with size and SHA-256 in `src/data/audio-manifest.json` and checked live before and after every deploy; since 30 Dec they are also gone from the git history
