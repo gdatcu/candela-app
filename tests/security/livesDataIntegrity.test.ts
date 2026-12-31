@@ -101,10 +101,15 @@ describe('Saints\u2019 lives (public/data/lives/) integrity', () => {
             const sites = new Set(fact.sources.map((id) => hostOf.get(id)));
             if (fact.tradition) {
               expect(fact.sources.length, `${life.day}: ${fact.claim}`).toBeGreaterThanOrEqual(1);
-              expect(text.toLowerCase(), `${life.day}: tradition not said in the text`).toContain('după tradiție');
             } else {
               expect(sites.size, `${life.day}: ${fact.claim}`).toBeGreaterThanOrEqual(2);
             }
+          }
+          // A life with tradition facts must say „după tradiție” at least once. This cannot tie each tradition
+          // fact to its own sentence: that each such passage is attributed in the text (după tradiție, sinaxarul
+          // spune, ... povestește) is checked when the month is written and in the review, not here.
+          if (life.facts.some((f) => f.tradition)) {
+            expect(text.toLowerCase(), `${life.day}: tradition not said in the text`).toContain('după tradiție');
           }
           const claimNumbers = new Set(life.facts.flatMap((f) => f.claim.match(/\d+/g) ?? []));
           const body = life.sections.flatMap((s) => s.paragraphs).join('\n');
