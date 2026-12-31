@@ -1,3 +1,5 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -6,15 +8,22 @@ import { loadPreferences } from '../../services/localStore';
 import { clearLivesMemoryCache } from '../../services/livesLoader';
 import { getCalendarDay } from '../../services/orthodoxCalendar';
 import type { SaintLife, SaintLivesMonth } from '../../types/orthodox';
-import januaryRaw from '../../../public/data/lives/01.json';
 import { SaintLifeView, formatLifeDay } from './SaintLifeView';
 import { TodayCard } from './TodayCard';
 
-const january = januaryRaw as unknown as SaintLivesMonth;
-const lifeOf = (day: string): SaintLife => january.lives.find((l) => l.day === day)!;
+// Read the month files from disk, like tests/security/livesDataIntegrity.test.ts, instead of importing
+// ~450 KB of JSON per month as a module.
+const readMonth = (mm: string): SaintLivesMonth =>
+  JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'public/data/lives', `${mm}.json`), 'utf8')) as SaintLivesMonth;
+const january = readMonth('01');
+const february = readMonth('02');
+const lifeOf = (day: string): SaintLife => [...january.lives, ...february.lives].find((l) => l.day === day)!;
 
-function serveJanuary() {
-  const fetchMock = vi.fn(async (_url: string) => ({ ok: true, status: 200, json: async () => january }) as unknown as Response);
+function serveLives() {
+  const fetchMock = vi.fn(
+    async (url: string) =>
+      ({ ok: true, status: 200, json: async () => (url.endsWith('/02.json') ? february : january) }) as unknown as Response
+  );
   vi.stubGlobal('fetch', fetchMock);
   return fetchMock;
 }
@@ -29,10 +38,11 @@ describe('Saint life reader', () => {
   it('formats the day in Romanian', () => {
     expect(formatLifeDay('01-07')).toBe('7 ianuarie');
     expect(formatLifeDay('01-30')).toBe('30 ianuarie');
+    expect(formatLifeDay('02-29')).toBe('29 februarie');
   });
 
   it('opens the life in the reader with its sections, its sources and a link to report a mistake', async () => {
-    const fetchSpy = serveJanuary();
+    const fetchSpy = serveLives();
     const life = lifeOf('01-17');
     const onBack = vi.fn();
     const user = userEvent.setup();
@@ -98,7 +108,7 @@ describe('Saint life reader', () => {
   it('in the app: Azi in January opens the day\u2019s life and goes back; December has no button', async () => {
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date(2027, 0, 7, 10, 0, 0));
-    serveJanuary();
+    serveLives();
     const user = userEvent.setup();
     const { unmount } = render(<App />);
     await user.click(screen.getByRole('button', { name: 'Citește viața întreagă' }));
@@ -112,5 +122,17 @@ describe('Saint life reader', () => {
     render(<App />);
     expect(screen.getByText('Sfinții zilei')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Citește viața întreagă' })).not.toBeInTheDocument();
+  });
+
+  it('in the app: Azi in February opens the day\u2019s life from the February file', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2027, 1, 10, 10, 0, 0));
+    const fetchSpy = serveLives();
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Citește viața întreagă' }));
+    const life = lifeOf('02-10');
+    expect(await screen.findByRole('heading', { level: 2, name: life.title })).toBeInTheDocument();
+    expect(fetchSpy).toHaveBeenCalledWith('/data/lives/02.json');
   });
 });

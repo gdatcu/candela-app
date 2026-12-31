@@ -131,7 +131,10 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 
 ## v2.6.37 — Full saints' lives, January
 - [x] *Citește viața întreagă* on *Azi* opens the full life of the day's saint or feast in the prayers' reader, with its sources and *Semnalează o greșeală*; January's 31 lives are written fresh from facts two sources agree on, each claim listed with its sources, checked by a data-integrity test, cached for offline use
-- [ ] February to December, one month per PR, then the movable feasts (Triod, Easter, Penticostar), then the other saints of each day
+
+## v2.6.38 — Full saints' lives, February
+- [x] February's 29 lives (29 February included), written and checked by the same rules as January; January's fact claims all in English
+- [ ] March to December, one month per PR, then the movable feasts (Triod, Easter, Penticostar), then the other saints of each day
 
 ## Audio outside git (29–30 Dec 2026)
 - [x] The MP3s are served from the site only, listed with size and SHA-256 in `src/data/audio-manifest.json` and checked live before and after every deploy; since 30 Dec they are also gone from the git history

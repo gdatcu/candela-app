@@ -2,6 +2,13 @@
 
 All notable changes to Candela. Versions follow `version` in `package.json`, which also drives the in-app update prompt. Dates are when the change reached `main`. Each version also has a short Romanian note in `src/data/release-notes.json`, which the update prompt shows; the section below becomes the text of the version's GitHub Release.
 
+## 2.6.38 (31 Dec 2026)
+### Full saints' lives, February
+- *Citește viața întreagă* on *Azi* now works in February too: 29 lives, one per day including 29 February, in `public/data/lives/02.json` (loaded only when a life is opened and cached for offline use, like January). 2 February tells the feast of the Presentation of the Lord (*Întâmpinarea Domnului*) and 24 February the first and second finding of the head of St John the Baptist; seven days also tell the day's second calendar line in its own sections (3, 7, 11, 21, 27, 28 and 29 February). 4,226-5,927 characters each, 179 sections in all.
+- Written fresh for Candela by the same rules as January: 256 sources on 51 websites, 1016 facts (claim -> sources), 153 of them marked as tradition and attributed in the text (*după tradiție*, *Sinaxarul spune*, *viața lui povestește*); miracles from the old lives are never told as plain history. The English *Prologue from Ochrid* and the Romanian church sites were read for facts only. Every text was compared with every page read for the month (293 saved pages, plus 25 Romanian church and Wikipedia pages fetched again before the PR): no run of 8 or more words is shared with any of them.
+- January: every `facts[].claim` is now in English (110 claims in the entries for 1, 9, 13, 22 and 29 January were in Romanian); the lives themselves are unchanged.
+- Tests: `LIVES_MONTHS` is `[1, 2]`; `src/services/livesLoader.test.ts` checks February and 29 February; `src/components/calendar/SaintLifeView.test.tsx` reads the month files with `fs`, like the integrity test, instead of importing the JSON, and opens 10 February from *Azi* in the app; `tests/security/livesDataIntegrity.test.ts` checks February with the same rules. `CREDITS.md` has the counts for both months and three more public-domain books.
+
 ## 2.6.37 (31 Dec 2026)
 ### Full saints' lives, January
 - *Azi* keeps its short line and the *Sinaxar*, and gets a *Citește viața întreagă* button: it opens the full life of the day's saint, or the history of the day's feast, in the same reader as the prayers (A−/A+, font, Nocturn, auto-scroll, voice, 44 px buttons). Under each life: its sources and *Semnalează o greșeală*, a prefilled GitHub issue (day, title and app version only).
