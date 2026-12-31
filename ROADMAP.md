@@ -117,5 +117,8 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 ## v2.6.32 — Large text on narrow phones (screens with saved data)
 - [x] Screens with saved data measured at 360 px with 137,5% and 150% text (and the audio bar at 100%): the reader's *Candela Audio* bar, the audio player controls, editing a *Pomelnic* name and the selected monastery on the map now wrap instead of sticking out; e2e check with seeded data (Pomelnic, Spovedanie with a PIN, Jurnal, Onomastici, Parastas, Harta, radio, audio bar, search)
 
+## v2.6.33 — Bible verse rows (desktop and Pixel 5 widths)
+- [x] Bible chapters, Matei 2, *Semne de carte* and the reader with *Cuprins* open measured at 1280 and 393 px with 137,5% and 150% text (nothing past the screen or a card); the whole verse row is now the tap target (a one-line verse was 32 px tall); the 150% e2e check on both profiles covers those screens
+
 ## Audio outside git (29–30 Dec 2026)
 - [x] The MP3s are served from the site only, listed with size and SHA-256 in `src/data/audio-manifest.json` and checked live before and after every deploy; since 30 Dec they are also gone from the git history
