@@ -57,7 +57,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,json,woff2}'],
-        globIgnores: ['data/bible/**', 'audio/**', 'splash.png'],
+        globIgnores: ['data/bible/**', 'data/lives/**', 'audio/**', 'splash.png'],
         runtimeCaching: [
           {
             urlPattern: /\/audio\/.*\.mp3$/i,
@@ -80,6 +80,22 @@ export default defineConfig({
               cacheName: 'candela-bible-v2',
               expiration: {
                 maxEntries: 100,
+                maxAgeSeconds: 60 * 60 * 24 * 365,
+              },
+              cacheableResponse: {
+                statuses: [0, 200],
+              },
+            },
+          },
+          {
+            // Saints' lives, one file per month: read from the cache (offline too) and refreshed in the
+            // background, so a corrected life reaches the phone at the next online visit
+            urlPattern: /\/data\/lives\/.*\.json$/i,
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'candela-lives-v1',
+              expiration: {
+                maxEntries: 12,
                 maxAgeSeconds: 60 * 60 * 24 * 365,
               },
               cacheableResponse: {

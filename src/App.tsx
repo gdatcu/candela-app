@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Calendar, CalendarDays, Church, Download, Pause, Play, Radio, X } from 'lucide-react';
 import { MonthGrid } from './components/calendar/MonthGrid';
+import { SaintLifeView } from './components/calendar/SaintLifeView';
 import { TodayCard } from './components/calendar/TodayCard';
 import { BottomNav } from './components/layout/BottomNav';
 import {
@@ -28,6 +29,7 @@ import {
   type WakeLockController,
 } from './services/readerFeatures';
 import { warmPriorityBibleBooks } from './services/bibleLoader';
+import { hasSaintLife, warmLivesForDate } from './services/livesLoader';
 import { applyThemeColor } from './services/themeColors';
 import { syncAndroidHomeWidget } from './services/widgetBridge';
 import {
@@ -78,6 +80,8 @@ export function App() {
 
   const [activeTab, setActiveTab] = useState<AppTab>('azi');
   const [calendarView, setCalendarView] = useState<'day' | 'month'>('day');
+  // MM-DD of the saint's life open in the reader on Azi, or null for the day card
+  const [lifeDay, setLifeDay] = useState<string | null>(null);
 
   const [selectedDate, setSelectedDate] = useState<Date>(() => new Date());
   const [gridYear, setGridYear] = useState<number>(() => new Date().getFullYear());
@@ -110,8 +114,10 @@ export function App() {
   useEffect(() => {
     // Cache the 4 Gospels and the Psalms in the background once the first screen has settled,
     // so opening them later is instant and works offline (UI/UX review, finding 10)
+    // and this month's saints' lives (one small file), so the day's life also opens offline
     const timer = window.setTimeout(() => {
       void warmPriorityBibleBooks();
+      void warmLivesForDate();
     }, 4000);
     return () => window.clearTimeout(timer);
   }, []);
@@ -284,6 +290,7 @@ export function App() {
     // Mai multe gets an explicit "menu" target, so tapping it while already inside Setări
     // (same tab, MoreView stays mounted) still goes back to the list.
     setMoreTarget(tab === 'mai-multe' ? { section: 'menu', nonce: Date.now() } : null);
+    setLifeDay(null);
     setActiveTab(tab);
   };
 
@@ -302,6 +309,7 @@ export function App() {
         setGridYear(year);
         setGridMonth(action.month);
         setCalendarView('day');
+        setLifeDay(null);
         setActiveTab('azi');
         break;
       }
@@ -415,7 +423,20 @@ export function App() {
           </div>
         )}
 
-        {activeTab === 'azi' && (
+        {activeTab === 'azi' && lifeDay && (
+          <SaintLifeView
+            monthDayKey={lifeDay}
+            preferences={preferences}
+            onBack={() => {
+              setLifeDay(null);
+              window.scrollTo({ top: 0 });
+            }}
+            onChangeFontSize={handleChangeFontSize}
+            onToggleReadingFont={handleToggleReadingFont}
+          />
+        )}
+
+        {activeTab === 'azi' && !lifeDay && (
           <div className="space-y-4">
             <div
               role="tablist"
@@ -464,6 +485,14 @@ export function App() {
                 onNextDay={() => handleShiftDay(1)}
                 onResetToday={handleResetToday}
                 onOpenBiblePassage={handleOpenBiblePassage}
+                onOpenLife={
+                  hasSaintLife(currentCalendarDay.monthDayKey)
+                    ? () => {
+                        setLifeDay(currentCalendarDay.monthDayKey);
+                        window.scrollTo({ top: 0 });
+                      }
+                    : undefined
+                }
               />
             ) : (
               <MonthGrid
