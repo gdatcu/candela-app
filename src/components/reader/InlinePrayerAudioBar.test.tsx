@@ -151,7 +151,7 @@ describe('InlinePrayerAudioBar stability & coordination', () => {
     expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:stale-track');
   });
 
-  it('keeps the time line rows at least 10 px apart, so its 44 px box stops at Controale when it wraps', async () => {
+  it('keeps the time line rows 0.625rem apart, so its 44 px box stops at Controale when it wraps, at every text size', async () => {
     render(<InlinePrayerAudioBar prayerId="crezul" />);
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: /Ascultă Simbolul de Credință/i }));
@@ -160,11 +160,12 @@ describe('InlinePrayerAudioBar stability & coordination', () => {
     const slider = screen.getByRole('slider', { name: 'Progres audio rugăciune' });
     const sliderClasses = slider.className.split(/\s+/);
     expect(sliderClasses).toContain('h-11');
-    expect(sliderClasses).toContain('-my-[10px]');
-    // The row that wraps (time line, then Controale): its row gap must cover the 10 px the box reaches past its row
+    expect(sliderClasses).toContain('-my-2.5');
+    // The row that wraps (time line, then Controale): its row gap must cover what the box reaches past its row, in rem
+    // like h-11 and the margin (a px margin or gap let the row grow, or the box reach Controale, with larger text)
     const rowClasses = slider.parentElement!.parentElement!.className.split(/\s+/);
     expect(rowClasses).toContain('flex-wrap');
-    expect(rowClasses).toContain('gap-y-[max(10px,0.5rem)]');
+    expect(rowClasses).toContain('gap-y-2.5');
     expect(rowClasses).not.toContain('gap-2');
   });
 });

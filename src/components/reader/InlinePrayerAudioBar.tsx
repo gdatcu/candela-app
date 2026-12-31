@@ -480,11 +480,13 @@ export function InlinePrayerAudioBar({
       {isCurrentActive && (
         <div className="mt-2.5 space-y-2">
           {/* The time line wants 10rem and grows; on a narrow phone or with larger text it gets a row of its own and Controale goes under it, on the right.
-              The rows are at least 10 px apart, so the time line's 44 px box (-my-[10px]) stops where Controale begins */}
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-[max(10px,0.5rem)] text-xs text-pergament-muted dark:text-nocturn-muted">
+              The rows are 2.5 (0.625rem) apart, exactly as far as the time line's 44 px box (h-11 with -my-2.5, both in rem)
+              reaches past its row, so at every text size the box stops where Controale begins */}
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-2.5 text-xs text-pergament-muted dark:text-nocturn-muted">
             <div className="flex min-w-0 flex-[1_1_10rem] items-center gap-2">
               <span>{formatAudioTime(currentTime)}</span>
-              {/* A 44 px tall box for the finger (the track stays thin); -my-[10px] keeps the row as tall as before */}
+              {/* A 44 px tall box for the finger (the track stays thin); -my-2.5 is in rem like h-11, so the row is as at
+                  2.6.35 at 100% and no longer grows with larger text (-my-[10px] did) */}
               <input
                 type="range"
                 min={0}
@@ -496,7 +498,7 @@ export function InlinePrayerAudioBar({
                   setCurrentTime(t);
                 }}
                 aria-label="Progres audio rugăciune"
-                className="-my-[10px] h-11 min-w-0 flex-1 accent-pergament-accent dark:accent-nocturn-gold"
+                className="-my-2.5 h-11 min-w-0 flex-1 accent-pergament-accent dark:accent-nocturn-gold"
               />
               <span>{formatAudioTime(duration)}</span>
             </div>

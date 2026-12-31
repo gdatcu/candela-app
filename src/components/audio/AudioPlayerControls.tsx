@@ -86,9 +86,11 @@ export function AudioPlayerControls({
           }`}
         >
           <span>{formatAudioTime(currentTime)}</span>
-          {/* A 44 px tall box for the finger (the track stays thin); -my-[12px] keeps the row as tall as its time
-              labels (20 px at 100%), so the player keeps its height and the box ends where the buttons below begin.
-              The compact player (reader audio bar) never shows this slider */}
+          {/* A 44 px tall box for the finger (the track stays thin). h-11 is 2.75rem, so the margin is in rem too:
+              -my-3 keeps the row as tall as its time labels at every text size (20 / 27,5 / 30 px at 100 / 137,5 / 150%),
+              so the player keeps its height and the box ends where the buttons below begin. A px margin let the row grow
+              with larger text (2.6.35: 42 px instead of 30 at 150%). The compact player (reader audio bar) never shows
+              this slider */}
           <input
             type="range"
             min={0}
@@ -96,7 +98,7 @@ export function AudioPlayerControls({
             value={currentTime}
             onChange={(e) => onSeekTo(Number(e.target.value))}
             aria-label={scrubAriaLabel}
-            className="-my-[12px] h-11 min-w-0 flex-1 accent-pergament-accent dark:accent-nocturn-gold"
+            className="-my-3 h-11 min-w-0 flex-1 accent-pergament-accent dark:accent-nocturn-gold"
           />
           <span>{formatAudioTime(duration)}</span>
         </div>

@@ -206,7 +206,8 @@ export function RadioView({ onBack }: RadioViewProps) {
               </div>
             )}
 
-            {/* Volume slider: a 44 px tall box for the finger (the track stays thin); -my-[12px] keeps the row's height */}
+            {/* Volume slider: a 44 px tall box for the finger (the track stays thin); -my-3 is in rem like h-11, so the row
+                keeps its height at every text size (a px margin let it grow with larger text) */}
             <div className="mt-3 flex items-center gap-2.5">
               <Volume2
                 className="h-4 w-4 shrink-0 text-pergament-muted dark:text-nocturn-muted"
@@ -220,7 +221,7 @@ export function RadioView({ onBack }: RadioViewProps) {
                 value={playerState.volume}
                 onChange={(e) => radioPlayer.setVolume(Number(e.target.value))}
                 aria-label="Volum radio"
-                className="-my-[12px] h-11 w-full cursor-pointer accent-pergament-accent dark:accent-nocturn-gold"
+                className="-my-3 h-11 w-full cursor-pointer accent-pergament-accent dark:accent-nocturn-gold"
               />
             </div>
           </div>
