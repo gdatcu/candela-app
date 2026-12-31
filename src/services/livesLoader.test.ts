@@ -36,15 +36,18 @@ describe('livesLoader service', () => {
     delete (navigator as { onLine?: boolean }).onLine;
   });
 
-  it('has January and February and knows which days have a life', () => {
-    expect(LIVES_MONTHS).toEqual([1, 2]);
+  it('has January to March and knows which days have a life', () => {
+    expect(LIVES_MONTHS).toEqual([1, 2, 3]);
     expect(hasSaintLife('01-17')).toBe(true);
     expect(hasSaintLife('02-29')).toBe(true);
-    expect(hasSaintLife('03-01')).toBe(false);
+    expect(hasSaintLife('03-01')).toBe(true);
+    expect(hasSaintLife('03-31')).toBe(true);
+    expect(hasSaintLife('04-01')).toBe(false);
     expect(hasSaintLife('12-31')).toBe(false);
     expect(hasSaintLife('1-17')).toBe(false);
     expect(getLivesMonthUrl(1)).toBe('/data/lives/01.json');
     expect(getLivesMonthUrl(2)).toBe('/data/lives/02.json');
+    expect(getLivesMonthUrl(3)).toBe('/data/lives/03.json');
   });
 
   it('loads a month once, keeps it in memory and finds the day', async () => {

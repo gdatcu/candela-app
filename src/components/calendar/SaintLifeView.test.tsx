@@ -17,12 +17,16 @@ const readMonth = (mm: string): SaintLivesMonth =>
   JSON.parse(fs.readFileSync(path.resolve(process.cwd(), 'public/data/lives', `${mm}.json`), 'utf8')) as SaintLivesMonth;
 const january = readMonth('01');
 const february = readMonth('02');
-const lifeOf = (day: string): SaintLife => [...january.lives, ...february.lives].find((l) => l.day === day)!;
+const march = readMonth('03');
+const lifeOf = (day: string): SaintLife =>
+  [...january.lives, ...february.lives, ...march.lives].find((l) => l.day === day)!;
+const monthFor = (url: string): SaintLivesMonth =>
+  url.endsWith('/03.json') ? march : url.endsWith('/02.json') ? february : january;
 
 function serveLives() {
   const fetchMock = vi.fn(
     async (url: string) =>
-      ({ ok: true, status: 200, json: async () => (url.endsWith('/02.json') ? february : january) }) as unknown as Response
+      ({ ok: true, status: 200, json: async () => monthFor(url) }) as unknown as Response
   );
   vi.stubGlobal('fetch', fetchMock);
   return fetchMock;
@@ -39,6 +43,7 @@ describe('Saint life reader', () => {
     expect(formatLifeDay('01-07')).toBe('7 ianuarie');
     expect(formatLifeDay('01-30')).toBe('30 ianuarie');
     expect(formatLifeDay('02-29')).toBe('29 februarie');
+    expect(formatLifeDay('03-25')).toBe('25 martie');
   });
 
   it('opens the life in the reader with its sections, its sources and a link to report a mistake', async () => {
@@ -134,5 +139,17 @@ describe('Saint life reader', () => {
     const life = lifeOf('02-10');
     expect(await screen.findByRole('heading', { level: 2, name: life.title })).toBeInTheDocument();
     expect(fetchSpy).toHaveBeenCalledWith('/data/lives/02.json');
+  });
+
+  it('in the app: Azi on 25 March opens the Annunciation from the March file', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2027, 2, 25, 10, 0, 0));
+    const fetchSpy = serveLives();
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Citește viața întreagă' }));
+    const life = lifeOf('03-25');
+    expect(await screen.findByRole('heading', { level: 2, name: life.title })).toBeInTheDocument();
+    expect(fetchSpy).toHaveBeenCalledWith('/data/lives/03.json');
   });
 });
