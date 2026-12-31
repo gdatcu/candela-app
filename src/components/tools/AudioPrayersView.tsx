@@ -889,7 +889,7 @@ export function AudioPrayersView({ onBack }: AudioPrayersViewProps) {
                               onClick={() =>
                                 void handlePlayCatalogPrayer(prayer, styleMode, idx)
                               }
-                              className={`min-h-[36px] rounded-lg border px-2.5 py-1 text-left text-xs font-medium transition-colors ${
+                              className={`min-h-[44px] rounded-lg border px-2.5 py-1 text-left text-xs font-medium transition-colors ${
                                 isCurrentPart
                                   ? 'border-pergament-accent bg-pergament-accent/15 text-pergament-accent dark:border-nocturn-gold dark:bg-nocturn-gold/20 dark:text-nocturn-gold'
                                   : 'border-pergament-border bg-pergament-surface/60 text-pergament-muted hover:border-pergament-gold dark:border-nocturn-border dark:bg-nocturn-elevated/60 dark:text-nocturn-muted'

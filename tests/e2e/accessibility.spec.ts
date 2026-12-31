@@ -243,7 +243,8 @@ async function openMoreScreen(page: Page, title: string): Promise<void> {
 
 // The screens that show saved data (item 21), at 137,5% and then 150%: Azi on the longest feast with a name day,
 // Pomelnic (both lists, editing a name), Spovedanie with a PIN (locked, unlocked, PIN options), Jurnal, Onomastici,
-// Parastas, Harta with a monastery selected, the reader's audio bar with its controls, search and the radio bar.
+// Parastas, Harta with a monastery selected, the reader's audio bar with its controls, search, the Rugăciuni &
+// Psaltire Audio player and the radio bar.
 // `at` names the width in the messages ("at 360 px"). Call it first on a fresh page whose viewport is already set:
 // it refuses https, fixes the clock, seeds the data and opens the app.
 async function checkSavedDataScreens(page: Page, at: string): Promise<void> {
@@ -266,7 +267,9 @@ async function checkSavedDataScreens(page: Page, at: string): Promise<void> {
   // already at 100% (Controale 70 px, up to 218 px at 150%), the player's previous/next buttons 29-62 px,
   // Anulează while editing a Pomelnic name 9/42 px and the map's OSM link 9 px at 150%.
   // On 2.6.33, at every width: the Parastas delete buttons 28 px (21 px next to a long name), the audio bar's
-  // parts and Redare continuă 36 px tall and its time line 8 px, the radio volume 8-12 px and its site link 20-30 px
+  // parts and Redare continuă 36 px tall and its time line 8 px, the radio volume 8-12 px and its site link 20-30 px.
+  // On 2.6.34, at every width: the Rugăciuni & Psaltire Audio player's time slider 8-12 px and the part buttons under
+  // each prayer in its list 36-43 px (its 1x button, 35 px wide at 100% only, is pinned in AudioPlayerControls.test.tsx)
   for (const [label, steps] of [
     ['137,5%', 3],
     ['150%', 4],
@@ -351,6 +354,20 @@ async function checkSavedDataScreens(page: Page, at: string): Promise<void> {
     await checkScreen('Căutare globală, many results');
     await page.getByRole('button', { name: 'Închide căutarea' }).click();
     await expect(page.getByRole('searchbox', { name: 'Căutare globală' })).toBeHidden();
+
+    // The Rugăciuni & Psaltire Audio player while the sung Paraclis (7 parts) "plays": there are no MP3s here either,
+    // so it stops with an error, but the player stays with its time line, speeds and sleep timer
+    await openMoreScreen(page, 'Rugăciuni & Psaltire Audio');
+    await page
+      .getByRole('group', { name: 'Stil redare audio' })
+      .getByRole('button', { name: 'Cântat', exact: true })
+      .click();
+    await page.getByRole('button', { name: /^Paraclisul Preasfintei Născătoare de Dumnezeu/ }).first().click();
+    const audioPlayer = page.getByRole('region', { name: 'Player audio activ' });
+    await expect(audioPlayer.getByRole('slider', { name: 'Progres audio' })).toBeVisible();
+    await expect(audioPlayer.getByRole('button', { name: '1x', exact: true })).toBeVisible();
+    await expect(page.getByRole('group', { name: /^Părțile pentru Paraclisul/ })).toBeVisible();
+    await checkScreen('Rugăciuni & Psaltire Audio, a prayer playing');
 
     // Last, and closed again: the radio bar sits above the bottom bar on every screen
     await openMoreScreen(page, 'Radio Ortodox');

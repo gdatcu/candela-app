@@ -86,6 +86,9 @@ export function AudioPlayerControls({
           }`}
         >
           <span>{formatAudioTime(currentTime)}</span>
+          {/* A 44 px tall box for the finger (the track stays thin); -my-[12px] keeps the row as tall as its time
+              labels (20 px at 100%), so the player keeps its height and the box ends where the buttons below begin.
+              The compact player (reader audio bar) never shows this slider */}
           <input
             type="range"
             min={0}
@@ -93,9 +96,7 @@ export function AudioPlayerControls({
             value={currentTime}
             onChange={(e) => onSeekTo(Number(e.target.value))}
             aria-label={scrubAriaLabel}
-            className={`min-w-0 flex-1 accent-pergament-accent dark:accent-nocturn-gold ${
-              compact ? 'h-1.5' : 'h-2'
-            }`}
+            className="-my-[12px] h-11 min-w-0 flex-1 accent-pergament-accent dark:accent-nocturn-gold"
           />
           <span>{formatAudioTime(duration)}</span>
         </div>
@@ -157,7 +158,7 @@ export function AudioPlayerControls({
         )}
       </div>
 
-      {/* Speed & repeat row */}
+      {/* Speed & repeat row (min-w-[44px]: "1x" alone was 35 px wide at 100%) */}
       <div className="flex flex-wrap items-center justify-center gap-1.5">
         {AUDIO_SPEED_OPTIONS.map((sp) => (
           <button
@@ -165,7 +166,7 @@ export function AudioPlayerControls({
             type="button"
             aria-pressed={speed === sp}
             onClick={() => onChangeSpeed(sp)}
-            className={`min-h-[44px] rounded-lg border px-2.5 text-xs font-semibold ${
+            className={`min-h-[44px] min-w-[44px] rounded-lg border px-2.5 text-xs font-semibold ${
               speed === sp
                 ? 'border-pergament-accent bg-pergament-accent text-white dark:border-nocturn-gold dark:bg-nocturn-gold dark:text-nocturn-bg'
                 : 'border-pergament-border text-pergament-muted dark:border-nocturn-border dark:text-nocturn-muted'

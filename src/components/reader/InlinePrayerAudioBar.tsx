@@ -479,8 +479,9 @@ export function InlinePrayerAudioBar({
 
       {isCurrentActive && (
         <div className="mt-2.5 space-y-2">
-          {/* The time line wants 10rem and grows; on a narrow phone or with larger text it gets a row of its own and Controale goes under it, on the right */}
-          <div className="flex flex-wrap items-center gap-2 text-xs text-pergament-muted dark:text-nocturn-muted">
+          {/* The time line wants 10rem and grows; on a narrow phone or with larger text it gets a row of its own and Controale goes under it, on the right.
+              The rows are at least 10 px apart, so the time line's 44 px box (-my-[10px]) stops where Controale begins */}
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-[max(10px,0.5rem)] text-xs text-pergament-muted dark:text-nocturn-muted">
             <div className="flex min-w-0 flex-[1_1_10rem] items-center gap-2">
               <span>{formatAudioTime(currentTime)}</span>
               {/* A 44 px tall box for the finger (the track stays thin); -my-[10px] keeps the row as tall as before */}
