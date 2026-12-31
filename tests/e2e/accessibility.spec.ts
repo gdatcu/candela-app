@@ -538,13 +538,20 @@ test.describe('Layer 3 — Accessibility & Elderly UX Checks', () => {
     }
   });
 
-  test('A−/A+ for the whole app: at the largest size (150%) nothing scrolls sideways or sticks out of its card and every target stays >= 44x44px', async ({
+  test('A−/A+ for the whole app: at the largest size (150%) nothing scrolls sideways or sticks out of its card and every target stays >= 44x44px, Bible chapters, bookmarks and Cuprins included', async ({
     page,
   }) => {
-    test.setTimeout(120_000);
+    test.setTimeout(150_000);
     const rootFontSize = () =>
       page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
 
+    // Two bookmarks for the Semne de carte screen (set once, before the app starts; the reload below keeps them)
+    await page.addInitScript(
+      ([key, value]) => {
+        if (!localStorage.getItem(key)) localStorage.setItem(key, value);
+      },
+      [BOOKMARKS_KEY, JSON.stringify(SEEDED_BOOKMARKS)]
+    );
     await page.goto('/');
     const baseSize = await rootFontSize();
     await page.getByRole('button', { name: 'Setări', exact: true }).click();
@@ -579,6 +586,10 @@ test.describe('Layer 3 — Accessibility & Elderly UX Checks', () => {
     await page.getByRole('button', { name: /Rânduiala Rugăciunilor Dimineții/ }).first().click();
     await expect(page.getByRole('button', { name: 'Înapoi la listă' })).toBeVisible();
     await checkScreen('Rânduiala Rugăciunilor Dimineții');
+    // With the table of contents open (2 columns on desktop, 1 on a phone)
+    await page.getByText(/^Cuprins \(\d+ (de )?secțiuni\)$/).click();
+    await expect(page.locator('#root details[open] a[href^="#reader-sec-"]').first()).toBeVisible();
+    await checkScreen('Rânduiala, Cuprins open');
     // The sticky reader toolbar stays below the (now taller) header once the text scrolls under it
     await page.locator('[id^="reader-sec-"]').last().scrollIntoViewIfNeeded();
     const headerBox = await page.locator('header').first().boundingBox();
@@ -596,6 +607,24 @@ test.describe('Layer 3 — Accessibility & Elderly UX Checks', () => {
     await page.getByRole('button', { name: 'Biblie', exact: true }).click();
     await expect(page.getByRole('tab', { name: 'Noul Testament' })).toBeVisible();
     await checkScreen('Biblie');
+    // Matei's chapter grid (7 columns on desktop, 5 on a phone), Matei 2 with its footer and the bookmarks screen.
+    // Measured on live 2.6.32 at 1280 and 393 px with 137,5% and 150%: nothing past the screen or a card.
+    // Anchored: after Matei 2 the Continuă lectura card also names Matei
+    await page.getByRole('button', { name: /^Sfânta Evanghelie după Matei/ }).click();
+    await expect(page.getByRole('button', { name: '2', exact: true })).toBeVisible();
+    await checkScreen('Matei, chapters');
+    await page.getByRole('button', { name: '2', exact: true }).click();
+    await expect(page.getByRole('navigation', { name: 'Alte capitole' }).getByRole('button')).toHaveCount(2);
+    await expect(page.getByRole('status').filter({ hasText: 'Se încarcă' })).toHaveCount(0);
+    await checkScreen('Matei 2');
+    await page.getByRole('button', { name: 'Înapoi la listă' }).click();
+    await page.getByRole('button', { name: 'Cărți', exact: true }).click();
+    await page.getByRole('button', { name: /^Semne de carte \(2\)/ }).click();
+    await expect(page.getByRole('heading', { name: 'Semne de carte și Notițe' })).toBeVisible();
+    await expect(page.getByRole('button', { name: /^Deschide Ioil/ })).toBeVisible();
+    await checkScreen('Semne de carte');
+    await page.getByRole('button', { name: 'Înapoi la Biblie' }).click();
+    await expect(page.getByRole('tab', { name: 'Noul Testament' })).toBeVisible();
 
     await page.getByRole('button', { name: 'Mai multe', exact: true }).click();
     await expect(page.getByRole('heading', { name: 'Rugăciune personală' })).toBeVisible();
