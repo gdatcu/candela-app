@@ -136,7 +136,7 @@ export function ParastasCalculator({ onBack }: ParastasCalculatorProps) {
               return (
                 <div
                   key={entry.id}
-                  className={`inline-flex items-center gap-1 rounded-full border pl-3 pr-1.5 text-xs font-semibold ${
+                  className={`inline-flex items-center gap-1 rounded-full border pl-3 pr-0 text-xs font-semibold ${
                     active
                       ? 'border-pergament-accent bg-pergament-accent/10 text-pergament-accent dark:border-nocturn-gold dark:bg-nocturn-gold/15 dark:text-nocturn-gold'
                       : 'border-pergament-border bg-pergament-surface text-pergament-text dark:border-nocturn-border dark:bg-nocturn-elevated dark:text-nocturn-text'
@@ -145,7 +145,7 @@ export function ParastasCalculator({ onBack }: ParastasCalculatorProps) {
                   <button
                     type="button"
                     onClick={() => setSelectedId(entry.id)}
-                    className="min-h-[44px] py-1"
+                    className="min-h-[44px] min-w-[44px] py-1"
                   >
                     {entry.personName}
                   </button>
@@ -153,7 +153,7 @@ export function ParastasCalculator({ onBack }: ParastasCalculatorProps) {
                     type="button"
                     onClick={() => handleRemove(entry.id)}
                     aria-label={`Șterge ${entry.personName}`}
-                    className="flex h-7 w-7 items-center justify-center rounded-full hover:bg-pergament-border/50 dark:hover:bg-nocturn-border"
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full hover:bg-pergament-border/50 dark:hover:bg-nocturn-border"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>

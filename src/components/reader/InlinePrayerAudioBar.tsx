@@ -483,6 +483,7 @@ export function InlinePrayerAudioBar({
           <div className="flex flex-wrap items-center gap-2 text-xs text-pergament-muted dark:text-nocturn-muted">
             <div className="flex min-w-0 flex-[1_1_10rem] items-center gap-2">
               <span>{formatAudioTime(currentTime)}</span>
+              {/* A 44 px tall box for the finger (the track stays thin); -my-[10px] keeps the row as tall as before */}
               <input
                 type="range"
                 min={0}
@@ -494,7 +495,7 @@ export function InlinePrayerAudioBar({
                   setCurrentTime(t);
                 }}
                 aria-label="Progres audio rugăciune"
-                className="h-1.5 min-w-0 flex-1 accent-pergament-accent dark:accent-nocturn-gold"
+                className="-my-[10px] h-11 min-w-0 flex-1 accent-pergament-accent dark:accent-nocturn-gold"
               />
               <span>{formatAudioTime(duration)}</span>
             </div>
@@ -524,7 +525,7 @@ export function InlinePrayerAudioBar({
                 type="button"
                 aria-pressed={autoAdvance}
                 onClick={() => setAutoAdvance((prev) => !prev)}
-                className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-2.5 text-xs font-semibold transition-colors ${
+                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-full border px-2.5 text-xs font-semibold transition-colors ${
                   autoAdvance
                     ? 'border-pergament-gold bg-pergament-card text-pergament-accent dark:border-nocturn-gold dark:bg-nocturn-card dark:text-nocturn-gold'
                     : 'border-pergament-border bg-pergament-card text-pergament-muted dark:border-nocturn-border dark:bg-nocturn-card dark:text-nocturn-muted'
@@ -539,7 +540,7 @@ export function InlinePrayerAudioBar({
                   type="button"
                   aria-pressed={safePartIndex === idx}
                   onClick={() => void startVariant(styleMode, idx)}
-                  className={`min-h-[36px] rounded-lg border px-2 text-xs font-medium transition-colors ${
+                  className={`min-h-[44px] min-w-[44px] rounded-lg border px-2 text-xs font-medium transition-colors ${
                     safePartIndex === idx
                       ? 'border-pergament-accent bg-pergament-accent/15 text-pergament-accent dark:border-nocturn-gold dark:bg-nocturn-gold/20 dark:text-nocturn-gold'
                       : 'border-pergament-border bg-pergament-card text-pergament-muted dark:border-nocturn-border dark:bg-nocturn-card dark:text-nocturn-muted'

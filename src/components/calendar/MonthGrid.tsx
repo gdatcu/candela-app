@@ -102,10 +102,11 @@ export function MonthGrid({
         </button>
       </div>
 
-      {/* Calendar Grid. On phones the side padding is in px and there is no gap between columns,
-          so the padding doesn't grow with the app text size and a day cell stays >= 44 px wide
-          at 100% on a 360 px screen (45 px; 47 px on 375 px). Wider screens keep the roomier grid. */}
-      <div className="rounded-2xl border border-pergament-border bg-pergament-card px-[6px] py-3 shadow-sm dark:border-nocturn-border dark:bg-nocturn-card sm:p-3">
+      {/* Calendar Grid. On phones the side padding is 3 px and there is no gap between columns,
+          so neither grows with the app text size and a day cell stays >= 44 px wide on a 360 px
+          screen at 100% and 137,5% (45.8 / 44.1 px; 48 / 46.2 px on 375 px). At 150% it is 43.5 px
+          on 360 px, accepted (George, 29 Dec 2026). Wider screens keep the roomier grid. */}
+      <div className="rounded-2xl border border-pergament-border bg-pergament-card px-[3px] py-3 shadow-sm dark:border-nocturn-border dark:bg-nocturn-card sm:p-3">
         <div className="mb-2 grid grid-cols-7 text-center sm:gap-x-1">
           {ROMANIAN_WEEKDAYS_SHORT.map((label, idx) => (
             <div
