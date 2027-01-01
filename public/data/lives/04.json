@@ -5126,7 +5126,7 @@
       "Din liniștea sihăstriei a fost chemat să păstorească Episcopia Romanului, la începutul secolului al XVIII-lea. Sursele dau ani puțin diferiți pentru această slujire: o listă a episcopilor Romanului o așază între 1707 și 1713, iar alte lucrări vorbesc de anii 1706–1714. Potrivit Vieții sale, în 1714 a lăsat de bunăvoie cârja episcopală și s-a întors la rugăciunea din pustie.",
       "Dicționarul mănăstirilor din Transilvania presupune că fostul episcop ar fi trecut în anii 1716–1717 și pe la Mănăstirea Strâmba, în Sălaj. Informația nu este însă sigură.",
       "Spre sfârșitul vieții a plecat din nou la Kiev și s-a așezat în Lavra Peșterilor, unde a trecut la Domnul în anul 1724. Calendarul ortodox românesc adaugă că s-a stins într-o zi de 14 aprilie și că, mai înainte, primise schima mare cu numele Pimen. Moaștele lui se află tot acolo, în lavra de la Kiev.",
-      "Sfântul Sinod al Bisericii Ortodoxe Române l-a trecut în rândul sfinților în 2006 și i-a rânduit pomenirea la 14 aprilie. Numele lui a intrat apoi și în calendarul ortodox ucrainean, unde este pomenit la 1 aprilie."
+      "Sfântul Sinod al Bisericii Ortodoxe Române l-a trecut în rândul sfinților în 2006 și i-a rânduit pomenirea la 14 aprilie."
      ]
     },
     {
@@ -5184,12 +5184,6 @@
      "id": "s4",
      "title": "List of Romanian Saints",
      "url": "https://orthodoxwiki.org/List_of_Romanian_Saints",
-     "kind": "reference"
-    },
-    {
-     "id": "s5",
-     "title": "Pachomiy Gledinsky / Sf. Pahomie de la Gledin (icon catalogue note)",
-     "url": "https://psdsale.com/en/shop/mujskie-imennye/pahomie-gledin-5268",
      "kind": "reference"
     },
     {
@@ -5262,8 +5256,7 @@
      "claim": "Pahomie was born in the village of Gledin, Bistrița-Năsăud county",
      "sources": [
       "s1",
-      "s2",
-      "s5"
+      "s2"
      ]
     },
     {
@@ -5274,10 +5267,9 @@
      ]
     },
     {
-     "claim": "Born around 1674 per the Romanian calendar and the icon catalogue; ro.wikipedia gives 1675",
+     "claim": "Born around 1674 per the Romanian calendar; ro.wikipedia gives 1675",
      "sources": [
       "s1",
-      "s5",
       "s2"
      ]
     },
@@ -5367,15 +5359,7 @@
      "claim": "Feast day 14 April in the Romanian calendar",
      "sources": [
       "s1",
-      "s4",
-      "s5"
-     ]
-    },
-    {
-     "claim": "Also commemorated in the Ukrainian Orthodox calendar on 1 April",
-     "sources": [
-      "s3",
-      "s5"
+      "s4"
      ]
     },
     {
@@ -7715,7 +7699,8 @@
      "id": "s14",
      "title": "Mitropolia Ortodoxă Română a Germaniei: Hl. Hierarch Teotim von Tomis",
      "url": "https://mitropolia-ro.de/de/hl-teotim/",
-     "kind": "church site"
+     "kind": "church site",
+     "readOnly": true
     }
    ],
    "facts": [
@@ -8399,7 +8384,7 @@
      "heading": "Natanael și Bartolomeu",
      "paragraphs": [
       "Evangheliile după Matei, Marcu și Luca nu-l numesc pe Natanael, dar în listele celor doisprezece apostoli îl așază pe Bartolomeu îndată după Filip (Matei 10, 3; Marcu 3, 18; Luca 6, 14). Ioan, dimpotrivă, vorbește de Natanael și nu pomenește de Bartolomeu. De aici s-a tras concluzia că ar fi același om: Bartolomeu, adică „fiul lui Tolmai”, ar fi numele după tată, iar Natanael, numele lui propriu.",
-      "După mărturia sinaxarelor, așa au socotit Sfântul Ioan Gură de Aur, Sfântul Chiril al Alexandriei și Sfântul Epifanie al Ciprului. Este totuși o părere a tradiției, nu o afirmație a Scripturii. Potrivit acestei păreri, Natanael este Apostolul Bartolomeu, despre care tradiția spune că a propovăduit în India și în Armenia și a murit ca mucenic. Pe Sfântul Apostol Bartolomeu Biserica Ortodoxă îl prăznuiește și la 11 iunie, împreună cu Sfântul Apostol Varnava."
+      "După mărturia sinaxarelor, așa au socotit Sfântul Ioan Gură de Aur, Sfântul Chiril al Alexandriei și Sfântul Epifanie al Ciprului. Este totuși o părere a tradiției, nu o afirmație a Scripturii. Potrivit acestei păreri, Natanael este Apostolul Bartolomeu, despre care tradiția spune că a propovăduit în India și în Armenia și a murit ca mucenic. Pe Sfântul Apostol Bartolomeu Biserica Ortodoxă îl prăznuiește și la 11 iunie, împreună cu Sfântul Apostol Barnaba."
      ]
     },
     {
@@ -11336,7 +11321,8 @@
      "id": "s12",
      "title": "Monastery of Kyzicus Martyrs (Tatarstan Metropolis)",
      "url": "https://tatmitropolia.ru/english/monastyri/kyzicus/",
-     "kind": "church site"
+     "kind": "church site",
+     "readOnly": true
     },
     {
      "id": "s13",
