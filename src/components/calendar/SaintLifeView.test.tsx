@@ -78,7 +78,13 @@ describe('Saint life reader', () => {
     );
     expect(await screen.findByRole('heading', { level: 2, name: life.title })).toBeInTheDocument();
     expect(fetchSpy).toHaveBeenCalledWith('/data/lives/01.json');
-    expect(screen.getByText('Pomenit în calendar pe 17 ianuarie')).toBeInTheDocument();
+    expect(screen.getByText('Pomenire în calendar: 17 ianuarie')).toBeInTheDocument();
+    // The day's other calendar line is named, so nothing seems told that is not
+    expect(
+      screen.getByText(
+        'Tot în această zi, calendarul mai pomenește: Sfântul Cuvios Antonie cel Nou din Veria. Candela va adăuga și aceste pomeniri.'
+      )
+    ).toBeInTheDocument();
     for (const section of life.sections) {
       expect(screen.getByRole('heading', { level: 3, name: section.heading })).toBeInTheDocument();
     }
@@ -113,6 +119,41 @@ describe('Saint life reader', () => {
     expect(onBack).toHaveBeenCalledTimes(1);
   });
 
+  it('calls a feast a feast and names the calendar lines the page does not tell yet', async () => {
+    serveLives();
+    const { unmount } = render(
+      <SaintLifeView
+        monthDayKey="01-01"
+        preferences={loadPreferences()}
+        onBack={vi.fn()}
+        onChangeFontSize={vi.fn()}
+        onToggleReadingFont={vi.fn()}
+      />
+    );
+    expect(await screen.findByRole('heading', { level: 2, name: lifeOf('01-01').title })).toBeInTheDocument();
+    expect(screen.getByText('Praznic în calendar: 1 ianuarie')).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'Tot în această zi, calendarul mai pomenește: Sfânta Emilia (mama Sfântului Vasile cel Mare). Candela va adăuga și aceste pomeniri.'
+      )
+    ).toBeInTheDocument();
+    unmount();
+
+    // 29 June: the feast of Sts Peter and Paul, whose page tells the day's only calendar line
+    render(
+      <SaintLifeView
+        monthDayKey="06-29"
+        preferences={loadPreferences()}
+        onBack={vi.fn()}
+        onChangeFontSize={vi.fn()}
+        onToggleReadingFont={vi.fn()}
+      />
+    );
+    expect(await screen.findByRole('heading', { level: 2, name: lifeOf('06-29').title })).toBeInTheDocument();
+    expect(screen.getByText('Praznic în calendar: 29 iunie')).toBeInTheDocument();
+    expect(screen.queryByText(/Tot în această zi/)).not.toBeInTheDocument();
+  });
+
   it('Azi keeps the short line and shows the button only when a life exists', async () => {
     const onOpenLife = vi.fn();
     const day = getCalendarDay(new Date(2027, 0, 1));
@@ -120,10 +161,11 @@ describe('Saint life reader', () => {
       <TodayCard day={day} onPrevDay={vi.fn()} onNextDay={vi.fn()} onResetToday={vi.fn()} onOpenLife={onOpenLife} />
     );
     expect(screen.getByRole('button', { name: 'Sinaxar' })).toBeInTheDocument();
-    await userEvent.setup().click(screen.getByRole('button', { name: 'Citește viața întreagă' }));
+    // 1 January is a feast (the Circumcision of the Lord): the button does not call it a „viață”
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Citește despre praznic' }));
     expect(onOpenLife).toHaveBeenCalledTimes(1);
     rerender(<TodayCard day={day} onPrevDay={vi.fn()} onNextDay={vi.fn()} onResetToday={vi.fn()} />);
-    expect(screen.queryByRole('button', { name: 'Citește viața întreagă' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Citește/ })).not.toBeInTheDocument();
   });
 
   it('in the app: Azi in January opens the day\u2019s life and goes back; December has no button', async () => {
@@ -132,17 +174,18 @@ describe('Saint life reader', () => {
     serveLives();
     const user = userEvent.setup();
     const { unmount } = render(<App />);
-    await user.click(screen.getByRole('button', { name: 'Citește viața întreagă' }));
+    // 7 January: the Synaxis of St John the Baptist, a feast
+    await user.click(screen.getByRole('button', { name: 'Citește despre praznic' }));
     const life = lifeOf('01-07');
     expect(await screen.findByRole('heading', { level: 2, name: life.title })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Înapoi la listă' }));
-    expect(screen.getByRole('button', { name: 'Citește viața întreagă' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Citește despre praznic' })).toBeInTheDocument();
     unmount();
 
     vi.setSystemTime(new Date(2026, 11, 31, 10, 0, 0));
     render(<App />);
     expect(screen.getByText('Sfinții zilei')).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Citește viața întreagă' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Citește/ })).not.toBeInTheDocument();
   });
 
   it('in the app: Azi in February opens the day\u2019s life from the February file', async () => {
@@ -163,7 +206,7 @@ describe('Saint life reader', () => {
     const fetchSpy = serveLives();
     const user = userEvent.setup();
     render(<App />);
-    await user.click(screen.getByRole('button', { name: 'Citește viața întreagă' }));
+    await user.click(screen.getByRole('button', { name: 'Citește despre praznic' }));
     const life = lifeOf('03-25');
     expect(await screen.findByRole('heading', { level: 2, name: life.title })).toBeInTheDocument();
     expect(fetchSpy).toHaveBeenCalledWith('/data/lives/03.json');
@@ -187,7 +230,7 @@ describe('Saint life reader', () => {
     const fetchSpy = serveLives();
     const user = userEvent.setup();
     render(<App />);
-    await user.click(screen.getByRole('button', { name: 'Citește viața întreagă' }));
+    await user.click(screen.getByRole('button', { name: 'Citește viețile sfinților' }));
     const life = lifeOf('05-21');
     expect(await screen.findByRole('heading', { level: 2, name: life.title })).toBeInTheDocument();
     expect(fetchSpy).toHaveBeenCalledWith('/data/lives/05.json');
@@ -199,9 +242,39 @@ describe('Saint life reader', () => {
     const fetchSpy = serveLives();
     const user = userEvent.setup();
     render(<App />);
-    await user.click(screen.getByRole('button', { name: 'Citește viața întreagă' }));
+    await user.click(screen.getByRole('button', { name: 'Citește despre praznic' }));
     const life = lifeOf('06-24');
     expect(await screen.findByRole('heading', { level: 2, name: life.title })).toBeInTheDocument();
     expect(fetchSpy).toHaveBeenCalledWith('/data/lives/06.json');
+  });
+
+  it('in the app: the logo and the name go back to Azi on today\u2019s date, from another day, a life or another tab', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2027, 0, 7, 10, 0, 0));
+    serveLives();
+    const user = userEvent.setup();
+    render(<App />);
+    const logo = () => screen.getByRole('button', { name: /mergi la ziua de azi/ });
+    expect(screen.getByRole('heading', { level: 1 })).toContainElement(logo());
+
+    // Another day (8 January, St George the Chozebite) -> today (7 January, a feast)
+    await user.click(screen.getByRole('button', { name: 'Ziua următoare' }));
+    expect(screen.getByRole('button', { name: 'Citește viața întreagă' })).toBeInTheDocument();
+    await user.click(logo());
+    expect(screen.getByRole('button', { name: 'Citește despre praznic' })).toBeInTheDocument();
+
+    // A life open in the reader -> the day card
+    await user.click(screen.getByRole('button', { name: 'Citește despre praznic' }));
+    expect(await screen.findByRole('heading', { level: 2, name: lifeOf('01-07').title })).toBeInTheDocument();
+    await user.click(logo());
+    expect(screen.queryByRole('heading', { level: 2, name: lifeOf('01-07').title })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Citește despre praznic' })).toBeInTheDocument();
+
+    // Another tab -> Azi
+    await user.click(screen.getByRole('button', { name: 'Rugăciuni' }));
+    expect(screen.getByRole('button', { name: 'Rugăciuni' })).toHaveAttribute('aria-current', 'page');
+    await user.click(logo());
+    expect(screen.getByRole('button', { name: 'Azi' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('button', { name: 'Citește despre praznic' })).toBeInTheDocument();
   });
 });

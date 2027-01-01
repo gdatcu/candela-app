@@ -1,13 +1,17 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import calendarFixed from '../data/calendar-fixed.json';
 import { APP_VERSION } from './appUpdater';
 import {
   clearLivesMemoryCache,
   getLivesMonthUrl,
   hasSaintLife,
+  lifeButtonLabel,
+  lifeKind,
   lifeReportUrl,
   LIVES_MONTHS,
   loadLivesMonth,
   loadSaintLife,
+  uncoveredSaints,
   warmLivesForDate,
 } from './livesLoader';
 
@@ -57,6 +61,44 @@ describe('livesLoader service', () => {
     expect(getLivesMonthUrl(4)).toBe('/data/lives/04.json');
     expect(getLivesMonthUrl(5)).toBe('/data/lives/05.json');
     expect(getLivesMonthUrl(6)).toBe('/data/lives/06.json');
+  });
+
+  it('labels the Azi button by what the day tells, on every day of the calendar', () => {
+    const labels = ['Citește despre praznic', 'Citește istoria zilei', 'Citește viețile sfinților', 'Citește viața întreagă'];
+    const days = Object.keys(calendarFixed).sort();
+    expect(days).toHaveLength(366);
+    for (const day of days) expect(labels, day).toContain(lifeButtonLabel(day));
+
+    // January to June, the months with lives: every feast and every day's history, exactly
+    const janToJun = days.filter((day) => Number(day.slice(0, 2)) <= 6);
+    expect(janToJun).toHaveLength(182);
+    expect(janToJun.filter((day) => lifeButtonLabel(day) === 'Citește despre praznic')).toEqual([
+      '01-01', '01-04', '01-05', '01-06', '01-07', '02-02', '03-24', '03-25', '03-26', '05-07', '06-24', '06-29', '06-30',
+    ]);
+    expect(janToJun.filter((day) => lifeButtonLabel(day) === 'Citește istoria zilei')).toEqual([
+      '01-16', '01-27', '01-29', '02-22', '02-24', '03-13', '05-02', '05-25', '06-08', '06-28',
+    ]);
+    expect(lifeButtonLabel('01-17')).toBe('Citește viața întreagă');
+    expect(lifeButtonLabel('04-23')).toBe('Citește viața întreagă');
+    expect(lifeButtonLabel('01-30')).toBe('Citește viețile sfinților');
+    expect(lifeButtonLabel('05-21')).toBe('Citește viețile sfinților');
+    // Sts Peter and Paul: a feast, not only two lives
+    expect(lifeKind('Sfinții Apostoli Petru și Pavel')).toBe('feast');
+    expect(lifeKind('Aducerea moaștelor Sfântului Ierarh Nichifor, Patriarhul Constantinopolului')).toBe('commemoration');
+    expect(lifeKind('Sfântul Cuvios Antonie cel Mare')).toBe('saint');
+    // A day outside the calendar keeps the old label
+    expect(lifeButtonLabel('13-01')).toBe('Citește viața întreagă');
+  });
+
+  it('lists the calendar lines a page does not tell yet', () => {
+    expect(
+      uncoveredSaints({
+        day: '01-01',
+        saints: ['Tăierea-împrejur cea după trup a Domnului', 'Sfântul Ierarh Vasile cel Mare, Arhiepiscopul Cezareei Capadociei'],
+      })
+    ).toEqual(['Sfânta Emilia (mama Sfântului Vasile cel Mare)']);
+    expect(uncoveredSaints({ day: '06-29', saints: ['Sfinții Apostoli Petru și Pavel'] })).toEqual([]);
+    expect(uncoveredSaints({ day: '13-01', saints: [] })).toEqual([]);
   });
 
   it('loads a month once, keeps it in memory and finds the day', async () => {
