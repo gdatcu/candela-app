@@ -150,11 +150,15 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 
 ## v2.6.43 — Azi button labels and the logo
 - [x] The Azi button says what it opens (*Citește despre praznic*, *Citește istoria zilei*, *Citește viețile sfinților*, *Citește viața întreagă*), checked on every day of the fixed calendar; the reader names the day's calendar lines it does not tell yet; the logo and the name open Azi on today's date
-- [ ] Next, before July (George, 1 Jan 2027): the other saints of January to June, so every calendar line of each day is told (68 lines on 65 days)
+- [x] Next, before July (George, 1 Jan 2027): the other saints of January to June, so every calendar line of each day is told (68 lines on 65 days): done in 2.6.44 and 2.6.45
 
 ## v2.6.44 — The day's other saints, January and February
 - [x] Every calendar line of each day of January and February is told: the 40 lines not told yet have their own sections after the day's life, written and checked by the same rules as the lives
-- [ ] March to June next, then July
+- [x] March to June in 2.6.45
+
+## v2.6.45 — The day's other saints, March to June
+- [x] Every calendar line of each day of January to June is told; 2 May's second line corrected to St Athanasius III Patelarios
+- [ ] July to December, one month per PR (each month decides whether it tells every calendar line), then the movable feasts
 
 ## Audio outside git (29–30 Dec 2026)
 - [x] The MP3s are served from the site only, listed with size and SHA-256 in `src/data/audio-manifest.json` and checked live before and after every deploy; since 30 Dec they are also gone from the git history

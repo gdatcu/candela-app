@@ -351,7 +351,8 @@
   {
    "day": "06-02",
    "saints": [
-    "Sfântul Mare Mucenic Ioan cel Nou de la Suceava"
+    "Sfântul Mare Mucenic Ioan cel Nou de la Suceava",
+    "Sfântul Ierarh Nichifor Mărturisitorul"
    ],
    "title": "Sfântul Mare Mucenic Ioan cel Nou de la Suceava",
    "sections": [
@@ -400,6 +401,20 @@
       "De peste șase veacuri, credincioșii din Moldova vin la racla negustorului din Trapezunt ca la un ocrotitor al lor. Pomenirea lui se face la 2 iunie, iar la 24 iunie se face pomenirea aducerii moaștelor sale la Suceava, zi în care mănăstirea își serbează hramul. Scene din pătimirea lui au fost zugrăvite pe zidurile multor biserici din nordul Moldovei.",
       "Până în ceasul încercării, viața lui a fost aceea a unui om obișnuit, cu negoț și cu drumuri pe mare. Când i s-a cerut să-și lepede credința, a ales să rămână cu Hristos și a primit moartea pentru El. De aceea Biserica îl cinstește ca mare mucenic, iar pilda lui le arată credincioșilor că sfințenia se poate dobândi și în mijlocul treburilor de fiecare zi."
      ]
+    },
+    {
+     "heading": "Sfântul Ierarh Nichifor Mărturisitorul, apărătorul icoanelor",
+     "paragraphs": [
+      "Pe 2 iunie este prăznuit și Sfântul Nichifor, patriarh al Constantinopolului între anii 806 și 815. Numele lui se întâlnește și la 13 martie, când se cinstește aducerea moaștelor sale, însă astăzi este ziua trecerii lui la Domnul.",
+      "Când Leon Armeanul a devenit împărat, în 813, patriarhul i-a cerut să semneze mărturisirea dreptei credințe, cum făcuseră împărații dinaintea lui. Leon a amânat semnătura până după încoronare, apoi a refuzat-o și a trecut de partea celor care respingeau icoanele. Înainte de a merge la palat, Nichifor a stat o noapte întreagă în rugăciune în Sfânta Sofia, împreună cu episcopi, egumeni și mulți credincioși. Viața lui spune că, față în față cu împăratul, el a arătat că porunca dată lui Moise oprea închinarea la idoli, nu cinstirea sfintelor chipuri, și a adus aminte de heruvimii de aur așezați deasupra chivotului. Cinstea dată icoanei, spunea el, urcă la Cel zugrăvit pe ea."
+     ]
+    },
+    {
+     "heading": "Anii de surghiun ai Sfântului Nichifor",
+     "paragraphs": [
+      "Chemat să se înfățișeze la adunarea episcopilor iconoclaști, patriarhul a răspuns că ei nu au dreptul să-l judece, de vreme ce niciunul dintre ceilalți patriarhi nu era de față. În martie 815 a fost luat noaptea și trimis în surghiun, dus din loc în loc, iar în cele din urmă adus la mănăstirea Sfântului Teodor, pe care o ctitorise el însuși. Se povestește că, înainte să plece, a mai intrat o dată în Sfânta Sofia, s-a rugat îndelung cu fața la pământ și i-a binecuvântat pe cei care plângeau după el. După tradiție, corabia care îl ducea a trecut pe lângă locul unde trăia Cuviosul Teofan Mărturisitorul, iar cei doi s-au închinat unul altuia de departe.",
+      "În surghiun a rămas treisprezece ani și a scris mult în apărarea icoanelor. De la el au rămas două apologii și trei cărți de „respingeri” îndreptate împotriva unei scrieri a împăratului Constantin Copronim, precum și o scurtă cronografie. A trecut la Domnul departe de scaunul său, în anul 828 după cele mai multe izvoare, iar pomenirea lui se face la 2 iunie. Troparul îl numește îndreptar al credinței și chip al blândeții. Pentru credincioși, el rămâne păstorul care, bolnav și despărțit de turma sa, a apărat până la capăt cinstirea sfintelor icoane."
+     ]
     }
    ],
    "sources": [
@@ -447,6 +462,59 @@
      "title": "Gregory Tsamblak",
      "url": "https://en.wikipedia.org/wiki/Gregory_Tsamblak",
      "kind": "encyclopedia"
+    },
+    {
+     "id": "n1",
+     "title": "Viața Sfântului Ierarh Nichifor Mărturisitorul, Patriarhul Constantinopolului",
+     "url": "https://doxologia.ro/viata-sfant/viata-sfantului-ierarh-nichifor-marturisitorul-patriarhul-constantinopolului",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n2",
+     "title": "Nichifor I al Constantinopolului",
+     "url": "https://ro.wikipedia.org/wiki/Nichifor_I_al_Constantinopolului",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n3",
+     "title": "Nikephoros I of Constantinople",
+     "url": "https://en.wikipedia.org/wiki/Nikephoros_I_of_Constantinople",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n4",
+     "title": "Saint Nikephoros the Confessor, Patriarch of Constantinople (OCA)",
+     "url": "https://www.oca.org/saints/lives/2018/06/02/101581-saint-nikephoros-the-confessor-patriarch-of-constantinople",
+     "kind": "church site"
+    },
+    {
+     "id": "n5",
+     "title": "Nicephorus I of Constantinople",
+     "url": "https://orthodoxwiki.org/Nicephorus_I_of_Constantinople",
+     "kind": "reference"
+    },
+    {
+     "id": "n6",
+     "title": "Johann Peter Kirsch, St. Nicephorus, Catholic Encyclopedia, vol. 11 (Wikisource transcription)",
+     "url": "https://en.wikisource.org/wiki/Catholic_Encyclopedia_(1913)/St._Nicephorus",
+     "kind": "public-domain book",
+     "publicDomain": true,
+     "note": "Catholic Encyclopedia, vol. 11, Robert Appleton Company, New York, 1911 (1913 edition); US public domain (published before 1931). Facts only; its death year 829 and translation year 874 differ from other sources and are not used."
+    },
+    {
+     "id": "n7",
+     "title": "Nikephoros the Confessor, Patriarch of Constantinople (GOARCH)",
+     "url": "https://www.goarch.org/chapel/saints?contentid=74",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n8",
+     "title": "June 2 – Saint Nicephorus, Confessor and Patriarch of Constantinople (Apostoliki Diakonia)",
+     "url": "https://apostoliki-diakonia.gr/en/eortologio/june-en/2-june-en/",
+     "kind": "church site",
+     "readOnly": true
     }
    ],
    "facts": [
@@ -754,6 +822,153 @@
       "s1",
       "s3",
       "s4"
+     ]
+    },
+    {
+     "claim": "Nicephorus was Patriarch of Constantinople from 806 to 815",
+     "sources": [
+      "n2",
+      "n3",
+      "n5"
+     ]
+    },
+    {
+     "claim": "The translation of his relics is commemorated on 13 March",
+     "sources": [
+      "n5",
+      "n3",
+      "n6"
+     ]
+    },
+    {
+     "claim": "2 June is kept as the day of his death (repose)",
+     "sources": [
+      "n3",
+      "n6",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Leo the Armenian became emperor in 813",
+     "sources": [
+      "n2",
+      "n6",
+      "n4"
+     ]
+    },
+    {
+     "claim": "The patriarch asked Leo, as was the custom of earlier emperors, to sign a confession of the Orthodox faith; Leo postponed it until after his coronation and then refused, siding with the iconoclasts",
+     "sources": [
+      "n6",
+      "n1",
+      "n8"
+     ]
+    },
+    {
+     "claim": "Before going to the palace Nicephorus spent the whole night in prayer in Hagia Sophia with bishops, abbots and many lay people",
+     "sources": [
+      "n6",
+      "n1"
+     ]
+    },
+    {
+     "claim": "His Life says he argued before the emperor that the commandment given to Moses forbade idol worship, not the veneration of holy images, citing the golden cherubim over the ark, and that the honour given to the icon passes to the one depicted",
+     "sources": [
+      "n1"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Summoned before the iconoclast synod, he refused to recognise its authority to judge him, since none of the other patriarchs was present",
+     "sources": [
+      "n5",
+      "n1",
+      "n6"
+     ]
+    },
+    {
+     "claim": "In March 815 he was taken away at night and sent into exile",
+     "sources": [
+      "n6",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "He was moved from one place to another and finally to the Monastery of Saint Theodore, which he had himself founded",
+     "sources": [
+      "n7",
+      "n3",
+      "n1"
+     ]
+    },
+    {
+     "claim": "Tradition: before leaving he prayed long prostrate in Hagia Sophia and blessed the weeping faithful",
+     "sources": [
+      "n1"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Tradition: as his ship passed the place where Theophanes the Confessor lived, the two bowed to each other from afar",
+     "sources": [
+      "n1"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "He spent thirteen years in exile",
+     "sources": [
+      "n7",
+      "n2",
+      "n8"
+     ]
+    },
+    {
+     "claim": "In exile he wrote treatises in defence of the icons",
+     "sources": [
+      "n6",
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "His works include a lesser and a larger Apology and three Antirrhetici against a writing of Emperor Constantine Copronymus on images, and a short Chronography",
+     "sources": [
+      "n3",
+      "n6"
+     ]
+    },
+    {
+     "claim": "He died in exile in 828 according to most sources (the Catholic Encyclopedia gives 829)",
+     "sources": [
+      "n3",
+      "n4",
+      "n7",
+      "n2"
+     ]
+    },
+    {
+     "claim": "His commemoration is on 2 June",
+     "sources": [
+      "n2",
+      "n4",
+      "n5",
+      "n7"
+     ]
+    },
+    {
+     "claim": "His troparion calls him a rule (model) of faith and an image of meekness",
+     "sources": [
+      "n5",
+      "n7"
+     ]
+    },
+    {
+     "claim": "He was ill during the final conflict with the emperor before his exile",
+     "sources": [
+      "n6",
+      "n1"
      ]
     }
    ]
@@ -1105,7 +1320,7 @@
      "heading": "Pe pământul Dobrogei",
      "paragraphs": [
       "Ținutul dintre Dunăre și Marea Neagră, numit de romani Sciția Mică și cunoscut astăzi sub numele de Dobrogea, se afla în primele veacuri la hotarul de răsărit al Imperiului Roman. Credința în Hristos s-a răspândit aici devreme, iar creștinii din această provincie au trecut, ca și frații lor din alte părți ale lumii romane, prin vremuri grele de prigoană.",
-      "Mărturiile păstrate pomenesc mai întâi prigoana împăratului Decius, din anii 249–251, apoi pe cea dezlănțuită de Diocletian și reluată de Licinius, în primele decenii ale secolului al IV-lea. Mulți creștini din Sciția Mică au fost atunci închiși, chinuiți sau uciși pentru că nu au voit să se închine zeilor. Între ei se numără și cei patru bărbați pe care îi pomenim astăzi: Zotic, Atal, Camasie și Filip."
+      "Mărturiile păstrate pomenesc mai întâi prigoana împăratului Decius, din anii 249–251, apoi pe cea dezlănțuită de Dioclețian și reluată de Licinius, în primele decenii ale secolului al IV-lea. Mulți creștini din Sciția Mică au fost atunci închiși, chinuiți sau uciși pentru că nu au voit să se închine zeilor. Între ei se numără și cei patru bărbați pe care îi pomenim astăzi: Zotic, Atal, Camasie și Filip."
      ]
     },
     {
@@ -1113,7 +1328,7 @@
      "paragraphs": [
       "Despre viața lor de dinainte nu s-a păstrat aproape nimic. Nu le cunoaștem locul nașterii, vârsta sau meseria și nu știm nici dacă erau rude ori doar tovarăși de credință. Tot ce a ajuns până la noi privește ceasul morții lor.",
       "Au fost judecați, se pare, la Noviodunum, o cetate romană de pe malul Dunării, aflată lângă orașul de azi Isaccea. După tradiție, dregătorii romani i-au osândit la moarte pentru credința lor, iar ei au fost uciși prin tăierea capului. Creștinii din partea locului le-au luat apoi trupurile și le-au îngropat la Niculițel, un sat aflat la mică depărtare de cetate.",
-      "Anul muceniciei lor nu se cunoaște. Unele surse îi socotesc jertfiți în vremea lui Diocletian, altele în anii lui Licinius. Ziua lor, în schimb, este statornică: vechiul Martirologiu hieronymian și Sinaxarul Constantinopolului îi pomenesc la 4 iunie, socotită ziua în care au pătimit."
+      "Anul muceniciei lor nu se cunoaște. Unele surse îi socotesc jertfiți în vremea lui Dioclețian, altele în anii lui Licinius. Ziua lor, în schimb, este statornică: vechiul Martirologiu hieronymian și Sinaxarul Constantinopolului îi pomenesc la 4 iunie, socotită ziua în care au pătimit."
      ]
     },
     {
@@ -1149,7 +1364,7 @@
     },
     {
      "id": "s2",
-     "title": "Niculiţel Palaeo-Christian Monument (Romanian Museums and Collections Database)",
+     "title": "Niculițel Palaeo-Christian Monument (Romanian Museums and Collections Database)",
      "url": "https://ghidulmuzeelor.cimec.ro/idEN.asp?k=697",
      "kind": "reference"
     },
@@ -1185,7 +1400,7 @@
     },
     {
      "id": "s8",
-     "title": "The Princeton Encyclopedia of Classical Sites (1976), Niculiţel",
+     "title": "The Princeton Encyclopedia of Classical Sites (1976), Niculițel",
      "url": "https://www.perseus.tufts.edu/hopper/text?doc=Perseus:text:1999.04.0006:entry%3Dniculitel",
      "kind": "reference",
      "note": "Stillwell, MacDonald, McAlister (eds.), Princeton University Press 1976, entry by I. Barnea; read for facts only"
@@ -1783,7 +1998,8 @@
   {
    "day": "06-06",
    "saints": [
-    "Sfântul Cuvios Visarion"
+    "Sfântul Cuvios Visarion",
+    "Sfântul Cuvios Ilarion cel Nou"
    ],
    "title": "Sfântul Cuvios Visarion",
    "sections": [
@@ -1830,6 +2046,22 @@
      "heading": "Bogăția Evangheliei",
      "paragraphs": [
       "Un om care nu avea nici casă, nici haină de schimb și care și-a vândut până și cartea cea iubită a rămas în amintirea părinților pustiei ca un om cu adevărat bogat. Visarion a arătat că Evanghelia nu se ține doar în mână, ci se trăiește: în milostenie, în tăcere și în smerenia celui care iese din biserică alături de fratele căzut. De la el credincioșii pot învăța să nu-și caute lauda și să nu-l judece pe aproapele."
+     ]
+    },
+    {
+     "heading": "Sfântul Cuvios Ilarion cel Nou, egumenul Dalmatului",
+     "paragraphs": [
+      "În aceeași zi este pomenit și Cuviosul Ilarion cel Nou, egumenul mănăstirii Dalmatului din Constantinopol, care nu trebuie confundat cu Ilarion de la Pelechit, prăznuit în luna martie. S-a născut în Capadocia, în anul 775, iar părinții lui, Petru și Teodosia, oameni evlavioși, l-au crescut în frica lui Dumnezeu și l-au dat la învățătura Sfintei Scripturi.",
+      "Izvoarele nu spun la fel la ce vârstă a intrat în viața monahală: unele vorbesc de 12 ani, altele de 20. După o vreme petrecută într-o altă obște, s-a așezat la Dalmat, unde a primit schima cea mare și a devenit ucenic al Sfântului Grigorie Decapolitul. Citea des viața Sfântului Ilarion cel Mare și se silea să-l urmeze în post și în rugăciune, de aceea i s-a spus Ilarion cel Nou. Zece ani a muncit în grădina mănăstirii, iar egumenul l-a hirotonit preot, deși el nu căuta această cinste.",
+      "Când egumenul a murit, frații au vrut să-l aleagă pe el în locul acestuia, dar Ilarion s-a retras pe ascuns. Monahii au cerut atunci ajutorul Patriarhului Nichifor, iar cuviosul, îndemnat de patriarh, a primit din ascultare să conducă obștea, cu rangul de arhimandrit. Opt ani și-a păstorit frații în pace."
+     ]
+    },
+    {
+     "heading": "Mărturisitor al sfintelor icoane",
+     "paragraphs": [
+      "În anul 813 a urcat pe tron Leon Armeanul (813-820), care a pornit din nou lupta împotriva icoanelor. Ilarion nu s-a lepădat de ele și l-a mustrat pe împărat în față pentru erezie. A fost închis și lăsat să rabde foamea și setea, iar patriarhul iconoclast Teodot a încercat și el, fără folos, să-l abată de la credință. Ucenicii i-au obținut eliberarea, făgăduind supunere, dar la mănăstire au cinstit mai departe icoanele, așa că egumenul a fost închis din nou și chinuit.",
+      "Leon a fost ucis de propriii ostași chiar în biserica în care aruncase la pământ o sfântă icoană, iar Mihail al II-lea (820-829) l-a scos pe cuvios din temniță. După tradiție, Ilarion a văzut îngerii ducând la cer sufletul Sfântului Teodor Studitul. Sub Teofil (829-842) a fost bătut cumplit și surghiunit în insula Afusia, din Marea Marmara, unde, se povestește, și-a săpat o chilie în stâncă.",
+      "Împărăteasa Teodora i-a chemat înapoi pe mărturisitori, iar Ilarion s-a întors la Dalmat ca egumen. A trecut la Domnul în pace în anul 845, la 70 de ani. Condacul lui spune că focul nu l-a ars, pentru că roua lui Dumnezeu l-a răcorit. Așa a trecut și el prin ani lungi de prigoană, fără să se lepede de credința cea dreaptă."
      ]
     }
    ],
@@ -1884,6 +2116,58 @@
      "url": "https://ima.princeton.edu/drewer/calendar/June/6",
      "kind": "reference",
      "note": "Princeton Index of Medieval Art; facts only"
+    },
+    {
+     "id": "n1",
+     "title": "Venerable Hilarion the New, Abbot of the Dalmatian Monastery (Lives of the Saints, June 6)",
+     "url": "https://www.oca.org/saints/lives/2023/06/06/101632-venerable-hilarion-the-new-abbot-of-the-dalmatian-monastery",
+     "kind": "church site",
+     "note": "Orthodox Church in America; facts only"
+    },
+    {
+     "id": "n2",
+     "title": "Hilarion the New",
+     "url": "https://en.orthodoxwiki.org/Hilarion_the_New",
+     "kind": "encyclopedia",
+     "note": "OrthodoxWiki; facts only"
+    },
+    {
+     "id": "n3",
+     "title": "Hilarios the New of Dalmation Monastery (June 6)",
+     "url": "https://www.goarch.org/chapel/saints?contentid=78",
+     "kind": "church site",
+     "readOnly": true,
+     "note": "Greek Orthodox Archdiocese of America; copyrighted reading, facts only"
+    },
+    {
+     "id": "n4",
+     "title": "Synaxarion of Saint Hilarion the New, Abbot of Dalmatoi Monastery",
+     "url": "https://www.johnsanidopoulos.com/2017/06/synaxarion-of-saint-hilarion-new-abbot.html",
+     "kind": "church site",
+     "readOnly": true,
+     "note": "English translation of the Great Synaxaristes by John Sanidopoulos; facts only"
+    },
+    {
+     "id": "n5",
+     "title": "Hilarion, Abt des Dalmatos-Klosters",
+     "url": "https://orthpedia.de/index.php/Hilarion,_Abt_des_Dalmatos-Klosters",
+     "kind": "encyclopedia",
+     "note": "Orthpedia (German Orthodox encyclopedia); facts only"
+    },
+    {
+     "id": "n6",
+     "title": "The Lois Drewer Calendar of Saints in Byzantine Manuscripts and Frescoes: June 5 (Hilarion the Younger)",
+     "url": "https://ima.princeton.edu/drewer/calendar/June/5",
+     "kind": "reference",
+     "note": "Princeton Index of Medieval Art; facts only"
+    },
+    {
+     "id": "n7",
+     "title": "Venerable Hilarion the New of Dalmatoi (Archpriest Grigory Dyachenko)",
+     "url": "https://www.mystagogyresourcecenter.com/2025/06/june-day-6-venerable-hilarion-new-of.html",
+     "kind": "church site",
+     "readOnly": true,
+     "note": "English translation of a sermon by Grigory Dyachenko; facts only"
     }
    ],
    "facts": [
@@ -2165,6 +2449,203 @@
       "s4",
       "s5"
      ]
+    },
+    {
+     "claim": "Hilarion the New was abbot of the Dalmatos (Dalmatian) monastery in Constantinople and is commemorated on June 6",
+     "sources": [
+      "n1",
+      "n5",
+      "n6"
+     ]
+    },
+    {
+     "claim": "He is a different person from Hilarion of Pelekete; he lived ca. 775-845 as a confessor under Leo V and Theophilus",
+     "sources": [
+      "n1",
+      "n6"
+     ]
+    },
+    {
+     "claim": "He was born in Cappadocia",
+     "sources": [
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "He was born in 775",
+     "sources": [
+      "n3",
+      "n7",
+      "n6"
+     ]
+    },
+    {
+     "claim": "His parents were Peter and Theodosia, pious people who had him taught Holy Scripture",
+     "sources": [
+      "n1",
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Sources disagree on his age when he became a monk: 12 years (OCA, OrthodoxWiki) or 20 years (Great Synaxaristes, Dyachenko)",
+     "sources": [
+      "n1",
+      "n2",
+      "n4",
+      "n7"
+     ]
+    },
+    {
+     "claim": "He first lived in another monastery, then moved to Dalmatos, where he received the Great Schema",
+     "sources": [
+      "n1",
+      "n4"
+     ]
+    },
+    {
+     "claim": "He was a disciple of Gregory the Decapolite",
+     "sources": [
+      "n1",
+      "n5",
+      "n6"
+     ]
+    },
+    {
+     "claim": "He imitated Hilarion the Great in fasting and prayer and was therefore called Hilarion the New",
+     "sources": [
+      "n1",
+      "n5",
+      "n7"
+     ]
+    },
+    {
+     "claim": "He worked ten years in the monastery garden",
+     "sources": [
+      "n4",
+      "n7"
+     ]
+    },
+    {
+     "claim": "The abbot ordained him priest against his own wish",
+     "sources": [
+      "n4",
+      "n7"
+     ]
+    },
+    {
+     "claim": "After the abbot's death the brethren wanted to elect him; he withdrew secretly; the monks appealed to Patriarch Nikephoros, at whose urging he accepted out of obedience",
+     "sources": [
+      "n1",
+      "n4",
+      "n7"
+     ]
+    },
+    {
+     "claim": "As abbot of Dalmatos he was also archimandrite",
+     "sources": [
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "He governed the monastery peacefully for eight years",
+     "sources": [
+      "n1",
+      "n4",
+      "n7"
+     ]
+    },
+    {
+     "claim": "In 813 the iconoclast Leo the Armenian (813-820) became emperor",
+     "sources": [
+      "n1",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Hilarion refused to reject the icons and rebuked the emperor; he was imprisoned and made to suffer hunger and thirst",
+     "sources": [
+      "n1",
+      "n4"
+     ]
+    },
+    {
+     "claim": "The iconoclast Patriarch Theodotus tried in vain to turn him from Orthodoxy",
+     "sources": [
+      "n1",
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "His monks obtained his release by promising submission, but kept venerating icons, so he was imprisoned and tortured again",
+     "sources": [
+      "n1",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Leo the Armenian was killed by his own soldiers in the church where he had thrown down a holy icon",
+     "sources": [
+      "n1",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Michael II (820-829) released Hilarion from prison",
+     "sources": [
+      "n1",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Pious tradition: Hilarion saw angels taking the soul of Theodore the Studite to heaven",
+     "sources": [
+      "n1",
+      "n2"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Under Theophilus (829-842) he was beaten terribly and exiled to the island of Aphousia in the Sea of Marmara",
+     "sources": [
+      "n1",
+      "n4",
+      "n7"
+     ]
+    },
+    {
+     "claim": "Pious tradition: on Aphousia he dug a small cell in the rock",
+     "sources": [
+      "n4"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Empress Theodora recalled the confessors; Hilarion returned to Dalmatos and was abbot again",
+     "sources": [
+      "n1",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "He died peacefully in 845 at the age of 70",
+     "sources": [
+      "n4",
+      "n5",
+      "n7"
+     ]
+    },
+    {
+     "claim": "His kontakion says he was not burned by fire because the dew of God refreshed him",
+     "sources": [
+      "n3",
+      "n4"
+     ]
     }
    ]
   },
@@ -2186,7 +2667,7 @@
      "heading": "Un han deschis pentru frați",
      "paragraphs": [
       "Viața lui Teodot se așază spre sfârșitul veacului al III-lea și începutul celui următor. Actele martiriului îl arată ca pe un om căsătorit, care își câștiga pâinea ca hangiu, un mirean cu credință fierbinte și cu multă dragoste față de aproapele. După tradiție, deși avea soție, se ținea de îndemnul apostolului Pavel ca cei căsătoriți să nu se lege cu totul de cele trecătoare (1 Corinteni 7, 29).",
-      "Prigoana pornită de împăratul Diocletian a ajuns în Galatia prin dregătorul Teotecn, în jurul anului 303. Acesta a poruncit ca tot ce se scotea la vânzare în piață să fie mai întâi adus ca ofrandă idolilor. Teodot își umpluse din vreme cămările, așa că hanul lui a devenit loc de scăpare pentru cei urmăriți și spital pentru bolnavi, iar slujbele se țineau acolo în ascuns. Pe un anume Victor, care începuse să se clatine în credință, l-a îmbărbătat cu sfaturile lui."
+      "Prigoana pornită de împăratul Dioclețian a ajuns în Galatia prin dregătorul Teotecn, în jurul anului 303. Acesta a poruncit ca tot ce se scotea la vânzare în piață să fie mai întâi adus ca ofrandă idolilor. Teodot își umpluse din vreme cămările, așa că hanul lui a devenit loc de scăpare pentru cei urmăriți și spital pentru bolnavi, iar slujbele se țineau acolo în ascuns. Pe un anume Victor, care începuse să se clatine în credință, l-a îmbărbătat cu sfaturile lui."
      ]
     },
     {
@@ -2283,13 +2764,6 @@
      "url": "https://www.saint.gr/1504/downloadpdf.aspx",
      "kind": "calendar",
      "note": "Ορθόδοξος Συναξαριστής (saint.gr); facts only"
-    },
-    {
-     "id": "s10",
-     "title": "June 7 (Eastern Orthodox liturgics)",
-     "url": "https://en.wikipedia.org/wiki/June_7_(Eastern_Orthodox_liturgics)",
-     "kind": "encyclopedia",
-     "note": "CC BY-SA; facts only"
     },
     {
      "id": "s11",
@@ -2612,18 +3086,6 @@
      "id": "s3",
      "title": "Removal of the Relics of Theodore the Commander (GOARCH, June 8)",
      "url": "https://www.goarch.org/chapel/saints?contentid=80&language=en",
-     "kind": "church site"
-    },
-    {
-     "id": "s4",
-     "title": "Euchaita",
-     "url": "https://en.wikipedia.org/wiki/Euchaita",
-     "kind": "encyclopedia"
-    },
-    {
-     "id": "s5",
-     "title": "Lives of all saints commemorated on June 8 (OCA)",
-     "url": "https://www.oca.org/saints/all-lives/2045/06/08",
      "kind": "church site"
     },
     {
@@ -3783,12 +4245,6 @@
      "kind": "encyclopedia"
     },
     {
-     "id": "rowiki_barnaba",
-     "title": "Barnaba",
-     "url": "https://ro.wikipedia.org/wiki/Barnaba",
-     "kind": "encyclopedia"
-    },
-    {
      "id": "catholic_enc_bartholomew",
      "title": "Catholic Encyclopedia (1907), St. Bartholomew",
      "url": "https://www.newadvent.org/cathen/02313c.htm",
@@ -4813,7 +5269,8 @@
   {
    "day": "06-14",
    "saints": [
-    "Sfântul Proroc Elisei"
+    "Sfântul Proroc Elisei",
+    "Sfântul Ierarh Metodie, Patriarhul Constantinopolului"
    ],
    "title": "Sfântul Proroc Elisei",
    "sections": [
@@ -4859,6 +5316,20 @@
      "heading": "Ucenicul care a purtat mantia",
      "paragraphs": [
       "Un tânăr care și-a lăsat boii și plugul pentru a-l urma pe Ilie a ajuns unul dintre cei mai mari proroci ai lui Israel. Scriptura îl arată punând darul primit în slujba altora: a celor flămânzi, a unei mame îndurerate și chiar a unui străin, cum a fost sirianul Naaman. Credincioșii îi cer și astăzi rugăciunile, ca să învețe de la el ascultarea, dărnicia și încrederea liniștită în Dumnezeu."
+     ]
+    },
+    {
+     "heading": "Sfântul Ierarh Metodie, mărturisitorul icoanelor",
+     "paragraphs": [
+      "Sinaxarul de 14 iunie îl amintește și pe Sfântul Ierarh Metodie, Patriarhul Constantinopolului. S-a născut la Siracuza, în Sicilia, într-o familie cu stare, spre sfârșitul secolului al VIII-lea. A venit de tânăr la Constantinopol, cu gândul la o slujbă la curtea împăratului, dar un monah l-a îndemnat spre altă cale. A intrat în mănăstire și a ajuns mai târziu egumen.",
+      "Împăratul Leon Armeanul pornise atunci din nou prigoana împotriva icoanelor. În 815, când Sfântul Nichifor a fost scos din scaun, Metodie a plecat la Roma cu o însărcinare din partea patriarhului și a rămas acolo până la uciderea lui Leon, în 820. S-a întors cu o scrisoare a papei Pascal I, prin care noului împărat, Mihail al II-lea, i se cerea să-l repună pe Nichifor în scaun. Drept răspuns, Metodie a primit 70 de lovituri de bici și a fost închis. Izvoarele nu pun anii de temniță în aceeași domnie, dar toate vorbesc de un mormânt vechi, prefăcut în închisoare, în care a stat șapte ani."
+     ]
+    },
+    {
+     "heading": "Sfântul Metodie și Duminica Ortodoxiei",
+     "paragraphs": [
+      "Împăratul Teofil, fiul lui Mihail, a ținut și el cu iconoclaștii, dar prețuia învățătura lui Metodie și l-a adus să locuiască în palat. Acolo s-a apropiat de împărăteasa Teodora, care cinstea în taină sfintele icoane. După moartea lui Teofil, în 842, Teodora a condus imperiul în numele fiului ei, Mihail al III-lea, pe atunci un copil mic. Ioan Gramaticul, patriarhul iconoclast, a fost îndepărtat, iar în martie 843 Metodie a fost ales în locul lui. Un sinod adunat la Constantinopol a întărit hotărârile de la Niceea din 787, apoi icoanele au fost purtate în procesiune de la Vlaherne până la Sfânta Sofia. De atunci, Biserica face în fiecare an pomenirea acestei zile în Duminica Ortodoxiei, prima duminică a Postului Mare.",
+      "Păstorirea lui a fost scurtă și grea. A așezat alți episcopi în locul celor iconoclaști, iar unii l-au socotit prea aspru, alții prea îngăduitor. Potrivnicii lui au plătit o femeie să-l învinuiască de o faptă necurată, însă la judecată ea a recunoscut că fusese cumpărată. Tot el a adus în cetate moaștele Sfântului Nichifor, a căror mutare este pomenită la 13 martie. A lăsat predici, scrisori, vieți de sfinți și cântări bisericești. După tradiție, Cuviosul Ioanichie cel Mare i-a vestit dinainte atât alegerea, cât și sfârșitul. A trecut la Domnul la 14 iunie 847 (unele izvoare dau anul 846), iar în scaun i-a urmat Ignatie. Numele lui rămâne legat de pacea pe care Biserica a aflat-o după lunga luptă pentru sfintele icoane."
      ]
     }
    ],
@@ -4912,6 +5383,46 @@
      "url": "https://en.jerusalem-patriarchate.info/articles-speeches/the-feast-of-the-prophet-eliseus-in-jericho/",
      "kind": "church site",
      "readOnly": true
+    },
+    {
+     "id": "n1",
+     "title": "Methodios I of Constantinople",
+     "url": "https://en.wikipedia.org/wiki/Patriarch_Methodios_I_of_Constantinople",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n2",
+     "title": "Catholic Encyclopedia (1913), Methodius I (Wikisource transcription)",
+     "url": "https://en.wikisource.org/wiki/Catholic_Encyclopedia_(1913)/Methodius_I",
+     "kind": "public-domain book",
+     "publicDomain": true,
+     "note": "Adrian Fortescue, Catholic Encyclopedia vol. 9, New York, Robert Appleton Company, 1910/1913; US public domain (published before 1931)"
+    },
+    {
+     "id": "n3",
+     "title": "Saint Methodius, Patriarch of Constantinople (Lives of the Saints, June 14)",
+     "url": "https://www.oca.org/saints/lives/2016/06/14/101719-saint-methodius-the-patriarch-of-constantinople",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n4",
+     "title": "Metodie I al Constantinopolului",
+     "url": "https://ro.wikipedia.org/wiki/Metodie_I_al_Constantinopolului",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n5",
+     "title": "Viața Sfântului Ierarh Metodie, Patriarhul Constantinopolului",
+     "url": "https://doxologia.ro/viata-sfant/viata-sfantului-ierarh-metodie-patriarhul-constantinopolului",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n6",
+     "title": "St. Methodius I",
+     "url": "https://www.britannica.com/biography/Saint-Methodius-I",
+     "kind": "encyclopedia"
     }
    ],
    "facts": [
@@ -5175,13 +5686,196 @@
       "s2",
       "s3"
      ]
+    },
+    {
+     "claim": "The Byzantine Church keeps the feast of Patriarch Methodius on 14 June, together with the Prophet Elisha",
+     "sources": [
+      "n2",
+      "n1",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Methodius was born in Syracuse, Sicily, into a wealthy family, towards the end of the 8th century",
+     "sources": [
+      "n1",
+      "n2",
+      "n4",
+      "n6"
+     ]
+    },
+    {
+     "claim": "As a young man he came to Constantinople hoping for a post at court, but a monk persuaded him and he entered a monastery",
+     "sources": [
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "He later became abbot (hegumen) of his monastery",
+     "sources": [
+      "n1",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Under Leo V the Armenian the iconoclast persecution was renewed; in 815 Patriarch Nicephorus was deposed",
+     "sources": [
+      "n2",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "In 815 Methodius went to Rome on a mission from Patriarch Nicephorus and stayed there until Leo V was killed in 820",
+     "sources": [
+      "n2",
+      "n3",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "He returned with a letter of Pope Paschal I asking the new emperor Michael II to restore Nicephorus",
+     "sources": [
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "He was scourged with 70 lashes and imprisoned",
+     "sources": [
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "He was kept for seven years in a prison made from an old tomb; the sources place this imprisonment under different emperors (Michael II or Theophilus)",
+     "sources": [
+      "n2",
+      "n3",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Emperor Theophilus, son of Michael II, was an iconoclast but valued Methodius' learning and had him live in the palace",
+     "sources": [
+      "n3",
+      "n4",
+      "n6"
+     ]
+    },
+    {
+     "claim": "Empress Theodora secretly venerated icons and became his ally",
+     "sources": [
+      "n2",
+      "n4",
+      "n6"
+     ]
+    },
+    {
+     "claim": "Theophilus died in 842; Theodora became regent for her young son Michael III",
+     "sources": [
+      "n1",
+      "n2",
+      "n4",
+      "n6"
+     ]
+    },
+    {
+     "claim": "The iconoclast patriarch John VII the Grammarian was deposed and Methodius was made patriarch in March 843",
+     "sources": [
+      "n1",
+      "n4",
+      "n6"
+     ]
+    },
+    {
+     "claim": "A synod in Constantinople confirmed the decrees of the Seventh Ecumenical Council of Nicaea of 787",
+     "sources": [
+      "n2",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "The icons were brought back in procession from Blachernae to Hagia Sophia; the event is commemorated every year on the Sunday of Orthodoxy, the first Sunday of Great Lent",
+     "sources": [
+      "n1",
+      "n2",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "He replaced iconoclast bishops; his church policy has been judged by some as severe and by others as moderate",
+     "sources": [
+      "n1",
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "His enemies paid a woman to accuse him of an impure act; at the trial she admitted she had been bribed",
+     "sources": [
+      "n2",
+      "n3",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "He brought the relics of Patriarch Nicephorus back to Constantinople (the translation is commemorated on 13 March)",
+     "sources": [
+      "n2",
+      "n3",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "He left sermons, letters, hagiographical works and liturgical hymns",
+     "sources": [
+      "n1",
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "According to tradition, Saint Ioannikios the Great foretold both his election as patriarch and his death",
+     "sources": [
+      "n3",
+      "n5"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "He died on 14 June 847; some sources give the year 846",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n4",
+      "n6"
+     ]
+    },
+    {
+     "claim": "He was succeeded as patriarch by Ignatius",
+     "sources": [
+      "n1",
+      "n2",
+      "n4"
+     ]
     }
    ]
   },
   {
    "day": "06-15",
    "saints": [
-    "Sfântul Proroc Amos"
+    "Sfântul Proroc Amos",
+    "Fericitul Augustin",
+    "Fericitul Ieronim"
    ],
    "title": "Sfântul Proroc Amos",
    "sections": [
@@ -5227,6 +5921,24 @@
      "heading": "Un glas ridicat de lângă turmă",
      "paragraphs": [
       "Un păstor din Tecoa, fără școală și fără nume între proroci, a ajuns să stea în fața preotului regelui și să-i spună adevărul. Sfântul Amos nu a căutat pentru sine cinste sau câștig. A dus mai departe cuvântul care i se încredințase, chiar atunci când nimeni nu voia să-l audă. Credincioșii îl cinstesc ca pe un martor al dreptății lui Dumnezeu și îi cer rugăciunile, ca să nu despartă niciodată închinarea de o viață dreaptă."
+     ]
+    },
+    {
+     "heading": "Fericitul Augustin, episcopul Hiponei",
+     "paragraphs": [
+      "Pe 15 iunie este pomenit și Fericitul Augustin, episcopul Hiponei. S-a născut la 13 noiembrie 354, în Tagaste, un oraș mic din Numidia romană, în nordul Africii, unde se află astăzi Souk Ahras, în Algeria. Tatăl lui, Patricius, a fost păgân aproape toată viața, iar mama lui, Sfânta Monica, era o creștină evlavioasă, care a suferit mult văzându-și fiul departe de credință. Augustin a studiat la Madaura și la Cartagina și a ajuns profesor de retorică. În tinerețe a trăit fără frâu, lucru pe care l-a mărturisit mai târziu cu durere, și a avut un fiu.",
+      "Dialogul „Hortensius” al lui Cicero a aprins în el dorul după înțelepciune, dar a căutat-o întâi la manihei, care învățau că lumea este împărțită între două principii, al binelui și al răului; a rămas la ei nouă ani. În anul 383 a trecut în Italia și a primit o catedră de retorică la Milano. Acolo l-a ascultat pe Sfântul Ambrozie, episcopul cetății, și s-a apropiat treptat de Biserică. În cartea a opta a „Confesiunilor” povestește el însuși cum, în anul 386, aflându-se într-o grădină, a auzit un glas de copil care îl îndemna să ia cartea și să citească; a deschis epistolele Sfântului Apostol Pavel, iar cuvintele citite i-au risipit îndoielile. La Paștile anului 387 a fost botezat de Sfântul Ambrozie. Pe drumul de întoarcere spre Africa, Sfânta Monica a trecut la Domnul, la Ostia.",
+      "Ajuns acasă, a întemeiat la Tagaste, cu câțiva prieteni, o mică obște închinată rugăciunii și citirii Scripturii. În anul 391, aflat în trecere prin Hipona, azi Annaba, a fost cerut de popor preot și hirotonit aproape fără voia lui; prin anii 395–396 a devenit episcopul cetății. A trăit cu clericii săi în casa episcopală ca într-o mănăstire, a predicat neîncetat și a scris împotriva maniheilor și a altor rătăciri ale vremii.",
+      "Dintre scrierile lui, cele mai cunoscute sunt „Confesiunile”, tratatul „Despre Treime” și lucrarea „Despre cetatea lui Dumnezeu”, scrisă după ce goții lui Alaric au prădat Roma, în anul 410. A murit la 28 august 430, în vreme ce vandalii asediau Hipona. Este socotit, alături de Sfântul Ambrozie, de Fericitul Ieronim și de Sfântul Grigorie Dialogul, unul dintre cei patru mari părinți latini. Calendarul ortodox îl pomenește la 15 iunie cu numele de Fericitul Augustin. Viața lui arată cum un om care a rătăcit mult L-a aflat pe Dumnezeu prin pocăință."
+     ]
+    },
+    {
+     "heading": "Fericitul Ieronim, tâlcuitorul Scripturii",
+     "paragraphs": [
+      "Tot pe 15 iunie este pomenit Fericitul Ieronim, cel care a tradus Sfânta Scriptură în limba latină. A venit pe lume pe la mijlocul secolului al IV-lea, la Stridon, un orășel de la hotarul dintre Dalmația și Panonia, într-o familie creștină. Părinții l-au trimis la Roma să învețe gramatica și retorica, iar acolo a primit și botezul. A mers apoi în Galia, la Trier, unde a început să studieze teologia.",
+      "Prin anul 373 a pornit spre Răsărit și s-a oprit la Antiohia. Dorind o viață de nevoință, s-a retras câțiva ani în pustia Calcidei, nu departe de Antiohia, unde a trăit ca pustnic și a început să învețe limba ebraică. Hirotonit preot la Antiohia, a mers la Constantinopol, unde s-a împrietenit cu Sfântul Grigorie Teologul și a deprins de la el tâlcuirea Scripturii.",
+      "În anul 382 s-a întors la Roma. Papa Damasus l-a ținut aproape de sine și i-a cerut să îndrepte vechile traduceri latine ale Evangheliilor și ale Psaltirii. În jurul lui s-au adunat câteva femei evlavioase din Roma, între care văduva Paula și fiica ei Eustochium, pe care le-a îndemnat spre viața monahală. Asprimea cu care mustra purtarea clericilor romani i-a adus însă mulți dușmani, iar după moartea papei Damasus, în decembrie 384, a trebuit să plece din cetate.",
+      "S-a așezat apoi la Betleem, într-o mănăstire, lângă obștea de călugărițe întemeiată de Paula. Acolo și-a petrecut ultimii treizeci și patru de ani ai vieții, în post, în rugăciune și într-o muncă neîntreruptă asupra Scripturii. Între anii 390 și 405 a tălmăcit Vechiul Testament direct din ebraică; traducerea lui, numită mai târziu Vulgata, a fost citită vreme de secole în Biserica din Apus. A scris tâlcuiri la multe cărți ale Scripturii, între ele și la prorocii mici, printre care se află și Sfântul Proroc Amos. Au rămas de la el multe scrisori și câteva vieți de sfinți, precum Viața Sfântului Pavel Tebeul, pomenit la 15 ianuarie. A trecut la Domnul la Betleem, la 30 septembrie 420. După tradiție, trupul lui a fost mutat mai târziu la Roma, în biserica Santa Maria Maggiore. Biserica Ortodoxă îl pomenește la 15 iunie, împreună cu Fericitul Augustin. Prin râvna lui, cuvântul lui Dumnezeu a ajuns, în limba pe care o înțelegeau, la nenumărați credincioși ai Apusului."
      ]
     }
    ],
@@ -5299,6 +6011,59 @@
      "kind": "reference",
      "readOnly": true,
      "note": "Bible text used only to check Acts 15, 16-17; no wording reused"
+    },
+    {
+     "id": "n1",
+     "title": "Augustin de Hipona",
+     "url": "https://ro.wikipedia.org/wiki/Augustin_de_Hipona",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n2",
+     "title": "Augustine of Hippo (OrthodoxWiki)",
+     "url": "https://orthodoxwiki.org/Augustine_of_Hippo",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n3",
+     "title": "Catholic Encyclopedia (1907), St. Augustine of Hippo",
+     "url": "https://www.newadvent.org/cathen/02084a.htm",
+     "kind": "public-domain book",
+     "publicDomain": true,
+     "note": "Eugène Portalié, The Catholic Encyclopedia vol. 2, New York 1907; US public domain (published before 1931). Used for facts only."
+    },
+    {
+     "id": "n4",
+     "title": "Augustine of Hippo (Stanford Encyclopedia of Philosophy)",
+     "url": "https://plato.stanford.edu/entries/augustine/",
+     "kind": "scholarly encyclopedia",
+     "readOnly": true
+    },
+    {
+     "id": "n5",
+     "title": "Ieronim",
+     "url": "https://ro.wikipedia.org/wiki/Ieronim",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n6",
+     "title": "Jerome (OrthodoxWiki)",
+     "url": "https://orthodoxwiki.org/Jerome",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n7",
+     "title": "Jerome",
+     "url": "https://en.wikipedia.org/wiki/Jerome",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n8",
+     "title": "Catholic Encyclopedia (1910), St. Jerome",
+     "url": "https://www.newadvent.org/cathen/08341a.htm",
+     "kind": "public-domain book",
+     "publicDomain": true,
+     "note": "Louis Saltet, The Catholic Encyclopedia vol. 8, New York 1910; US public domain (published before 1931). Used for facts only."
     }
    ],
    "facts": [
@@ -5510,6 +6275,306 @@
       "s2",
       "s5",
       "s1"
+     ]
+    },
+    {
+     "claim": "Augustine was born on 13 November 354 at Tagaste (Thagaste) in Roman Numidia, North Africa, modern Souk Ahras in Algeria",
+     "sources": [
+      "n1",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "His father Patricius was a pagan until late in life; his mother Saint Monica was a devout Christian who grieved over her son's errors",
+     "sources": [
+      "n1",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "He studied at Madaura and Carthage and became a teacher of rhetoric",
+     "sources": [
+      "n1",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "In his youth he lived a dissolute life, later confessed in the Confessions, and had a son",
+     "sources": [
+      "n1",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Reading Cicero's Hortensius turned him to the love of wisdom (philosophy)",
+     "sources": [
+      "n1",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "He then followed the Manichaeans, a dualist sect of two principles of good and evil, for nine years",
+     "sources": [
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "In 383 he went to Italy, briefly to Rome, and then obtained a chair of rhetoric at Milan",
+     "sources": [
+      "n3",
+      "n4",
+      "n1"
+     ]
+    },
+    {
+     "claim": "At Milan the preaching of Bishop Ambrose drew him towards the Church",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "Augustine's own account (Confessions, book 8): in 386 in a garden he heard a child's voice telling him to take up and read, opened the letters of the Apostle Paul and his doubts ended",
+     "sources": [
+      "n1",
+      "n3",
+      "n4"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "He was baptized by Ambrose at Easter 387",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Monica died at Ostia on the return journey to Africa",
+     "sources": [
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Back in Africa he founded a small monastic community with friends at Tagaste, devoted to prayer and Scripture",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "In 391, visiting Hippo Regius (modern Annaba, Algeria), he was ordained priest at the people's demand, almost against his will",
+     "sources": [
+      "n2",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "He became bishop of Hippo around 395-396 (sources give 395 or 396)",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "As bishop he lived a common monastic life with his clergy in the episcopal house, preached constantly and wrote against the Manichaeans and other errors",
+     "sources": [
+      "n2",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "His best-known works include the Confessions, On the Trinity (De Trinitate) and The City of God, written after the sack of Rome by Alaric's Goths in 410",
+     "sources": [
+      "n1",
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "He died on 28 August 430 while the Vandals were besieging Hippo",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "With Ambrose, Jerome and Gregory the Great (Gregory Dialogus) he is counted among the four great Latin Fathers",
+     "sources": [
+      "n1",
+      "n7",
+      "n5"
+     ]
+    },
+    {
+     "claim": "The Orthodox calendar commemorates him on 15 June as Blessed Augustine (Fericitul Augustin), together with Blessed Jerome",
+     "sources": [
+      "n1",
+      "n2"
+     ]
+    },
+    {
+     "claim": "Jerome is known as the translator of the Holy Scriptures into Latin",
+     "sources": [
+      "n5",
+      "n6",
+      "n7"
+     ]
+    },
+    {
+     "claim": "Jerome was born around the middle of the 4th century (c. 340-347) at Stridon on the border of Dalmatia and Pannonia",
+     "sources": [
+      "n5",
+      "n6",
+      "n7",
+      "n8"
+     ]
+    },
+    {
+     "claim": "He was born into a Christian family",
+     "sources": [
+      "n6",
+      "n7"
+     ]
+    },
+    {
+     "claim": "He studied grammar and rhetoric in Rome and was baptized there",
+     "sources": [
+      "n6",
+      "n7",
+      "n8"
+     ]
+    },
+    {
+     "claim": "He then went to Trier in Gaul, where he began his theological studies",
+     "sources": [
+      "n6",
+      "n8"
+     ]
+    },
+    {
+     "claim": "About 373 he set out for the East and stayed at Antioch",
+     "sources": [
+      "n6",
+      "n8"
+     ]
+    },
+    {
+     "claim": "He lived for some years as a hermit in the desert of Chalcis near Antioch, where he began to learn Hebrew",
+     "sources": [
+      "n6",
+      "n7",
+      "n8"
+     ]
+    },
+    {
+     "claim": "He was ordained priest at Antioch and went to Constantinople, where he became a friend and pupil in Scripture of Saint Gregory the Theologian (Gregory of Nazianzus)",
+     "sources": [
+      "n6",
+      "n8"
+     ]
+    },
+    {
+     "claim": "In 382 he returned to Rome, close to Pope Damasus, who asked him to revise the old Latin translations; he revised the Gospels and the Psalter",
+     "sources": [
+      "n5",
+      "n6",
+      "n7",
+      "n8"
+     ]
+    },
+    {
+     "claim": "Pious Roman women gathered around him, among them the widow Paula and her daughter Eustochium, whom he led towards monastic life",
+     "sources": [
+      "n7",
+      "n8"
+     ]
+    },
+    {
+     "claim": "His harsh criticism of the Roman clergy made him enemies, and after Pope Damasus died in December 384 he had to leave Rome",
+     "sources": [
+      "n6",
+      "n7",
+      "n8"
+     ]
+    },
+    {
+     "claim": "He settled at Bethlehem in a monastery near the convent of nuns founded by Paula",
+     "sources": [
+      "n7",
+      "n8"
+     ]
+    },
+    {
+     "claim": "He spent the last 34 years of his life near Bethlehem in asceticism and study of Scripture",
+     "sources": [
+      "n6",
+      "n7"
+     ]
+    },
+    {
+     "claim": "Between 390 and 405 he translated the Old Testament from the Hebrew; his translation became known as the Vulgate and was used for centuries in the Western Church",
+     "sources": [
+      "n6",
+      "n7",
+      "n8"
+     ]
+    },
+    {
+     "claim": "He wrote commentaries on many books of Scripture, including the Minor Prophets, among whom is Amos",
+     "sources": [
+      "n8",
+      "n7"
+     ]
+    },
+    {
+     "claim": "He wrote many letters and several saints' lives, including the Life of Paul the First Hermit (Pavel Tebeul, commemorated on 15 January)",
+     "sources": [
+      "n7",
+      "n8"
+     ]
+    },
+    {
+     "claim": "He died at Bethlehem on 30 September 420",
+     "sources": [
+      "n5",
+      "n6",
+      "n7",
+      "n8"
+     ]
+    },
+    {
+     "claim": "Tradition: his body was later translated to Rome, to the church of Santa Maria Maggiore",
+     "sources": [
+      "n5",
+      "n6",
+      "n7"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "The Orthodox Church commemorates Blessed Jerome on 15 June, together with Blessed Augustine",
+     "sources": [
+      "n5",
+      "n7",
+      "n1"
      ]
     }
    ]
@@ -6532,7 +7597,8 @@
   {
    "day": "06-19",
    "saints": [
-    "Sfântul Apostol Iuda, ruda Domnului"
+    "Sfântul Apostol Iuda, ruda Domnului",
+    "Sfântul Cuvios Paisie cel Mare"
    ],
    "title": "Sfântul Apostol Iuda, ruda Domnului",
    "sections": [
@@ -6577,6 +7643,21 @@
      "paragraphs": [
       "Dacă urmăm tradiția, puțini dintre apostoli L-au cunoscut pe Hristos atât de aproape și au ajuns la credință pe un drum atât de lung. Iuda a trecut de la îndoială la mărturisire și a purtat Evanghelia departe, spre răsărit. Ziua lui de pomenire este 19 iunie, iar la 30 iunie este cinstit din nou, împreună cu toți cei Doisprezece Apostoli. Troparul său îl laudă ca pe o rudă a lui Hristos și ca pe un martor statornic, care a călcat rătăcirea și a păzit credința.",
       "Scrisoarea lui, una dintre cele mai scurte ale Noului Testament, îi cheamă și astăzi pe credincioși să apere credința pe care sfinții au primit-o o dată pentru totdeauna (Iuda 1, 3) și să nu-și piardă nădejdea în mila lui Dumnezeu."
+     ]
+    },
+    {
+     "heading": "Sfântul Cuvios Paisie cel Mare, părinte al pustiei",
+     "paragraphs": [
+      "Pe 19 iunie este prăznuit și Sfântul Cuvios Paisie cel Mare, unul dintre marii părinți ai pustiei egiptene. S-a născut în Egipt, în secolul al IV-lea, în casa unor creștini care făceau multă milostenie săracilor, și era cel mai mic dintre cei șapte copii ai casei. După tradiție, când tatăl a murit, un înger i s-a arătat mamei și i-a cerut să-I închine lui Dumnezeu unul dintre fii, arătându-l chiar pe Paisie, cel mai firav dintre ei.",
+      "Tânăr fiind, a plecat în pustia Schitului și a devenit ucenicul Cuviosului Pamvo, pomenit la 18 iulie. Sub aceeași povățuire a crescut și Sfântul Ioan Colov, prăznuit la 9 noiembrie, prietenul lui apropiat. Viața lui Paisie, care i se atribuie acestui Ioan, spune că bătrânul Pamvo l-a sfătuit pe începător să-și păzească privirea, iar el a umblat trei ani cu ochii plecați spre pământ, citind Scripturile. Postea aspru: întâi câte o săptămână întreagă, apoi câte două, fără să mănânce nimic.",
+      "După moartea dascălului său, s-a retras mai adânc în pustie și și-a săpat singur o peșteră în stâncă. Viața lui povestește că Mântuitorul i S-a arătat acolo și i-a spus că, prin ostenelile lui, pustia aceea se va umple de monahi. În jurul lui s-au strâns apoi călugări și mireni, iar din obștea lor s-a născut o mănăstire. Regula de căpetenie era ca nimeni să nu facă nimic după voia lui, ci totul cu binecuvântarea părintelui duhovnicesc."
+     ]
+    },
+    {
+     "heading": "Nevoințele ascunse ale Cuviosului Paisie",
+     "paragraphs": [
+      "Când mulțimea îi tulbura liniștea, Paisie se muta într-o peșteră și mai îndepărtată. Se spune că, pentru a nu adormi în rugăciunea de noapte, își lega părul de un par prins în tavan. După tradiție, Hristos S-a arătat cuviosului în repetate rânduri și l-a lăsat chiar să-I spele picioarele. Tot tradiția păstrează întâmplarea cu un pustnic care lepădase credința în Duhul Sfânt: Paisie a venit la el cu un coș împletit cu trei toarte, ca semn al Preasfintei Treimi, și l-a adus înapoi la dreapta credință.",
+      "Își ascundea cu grijă postul și rugăciunea. Când frații l-au întrebat care este cea mai înaltă dintre virtuți, le-a răspuns că aceea care se lucrează în taină și pe care n-o cunoaște nimeni. S-a mutat la Domnul foarte bătrân, în secolul al V-lea. După tradiție, Sfântul Isidor Pelusiotul i-a mutat mai târziu moaștele lângă cele ale Cuviosului Pavel, de care fusese foarte legat în viață. Astăzi ele se află în Egipt, în pustia Wadi Natrun, în mănăstirea care poartă numele dat lui de copți, Bishoy. Smerenia și tăcerea nevoințelor lui rămân o pildă pentru cei care caută liniștea inimii."
      ]
     }
    ],
@@ -6646,6 +7727,44 @@
      "title": "Jude, brother of Jesus (Wikipedia)",
      "url": "https://en.wikipedia.org/wiki/Jude,_brother_of_Jesus",
      "kind": "encyclopedia"
+    },
+    {
+     "id": "n1",
+     "title": "Venerable Paisius the Great (OCA, Lives of the Saints)",
+     "url": "https://www.oca.org/saints/lives/2015/06/19/101755-venerable-paisius-the-great",
+     "kind": "church site"
+    },
+    {
+     "id": "n2",
+     "title": "Pishoy (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Pishoy",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n3",
+     "title": "Paisius the Great (Greek Orthodox Archdiocese of America)",
+     "url": "https://www.goarch.org/chapel/saints?contentid=2157",
+     "kind": "church site"
+    },
+    {
+     "id": "n4",
+     "title": "John the Dwarf (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/John_the_Dwarf",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n5",
+     "title": "Viața Sfântului Cuvios Paisie cel Mare (Doxologia)",
+     "url": "https://doxologia.ro/viata-sfantului-cuvios-paisie-cel-mare",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n6",
+     "title": "Sfântul Cuvios Paisie cel Mare – 19 iunie (Doxologia)",
+     "url": "https://doxologia.ro/sfantul-cuvios-paisie-cel-mare",
+     "kind": "calendar",
+     "readOnly": true
     }
    ],
    "facts": [
@@ -6907,13 +8026,175 @@
       "s6",
       "s7"
      ]
+    },
+    {
+     "claim": "Paisius the Great is commemorated on 19 June",
+     "sources": [
+      "n1",
+      "n3",
+      "n6"
+     ]
+    },
+    {
+     "claim": "He was one of the great fathers of the Egyptian desert",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "Born in Egypt in the 4th century to Christian parents who gave generous alms to the poor",
+     "sources": [
+      "n1",
+      "n5",
+      "n3"
+     ]
+    },
+    {
+     "claim": "He was the youngest of seven children",
+     "sources": [
+      "n5",
+      "n2"
+     ]
+    },
+    {
+     "claim": "Tradition: after his father's death an angel told his mother to dedicate one son to God and chose Paisius, the frailest",
+     "sources": [
+      "n1",
+      "n5",
+      "n2"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "As a young man he went to the desert of Scetis and became a disciple of Abba Pambo, commemorated on 18 July",
+     "sources": [
+      "n1",
+      "n3",
+      "n2",
+      "n5"
+     ]
+    },
+    {
+     "claim": "John the Dwarf (Colobus), commemorated on 9 November, was also a disciple of Pambo and a close friend of Paisius",
+     "sources": [
+      "n3",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Tradition: his Life is attributed to this John, his companion",
+     "sources": [
+      "n5"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "On Pambo's advice he kept his eyes lowered for three years, reading the Scriptures",
+     "sources": [
+      "n1",
+      "n5"
+     ]
+    },
+    {
+     "claim": "He fasted a whole week, then two weeks, without food",
+     "sources": [
+      "n1",
+      "n5"
+     ]
+    },
+    {
+     "claim": "After Pambo's death he withdrew deeper into the desert and carved out a cave himself",
+     "sources": [
+      "n1",
+      "n5",
+      "n2"
+     ]
+    },
+    {
+     "claim": "Tradition: Christ appeared to him and foretold that the desert would be filled with monks through his labours",
+     "sources": [
+      "n1",
+      "n5"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Monks and laymen gathered around him and a monastery was founded; his chief rule was to do nothing by one's own will, but only with the elder's blessing",
+     "sources": [
+      "n1",
+      "n5"
+     ]
+    },
+    {
+     "claim": "To escape the crowds he withdrew to a cave further away",
+     "sources": [
+      "n1",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Tradition: he tied his hair to a beam in the ceiling so as not to fall asleep in night prayer",
+     "sources": [
+      "n2",
+      "n5"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Tradition: Christ appeared to him several times and let him wash His feet",
+     "sources": [
+      "n3",
+      "n2"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Tradition: with a basket with three handles, a sign of the Holy Trinity, he brought back to Orthodoxy a hermit who taught that there was no Holy Spirit",
+     "sources": [
+      "n2",
+      "n6"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "He hid his ascetic deeds; asked which virtue is highest, he answered: the one done in secret, known to no one",
+     "sources": [
+      "n1",
+      "n3"
+     ]
+    },
+    {
+     "claim": "He died at a great old age in the 5th century",
+     "sources": [
+      "n1",
+      "n3"
+     ]
+    },
+    {
+     "claim": "Tradition: Saint Isidore of Pelusium later moved his relics and placed them beside those of his close friend Saint Paul",
+     "sources": [
+      "n1",
+      "n5"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "His relics are today in the monastery of Amba Bishoy in Wadi Natrun, Egypt, bearing his name; the Copts venerate him as Bishoy",
+     "sources": [
+      "n2",
+      "n3"
+     ]
     }
    ]
   },
   {
    "day": "06-20",
    "saints": [
-    "Sfântul Sfințit Mucenic Metodie, Episcopul Patarelor"
+    "Sfântul Sfințit Mucenic Metodie, Episcopul Patarelor",
+    "Sfântul Cuvios Calist"
    ],
    "title": "Sfântul Sfințit Mucenic Metodie, Episcopul Patarelor",
    "sections": [
@@ -6958,6 +8239,15 @@
      "paragraphs": [
       "Cartea lui despre înviere păstrează, peste veacuri, un adevăr pe care orice creștin îl mărturisește în Crez: trupul în care trăim nu este lepădat pentru totdeauna, ci va învia și va fi îmbrăcat în nestricăciune. Metodie a apărat acest adevăr cu mintea, iar la sfârșit l-a pecetluit cu propriul sânge.",
       "Prăznuirea lui este la 20 iunie, zi în care îl cinstesc deopotrivă Răsăritul și Apusul. Viața lui arată că un ierarh putea fi, în același timp, păstor blând, om de carte și mărturisitor până la moarte, fără ca vreuna dintre aceste chemări să o umbrească pe cealaltă."
+     ]
+    },
+    {
+     "heading": "Sfântul Cuvios Calist, Patriarhul Constantinopolului",
+     "paragraphs": [
+      "Pe 20 iunie este pomenit și Sfântul Calist, cunoscut și ca Calist I, care a păstorit Biserica Constantinopolului în secolul al XIV-lea. Despre tinerețea lui nu s-a păstrat nicio știre. Se știe însă că a fost ucenic al Sfântului Grigorie Sinaitul și că l-a sprijinit pe Sfântul Grigorie Palama. Vreme de 28 de ani a trăit ca monah în Sfântul Munte Athos, în schitul Magula, lângă mănăstirea Filotei. Tot el a întemeiat o mănăstire cu hramul Sfântului Mamant pe insula Tenedos, nu departe de strâmtoarea Dardanelelor.",
+      "În iunie 1350 a fost ales patriarh. În anul următor, 1351, a strâns la Constantinopol un sinod, care a recunoscut ca ortodoxă învățătura isihaștilor, apărată de Sfântul Grigorie Palama. Isihaștii erau monahi care se nevoiau în liniște, în rugăciunea lăuntrică. În 1353 a refuzat să-l încoroneze pe Matei Cantacuzino, fiul împăratului Ioan al VI-lea, ca împărat alături de tatăl său, iar pentru aceasta a fost scos din scaun. Potrivit celor mai multe izvoare, s-a întors atunci la Athos; după altele, s-a retras la mănăstirea lui de la Tenedos. În 1354, după ce Ioan al VI-lea a lăsat tronul, Calist a fost rechemat în fruntea Bisericii și a rămas patriarh până la moarte. În acest al doilea răstimp s-a îngrijit de buna rânduială a Patriarhiei și a pus parohiile sub privegherea unui exarh patriarhal.",
+      "Patriarhul a fost și un scriitor duhovnicesc. A scris viața dascălului său, Sfântul Grigorie Sinaitul, și pe cea a Sfântului Teodosie de Târnovo, precum și multe predici. În Filocalie se află scrieri puse sub numele lui și al prietenului său apropiat, Ignatie Xantopol. După tradiție, cei doi au alcătuit împreună o călăuză pentru monahii care caută rugăciunea în liniște.",
+      "În 1363, împăratul Ioan al V-lea Paleologul l-a trimis cu o solie la Serres, la Elena, împărăteasa Serbiei, ca să ceară ajutor împotriva turcilor. Drumul a trecut prin Sfântul Munte. Se povestește, după tradiție, că Sfântul Maxim Cavsocalivitul, când l-a văzut, a spus că acest bătrân nu își va mai vedea turma, fiindcă în urma lui se aude deja cântarea de la înmormântare. Calist a trecut la Domnul în august 1363, în timpul acestei călătorii. A rămas în amintirea Bisericii ca un monah care, ajuns patriarh, a dus mai departe rugăciunea învățată în liniștea muntelui."
      ]
     }
    ],
@@ -7005,12 +8295,56 @@
      "readOnly": true
     },
     {
-     "id": "s7",
-     "title": "Catholic Encyclopedia (1913)/St. Methodius of Olympus (Wikisource)",
-     "url": "https://en.wikisource.org/wiki/Catholic_Encyclopedia_(1913)/St._Methodius_of_Olympus",
-     "kind": "public-domain book",
-     "publicDomain": true,
-     "note": "Same article by J. P. Kirsch, Catholic Encyclopedia 1911/1913; US public domain (published before 1931); not counted as independent of s2"
+     "id": "n1",
+     "title": "Callistus I of Constantinople",
+     "url": "https://en.wikipedia.org/wiki/Callistus_I_of_Constantinople",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n2",
+     "title": "Callistus I of Constantinople",
+     "url": "https://orthodoxwiki.org/Callistus_I_of_Constantinople",
+     "kind": "reference"
+    },
+    {
+     "id": "n3",
+     "title": "Saint Callistus, Patriarch of Constantinople",
+     "url": "https://www.oca.org/saints/lives/2025/06/20/101769-saint-callistus-patriarch-of-constantinople",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n4",
+     "title": "Callistus (patriarch of Constantinople)",
+     "url": "https://www.britannica.com/biography/Callistus",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n5",
+     "title": "The Prologue from Ohrid, June 20: Saint Kallistos I",
+     "url": "https://orthodox.net/prologue/june-20-saint-kallistos-i.html",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n6",
+     "title": "Orthodox Calendar June 20 (Romanian Patriarchate)",
+     "url": "https://basilica.ro/en/orthodox-calendar-june-20/",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n7",
+     "title": "Calist I al Constantinopolului",
+     "url": "https://ro.wikipedia.org/wiki/Calist_I_al_Constantinopolului",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n8",
+     "title": "Mihail Mitrea, Despre metanoia în amurgul Bizanțului. Omilia despre pocăință a Patriarhului Calist I al Constantinopolului (Teologie și Viață, 2021)",
+     "url": "https://teologiesiviata.ro/despre-metanoia-amurgul-bizantului-omilia-despre-pocainta-patriarhului-calist-i-al",
+     "kind": "scholarly",
+     "readOnly": true
     }
    ],
    "facts": [
@@ -7228,13 +8562,188 @@
       "s4",
       "s5"
      ]
+    },
+    {
+     "claim": "On June 20 the calendar (Romanian Patriarchate and others) commemorates St Callistus, Patriarch of Constantinople",
+     "sources": [
+      "n6",
+      "n3",
+      "n2",
+      "n1"
+     ]
+    },
+    {
+     "claim": "He is known as Callistus I and was patriarch in the 14th century",
+     "sources": [
+      "n1",
+      "n2",
+      "n7"
+     ]
+    },
+    {
+     "claim": "Nothing is known of his early life",
+     "sources": [
+      "n1",
+      "n2"
+     ]
+    },
+    {
+     "claim": "He was a disciple of Gregory of Sinai",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "He was a disciple/supporter of Gregory Palamas",
+     "sources": [
+      "n1",
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "He lived as a monk on Mount Athos for 28 years at the Skete of Magoula near Philotheou Monastery",
+     "sources": [
+      "n1",
+      "n2",
+      "n5"
+     ]
+    },
+    {
+     "claim": "He founded the Monastery of St Mamas on Tenedos, near the Dardanelles",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "He was elected patriarch in June 1350",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n4",
+      "n7"
+     ]
+    },
+    {
+     "claim": "In 1351 he convened a synod in Constantinople that established the Orthodoxy of Hesychasm",
+     "sources": [
+      "n1",
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "In 1353 he refused to crown Matthew Kantakouzenos, son of John VI, co-emperor with his father, and was deposed",
+     "sources": [
+      "n1",
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "After his deposition he returned to Mount Athos",
+     "sources": [
+      "n1",
+      "n2",
+      "n5"
+     ]
+    },
+    {
+     "claim": "OCA says he withdrew to his monastery of St Mamas at Tenedos",
+     "sources": [
+      "n3"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "In 1354, after John VI abdicated, he returned as patriarch and remained until his death",
+     "sources": [
+      "n1",
+      "n2",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "In his second term he strengthened administration and reorganized parishes under a patriarchal exarch",
+     "sources": [
+      "n1",
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "He wrote the Lives of Gregory of Sinai and Theodosius of Tarnovo and many homilies",
+     "sources": [
+      "n2",
+      "n4",
+      "n5",
+      "n8"
+     ]
+    },
+    {
+     "claim": "Writings under his name appear in the Philokalia with those of his close friend Ignatius Xanthopoulos",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "Tradition: with Ignatius he composed a guide for hesychast monks",
+     "sources": [
+      "n5",
+      "n2"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "In 1363 he went on an embassy of Emperor John V Palaiologos to Empress Helena of Serbia at Serres seeking aid against the Turks",
+     "sources": [
+      "n1",
+      "n2",
+      "n5"
+     ]
+    },
+    {
+     "claim": "On the way he passed through Mount Athos",
+     "sources": [
+      "n2",
+      "n5",
+      "n1"
+     ]
+    },
+    {
+     "claim": "Tradition: Maximus of Kapsokalyvia foretold he would not see his flock again, hearing the funeral psalm behind him",
+     "sources": [
+      "n1",
+      "n2",
+      "n5"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "He died in August 1363 during this journey",
+     "sources": [
+      "n1",
+      "n7",
+      "n3"
+     ]
     }
    ]
   },
   {
    "day": "06-21",
    "saints": [
-    "Sfântul Mucenic Iulian din Tars"
+    "Sfântul Mucenic Iulian din Tars",
+    "Sfântul Mucenic Afrodisie"
    ],
    "title": "Sfântul Mucenic Iulian din Tars",
    "sections": [
@@ -7279,6 +8788,15 @@
      "heading": "Un tânăr și mama lui",
      "paragraphs": [
       "Un tânăr de optsprezece ani, un an de drumuri și de chinuri și o mamă care nu a dat înapoi: cam acestea sunt amintirile pe care Biserica le-a păstrat despre Sfântul Iulian. Judecătorul a crezut că vremea, rușinea și durerea îl vor îngenunchea și că lacrimile mamei îl vor abate de la Hristos. S-a întâmplat dimpotrivă, iar dragostea ei de mamă l-a întărit mai mult decât orice. De aceea credincioșii își amintesc cu evlavie și de femeia care l-a crescut în credință și l-a însoțit până la sfârșit. Părinții și tinerii îi cer și astăzi mucenicului rugăciunile, ca să rămână statornici atunci când credința lor este pusă la încercare."
+     ]
+    },
+    {
+     "heading": "Sfântul Mucenic Afrodisie din Cilicia",
+     "paragraphs": [
+      "Pe 21 iunie este pomenit și Sfântul Mucenic Afrodisie. Era și el din Cilicia, ținutul în care a pătimit Sfântul Iulian, dar despre viața lui știm foarte puțin. Nu se știe în ce an și nici în ce cetate și-a dat viața pentru Hristos. Tot ce aflăm despre el vine din vechile Minee grecești și din Sinaxar, care îi închină doar câteva rânduri.",
+      "Sinaxarul spune că Afrodisie a primit credința de la înaintașii lui și a crescut cinstindu-L pe Hristos. Prins pentru că era creștin, a fost dus înaintea dregătorului Dionisie și a mărturisit fără teamă că Hristos este Dumnezeu adevărat. Pentru aceasta a fost chinuit cu foc: textul grecesc vorbește de un fier înroșit cu care i-au ars spatele, iar un vechi lexicon german al sfinților, de făclii aprinse. Apoi a fost pus într-un cazan cu plumb care fierbea. Sinaxarul adaugă că a fost atârnat după aceea cu capul în jos.",
+      "După tradiție, fiindcă mucenicul ieșea nevătămat din toate acestea, în teatru a fost slobozit asupra lui un leu, dar leul nu s-a atins de el. Sinaxarul povestește că leul a grăit cu glas de om și a mustrat cruzimea păgânilor, iar o culegere englezească de vieți ale sfinților din secolul al XIX-lea pomenește o leoaică ce ar fi vorbit mulțimii. Se spune că atunci mulți dintre cei de față au crezut în Hristos, L-au mărturisit cu îndrăzneală și au fost uciși prin tăierea capului. La urmă, dregătorul a dat poruncă să fie despicată o piatră mare. Afrodisie a fost întins peste o jumătate a ei, iar cealaltă a fost coborâtă peste el de cincizeci și cinci de ostași. Așa și-a încredințat mucenicul sufletul în mâinile lui Dumnezeu.",
+      "Unii cercetători apuseni ai vieților sfinților, în secolul al XIX-lea, au privit cu rezervă amănuntele acestei povestiri, luate din Mineele grecești. Numele lui Afrodisie a rămas însă în rânduiala Bisericii, iar credincioșii îl cinstesc an de an lângă Sfântul Iulian. Pomenirea lui arată că Biserica nu îi uită nici pe mucenicii despre care au ajuns până la noi doar câteva rânduri, dar care au rămas credincioși lui Hristos până la moarte."
      ]
     }
    ],
@@ -7333,6 +8851,41 @@
      "id": "s8",
      "title": "Tarsus, Mersin",
      "url": "https://en.wikipedia.org/wiki/Tarsus,_Mersin",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n1",
+     "title": "Martyrs Julian of Tarsus and Aphrodisius (Basilica.ro, Orthodox calendar, June 21)",
+     "url": "https://basilica.ro/en/orthodox-calendar-june-21/",
+     "kind": "calendar",
+     "readOnly": true,
+     "note": "News agency of the Romanian Patriarchate; English page of the BOR calendar, read for the calendar listing only"
+    },
+    {
+     "id": "n2",
+     "title": "Synaxarion of the Holy Martyr Aphrodisios of Cilicia (English translation of the Greek Synaxarion, John Sanidopoulos)",
+     "url": "https://www.johnsanidopoulos.com/2017/06/synaxarion-of-holy-martyr-aphrodisios.html",
+     "kind": "church site",
+     "note": "Orthodox hagiography blog translating the Greek Synaxarion; read for facts only"
+    },
+    {
+     "id": "n3",
+     "title": "Aphrodisius, S. (10), in J. E. Stadler, Vollständiges Heiligen-Lexikon, vol. 1 (1858), on zeno.org",
+     "url": "https://www.zeno.org/Heiligenlexikon-1858/A/Aphrodisius,+S.+(10)",
+     "kind": "reference",
+     "note": "Johann Evangelist Stadler and co-editors, Vollständiges Heiligen-Lexikon, Augsburg 1858; authors died in the 19th century, public domain; read for facts only. Read for facts only: the page itself does not name its edition.",
+     "readOnly": true
+    },
+    {
+     "id": "n4",
+     "title": "June 21 (Eastern Orthodox liturgics)",
+     "url": "https://en.wikipedia.org/wiki/June_21_(Eastern_Orthodox_liturgics)",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n5",
+     "title": "June 21 (OrthodoxWiki)",
+     "url": "https://en.orthodoxwiki.org/June_21",
      "kind": "encyclopedia"
     }
    ],
@@ -7581,6 +9134,110 @@
       "s3",
       "s5"
      ]
+    },
+    {
+     "claim": "The Romanian Orthodox calendar commemorates the Martyr Aphrodisius on 21 June together with Julian of Tarsus",
+     "sources": [
+      "n1",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Aphrodisius was a martyr from Cilicia",
+     "sources": [
+      "n2",
+      "n3",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "The date (year) and place of his martyrdom are not recorded; his date is uncertain",
+     "sources": [
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "The account of him comes from the Greek Menaia and the Synaxarion",
+     "sources": [
+      "n2",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "According to the Synaxarion he was taught to revere Christ by his ancestors",
+     "sources": [
+      "n2"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Arrested as a Christian, he was brought before the governor Dionysius and confessed Christ",
+     "sources": [
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "He was tortured with fire: the Synaxarion says heated iron on his back, the German lexicon says lit torches",
+     "sources": [
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "He was placed in boiling lead",
+     "sources": [
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "According to the Synaxarion he was also hung upside down",
+     "sources": [
+      "n2"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "According to tradition, since he remained unharmed, a lion was let loose on him in the theatre and did not harm him",
+     "sources": [
+      "n2",
+      "n4"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "The Synaxarion says the lion spoke with a human voice rebuking the pagans; Baring-Gould (19th century English Lives of the Saints) speaks of a lioness that spoke to the people",
+     "sources": [
+      "n2",
+      "n4"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "According to tradition many onlookers believed in Christ, confessed him and were beheaded",
+     "sources": [
+      "n2"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Finally the governor had a stone split; he was laid on one half and crushed with the other half by fifty-five (55) soldiers",
+     "sources": [
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "Nineteenth-century Western hagiographers (the Bollandists as reported by Stadler's lexicon, Baring-Gould) treated the Menaion account with reserve",
+     "sources": [
+      "n3",
+      "n4"
+     ]
     }
    ]
   },
@@ -7670,13 +9327,6 @@
      "id": "s3",
      "title": "Moaștele Sfântului Grigorie Dascălul",
      "url": "https://doxologia.ro/moastele-sfantului-grigorie-dascalul",
-     "kind": "church site",
-     "readOnly": true
-    },
-    {
-     "id": "s4",
-     "title": "Sfântul Grigorie Dascălul, Mitropolitul Țării Românești – drumul spre sfințenie",
-     "url": "https://doxologia.ro/sfantul-grigorie-dascalul-mitropolitul-tarii-romanesti-drumul-spre-sfintenie",
      "kind": "church site",
      "readOnly": true
     },
@@ -8756,7 +10406,8 @@
   {
    "day": "06-25",
    "saints": [
-    "Sfânta Mare Muceniță Fevronia"
+    "Sfânta Mare Muceniță Fevronia",
+    "Sfântul Cuvios Dionisie"
    ],
    "title": "Sfânta Mare Muceniță Fevronia",
    "sections": [
@@ -8777,7 +10428,7 @@
     {
      "heading": "Prigoana ajunge la Nisibi",
      "paragraphs": [
-      "În vremea împăratului Diocletian, în Răsărit a fost trimisă o oaste care să-i silească pe creștini să jertfească idolilor. O conduceau Selin, om aspru și neîndurător, și nepotul său, tânărul Lisimah, împreună cu Prim, o rudă a lui Lisimah. Lisimah avusese o mamă creștină, care murise în credință, și de aceea căuta, pe cât putea, să-i ferească pe creștini de furia unchiului său.",
+      "În vremea împăratului Dioclețian, în Răsărit a fost trimisă o oaste care să-i silească pe creștini să jertfească idolilor. O conduceau Selin, om aspru și neîndurător, și nepotul său, tânărul Lisimah, împreună cu Prim, o rudă a lui Lisimah. Lisimah avusese o mamă creștină, care murise în credință, și de aceea căuta, pe cât putea, să-i ferească pe creștini de furia unchiului său.",
       "Când s-a aflat că oastea se apropie de Nisibi, cele mai multe surori au plecat să se ascundă. În mănăstire au rămas doar stareța Vriena, monahia Tomaida, ajutoarea ei, și Fevronia, care zăcea atunci grav bolnavă. Prim le-a găsit și le-a sfătuit să fugă, dar ele au hotărât să rămână și s-au lăsat în voia lui Dumnezeu. Prim i-a vorbit apoi lui Lisimah despre frumusețea tinerei, însă acesta a refuzat să facă vreun rău unei fecioare închinate lui Dumnezeu. Un ostaș a auzit discuția și i-a dus vestea lui Selin."
      ]
     },
@@ -8785,7 +10436,7 @@
      "heading": "Mărturisirea și pătimirea",
      "paragraphs": [
       "Fevronia a fost adusă la judecată legată, cu un lanț greu în jurul gâtului. Selin i-a făgăduit avere, cinstire și căsătoria cu Lisimah, dacă se va lepăda de Hristos. Ea a răspuns că are deja un Mire nemuritor și că nu-L va schimba cu un om trecător. Atunci judecătorul a poruncit să fie bătută fără milă și arsă cu foc.",
-      "Chinurile au continuat mult timp: i-au smuls dinții, i-au tăiat sânii, apoi mâinile și picioarele. Mulțimea adunată a cerut îndurare pentru fecioară, iar mulți au părăsit locul blestemându-l pe Diocletian și pe zeii lui. Ieria, aflată în mulțime, l-a mustrat în fața tuturor pe judecător pentru cruzimea lui. La urmă, Fevronia a fost ucisă prin tăierea capului. Cele mai multe calendare așază moartea ei în anul 304, iar sinaxarele grecești dau anul 310 sau, după alții, 302.",
+      "Chinurile au continuat mult timp: i-au smuls dinții, i-au tăiat sânii, apoi mâinile și picioarele. Mulțimea adunată a cerut îndurare pentru fecioară, iar mulți au părăsit locul blestemându-l pe Dioclețian și pe zeii lui. Ieria, aflată în mulțime, l-a mustrat în fața tuturor pe judecător pentru cruzimea lui. La urmă, Fevronia a fost ucisă prin tăierea capului. Cele mai multe calendare așază moartea ei în anul 304, iar sinaxarele grecești dau anul 310 sau, după alții, 302.",
       "Viața ei spune că în aceeași zi Selin a fost cuprins de o tulburare cumplită, a început să strige și, lovindu-se cu capul de o coloană de marmură, a murit. Lisimah, la rândul lui, nu a putut mânca și s-a retras plângând."
      ]
     },
@@ -8807,6 +10458,15 @@
      "heading": "Cu candela aprinsă",
      "paragraphs": [
       "Condacul zilei o arată pe Fevronia ca pe o fecioară care, după ce a privegheat toată noaptea chinurilor, aleargă spre Mirele ei cu candela aprinsă în mână. Tânăra care citea Scriptura din spatele unei perdele a vorbit deschis în fața judecătorului, iar mărturia ei l-a adus la credință pe însuși Lisimah, unul dintre cei trimiși să-i pedepsească pe creștini. Pomenirea ei se face pe 25 iunie."
+     ]
+    },
+    {
+     "heading": "Sfântul Cuvios Dionisie, ctitorul Mănăstirii Dionisiu",
+     "paragraphs": [
+      "Pe 25 iunie este pomenit și Sfântul Cuvios Dionisie, monah al Sfântului Munte Athos în secolul al XIV-lea. Venise pe lume la începutul acelui veac în satul Korisos, lângă Kastoria, într-o familie de țărani evlavioși. De tânăr a plecat în Sfântul Munte, unde trăia deja fratele său mai mare, Teodosie. Acolo a deprins citirea Sfintelor Scripturi, s-a făcut cunoscut prin smerenie și dragoste față de oameni, iar mai târziu a fost hirotonit preot.",
+      "Căutând liniștea, Dionisie s-a mutat pe un munte abrupt, cunoscut ca Athosul cel Mic. Viața lui spune că în jurul lui s-au strâns și alți monahi, iar el a început să se gândească la o biserică și la o mănăstire pentru ei. În acei ani fratele său, Teodosie, devenise mitropolit al Trapezuntului, pe vremea împăratului Alexie al III-lea Comnenul. Cu sprijinul lui, Dionisie a ajuns la curtea împăratului, iar acesta a primit să fie ocrotitorul cel mai de seamă al noii ctitorii. Hrisovul dat de împărat în anul 1374 se află și astăzi în arhiva mănăstirii.",
+      "După tradiție, locul zidirii i-a fost descoperit printr-o lumină pe care a văzut-o de mai multe ori în timpul slujbei de dimineață. Tot Viața lui povestește că s-a sfătuit cu un bătrân îmbunătățit, Dometie, și că lumina li s-a arătat amândurora; Cuviosul Dometie este și el pomenit la 25 iunie. Mănăstirea a fost ridicată pe o stâncă îngustă și înaltă, deasupra mării, pe coasta de sud-vest a peninsulei, și a primit ca hram Nașterea Sfântului Ioan Botezătorul, prăznuită la 24 iunie.",
+      "Ctitoria a trecut curând printr-o grea încercare: cât timp Dionisie era plecat la Trapezunt, pirații au jefuit-o și au pustiit-o. Cuviosul a pornit încă o dată spre Trapezunt, ca să ceară ajutor pentru refacere, dar acolo l-a cuprins boala și s-a mutat la Domnul, spre sfârșitul secolului al XIV-lea. După tradiție, înainte de drum i-a încredințat lui Dometie grija obștii. Mănăstirea îi poartă azi numele, Dionisiu, și ocupă locul al cincilea între mănăstirile athonite. Mai târziu au ajutat-o și domnitori din Țara Românească și din Moldova, iar în biserica ei mare se păstrează moaștele Sfântului Nifon, patriarhul Constantinopolului, într-o raclă de argint aurit dăruită de Neagoe Basarab. Obștea care a crescut în jurul chiliei lui de pustnic se roagă și astăzi acolo."
      ]
     }
    ],
@@ -8856,6 +10516,65 @@
      "title": "June 25 (Eastern Orthodox liturgics)",
      "url": "https://en.wikipedia.org/wiki/June_25_(Eastern_Orthodox_liturgics)",
      "kind": "calendar"
+    },
+    {
+     "id": "n1",
+     "title": "OCA, Lives of the Saints: Saint Dionysios, the builder of Prodromou Monastery, Mount Athos (June 25)",
+     "url": "https://www.oca.org/saints/lives/2019/06/25/101813-saint-dionysios-the-builder-of-prodromou-monastery-mount-athos",
+     "kind": "church site",
+     "readOnly": true,
+     "note": "Modern text; facts only"
+    },
+    {
+     "id": "n2",
+     "title": "John Sanidopoulos, Saint Dionysios, Builder of the Athonite Monastery of the Forerunner, Now Known as Dionysiou (+ 1388)",
+     "url": "https://www.johnsanidopoulos.com/2019/06/saint-dionysios-builder-of-athonite.html",
+     "kind": "church site",
+     "readOnly": true,
+     "note": "Modern English retelling of the Greek Synaxaristes; copyrighted, facts only"
+    },
+    {
+     "id": "n3",
+     "title": "Dionysiou Monastery",
+     "url": "https://en.wikipedia.org/wiki/Dionysiou_Monastery",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n4",
+     "title": "Ephorate of Antiquities of Chalkidiki and Mount Athos (Greek Ministry of Culture): Dionysiou Monastery",
+     "url": "https://www.efachagor.gr/en/place/dionysiou-monastery/",
+     "kind": "reference"
+    },
+    {
+     "id": "n5",
+     "title": "OrthodoxWiki: Dionysiou Monastery (Athos)",
+     "url": "https://orthodoxwiki.org/Dionysiou_Monastery_(Athos)",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n6",
+     "title": "Pemptousia: The Holy Monastery of Dionysiou (after Monk Chariton, Images of Athos, 2007)",
+     "url": "https://pemptousia.com/2011/11/the-holy-monastery-of-dionysiou/",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n7",
+     "title": "Mănăstirea Dionisiu",
+     "url": "https://ro.wikipedia.org/wiki/M%C4%83n%C4%83stirea_Dionisiu",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n8",
+     "title": "OrthodoxWiki: June 25",
+     "url": "https://en.orthodoxwiki.org/June_25",
+     "kind": "calendar"
+    },
+    {
+     "id": "n9",
+     "title": "E. Negrău, The Reliquary of St. Patriarch Niphon II of Constantinople at the Dionysiou Monastery (1515), Religions 17 (2026)",
+     "url": "https://www.mdpi.com/2077-1444/17/10/1234",
+     "kind": "scholarly"
     }
    ],
    "facts": [
@@ -9096,6 +10815,190 @@
       "s1",
       "s3",
       "s7"
+     ]
+    },
+    {
+     "claim": "Saint Dionysios, founder of the Athonite monastery of the Forerunner (Dionysiou), is commemorated on 25 June",
+     "sources": [
+      "n1",
+      "n8",
+      "s7"
+     ]
+    },
+    {
+     "claim": "He lived on Mount Athos in the 14th century and was born early in that century (1316 or 1310/15 according to different sources)",
+     "sources": [
+      "n2",
+      "n4",
+      "s7"
+     ]
+    },
+    {
+     "claim": "He was born in the village of Korisos (Korissos/Koryssos) near Kastoria",
+     "sources": [
+      "n1",
+      "n2",
+      "n4",
+      "n6"
+     ]
+    },
+    {
+     "claim": "His parents were pious farmers",
+     "sources": [
+      "n1",
+      "n2"
+     ]
+    },
+    {
+     "claim": "As a young man he went to Mount Athos, where his elder brother Theodosios already lived",
+     "sources": [
+      "n1",
+      "n2"
+     ]
+    },
+    {
+     "claim": "There he learned to read the Holy Scriptures and was known for humility and charity; he was later ordained priest",
+     "sources": [
+      "n1",
+      "n2"
+     ]
+    },
+    {
+     "claim": "Seeking stillness he moved to a steep mountain called Little Athos",
+     "sources": [
+      "n1",
+      "n2"
+     ]
+    },
+    {
+     "claim": "His Life says other monks gathered around him",
+     "sources": [
+      "n2"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "He wished to build a church and a monastery",
+     "sources": [
+      "n1",
+      "n2"
+     ]
+    },
+    {
+     "claim": "His brother Theodosios became Metropolitan of Trebizond under Emperor Alexios III Komnenos",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "Through his brother Dionysios went to the emperor at Trebizond; Alexios III was the main benefactor of the foundation",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n4",
+      "n6"
+     ]
+    },
+    {
+     "claim": "The emperor's chrysobull of 1374 is kept in the monastery's archives to this day",
+     "sources": [
+      "n2",
+      "n3",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Pious tradition: the site of the monastery was revealed by a light he saw repeatedly during Matins; he consulted the elder Dometios and both saw the light",
+     "sources": [
+      "n2"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Venerable Dometios of Dionysiou is commemorated on 25 June together with Dionysios",
+     "sources": [
+      "n8",
+      "s7"
+     ]
+    },
+    {
+     "claim": "The monastery stands on a narrow, steep rock high above the sea on the southwest coast of the Athos peninsula",
+     "sources": [
+      "n3",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "It is dedicated to the Nativity of St John the Baptist, celebrated on 24 June",
+     "sources": [
+      "n2",
+      "n4",
+      "n6"
+     ]
+    },
+    {
+     "claim": "While Dionysios was at Trebizond, pirates raided and plundered the monastery",
+     "sources": [
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "He went again to Trebizond to seek help from the emperor, fell ill and died there at the end of the 14th century (1388, c. 1389 or 1390 in different sources)",
+     "sources": [
+      "n1",
+      "n2",
+      "n4",
+      "s7"
+     ]
+    },
+    {
+     "claim": "Pious tradition: before leaving he entrusted the brotherhood to Dometios",
+     "sources": [
+      "n2"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "The monastery bears his name, Dionysiou (Romanian: Mănăstirea Dionisiu)",
+     "sources": [
+      "n1",
+      "n3",
+      "n7"
+     ]
+    },
+    {
+     "claim": "It ranks fifth among the Athonite monasteries",
+     "sources": [
+      "n3",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Rulers of Wallachia and Moldavia later supported the monastery",
+     "sources": [
+      "n4",
+      "n9"
+     ]
+    },
+    {
+     "claim": "The relics of St Niphon II, Patriarch of Constantinople, are kept in the katholikon, in a silver-gilt reliquary given by Neagoe Basarab",
+     "sources": [
+      "n4",
+      "n5",
+      "n9"
+     ]
+    },
+    {
+     "claim": "A monastic community still lives in the monastery today",
+     "sources": [
+      "n3",
+      "n5"
      ]
     }
    ]
@@ -9915,7 +11818,7 @@
     {
      "heading": "Pomenirea de astăzi",
      "paragraphs": [
-      "Sfinții Chir și Ioan sunt cinstiți mai ales la 31 ianuarie, ziua în care și-au dat viața pentru Hristos. Chir fusese doctor în Alexandria și își îngrijea bolnavii fără plată, iar Ioan lăsase slujba de ostaș ca să-i fie ucenic și tovarăș; amândoi au fost uciși cu sabia la Canop, în anii prigoanei lui Diocletian. La 28 iunie, Mineiele și vechiul Minologhion al împăratului Vasile al II-lea fac pomenirea unui alt moment din istoria lor: aflarea și mutarea sfintelor lor moaște.",
+      "Sfinții Chir și Ioan sunt cinstiți mai ales la 31 ianuarie, ziua în care și-au dat viața pentru Hristos. Chir fusese doctor în Alexandria și își îngrijea bolnavii fără plată, iar Ioan lăsase slujba de ostaș ca să-i fie ucenic și tovarăș; amândoi au fost uciși cu sabia la Canop, în anii prigoanei lui Dioclețian. La 28 iunie, Mineiele și vechiul Minologhion al împăratului Vasile al II-lea fac pomenirea unui alt moment din istoria lor: aflarea și mutarea sfintelor lor moaște.",
       "Până în secolul al V-lea, trupurile celor doi au odihnit într-un mormânt din biserica Sfântului Evanghelist Marcu. Izvoarele nu spun la fel unde se afla această biserică: unele o pun în Alexandria, altele chiar în Canop, orașul în care pătimiseră."
      ]
     },

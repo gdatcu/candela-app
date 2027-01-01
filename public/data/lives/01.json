@@ -8171,7 +8171,8 @@
      "id": "n5",
      "title": "Walters Art Museum, W.521.96R: leaf from the Imperial Menologion, Life of John Calybites",
      "url": "https://art.thewalters.org/object/W.521.96R/",
-     "kind": "museum catalogue (scholarly)"
+     "kind": "museum catalogue (scholarly)",
+     "readOnly": true
     }
    ],
    "facts": [
