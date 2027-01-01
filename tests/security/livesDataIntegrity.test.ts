@@ -15,6 +15,12 @@ const CEDILLA = /[şţŞŢ]/;
 // Sites read for facts only: never copied, never public domain
 const READ_ONLY_HOSTS = ['doxologia.ro', 'basilica.ro', 'crestinortodox.ro', 'ziarullumina.ro'];
 const LAST_YEAR = 2026;
+// One life: 3,000-6,000 characters in 4-7 sections. Each other calendar line the page also tells (item 29: every line of
+// the day, January to June) has its own section(s): up to 2 more sections and 2,500 more characters per line.
+const MAX_CHARS = 6000;
+const CHARS_PER_OTHER_LINE = 2500;
+const MAX_SECTIONS = 7;
+const SECTIONS_PER_OTHER_LINE = 2;
 
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 const isReadOnlyHost = (h: string) => READ_ONLY_HOSTS.some((f) => h === f || h.endsWith(`.${f}`));
@@ -42,18 +48,22 @@ describe('Saints\u2019 lives (public/data/lives/) integrity', () => {
           const lines = calendar[life.day].saints;
           expect(life.saints[0], `${life.day}: first calendar line`).toBe(lines[0]);
           for (const saint of life.saints) expect(lines, `${life.day}: ${saint}`).toContain(saint);
+          expect(life.saints, `${life.day}: saints in calendar order, each once`).toEqual(lines.filter((line) => life.saints.includes(line)));
           expect(life.title.trim().length, `${life.day}: title`).toBeGreaterThan(3);
         }
       });
 
-      it('each life is 3,000-6,000 characters in 4-7 headed sections, plain Romanian with comma-below ș and ț', () => {
+      it('each life is 3,000-6,000 characters in 4-7 headed sections (more for each other calendar line it tells), plain Romanian with comma-below ș and ț', () => {
         for (const life of data.lives) {
+          const otherLines = life.saints.length - 1;
           expect(life.sections.length, `${life.day}: sections`).toBeGreaterThanOrEqual(4);
-          expect(life.sections.length, `${life.day}: sections`).toBeLessThanOrEqual(7);
+          expect(life.sections.length, `${life.day}: sections`).toBeLessThanOrEqual(MAX_SECTIONS + SECTIONS_PER_OTHER_LINE * otherLines);
+          const headings = life.sections.map((s) => s.heading.trim().toLowerCase());
+          expect(new Set(headings).size, `${life.day}: two sections with the same heading`).toBe(headings.length);
           const paragraphs = life.sections.flatMap((s) => s.paragraphs);
           const chars = paragraphs.join('\n').length;
           expect(chars, `${life.day}: length`).toBeGreaterThanOrEqual(3000);
-          expect(chars, `${life.day}: length`).toBeLessThanOrEqual(6000);
+          expect(chars, `${life.day}: length`).toBeLessThanOrEqual(MAX_CHARS + CHARS_PER_OTHER_LINE * otherLines);
           const all = [life.title, ...life.sections.map((s) => s.heading), ...paragraphs];
           for (const section of life.sections) {
             expect(section.heading.trim().length, `${life.day}: heading`).toBeGreaterThan(0);

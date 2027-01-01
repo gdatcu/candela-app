@@ -4,7 +4,8 @@
   {
    "day": "02-01",
    "saints": [
-    "Sfântul Mucenic Trifon"
+    "Sfântul Mucenic Trifon",
+    "Sfânta Muceniță Perpetua"
    ],
    "title": "Sfântul Mucenic Trifon",
    "sections": [
@@ -43,6 +44,15 @@
      "heading": "De ce îl pomenim",
      "paragraphs": [
       "Sfântul Trifon a fost un om simplu, un păzitor de gâște dintr-un sat al Asiei Mici. A primit darul de a-i ajuta pe cei bolnavi și nu a cerut nimic în schimb, iar când a venit vremea încercării a rămas statornic în credință până la moarte. Biserica îl pomenește ca mucenic și doctor fără de arginți, iar credincioșii îi cer și astăzi ajutorul pentru sănătate, pentru roadele pământului și pentru munca de fiecare zi."
+     ]
+    },
+    {
+     "heading": "Sfânta Muceniță Perpetua și cei împreună cu ea",
+     "paragraphs": [
+      "Pe 1 februarie este pomenită și Sfânta Muceniță Perpetua, care a pătimit pentru Hristos la Cartagina, în nordul Africii, pe atunci provincie romană. Se numea Vibia Perpetua și venea dintr-o familie de vază. Era o femeie instruită, avea 22 de ani, se măritase de puțină vreme și își alăpta pruncul. Pe vremea împăratului Septimiu Sever a fost arestată împreună cu alți catehumeni, adică oameni care se pregăteau de Botez: Felicitas, o roabă care aștepta un copil, Revocat, Saturnin și Secund. Lor li s-a adăugat Satir, care a mărturisit de bunăvoie în fața judecătorului că este creștin. Toți au primit Botezul după ce fuseseră prinși.",
+      "Tatăl Perpetuei, rămas păgân, a venit de mai multe ori la ea și a rugat-o să renunțe la credință, amintindu-i de copilul ei. Ea nu s-a lăsat înduplecată și nu a voit să aducă jertfă zeilor. După ce paznicii au fost mituiți, cei închiși au fost mutați într-un loc mai bun, iar copilul a putut sta lângă mama lui. Perpetua și-a scris singură amintirile din acele zile, iar după moartea mucenicilor un alt creștin a adăugat relatarea sfârșitului. Scrierea a rămas una dintre cele mai cunoscute mărturii despre mucenicii primelor veacuri.",
+      "Perpetua povestește în însemnările ei câteva vedenii. Într-una a urcat pe o scară primejdioasă și a ajuns într-o grădină; de aici a înțeles că o așteaptă mucenicia. În alta s-a văzut luptând cu un potrivnic sălbatic și biruindu-l, semn că adevărata ei luptă va fi cu diavolul, nu cu fiarele. Felicitas era în luna a opta, iar legea nu îngăduia să fie ucisă o femeie însărcinată. Ea a născut în temniță o fetiță și s-a bucurat că va putea merge la moarte alături de ceilalți.",
+      "Mucenicii au fost scoși în amfiteatru la jocurile date de ziua lui Geta, fiul împăratului. Asupra bărbaților au fost asmuțiți un leopard și un urs, iar cele două femei au fost puse în fața unei vaci sălbatice. La urmă au fost uciși cu sabia, în jurul anului 203. După tradiție, cel care trebuia să o lovească pe Perpetua nu a izbutit de prima dată, iar ea însăși i-a îndreptat mâna. Au fost îngropați la Cartagina, iar peste mormântul lor s-a zidit apoi o bazilică, unde s-a aflat o inscripție veche cu numele lor. În secolul al IV-lea, numele Perpetuei și al Felicitatei erau deja trecute în calendarul mucenicilor cinstiți la Roma. Răsăritul le face pomenirea la 1 februarie, iar Apusul la 7 martie. Perpetua a pus credința mai presus de dragostea de fiică și de mamă, iar mărturia ei îi întărește și azi pe cei încercați."
      ]
     }
    ],
@@ -94,6 +104,41 @@
      "title": "Ancient vine-growing customs and beliefs intertwine on the day of Saint Trifon, Radio Bulgaria",
      "url": "https://bnrnews.bg/en/post/421556/ancient-vine-growing-customs-and-beliefs-intertwine-on-the-day-of-saint-trifon",
      "kind": "reference",
+     "readOnly": true
+    },
+    {
+     "id": "n1",
+     "title": "Perpetua and Felicity",
+     "url": "https://en.wikipedia.org/wiki/Perpetua_and_Felicity",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n2",
+     "title": "Catholic Encyclopedia (1909), Sts. Felicitas and Perpetua",
+     "url": "https://www.newadvent.org/cathen/06029a.htm",
+     "kind": "public-domain book",
+     "publicDomain": true,
+     "note": "Johann Peter Kirsch, The Catholic Encyclopedia vol. 6, Robert Appleton Company, New York, 1909; US public domain (published before 1931). Used for facts only."
+    },
+    {
+     "id": "n3",
+     "title": "Martyrs Perpetua, a woman of Carthage, and the Catechumens: Saturus, Revocatus, Saturninus, Secundulus and Felicitas (OCA, February 1)",
+     "url": "https://www.oca.org/saints/lives/2024/02/01/100398-martyrs-perpetua-a-woman-of-carthage-and-the-catechumens-saturus",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n4",
+     "title": "Perpetua and Felicitas, OrthodoxWiki",
+     "url": "https://orthodoxwiki.org/Perpetua_and_Felicitas",
+     "kind": "encyclopedia",
+     "readOnly": true
+    },
+    {
+     "id": "n5",
+     "title": "Sfintele Mucenițe Perpetua și Felicitas (1 februarie), Troparul, Mănăstirea Sihăstria Putnei",
+     "url": "https://www.sihastriaputnei.ro/sites/default/files/attachments/2023/01/1_februarie_troparul_sf._mc._perpetua_si_felicitas.pdf",
+     "kind": "church site",
      "readOnly": true
     }
    ],
@@ -322,6 +367,168 @@
       "s1",
       "s6",
       "s7"
+     ]
+    },
+    {
+     "claim": "Perpetua was martyred for Christ at Carthage in the Roman province of Africa",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Her name was Vibia Perpetua and she was of noble (patrician) family",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "She was well educated, recently married, 22 years old, and nursing an infant",
+     "sources": [
+      "n1",
+      "n3"
+     ]
+    },
+    {
+     "claim": "Arrested during the persecution under Emperor Septimius Severus",
+     "sources": [
+      "n1",
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Arrested together with the catechumens Felicitas (a slave, pregnant), Revocatus, Saturninus and Secundulus",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "Saturus joined them after declaring himself a Christian before the judge of his own will",
+     "sources": [
+      "n1",
+      "n2"
+     ]
+    },
+    {
+     "claim": "They were baptized after their arrest",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "Perpetua's pagan father repeatedly urged her to recant, appealing to her child; she refused to sacrifice to the gods",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "After the guards were bribed the prisoners were moved to a better part of the prison and Perpetua's infant stayed with her",
+     "sources": [
+      "n1",
+      "n2"
+     ]
+    },
+    {
+     "claim": "Perpetua wrote her own account of her imprisonment; after the martyrs' death another Christian added the account of their execution",
+     "sources": [
+      "n1",
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "The Passion is one of the most famous/affecting accounts of early Christian martyrdom",
+     "sources": [
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Perpetua's written vision: she climbed a ladder and reached a garden, and understood that martyrdom awaited them",
+     "sources": [
+      "n1",
+      "n2"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Perpetua's written vision: she fought and defeated a savage opponent and understood her battle would be with the Devil rather than the beasts",
+     "sources": [
+      "n1",
+      "n2"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Felicitas was eight months pregnant; the law forbade executing pregnant women; she gave birth to a daughter in prison and rejoiced she could die with the others",
+     "sources": [
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "They were put to death in the amphitheatre in military games for the birthday of Geta, son of Septimius Severus",
+     "sources": [
+      "n1",
+      "n2"
+     ]
+    },
+    {
+     "claim": "The men faced a leopard and a bear; the two women were exposed to a wild cow/heifer; afterwards they were killed by the sword",
+     "sources": [
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "Martyrdom in about the year 203",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Tradition (Passion): the young gladiator who was to execute Perpetua failed with the first blow and she herself guided his hand",
+     "sources": [
+      "n3"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Buried at Carthage; a basilica (Basilica Maiorum) was later built over their tomb, where an ancient inscription with their names was found",
+     "sources": [
+      "n1",
+      "n2"
+     ]
+    },
+    {
+     "claim": "In the 4th century their names were entered in the Philocalian calendar of martyrs venerated publicly in Rome",
+     "sources": [
+      "n1",
+      "n2"
+     ]
+    },
+    {
+     "claim": "The Eastern Orthodox Church (including Romanian liturgical use) commemorates them on 1 February; the West on 7 March",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n5"
      ]
     }
    ]
@@ -1053,7 +1260,8 @@
   {
    "day": "02-04",
    "saints": [
-    "Sfântul Cuvios Isidor Pelusiotul"
+    "Sfântul Cuvios Isidor Pelusiotul",
+    "Sfântul Sfințit Mucenic Avramie"
    ],
    "title": "Sfântul Cuvios Isidor Pelusiotul",
    "sections": [
@@ -1098,6 +1306,14 @@
      "heading": "De ce îl pomenim",
      "paragraphs": [
       "Biserica îl pomenește pe Sfântul Isidor ca pe un monah care, retras din lume, nu a uitat de nevoile ei. Din chilia lui a sprijinit adevărul credinței, a luat apărarea celui prigonit pe nedrept și a dat sfat oricui i-l cerea, de la omul simplu până la împărat. Scrisorile lui arată un părinte care cerea mai întâi de la sine ceea ce cerea de la alții. De aceea viața lui rămâne o învățătură liniștită: credința se mărturisește mai ales prin fapte."
+     ]
+    },
+    {
+     "heading": "Sfântul Sfințit Mucenic Avramie, episcopul Arbelei",
+     "paragraphs": [
+      "Pe 4 februarie este prăznuit și Sfântul Sfințit Mucenic Avramie, episcop al cetății Arbela, din Asiria, aflată pe atunci în Imperiul Persan. Astăzi cetatea se numește Erbil și se găsește în Irak. Avramie a trăit în secolul al IV-lea, sub regele Sapor al II-lea, care a domnit până în anul 379 și i-a prigonit multă vreme pe creștinii din țara sa. Unele izvoare spun că a fost pus în fruntea Bisericii din Arbela în vremea în care înaintașul său, episcopul Ioan, se afla închis pentru credință.",
+      "Prigoana a lovit mai ales în păstorii Bisericii: episcopi, preoți și diaconi. Actele mucenicilor persani, scrise la început în limba siriacă și păstrate și în traducere grecească, arată că Avramie a fost prins în al cincilea an al prigoanei, la porunca marelui mag. I s-a cerut să se închine soarelui și să facă voia regelui, ca să scape cu viață. Episcopul a refuzat. A mărturisit că Îl cinstește numai pe Dumnezeul cel adevărat, Făcătorul tuturor, și nu făpturile Lui. Pentru aceasta a fost bătut și supus la chinuri grele. După tradiție, în mijlocul suferințelor s-a rugat ca Domnul să nu le socotească acest păcat celor care îl chinuiau, urmând pilda Mântuitorului. Fiindcă nu s-a lăsat înduplecat, prigonitorul a dat poruncă să fie ucis cu sabia. Osânda a fost împlinită într-un sat numit Telman, pe care alte izvoare îl numesc Thelam sau Felman.",
+      "Anul morții lui nu este același în toate izvoarele. Mai multe îl socotesc în jurul anului 345, iar altele dau ani apropiați, între 343 și 348. Actele spun că mucenicul s-a săvârșit pe 5 februarie. Biserica Ortodoxă îl pomenește pe 4 februarie, iar Biserica Romano-Catolică pe 31 ianuarie. Istoricul bisericesc Sozomen, care a scris despre mulțimea de episcopi, clerici, monahi și fecioare uciși în Persia pentru Hristos, îl trece și pe Avramie printre episcopii ale căror nume le-a putut afla. Mărturia lui rămâne pentru credincioși o învățătură simplă: nicio făptură, oricât de strălucitoare, nu poate lua locul Celui care a făcut-o."
      ]
     }
    ],
@@ -1153,6 +1369,68 @@
      "kind": "public-domain book",
      "publicDomain": true,
      "note": "Alban Butler, The Lives of the Fathers, Martyrs and Other Principal Saints (18th c., 1866 edition); public domain by age"
+    },
+    {
+     "id": "n1",
+     "title": "Hieromartyr Abramius, Bishop of Arbela in Assyria (OCA, Lives of the Saints)",
+     "url": "https://www.oca.org/saints/lives/0579/02/04/100428-hieromartyr-abramius-bishop-of-arbela-in-assyria",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n2",
+     "title": "Abraham of Arbela",
+     "url": "https://en.wikipedia.org/wiki/Abraham_of_Arbela",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n3",
+     "title": "The Martyrdom of the Holy Abramios (Undusted Texts), from the Greek Acts of the Persian Martyrs, ed. H. Delehaye, Patrologia Orientalis 2 (1907)",
+     "url": "https://bpotto.github.io/Undusted-Texts/s_lives/abramios.html",
+     "kind": "scholarly translation",
+     "readOnly": true,
+     "note": "Modern English translation of the Greek Acts edited by Delehaye (1907); read for facts only"
+    },
+    {
+     "id": "n4",
+     "title": "Sozomen, Ecclesiastical History, Book II (NPNF, Second Series, vol. 2)",
+     "url": "https://www.newadvent.org/fathers/26022.htm",
+     "kind": "public-domain book",
+     "publicDomain": true,
+     "note": "Translated by Chester D. Hartranft, Nicene and Post-Nicene Fathers, Second Series, vol. 2, Buffalo 1890; US public domain (published before 1931)"
+    },
+    {
+     "id": "n5",
+     "title": "Alban Butler, Lives of the Saints: St. Abraamius, Bishop of Arbela, Martyr",
+     "url": "https://sensusfidelium.com/the-lives-of-the-fathers-martyrs-and-other-principal-saints/february/st-abraamius-bishop-of-arbela/",
+     "kind": "public-domain book",
+     "note": "Alban Butler, The Lives of the Fathers, Martyrs and Other Principal Saints (18th c., 1866 edition); public domain by age. Read for facts only: the page itself does not name its edition.",
+     "readOnly": true
+    },
+    {
+     "id": "n6",
+     "title": "Ökumenisches Heiligenlexikon: Abraham von Arbela",
+     "url": "https://www.heiligenlexikon.de/BiographienA/Abraham_von_Arbela.html",
+     "kind": "encyclopedia",
+     "readOnly": true
+    },
+    {
+     "id": "n7",
+     "title": "4 februarie (Wikipedia în limba română), Sărbători",
+     "url": "https://ro.wikipedia.org/wiki/4_februarie",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n8",
+     "title": "February 4 (Eastern Orthodox liturgics)",
+     "url": "https://en.wikipedia.org/wiki/February_4_(Eastern_Orthodox_liturgics)",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n9",
+     "title": "Martyrs of Persia under Shapur II",
+     "url": "https://en.wikipedia.org/wiki/Martyrs_of_Persia_under_Shapur_II",
+     "kind": "encyclopedia"
     }
    ],
    "facts": [
@@ -1425,13 +1703,191 @@
       "s3",
       "s7"
      ]
+    },
+    {
+     "claim": "The Romanian Orthodox calendar commemorates the Martyr Avramie (Abramius) on 4 February",
+     "sources": [
+      "n7",
+      "n8"
+     ]
+    },
+    {
+     "claim": "Abramius was bishop of Arbela",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n5",
+      "n6"
+     ]
+    },
+    {
+     "claim": "Arbela was in Assyria",
+     "sources": [
+      "n1",
+      "n5",
+      "n8"
+     ]
+    },
+    {
+     "claim": "Arbela lay in the Persian (Sasanian) Empire",
+     "sources": [
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "Arbela is today Erbil (Irbil, Arbil) in Iraq",
+     "sources": [
+      "n3",
+      "n5",
+      "n6"
+     ]
+    },
+    {
+     "claim": "He lived in the 4th century and suffered under the Persian king Sapor (Shapur) II",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n6"
+     ]
+    },
+    {
+     "claim": "Shapur II reigned until his death in 379 and persecuted Christians for a long time",
+     "sources": [
+      "n2",
+      "n3",
+      "n9"
+     ]
+    },
+    {
+     "claim": "Some sources say he was appointed to lead the church of Arbela while his predecessor, Bishop John (Ioannis), was imprisoned",
+     "sources": [
+      "n2"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "The persecution was aimed especially at the clergy: bishops, priests and deacons",
+     "sources": [
+      "n4",
+      "n9"
+     ]
+    },
+    {
+     "claim": "The Acts of the Persian martyrs were originally written in Syriac and survive also in Greek translation",
+     "sources": [
+      "n3",
+      "n9"
+     ]
+    },
+    {
+     "claim": "He was seized in the fifth year of the persecution, by order of the chief magus (archmage)",
+     "sources": [
+      "n3",
+      "n5"
+     ]
+    },
+    {
+     "claim": "He was ordered to worship the sun and to do the king's will in order to live",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "He refused, confessing that he worshipped only the one true God, the Creator, and not created things",
+     "sources": [
+      "n1",
+      "n3"
+     ]
+    },
+    {
+     "claim": "He was beaten and cruelly tortured",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Tradition: during the tortures he prayed that the Lord not count this sin against his tormentors, following the Saviour's words",
+     "sources": [
+      "n1"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "He was beheaded with the sword",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "The place of execution was a village named Telman, also given as Thelam or Felman",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n6"
+     ]
+    },
+    {
+     "claim": "Most sources date his death about 345",
+     "sources": [
+      "n2",
+      "n6"
+     ]
+    },
+    {
+     "claim": "Other sources give nearby dates between 343 and 348 (c. 343; c. 344-347; Butler: 348)",
+     "sources": [
+      "n3",
+      "n8",
+      "n5"
+     ]
+    },
+    {
+     "claim": "The Acts say he died on 5 February",
+     "sources": [
+      "n3",
+      "n6"
+     ]
+    },
+    {
+     "claim": "The Orthodox Church commemorates him on 4 February",
+     "sources": [
+      "n6",
+      "n8",
+      "n1"
+     ]
+    },
+    {
+     "claim": "The Roman Catholic Church commemorates him on 31 January",
+     "sources": [
+      "n2",
+      "n6"
+     ]
+    },
+    {
+     "claim": "Sozomen wrote of a great multitude of bishops, clergy, monks and virgins martyred in Persia and names Abramius among the bishops whose names he could learn",
+     "sources": [
+      "n2",
+      "n4"
+     ]
     }
    ]
   },
   {
    "day": "02-05",
    "saints": [
-    "Sfânta Muceniță Agata"
+    "Sfânta Muceniță Agata",
+    "Sfântul Mucenic Teodul"
    ],
    "title": "Sfânta Muceniță Agata",
    "sections": [
@@ -1477,6 +1933,15 @@
      "paragraphs": [
       "Biserica Ortodoxă o pomenește pe Sfânta Muceniță Agata în fiecare an, la 5 februarie, în aceeași zi în care o cinstesc și creștinii din Apus. Viața ei a fost scurtă, dar în ea se vede o credință care nu s-a lăsat cumpărată nici prin făgăduieli, nici prin amenințări. O fată fără apărare a stat în fața puterii romane având drept singură tărie dragostea pentru Hristos. De aceea, de multe veacuri, credincioșii îi cer rugăciunile, mai ales în suferință și în încercările cele grele."
      ]
+    },
+    {
+     "heading": "Sfântul Mucenic Teodul și mucenicii din Anazarb",
+     "paragraphs": [
+      "Tot la 5 februarie, calendarul românesc și cele de tradiție slavă îi pomenesc pe mucenicii din Anazarb, o cetate din Cilicia, în Asia Mică. În fruntea lor stă Sfânta Muceniță Teodula, iar lângă ea sunt amintiți Eladie, Macarie, Evagrie și alți câțiva bărbați care au crezut în Hristos. Marele Sinaxar grecesc, care îi prăznuiește la 18 ianuarie, îl numără în această ceată și pe mucenicul Teodul. Despre el izvoarele nu au păstrat o povestire aparte, ci doar numele, astfel încât îl cunoaștem numai prin pătimirea celor alături de care a primit cununa muceniciei.",
+      "Jertfa lor s-a petrecut pe vremea împăraților Dioclețian și Maximian, în jurul anului 304. Orașul era cârmuit atunci de dregătorul Pelaghie, care îi silea pe creștini să se închine idolilor. Adusă la judecată, Teodula a mărturisit fără teamă că este creștină și a spus că numele ei înseamnă „roaba lui Dumnezeu”. Viața ei istorisește, după tradiție, că a suflat doar spre statuia împăratului Adrian, cinstit de păgâni ca un zeu, iar chipul s-a sfărâmat. Aceeași povestire adaugă că Pelaghie a murit mai târziu, cuprins de spaimă, în timp ce mucenița era chinuită.",
+      "Se mai spune că unul dintre cei care o chinuiau, Eladie, a fost câștigat de cuvintele și de răbdarea ei, L-a mărturisit pe Hristos și a murit și el ca mucenic. Văzând tăria ei, au venit la credință și doi cetățeni de vază, Macarie și Evagrie, împreună cu mulți alții. La urmă, Teodula și cei care se alăturaseră ei au fost aruncați într-un cuptor aprins și și-au dat acolo viața pentru Hristos. O miniatură din Menologhionul lui Vasile al II-lea, o carte bizantină din secolul al X-lea, înfățișează această ultimă pătimire.",
+      "Pomenirea Sfântului Teodul ne arată că mulți mucenici au rămas în amintirea Bisericii doar printr-un nume. Biserica îi cinstește cu aceeași dragoste ca pe aceia ale căror vieți au fost scrise pe larg, pentru că înaintea lui Dumnezeu nicio jertfă adusă din iubire pentru El nu se pierde."
+     ]
     }
    ],
    "sources": [
@@ -1515,6 +1980,64 @@
      "url": "https://www.oca.org/saints/lives/2025/2/05",
      "kind": "church site",
      "readOnly": true
+    },
+    {
+     "id": "n1",
+     "title": "Orthodox Church in America, Lives of the Saints, February 5: Martyr Theodula of Anazarbus, and the Martyrs Helladius, Macarius and Evagrius, in Cilicia",
+     "url": "https://www.oca.org/saints/lives/2016/02/05/100433-martyr-theodula-of-anazarbus-in-cilicia",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n2",
+     "title": "Theodula of Anazarbus",
+     "url": "https://en.wikipedia.org/wiki/Theodula_of_Anazarbus",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n3",
+     "title": "January 18 (Eastern Orthodox liturgics)",
+     "url": "https://en.wikipedia.org/wiki/January_18_(Eastern_Orthodox_liturgics)",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n4",
+     "title": "OrthodoxWiki, January 18",
+     "url": "https://en.orthodoxwiki.org/January_18",
+     "kind": "reference",
+     "readOnly": true
+    },
+    {
+     "id": "n5",
+     "title": "The Lois Drewer Calendar of Saints in Byzantine Manuscripts and Frescoes, January 18 (Index of Medieval Art, Princeton University)",
+     "url": "https://ima.princeton.edu/drewer/calendar/January/18",
+     "kind": "scholarly"
+    },
+    {
+     "id": "n6",
+     "title": "Ökumenisches Heiligenlexikon: Theodoula und Gefährten",
+     "url": "https://www.heiligenlexikon.de/BiographienT/Theodoula_Gefaehrten.html",
+     "kind": "reference"
+    },
+    {
+     "id": "n7",
+     "title": "Apostoliki Diakonia of the Church of Greece, Calendar of Saints, February 5: The Holy Female Martyr Theodula",
+     "url": "https://apostoliki-diakonia.gr/en/eortologio/february-en/5-february-en/",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n8",
+     "title": "OrthodoxWiki (română), 5 februarie",
+     "url": "https://ro.orthodoxwiki.org/5_februarie",
+     "kind": "reference",
+     "readOnly": true
+    },
+    {
+     "id": "n9",
+     "title": "February 5 (Eastern Orthodox liturgics)",
+     "url": "https://en.wikipedia.org/wiki/February_5_(Eastern_Orthodox_liturgics)",
+     "kind": "encyclopedia"
     }
    ],
    "facts": [
@@ -1785,13 +2308,149 @@
       "s1",
       "s2"
      ]
+    },
+    {
+     "claim": "The martyrs of Anazarbus (Theodula and her companions) are commemorated on 5 February in the Romanian and Slavic-tradition calendars",
+     "sources": [
+      "n1",
+      "n8",
+      "n9",
+      "n6"
+     ]
+    },
+    {
+     "claim": "Anazarbus was a city of Cilicia in Asia Minor",
+     "sources": [
+      "n1",
+      "n2",
+      "n9",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Theodula heads the group; Helladius, Macarius and Evagrius are commemorated with her",
+     "sources": [
+      "n1",
+      "n9",
+      "n4",
+      "n6"
+     ]
+    },
+    {
+     "claim": "The Greek Great Synaxaristes commemorates the group on 18 January and lists a martyr Theodoulos among the companions (Helladius, Theodoulos, Boethus, Evagrius, Macarius)",
+     "sources": [
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "The Synaxarion of Constantinople commemorates Theodula, Evagrius and Macarius on 18 January",
+     "sources": [
+      "n5",
+      "n3"
+     ]
+    },
+    {
+     "claim": "No separate account of Theodoulos is preserved in the sources consulted; he is known only by name among Theodula's companions",
+     "sources": [
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "They suffered under the emperors Diocletian and Maximian",
+     "sources": [
+      "n1",
+      "n2",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Their martyrdom is dated about 304",
+     "sources": [
+      "n9",
+      "n4",
+      "n6"
+     ]
+    },
+    {
+     "claim": "The governor (prefect) of the city was Pelagius, who compelled Christians to worship idols",
+     "sources": [
+      "n1",
+      "n2",
+      "n6"
+     ]
+    },
+    {
+     "claim": "Theodula openly confessed herself a Christian at her trial",
+     "sources": [
+      "n1",
+      "n6",
+      "n7"
+     ]
+    },
+    {
+     "claim": "Her name means 'servant (handmaid) of God'",
+     "sources": [
+      "n1",
+      "n6"
+     ]
+    },
+    {
+     "claim": "Her Life says that by merely breathing on the statue of the deified emperor Hadrian she made it fall to pieces",
+     "sources": [
+      "n1",
+      "n2",
+      "n6"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Her Life says that Pelagius died (of fright) while she was being tortured",
+     "sources": [
+      "n1",
+      "n2"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Helladius, one of her torturers, was converted by her, confessed Christ and died a martyr",
+     "sources": [
+      "n1",
+      "n7",
+      "n2"
+     ]
+    },
+    {
+     "claim": "Macarius and Evagrius, respected/distinguished citizens, came to faith, with many others",
+     "sources": [
+      "n1",
+      "n7"
+     ]
+    },
+    {
+     "claim": "Theodula and those who had joined her were thrown into a burning furnace and died there",
+     "sources": [
+      "n1",
+      "n7",
+      "n5",
+      "n6"
+     ]
+    },
+    {
+     "claim": "A miniature of their martyrdom in the furnace appears in the Menologion of Basil II, a 10th-century Byzantine manuscript (Vatican gr. 1613)",
+     "sources": [
+      "n5",
+      "n3"
+     ]
     }
    ]
   },
   {
    "day": "02-06",
    "saints": [
-    "Sfântul Ierarh Fotie, Patriarhul Constantinopolului"
+    "Sfântul Ierarh Fotie, Patriarhul Constantinopolului",
+    "Sfinții Cuvioși Varsanufie și Ioan"
    ],
    "title": "Sfântul Ierarh Fotie cel Mare, Patriarhul Constantinopolului",
    "sections": [
@@ -1837,6 +2496,15 @@
      "paragraphs": [
       "Sfântul Fotie a scris mult. Pe lângă „Biblioteca” și „Amfilohia”, a lăsat un „Lexicon”, scrieri împotriva maniheilor și a paulicienilor, omilii, numeroase scrisori și „Mistagogia Duhului Sfânt”, în care apără învățătura despre purcederea Duhului Sfânt de la Tatăl. Chiar papa Nicolae I, în toiul disputei, îi recunoștea virtuțile și știința.",
       "Biserica îl pomenește ca pe un păstor care a pus învățătura în slujba credinței și care a rămas statornic prin două surghiunuri. Viața lui arată că mintea luminată și dragostea de carte pot sluji lui Dumnezeu și oamenilor, iar încercările primite cu răbdare nu îi micșorează pe cei care rămân credincioși."
+     ]
+    },
+    {
+     "heading": "Sfinții Cuvioși Varsanufie și Ioan, pustnicii de lângă Gaza",
+     "paragraphs": [
+      "În aceeași zi, calendarul îi pomenește pe doi pustnici din secolul al VI-lea, din vremea împăratului Iustinian: Sfinții Varsanufie și Ioan. Amândoi s-au nevoit lângă orașul Gaza, în Palestina, în preajma obștii conduse de avva Serid. Varsanufie era egiptean de neam și a ales viața pustiei încă din tinerețe. A trăit retras într-o chilie mică din afara mănăstirii, unde intra doar egumenul Serid, care îi aducea, o dată pe săptămână, trei pâini. Cu timpul, la bătrân au început să sosească întrebări de la monahi, preoți și episcopi, dar și de la mireni. Varsanufie nu primea pe nimeni, ci răspundea prin scrisori, pe care avva Serid le scria după cuvintele lui. Se povestește că, atunci când unii frați s-au îndoit că pustnicul ar exista, Varsanufie a ieșit din chilie, le-a spălat picioarele și s-a întors în liniștea lui.",
+      "Ioan a venit mai târziu ca ucenic, iar Varsanufie i-a lăsat chilia sa și s-a mutat într-alta, nu departe. Despre familia și locul de unde venea Ioan nu știm nimic. El și-a urmat învățătorul în tăcere, în post și în rugăciune și a locuit în acea chilie optsprezece ani. Pentru darul de a cunoaște dinainte cele ce aveau să vină a fost numit Proorocul. Sfaturile lui le ducea avva Dorotei, mai târziu și el dascăl al monahilor. Cei doi bătrâni răspundeau ca un singur om: pe cel care le punea amândurora aceeași întrebare, sperând la răspunsuri deosebite, îl mustrau.",
+      "După tradiție, Ioan a vestit dinainte că va trece la Domnul la o săptămână după moartea lui Serid. Tânărul egumen Elian l-a rugat să mai rămână încă două săptămâni, ca să-l învețe cum să cârmuiască obștea, iar Ioan i-a împlinit dorința și abia apoi a adormit în Domnul. Varsanufie a trăit mai departe în tăcere deplină, fără să mai răspundă cuiva; anul morții lui nu se cunoaște. Istoricul Evagrie Scolasticul scria spre sfârșitul aceluiași secol că mulți îl credeau încă viu, deși nimeni nu-l mai văzuse de peste cincizeci de ani, și că, atunci când patriarhul Eustochie al Ierusalimului a vrut să pătrundă în chilia lui, de acolo a țâșnit un foc.",
+      "Scrisorile lor, câteva sute, au fost adunate într-o carte de întrebări și răspunsuri, citită de Sfântul Teodor Studitul și de Sfântul Simeon Noul Teolog. În vremea Sfântului Paisie de la Neamț au fost tălmăcite și în limba română, iar astăzi credincioșii le pot citi în volumul al XI-lea al Filocaliei, în traducerea părintelui Dumitru Stăniloae. Sfaturile lor blânde și pline de dreaptă socoteală îi ajută și acum pe cei care caută calea mântuirii."
      ]
     }
    ],
@@ -1885,6 +2553,62 @@
      "kind": "public-domain book",
      "publicDomain": true,
      "note": "Adrian Fortescue, Catholic Encyclopedia vol. 12, Robert Appleton Company, New York 1911; US public domain (published before 1931). Used for facts only."
+    },
+    {
+     "id": "n1",
+     "title": "Barsanuphius",
+     "url": "https://en.wikipedia.org/wiki/Barsanuphius",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n2",
+     "title": "John the Prophet",
+     "url": "https://en.wikipedia.org/wiki/John_the_Prophet",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n3",
+     "title": "Venerable Barsanuphius the Great and John the Prophet",
+     "url": "https://www.oca.org/saints/lives/2018/02/06/100443-venerable-barsanuphius-the-great-and-john-the-prophet",
+     "kind": "church site"
+    },
+    {
+     "id": "n4",
+     "title": "Evagrius Scholasticus, Ecclesiastical History, Book 4, ch. 33 (transl. E. Walford, 1846)",
+     "url": "https://www.tertullian.org/fathers/evagrius_4_book4.htm",
+     "kind": "public-domain book",
+     "publicDomain": true,
+     "note": "Evagrius Scholasticus, Ecclesiastical History, English translation by Edward Walford, London 1846 (Bohn); public domain (published 1846, translator died 1897). Used for facts only."
+    },
+    {
+     "id": "n5",
+     "title": "Saints Barsanuphios the Great and John the Prophet (from The Synaxarion, Hieromonk Makarios of Simonopetra)",
+     "url": "https://www.johnsanidopoulos.com/2011/02/saints-barsanuphios-great-and-john.html",
+     "kind": "church site"
+    },
+    {
+     "id": "n6",
+     "title": "Filocalia",
+     "url": "https://ro.wikipedia.org/wiki/Filocalia",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n7",
+     "title": "Filocalia. 11 (Dumitru Stăniloae) – library record",
+     "url": "https://archive.org/details/filocalia11",
+     "kind": "library record"
+    },
+    {
+     "id": "n8",
+     "title": "February 6 (Eastern Orthodox liturgics)",
+     "url": "https://en.wikipedia.org/wiki/February_6_(Eastern_Orthodox_liturgics)",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n9",
+     "title": "Venerable John the Prophet",
+     "url": "https://pravoslavie.ru/100945.html",
+     "kind": "church site"
     }
    ],
    "facts": [
@@ -2221,6 +2945,190 @@
      "sources": [
       "s1",
       "s2"
+     ]
+    },
+    {
+     "claim": "Barsanuphius and John, monks of Gaza, are commemorated on 6 February",
+     "sources": [
+      "n3",
+      "n8",
+      "n2"
+     ]
+    },
+    {
+     "claim": "They lived in the sixth century, in the reign of Emperor Justinian",
+     "sources": [
+      "n3",
+      "n4",
+      "n1"
+     ]
+    },
+    {
+     "claim": "They lived near Gaza in Palestine, by the monastery of Abba Seridus",
+     "sources": [
+      "n1",
+      "n3",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Barsanuphius was born in Egypt and took up ascetic life in his youth",
+     "sources": [
+      "n3",
+      "n5",
+      "n1",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Barsanuphius lived as a recluse in a small cell outside the monastery",
+     "sources": [
+      "n1",
+      "n3",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Only Abba Seridus had access to him and brought him three loaves of bread each week",
+     "sources": [
+      "n3",
+      "n5",
+      "n1"
+     ]
+    },
+    {
+     "claim": "Monks, priests, bishops and lay people asked him for advice",
+     "sources": [
+      "n1",
+      "n5"
+     ]
+    },
+    {
+     "claim": "He answered in letters; Seridus carried the questions and wrote down his answers",
+     "sources": [
+      "n1",
+      "n3",
+      "n5"
+     ]
+    },
+    {
+     "claim": "It is told that when some monks doubted his existence he came out, washed their feet and withdrew again",
+     "sources": [
+      "n1",
+      "n5"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "John came later as his disciple; Barsanuphius gave him his cell and moved to another nearby cell",
+     "sources": [
+      "n1",
+      "n3",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Nothing is known of John's family and origin",
+     "sources": [
+      "n3",
+      "n2"
+     ]
+    },
+    {
+     "claim": "John imitated his teacher in silence and ascetic life and lived in that cell for eighteen years",
+     "sources": [
+      "n3",
+      "n5",
+      "n9"
+     ]
+    },
+    {
+     "claim": "John was called 'the Prophet' for his gift of foresight",
+     "sources": [
+      "n3",
+      "n2",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Dorotheus of Gaza carried John's letters and later became a known spiritual writer",
+     "sources": [
+      "n1",
+      "n2",
+      "n5"
+     ]
+    },
+    {
+     "claim": "The two elders acted as one and rebuked those who put the same question to both hoping for different answers",
+     "sources": [
+      "n1",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Tradition: John foresaw his death a week after Seridus; the young abbot Elian asked him to stay two more weeks to teach him how to govern the monastery, and he did so before dying",
+     "sources": [
+      "n3",
+      "n5",
+      "n2"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "After John's death Barsanuphius kept complete silence and answered no one",
+     "sources": [
+      "n3",
+      "n5",
+      "n1"
+     ]
+    },
+    {
+     "claim": "The year of Barsanuphius's death is unknown",
+     "sources": [
+      "n3",
+      "n5",
+      "n1"
+     ]
+    },
+    {
+     "claim": "Evagrius Scholasticus, writing at the end of the sixth century, says he was believed still alive though unseen for more than fifty years, and that when Patriarch Eustochius of Jerusalem tried to enter his cell, fire burst out",
+     "sources": [
+      "n4",
+      "n3",
+      "n1",
+      "n5"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Their letters, several hundred, were collected as a book of questions and answers",
+     "sources": [
+      "n1",
+      "n3",
+      "n5"
+     ]
+    },
+    {
+     "claim": "The book was known to Theodore the Studite and Symeon the New Theologian",
+     "sources": [
+      "n3",
+      "n9",
+      "n1"
+     ]
+    },
+    {
+     "claim": "In the time of Saint Paisius Velichkovsky (Paisie of Neamț) the writings were translated into Moldavian (Romanian)",
+     "sources": [
+      "n3",
+      "n9",
+      "n6"
+     ]
+    },
+    {
+     "claim": "Volume XI of the Romanian Philokalia, translated by Fr. Dumitru Stăniloae, contains the letters of Saints Barsanuphius and John",
+     "sources": [
+      "n6",
+      "n7"
      ]
     }
    ]
@@ -2705,7 +3613,8 @@
   {
    "day": "02-08",
    "saints": [
-    "Sfântul Mare Mucenic Teodor Stratilat"
+    "Sfântul Mare Mucenic Teodor Stratilat",
+    "Sfântul Proroc Zaharia"
    ],
    "title": "Sfântul Mare Mucenic Teodor Stratilat",
    "years": {
@@ -2755,6 +3664,15 @@
      "paragraphs": [
       "Sfântul Teodor Stratilat avea tot ce prețuiește lumea: tinerețe, chip frumos, rang înalt și bunăvoința împăratului. A lăsat toate acestea de bunăvoie pentru Hristos. Condacul zilei spune că a luat cuvântul lui Dumnezeu ca pe o suliță și cu el l-a pus pe fugă pe vrăjmaș.",
       "De aceea Biserica îl pomenește la 8 februarie: pentru credința lui statornică, pentru grija față de săraci și pentru curajul liniștit cu care a mărturisit adevărul chiar în fața împăratului."
+     ]
+    },
+    {
+     "heading": "Sfântul Proroc Zaharia, unul dintre cei doisprezece proroci mici",
+     "paragraphs": [
+      "Tot pe 8 februarie este pomenit Sfântul Proroc Zaharia. Cartea care îi poartă numele este a unsprezecea dintre cărțile celor doisprezece proroci mici ai Vechiului Testament. El nu trebuie confundat cu Zaharia, tatăl Sfântului Ioan Botezătorul, care a trăit cu multe veacuri mai târziu. Numele lui înseamnă „Dumnezeu Își aduce aminte”. La începutul cărții sale, prorocul se numește fiul lui Barahia și nepotul lui Ido (Zaharia 1, 1). Se trăgea din seminția lui Levi și pare să fi fost și preot (Neemia 12, 4.16).",
+      "A trăit după robia babilonică, în anii în care o parte dintre iudei se întorseseră în țara lor. Și-a început probabil slujirea de proroc în anul al doilea al domniei lui Darie, regele perșilor, adică pe la anul 520 înainte de Hristos. I-a fost contemporan Sfântului Proroc Agheu, pomenit la 16 decembrie. Împreună cu el, l-a îmbărbătat pe Zorobabel și pe cei întorși din robie să ducă la capăt zidirea templului din Ierusalim.",
+      "Cartea lui are paisprezece capitole. Primele dintre ele cuprind vedeniile primite de proroc în timpul nopții, legate de întoarcerea poporului din exil. Într-una dintre aceste vedenii, el vede o secere care zboară prin văzduh și lovește casele hoților și ale celor ce jură strâmb (Zaharia 5, 1-3); de aici îi vine, în tradiția grecească, numele de „cel ce a văzut secera”. Creștinii citesc cu mare luare-aminte vestirea că Împăratul va veni în Ierusalim blând, călare pe mânzul unei asine (Zaharia 9, 9), vestire împlinită la intrarea Domnului în cetate. După tâlcuirea păstrată în Biserică, aceeași carte vorbește și despre cei treizeci de arginți ai vânzării și despre Cel pe Care L-au străpuns (Zaharia 11, 12-13 și 12, 10). Un condac grecesc al zilei îl asemuiește cu o făclie aprinsă de Duhul Sfânt, care a vestit dinainte smerenia Mântuitorului.",
+      "După tradiție, Zaharia a ajuns la adânci bătrâneți, a murit în pace și a fost îngropat lângă Ierusalim, alături de prorocul Agheu. Istoricul Sozomen povestește că, pe vremea împăratului Honorius, prorocul i s-a arătat în vis unui țăran dintr-un sat de lângă Eleuteropolis, în Palestina, și i-a spus unde să sape. Trupul a fost aflat neputrezit, iar la picioarele lui era îngropat un copil în veșminte împărătești. Se spune că moaștele au fost duse mai târziu la Constantinopol, în biserica Sfântului Apostol Iacob, fratele Domnului. Prorocul care a văzut de departe venirea lui Hristos ne amintește, chiar prin numele lui, că Dumnezeu nu Își uită poporul."
      ]
     }
    ],
@@ -2829,6 +3747,53 @@
      "kind": "church site",
      "readOnly": true,
      "note": "Basilica News Agency of the Romanian Patriarchate; only a short extract was retrievable; facts only"
+    },
+    {
+     "id": "n1",
+     "title": "Prophet Zachariah (February 8)",
+     "url": "https://www.oca.org/saints/lives/1987/02/08/100463-prophet-zachariah",
+     "kind": "church site",
+     "readOnly": true,
+     "note": "Orthodox Church in America, Lives of the Saints; facts only"
+    },
+    {
+     "id": "n2",
+     "title": "Zechariah the Prophet (February 8)",
+     "url": "https://www.goarch.org/chapel/saints?contentid=420",
+     "kind": "church site",
+     "readOnly": true,
+     "note": "Greek Orthodox Archdiocese of America; synaxarion reading and hymns (c) Holy Transfiguration Monastery; facts only"
+    },
+    {
+     "id": "n3",
+     "title": "Zechariah",
+     "url": "https://orthodoxwiki.org/Zechariah",
+     "kind": "encyclopedia",
+     "readOnly": true,
+     "note": "OrthodoxWiki; facts only"
+    },
+    {
+     "id": "n4",
+     "title": "Zechariah (Hebrew prophet)",
+     "url": "https://en.wikipedia.org/wiki/Zechariah_(Hebrew_prophet)",
+     "kind": "encyclopedia",
+     "note": "CC BY-SA; facts only"
+    },
+    {
+     "id": "n5",
+     "title": "Zaharia (profet)",
+     "url": "https://ro.wikipedia.org/wiki/Zaharia_(profet)",
+     "kind": "encyclopedia",
+     "readOnly": true,
+     "note": "CC BY-SA; facts only"
+    },
+    {
+     "id": "n6",
+     "title": "Sozomen, Ecclesiastical History, Book IX, ch. 16-17 (NPNF II, vol. 2)",
+     "url": "https://www.newadvent.org/fathers/26029.htm",
+     "kind": "public-domain book",
+     "publicDomain": true,
+     "note": "Sozomen (5th century), translated by Chester D. Hartranft, Nicene and Post-Nicene Fathers, Second Series, vol. 2, 1890; US public domain (published before 1931)"
     }
    ],
    "facts": [
@@ -3106,13 +4071,165 @@
       "s2",
       "s4"
      ]
+    },
+    {
+     "claim": "The Prophet Zechariah (Zaharia) is commemorated on February 8 (8 februarie) in the Orthodox calendar, including the Romanian one",
+     "sources": [
+      "n1",
+      "n2",
+      "n4",
+      "s9"
+     ]
+    },
+    {
+     "claim": "His book is the eleventh of the twelve Minor Prophets of the Old Testament",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "He must not be confused with Zechariah the father of John the Baptist",
+     "sources": [
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "The name Zechariah means 'God (Yah) remembers'",
+     "sources": [
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "In Zaharia 1, 1 he is called son of Berechiah (Barahia) and grandson of Iddo (Ido)",
+     "sources": [
+      "n2",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "He was of the tribe of Levi and seems to have been a priest (Neemia 12, 4.16)",
+     "sources": [
+      "n1",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "He prophesied after the Babylonian captivity, when the exiles had returned",
+     "sources": [
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "His prophetic activity probably began in the second year of Darius, king of Persia, about 520 BC",
+     "sources": [
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "He was a contemporary of the Prophet Haggai (Agheu), commemorated on December 16 (16 decembrie)",
+     "sources": [
+      "n1",
+      "n2",
+      "n5"
+     ]
+    },
+    {
+     "claim": "He encouraged Zerubbabel (Zorobabel) and the returned exiles in the rebuilding of the Temple in Jerusalem",
+     "sources": [
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "His book has fourteen chapters",
+     "sources": [
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "The first chapters contain night visions concerned with the return from exile",
+     "sources": [
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "The title 'Sickle-Seer' comes from his vision of a flying sickle destroying thieves and perjurers (Zaharia 5, 1-3)",
+     "sources": [
+      "n1"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "He foretold the Entry of the Lord into Jerusalem on a colt, the foal of an ass (Zaharia 9, 9)",
+     "sources": [
+      "n1",
+      "n3"
+     ]
+    },
+    {
+     "claim": "Church interpretation: the book also speaks of the thirty pieces of silver (Zaharia 11, 12-13) and of the piercing of the Saviour (Zaharia 12, 10)",
+     "sources": [
+      "n1"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Kontakion: he is likened to a lamp lit by the Spirit, who prefigured the Saviour's condescension toward us",
+     "sources": [
+      "n2"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Tradition: he lived to old age, died in peace and was buried near Jerusalem beside the Prophet Haggai",
+     "sources": [
+      "n1",
+      "n3"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Sozomen: under Emperor Honorius the prophet appeared in a dream to a peasant near Eleutheropolis in Palestine and showed him where his tomb was",
+     "sources": [
+      "n2",
+      "n6"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "The body was found incorrupt/sound, with a child in royal garments buried at his feet",
+     "sources": [
+      "n1",
+      "n2",
+      "n6"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Tradition: the relics were later transferred to the church of St James the Brother of the Lord in Constantinople",
+     "sources": [
+      "n1"
+     ],
+     "tradition": true
     }
    ]
   },
   {
    "day": "02-09",
    "saints": [
-    "Sfântul Mucenic Nichifor"
+    "Sfântul Mucenic Nichifor",
+    "Sfinții Mucenici Marcel și Pangratie"
    ],
    "title": "Sfântul Mucenic Nichifor",
    "sections": [
@@ -3156,6 +4273,15 @@
      "heading": "De ce îl pomenim",
      "paragraphs": [
       "Sfântul Nichifor nu a fost slujitor al altarului, ci un mirean. Biserica îl cinstește pentru că a căutat împăcarea cu răbdare, fără să se rușineze că cere iertare de mai multe ori, și pentru că a rămas credincios lui Hristos tocmai în clipa în care altul, încercat deja în chinuri, a căzut. Pomenirea lui arată că smerenia și iertarea țin de mărturisirea credinței la fel de mult ca îndrăzneala în fața prigonitorilor. Numele său de „purtător de biruință” i se cuvine unui om care a biruit mai întâi mânia și mândria, iar apoi frica de moarte."
+     ]
+    },
+    {
+     "heading": "Sfinții Mucenici Marcel și Pangratie, ucenicii Apostolului Petru",
+     "paragraphs": [
+      "În aceeași zi, calendarul îi pomenește pe Sfinții Mucenici Marcel și Pangratie, doi ierarhi din primul veac creștin, ucenici ai Sfântului Apostol Petru. Calendarele ortodoxe îi trec la 9 februarie împreună cu un al treilea episcop, Filagrie al Ciprului: toți trei au fost hirotoniți de Apostolul Petru și și-au dat viața pentru că au vestit credința în Hristos printre păgâni. Marcel a păstorit în Sicilia, iar Pangratie a fost episcop în cetatea Taormina, pe aceeași insulă.",
+      "Viața lor a ajuns la noi mai ales prin tradiție. După tradiție, Marcel și Pangratie erau tată și fiu și se trăgeau din Antiohia. Se povestește că familia, auzind de minunile Mântuitorului, a mers la Ierusalim și s-a apropiat de Sfântul Apostol Petru. Botezul l-au primit mai târziu: unele sinaxare spun că de la Petru însuși, altele că de la unul dintre apostoli, venit la Antiohia.",
+      "Pangratie s-a retras apoi într-o peșteră din Pont, ca să trăiască în rugăciune. Acolo l-a găsit Apostolul Petru, care l-a luat cu sine și l-a făcut episcop al Taorminei; unele vieți spun că la hirotonie a fost de față și Sfântul Apostol Pavel. Noul ierarh a propovăduit cu multă râvnă. Se spune că într-o singură lună s-a ridicat acolo o biserică și că aproape toți locuitorii cetății și ai ținutului din jur au primit credința. Despre moartea lui, izvoarele nu se potrivesc: după unele, păgânii l-au omorât cu pietre; după altele, a fost ucis de o ceată de montaniști, adepți ai unei erezii.",
+      "Despre Marcel se știu și mai puține lucruri. Se povestește că a adus la Hristos mulți păgâni greci din Sicilia. O relatare păstrează știrea că și-a încheiat viața în pace, însă calendarul Bisericii îl cinstește împreună cu fiul său, în rândul sfinților mucenici. Sfântul Pangratie este socotit ocrotitorul orașului Taormina, unde o biserică îi poartă numele, iar cea mai mare parte a moaștelor sale se păstrează la Roma. Biserica îl mai prăznuiește o dată, la 9 iulie, zi pe care tradiția o leagă de mucenicia lui. Amândoi au rămas în amintirea credincioșilor printre cei dintâi vestitori ai Evangheliei în Sicilia."
      ]
     }
    ],
@@ -3245,6 +4371,43 @@
      "title": "February 9 (OrthodoxWiki)",
      "url": "https://en.orthodoxwiki.org/February_9",
      "kind": "calendar"
+    },
+    {
+     "id": "n1",
+     "title": "Lives of all saints commemorated on February 9: Hieromartyrs Marcellus, Bishop of Sicily, Philagrius, Bishop of Cyprus, and Pancratius, Bishop of Taoromina (OCA)",
+     "url": "https://www.oca.org/saints/all-lives/2022/02/09/100465-leavetaking-of-the-meeting-of-our-lord-in-the-temple",
+     "kind": "church site"
+    },
+    {
+     "id": "n2",
+     "title": "Pancras of Taormina (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Pancras_of_Taormina",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n3",
+     "title": "Holy Hieromartyrs Markellos of Sicily, Philagrios of Cyprus and Pankratios of Taormina (Orthodox Christianity Then and Now)",
+     "url": "https://www.johnsanidopoulos.com/2016/02/holy-hieromartyrs-markellos-of-sicily.html",
+     "kind": "reference"
+    },
+    {
+     "id": "n4",
+     "title": "July 9: The Priestly-Martyr Pancratius, Bishop of Taormina (Apostoliki Diakonia of the Church of Greece)",
+     "url": "https://apostoliki-diakonia.gr/en/eortologio/july-en/9-ioulios-en/",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n5",
+     "title": "Hieromartyr Pancratius of Taormina, Sicily (Pravoslavie.ru)",
+     "url": "https://pravoslavie.ru/54979.html",
+     "kind": "church site"
+    },
+    {
+     "id": "n6",
+     "title": "Pancrácio de Taormina (OrthodoxWiki, Portuguese)",
+     "url": "https://pt.orthodoxwiki.org/Pancr%C3%A1cio_de_Taormina",
+     "kind": "encyclopedia"
     }
    ],
    "facts": [
@@ -3470,6 +4633,165 @@
      "sources": [
       "s3",
       "s11"
+     ]
+    },
+    {
+     "claim": "Marcellus and Pancratius were bishops of the 1st century and disciples of the Apostle Peter",
+     "sources": [
+      "n1",
+      "s7",
+      "n3"
+     ]
+    },
+    {
+     "claim": "They are commemorated on 9 February together with Philagrius, bishop of Cyprus",
+     "sources": [
+      "n1",
+      "s7",
+      "n2"
+     ]
+    },
+    {
+     "claim": "All three were made bishops by the Apostle Peter and were put to death for spreading the faith of Christ among the pagans",
+     "sources": [
+      "n1",
+      "s7"
+     ]
+    },
+    {
+     "claim": "Marcellus was bishop of Sicily; Pancratius was bishop of Taormina in Sicily",
+     "sources": [
+      "n1",
+      "n3",
+      "s7"
+     ]
+    },
+    {
+     "claim": "Their surviving lives are largely legendary, handed down by tradition",
+     "sources": [
+      "n2"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "According to tradition, Marcellus was the father of Pancratius",
+     "sources": [
+      "n3",
+      "n4"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "The family came from Antioch",
+     "sources": [
+      "n3",
+      "n4",
+      "n5",
+      "n6"
+     ]
+    },
+    {
+     "claim": "Having heard of Christ's miracles, the family went to Jerusalem and became close to the Apostle Peter",
+     "sources": [
+      "n3",
+      "n4",
+      "n5",
+      "n6"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Some accounts say they were baptized by Peter himself, others by one of the apostles who came to Antioch",
+     "sources": [
+      "n3",
+      "n4",
+      "n5",
+      "n6"
+     ]
+    },
+    {
+     "claim": "Pancratius withdrew to a cave in Pontus to live in prayer, where the Apostle Peter found him",
+     "sources": [
+      "n2",
+      "n5",
+      "n6"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Peter made Pancratius bishop of Taormina; some lives say Peter and Paul ordained him together in Sicily",
+     "sources": [
+      "n2",
+      "n4",
+      "n5",
+      "n6"
+     ]
+    },
+    {
+     "claim": "A church was built in Taormina within a single month (thirty days) and almost all the people of the city and surroundings accepted the faith",
+     "sources": [
+      "n4",
+      "n5",
+      "n6"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "One version: Pancratius was stoned to death by pagans",
+     "sources": [
+      "n2",
+      "n5",
+      "n6"
+     ]
+    },
+    {
+     "claim": "Another version: Pancratius was killed by Montanists, followers of a heresy",
+     "sources": [
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Marcellus converted many Greek pagans in Sicily",
+     "sources": [
+      "n3"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "One account says Marcellus ended his life in peace",
+     "sources": [
+      "n3"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Pancratius is the patron of Taormina, where a church is dedicated to him",
+     "sources": [
+      "n2",
+      "n5"
+     ]
+    },
+    {
+     "claim": "The largest part of his relics is kept in Rome",
+     "sources": [
+      "n2",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Pancratius is also commemorated on 9 July, the traditional day of his martyrdom",
+     "sources": [
+      "n2",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Pancratius is remembered among the first saints and preachers of Christianity in Sicily, as first bishop of Taormina",
+     "sources": [
+      "n2",
+      "n5"
      ]
     }
    ]
@@ -4194,7 +5516,8 @@
   {
    "day": "02-12",
    "saints": [
-    "Sfântul Ierarh Meletie, Arhiepiscopul Antiohiei"
+    "Sfântul Ierarh Meletie, Arhiepiscopul Antiohiei",
+    "Sfântul Mucenic Hristea"
    ],
    "title": "Sfântul Ierarh Meletie, Arhiepiscopul Antiohiei",
    "years": {
@@ -4242,6 +5565,15 @@
      "paragraphs": [
       "Sfântul Meletie a trăit într-o vreme de mari neînțelegeri despre credință și a îndurat trei exiluri fără să răspundă cu ură. Biserica îl cinstește ca mărturisitor al Preasfintei Treimi și ca păstor blând, care a căutat până la capăt unitatea turmei sale. Viața lui arată că dreapta credință și bunătatea merg împreună, iar răbdarea în necazuri aduce roade la vremea ei."
      ]
+    },
+    {
+     "heading": "Sfântul Mucenic Hristea, grădinarul din Constantinopol",
+     "paragraphs": [
+      "Pe 12 februarie este pomenit și Sfântul Mucenic Hristea, unul dintre noii mucenici din vremea stăpânirii otomane. Era de neam albanez și își ducea traiul lucrând grădinile. Pe la patruzeci de ani a pornit spre Constantinopol, nădăjduind să afle acolo un câștig mai bun, și își vindea roadele în piața marii cetăți.",
+      "Într-o zi, un turc s-a tocmit cu el ca să-i cumpere toate merele, dar cei doi nu au căzut la învoială asupra prețului. Mâniat, cumpărătorul l-a dus la judecată și a spus că grădinarul și-ar fi arătat dorința de a trece la islam. Au fost aduși și martori mincinoși, care au întărit această pâră. Hristea a răspuns că este creștin și că nu a rostit niciodată asemenea vorbe. Judecătorul nu l-a crezut, fiindcă mărturia unui creștin nu avea atunci aceeași greutate ca a martorilor musulmani.",
+      "Mucenicul a fost bătut cu asprime, apoi aruncat în temniță și ferecat în lanțuri. Acolo l-a aflat monahul Chesarie Dapontes, om învățat și scriitor cunoscut, care a izbutit să-l scape de legături și i-a adus ceva de mâncare. Hristea nu a vrut să guste nimic: nu mai aștepta să rămână în viață și voia să plece la Hristos flămând și însetat. Înainte de a fi dus la moarte, i-a încredințat monahului o pilă de metal, ca s-o vândă și să se facă din banii aceia slujbe de pomenire pentru sufletul lui. Prologul de la Ohrida, alcătuit de Sfântul Nicolae Velimirovici, vorbește în schimb despre o legătură de bani dată unui alt întemnițat. După tradiție, chiar Chesarie a pus în scris pătimirea lui.",
+      "Pentru că a rămas neclintit în credința ortodoxă, a fost osândit la moarte, iar la 12 februarie 1748 i s-a tăiat capul. Un om simplu, care își câștiga pâinea din munca pământului, a arătat în ceasul încercării o tărie pe care nu o dau nici averea, nici învățătura, ci dragostea de Hristos. De aceea credincioșii îl cinstesc printre noii mucenici, ca pe un mărturisitor smerit al credinței."
+     ]
     }
    ],
    "sources": [
@@ -4277,6 +5609,46 @@
      "title": "Meletie al Antiohiei",
      "url": "https://ro.wikipedia.org/wiki/Meletie_al_Antiohiei",
      "kind": "encyclopedia"
+    },
+    {
+     "id": "n1",
+     "title": "Sfântul Mucenic Hristea (Doxologia, calendar ortodox, 12 februarie)",
+     "url": "https://doxologia.ro/sfantul-mucenic-hristea",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n2",
+     "title": "Saint Kristo the Gardener of Albania (OCA, Lives of the Saints)",
+     "url": "https://www.oca.org/saints/lives/1989/02/12/100511-saint-kristo-the-gardener-of-albania",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n3",
+     "title": "Saint Christos the Arvanid",
+     "url": "https://en.wikipedia.org/wiki/Saint_Christos_the_Arvanid",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n4",
+     "title": "Holy New Martyr Christos the Gardener (+ 1748), after St. Nikodemos the Hagiorite (John Sanidopoulos, Mystagogy)",
+     "url": "https://www.johnsanidopoulos.com/2011/02/new-martyr-christos-gardener.html",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n5",
+     "title": "February 12 (OrthodoxWiki)",
+     "url": "https://en.orthodoxwiki.org/February_12",
+     "kind": "reference"
+    },
+    {
+     "id": "n6",
+     "title": "Holy New Martyr Kristo (Prologue from Ochrid, St. Nikolai Velimirovich)",
+     "url": "https://ochrid.com/saints/holy-new-martyr-kristo",
+     "kind": "church site",
+     "readOnly": true
     }
    ],
    "facts": [
@@ -4575,13 +5947,164 @@
       "s4",
       "s5"
      ]
+    },
+    {
+     "claim": "The martyr Hristea (Christos/Kristo the Gardener) is commemorated on 12 February as a new martyr",
+     "sources": [
+      "n1",
+      "n2",
+      "n5"
+     ]
+    },
+    {
+     "claim": "He lived under Ottoman (Turkish) rule",
+     "sources": [
+      "n3",
+      "n6"
+     ]
+    },
+    {
+     "claim": "He was Albanian by origin",
+     "sources": [
+      "n2",
+      "n3",
+      "n4",
+      "n6"
+     ]
+    },
+    {
+     "claim": "He worked as a gardener",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n4",
+      "n6"
+     ]
+    },
+    {
+     "claim": "At the age of forty he went to Constantinople seeking better earnings",
+     "sources": [
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "He lived in Constantinople and sold his produce there",
+     "sources": [
+      "n1",
+      "n4",
+      "n6"
+     ]
+    },
+    {
+     "claim": "A Turk wanted to buy all his apples but they could not agree on the price",
+     "sources": [
+      "n2",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "The angry buyer accused him before the judge of having said he wished to become a Muslim",
+     "sources": [
+      "n2",
+      "n3",
+      "n4",
+      "n6"
+     ]
+    },
+    {
+     "claim": "False witnesses supported the accusation",
+     "sources": [
+      "n2",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "He answered that he was a Christian and had never said such a thing",
+     "sources": [
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "His testimony was discounted because he was a Christian contradicted by Muslim witnesses",
+     "sources": [
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "He was beaten, put in prison and chained",
+     "sources": [
+      "n2",
+      "n4",
+      "n6"
+     ]
+    },
+    {
+     "claim": "The learned monk and writer Kaisarios Dapontes found him in prison, freed him from his bonds and brought him food",
+     "sources": [
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "He refused the food, saying he did not expect to live and would rather die hungry and thirsty for Christ",
+     "sources": [
+      "n2",
+      "n3",
+      "n4",
+      "n6"
+     ]
+    },
+    {
+     "claim": "He gave Dapontes a metal file to be sold (or offered) so that memorial services would be held for him",
+     "sources": [
+      "n2",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "The Prologue from Ochrid of St. Nikolai Velimirovich speaks instead of a bundle of money given to a fellow prisoner for memorial liturgies",
+     "sources": [
+      "n6"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Dapontes himself recorded the martyrdom (per the account after St. Nikodemos the Hagiorite)",
+     "sources": [
+      "n4"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Because he refused to abandon the Orthodox faith he was sentenced and beheaded on 12 February 1748",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "He is venerated among the new martyrs",
+     "sources": [
+      "n2",
+      "n3",
+      "n5"
+     ]
     }
    ]
   },
   {
    "day": "02-13",
    "saints": [
-    "Sfântul Cuvios Martinian"
+    "Sfântul Cuvios Martinian",
+    "Sfinții Apostoli Acvila și Priscila"
    ],
    "title": "Sfântul Cuvios Martinian",
    "sections": [
@@ -4627,6 +6150,20 @@
      "paragraphs": [
       "Sfântul Martinian nu a fost un om fără slăbiciuni, iar Viața lui nu ascunde că a stat la un pas de cădere. Biserica îl cinstește pentru că, în ceasul cel greu, și-a adus aminte de Dumnezeu și a ales curăția cu prețul durerii. Fuga lui din loc în loc arată smerenia celui care nu se mai bizuie pe propriile puteri. Iar Zoe și Fotinia, care au intrat în viața lui ca ispită și ca primejdie, au ajuns și ele sfinte, semn că pocăința și răbdarea pot schimba cu totul drumul unui om."
      ]
+    },
+    {
+     "heading": "Sfinții Apostoli Acvila și Priscila, gazdele lui Pavel",
+     "paragraphs": [
+      "Pe 13 februarie sunt pomeniți și Sfinții Apostoli Acvila și Priscila, doi soți din vremea Apostolilor, despre care vorbește Noul Testament. Acvila era iudeu, născut în Pont, ținutul de pe țărmul Mării Negre. Priscila, numită uneori și Prisca, era soția lui. Amândoi trăiau la Roma și își câștigau pâinea făcând corturi. Pe la anul 49 sau 50, când împăratul Claudiu i-a alungat pe iudei din Roma, au plecat și ei și s-au așezat la Corint.",
+      "Cartea Faptelor Apostolilor povestește că acolo a ajuns la ei Sfântul Apostol Pavel, venit de la Atena (Fapte 18, 1-3). Fiindcă avea același meșteșug, a rămas în casa lor și lucra alături de ei. Sinaxarul spune că de la el au primit Botezul, deși nu se știe sigur când au venit la credință. De atunci i-au fost tovarăși de drum și de osteneală. L-au însoțit la Efes, iar acolo l-au auzit în sinagogă pe Apolo, un iudeu din Alexandria, priceput în Scripturi, care cunoștea însă doar botezul lui Ioan. L-au chemat deoparte și i-au lămurit mai deplin calea lui Dumnezeu (Fapte 18, 24-26)."
+     ]
+    },
+    {
+     "heading": "Biserica din casa Sfinților Acvila și Priscila",
+     "paragraphs": [
+      "În casa lor din Efes se aduna o obște de credincioși, iar Pavel le trimite corintenilor salutări și din partea lor (1 Corinteni 16, 19). După moartea lui Claudiu s-au întors la Roma, unde credincioșii se adunau tot în casa lor. În Epistola către Romani, Apostolul îi numește împreună-lucrători ai săi în Hristos Iisus și mărturisește că și-au pus viața în primejdie pentru el, așa că nu doar el, ci toate Bisericile dintre neamuri le sunt recunoscătoare (Romani 16, 3-5). Mai târziu îi aflăm din nou la Efes, căci Pavel îi salută în a doua epistolă către Timotei (2 Timotei 4, 19). Scriptura îi amintește mereu împreună, iar de câteva ori o pune pe Priscila înaintea soțului ei.",
+      "Tradiția Bisericii îl numără pe Acvila între cei Șaptezeci de apostoli. După tradiție, Pavel l-a rânduit episcop în Asia, iar el a vestit Evanghelia prin Asia, Ahaia și Heracleea, întărindu-i pe cei de curând botezați și hirotonind preoți, cu Priscila mereu alături. Sinaxarul adaugă că amândoi au săvârșit multe minuni și că, prinși de păgâni, au murit împreună ca mucenici, tăiați cu sabia. Sfântul Acvila are și o pomenire numai a lui, la 14 iulie. În cei doi, credincioșii văd o căsnicie dăruită cu totul lui Hristos, o casă deschisă pentru frați și o prietenie statornică față de Apostolul neamurilor."
+     ]
     }
    ],
    "sources": [
@@ -4671,6 +6208,34 @@
      "title": "February 13: The Venerable Martinian (Apostoliki Diakonia, after the Prologue of Ohrid)",
      "url": "https://apostoliki-diakonia.gr/en/eortologio/february-en/13-february-en/",
      "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n1",
+     "title": "Priscilla and Aquila (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/Priscilla_and_Aquila",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n2",
+     "title": "Apostle Aquila of the Seventy (OCA, Lives of the Saints)",
+     "url": "https://www.oca.org/saints/lives/2026/07/14/101950-apostle-aquila-of-the-seventy",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n3",
+     "title": "Anthony Maas, Aquila and Priscilla, The Catholic Encyclopedia, vol. 1 (1907)",
+     "url": "https://www.newadvent.org/cathen/01661b.htm",
+     "kind": "public-domain book",
+     "publicDomain": true,
+     "note": "Anthony Maas, The Catholic Encyclopedia, vol. 1, New York: Robert Appleton Company, 1907; US public domain (published before 1931)"
+    },
+    {
+     "id": "n4",
+     "title": "Synaxarion of the Holy Apostles and Martyrs Aquila and Priscilla of the Seventy (Mystagogy, John Sanidopoulos)",
+     "url": "https://www.johnsanidopoulos.com/2017/02/synaxarion-of-holy-apostles-and-martyrs.html",
+     "kind": "reference",
      "readOnly": true
     }
    ],
@@ -4971,13 +6536,173 @@
       "s2",
       "s3"
      ]
+    },
+    {
+     "claim": "Aquila and Priscilla were a married couple of the apostolic age mentioned in the New Testament, commemorated together on February 13 in the Orthodox Church",
+     "sources": [
+      "n1",
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Aquila was a Jew, a native of Pontus, on the Black Sea",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Priscilla is also called Prisca",
+     "sources": [
+      "n1",
+      "n3"
+     ]
+    },
+    {
+     "claim": "They lived in Rome and were tentmakers by trade",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "They left Rome when Emperor Claudius expelled the Jews, around the year 49 or 50, and settled in Corinth",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "Acts (Fapte 18, 1-3): Paul came to Corinth from Athens, met them, lodged with them and worked with them because he had the same trade",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "The Synaxarion says they were baptized by Paul; the time of their conversion is otherwise not known",
+     "sources": [
+      "n2",
+      "n4",
+      "n3"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "They accompanied Paul to Ephesus",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "Acts (Fapte 18, 24-26): at Ephesus they heard Apollos, a Jew of Alexandria learned in the Scriptures who knew only the baptism of John, in the synagogue, took him aside and explained the way of God more accurately",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "A church met in their house; Paul sends their greetings to the Corinthians (1 Corinteni 16, 19)",
+     "sources": [
+      "n1",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "After Claudius died they returned to Rome, where a church also met in their house (Romani 16, 3-5)",
+     "sources": [
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "In Romans 16 (Romani 16, 3-5) Paul calls them his co-workers in Christ Jesus, says they risked their lives for him and that all the churches of the Gentiles thank them",
+     "sources": [
+      "n1",
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Later they were again at Ephesus; Paul greets them in 2 Timothy (2 Timotei 4, 19)",
+     "sources": [
+      "n1",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Scripture always names them together, and several times names Priscilla before Aquila",
+     "sources": [
+      "n1",
+      "n3"
+     ]
+    },
+    {
+     "claim": "Church tradition counts Aquila among the Seventy apostles",
+     "sources": [
+      "n1",
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Pious tradition: Paul made Aquila a bishop in Asia",
+     "sources": [
+      "n1",
+      "n2"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Pious tradition: Aquila preached in Asia, Achaia and Heraclea, confirmed the newly baptized and ordained presbyters, with Priscilla helping him",
+     "sources": [
+      "n2"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Pious tradition (Synaxarion): they worked many miracles",
+     "sources": [
+      "n4"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Pious tradition: Aquila and Priscilla were martyred together; the Synaxarion says they were beheaded by unbelievers",
+     "sources": [
+      "n1",
+      "n2",
+      "n4"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Aquila is also commemorated alone on 14 July",
+     "sources": [
+      "n1",
+      "n2",
+      "n4"
+     ]
     }
    ]
   },
   {
    "day": "02-14",
    "saints": [
-    "Sfântul Cuvios Auxențiu"
+    "Sfântul Cuvios Auxențiu",
+    "Sfântul Cuvios Maron"
    ],
    "title": "Sfântul Cuvios Auxențiu",
    "sections": [
@@ -5029,6 +6754,15 @@
      "heading": "De ce îl pomenim",
      "paragraphs": [
       "Biserica îl cinstește pe Cuviosul Auxențiu ca pe un om care a lăsat onorurile palatului pentru tăcerea muntelui, fără să-și închidă inima față de cei care aveau nevoie de el. A fugit de laudă, dar a stat cu tărie de partea dreptei credințe atunci când i s-a cerut. În viața lui, smerenia și statornicia au mers mână în mână."
+     ]
+    },
+    {
+     "heading": "Sfântul Cuvios Maron, pustnicul din Siria",
+     "paragraphs": [
+      "Tot la 14 februarie, calendarul îl pomenește și pe Cuviosul Maron, unul dintre marii pustnici ai Siriei din secolul al IV-lea. S-a nevoit în ținutul cetății Cir, nu departe de Antiohia. Aproape tot ce știm despre el vine de la Teodoret, episcop al Cirului, care i-a închinat un capitol în cartea sa despre monahii Siriei.",
+      "Maron a ales să trăiască sub cerul liber. S-a așezat pe vârful unui deal unde păgânii aduseseră odinioară jertfe idolilor și a sfințit locul acela, închinându-l lui Dumnezeu. Avea și un cort mic, dar intra rar în el. Își petrecea zilele și nopțile în rugăciune, în priveghere și în post aspru, iar la ostenelile obișnuite ale pustnicilor adăuga și altele, alese de el. Era și preot, iar o scrisoare care i-a fost adresată îl numește „preot și monah”.",
+      "Teodoret scrie că Dumnezeu i-a dăruit harul vindecărilor, iar vestea despre el a adus la dânsul oameni din toate părțile. După mărturia lui, prin binecuvântarea cuviosului se stingeau frigurile, fugeau duhurile rele și se tămăduiau tot felul de boli. Maron îngrijea însă și sufletele: pe unul îl vindeca de lăcomie, pe altul de mânie, pe unii îi învăța înfrânarea și dreptatea, iar pe cei leneși îi îndemna la osteneală. Sub îndrumarea lui au crescut mulți ucenici și s-au ridicat mai multe mănăstiri în ținutul Cirului. Cel mai cunoscut dintre ucenici a fost Cuviosul Iacob, pustnicul din Cir. În Rusia, după tradiție, credincioșii îl chemau în ajutor mai ales în suferința frigurilor.",
+      "Tradiția îl socotește prieten al Sfântului Ioan Gură de Aur. S-a păstrat o scrisoare scurtă, atribuită marelui ierarh, în care acesta îi spune lui Maron că îl poartă mereu în suflet, îl roagă să-i scrie des și, mai presus de toate, să se roage pentru el. Cuviosul a trecut la Domnul la bătrânețe, după o boală scurtă. Anul nu este sigur, iar izvoarele dau date diferite, între 410 și 435. Teodoret povestește că satele din jur s-au certat pentru trupul lui, iar locuitorii unui sat mare l-au luat și au zidit deasupra mormântului o biserică încăpătoare. Mai târziu, pe valea râului Oronte, între Apameea și Emesa, a luat ființă o mănăstire care îi purta numele, Beit-Marun. De la ea și-au luat numele creștinii maroniți, care trăiesc astăzi mai ales în Liban. Cuviosul Maron rămâne chipul pustnicului care, fără acoperiș deasupra capului, a adus alinare trupurilor și sufletelor și a lăsat în urmă o mulțime de ucenici."
      ]
     }
    ],
@@ -5123,6 +6857,56 @@
      "title": "Stephen the Younger",
      "url": "https://en.wikipedia.org/wiki/Stephen_the_Younger",
      "kind": "encyclopedia"
+    },
+    {
+     "id": "n1",
+     "title": "Venerable Maron the Hermit of Syria (OCA, Lives of the Saints)",
+     "url": "https://www.oca.org/saints/lives/0999/02/14/100524-venerable-maron-the-hermit-of-syria",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n2",
+     "title": "Maron",
+     "url": "https://en.wikipedia.org/wiki/Maron",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n3",
+     "title": "Maron of Syria (OrthodoxWiki)",
+     "url": "https://orthodoxwiki.org/Maron_of_Syria",
+     "kind": "encyclopedia",
+     "readOnly": true
+    },
+    {
+     "id": "n4",
+     "title": "Saint Maron: Theodoret, Religious History 16, and the letter attributed to John Chrysostom (Luke Dysinger, OSB, teaching texts)",
+     "url": "https://www.ldysinger.com/@texts/0407_maron/01_maron-introd.htm",
+     "kind": "scholarly",
+     "readOnly": true
+    },
+    {
+     "id": "n5",
+     "title": "Alban Butler, Lives of the Fathers, Martyrs and Principal Saints: St. Maro, Abbot (February 14)",
+     "url": "https://sensusfidelium.com/the-lives-of-the-fathers-martyrs-and-other-principal-saints/february/st-maro/",
+     "kind": "public-domain book",
+     "note": "Alban Butler (d. 1773), Lives of the Saints, 1866 edition transcribed; US public domain (published before 1931). Read for facts only: the page itself does not name its edition.",
+     "readOnly": true
+    },
+    {
+     "id": "n6",
+     "title": "Catholic Encyclopedia (1910): Maronites",
+     "url": "https://www.newadvent.org/cathen/09683c.htm",
+     "kind": "public-domain book",
+     "publicDomain": true,
+     "note": "J. Labourt, The Catholic Encyclopedia, vol. 9, New York 1910; US public domain (published before 1931)"
+    },
+    {
+     "id": "n7",
+     "title": "Archpriest Grigory Dyachenko, February 14: Venerable Maron (transl. John Sanidopoulos, Mystagogy Resource Center)",
+     "url": "https://www.mystagogyresourcecenter.com/2025/02/february-day-14-venerable-maron.html",
+     "kind": "reference",
+     "readOnly": true
     }
    ],
    "facts": [
@@ -5387,13 +7171,206 @@
       "s12",
       "s13"
      ]
+    },
+    {
+     "claim": "Venerable Maron is commemorated on 14 February in the Orthodox Church",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "Maron was a Syrian hermit of the 4th century",
+     "sources": [
+      "n1",
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "He lived in the region of Cyrrhus (Cyr) in Syria, not far from Antioch",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n7"
+     ]
+    },
+    {
+     "claim": "Most of what is known of him comes from Theodoret, bishop of Cyrrhus, who devoted chapter 16 of his Religious History on the monks of Syria to him",
+     "sources": [
+      "n3",
+      "n4",
+      "n5",
+      "n6"
+     ]
+    },
+    {
+     "claim": "He lived almost always in the open air",
+     "sources": [
+      "n1",
+      "n2",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "He settled on a hilltop formerly used for pagan worship and consecrated that pagan precinct to God",
+     "sources": [
+      "n4",
+      "n5",
+      "n3",
+      "n7"
+     ]
+    },
+    {
+     "claim": "He had a small tent or hut which he seldom used",
+     "sources": [
+      "n4",
+      "n5",
+      "n7"
+     ]
+    },
+    {
+     "claim": "He spent his time in prayer, vigil and strict fasting and added labours of his own beyond the usual ascetic ones",
+     "sources": [
+      "n1",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "He was a priest; the letter attributed to John Chrysostom is addressed to Maron, presbyter and monk",
+     "sources": [
+      "n2",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Theodoret reports that God gave him the gift of healing and that his fame drew people from every side",
+     "sources": [
+      "n4",
+      "n1",
+      "n5"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "According to Theodoret, through his blessing fevers were quenched, demons put to flight and all kinds of diseases cured",
+     "sources": [
+      "n4",
+      "n1",
+      "n7"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "He also healed souls: greed, anger, intemperance and sloth, teaching self-control and justice",
+     "sources": [
+      "n4",
+      "n1",
+      "n7"
+     ]
+    },
+    {
+     "claim": "He had many disciples and founded several monasteries in the region of Cyrrhus",
+     "sources": [
+      "n1",
+      "n4",
+      "n5",
+      "n3"
+     ]
+    },
+    {
+     "claim": "His best-known disciple was James (Iacob) of Cyrrhus",
+     "sources": [
+      "n1",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "In Russia, by tradition, the faithful prayed to Saint Maron for healing from fever",
+     "sources": [
+      "n7"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "He is traditionally regarded as a friend of Saint John Chrysostom",
+     "sources": [
+      "n1",
+      "n3",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "A short letter attributed to John Chrysostom tells Maron that he carries him in his soul, asks him to write often and above all to pray for him",
+     "sources": [
+      "n4",
+      "n2",
+      "n5"
+     ]
+    },
+    {
+     "claim": "He died at an advanced age after a short illness",
+     "sources": [
+      "n4",
+      "n5",
+      "n7",
+      "n1"
+     ]
+    },
+    {
+     "claim": "The year of his death is uncertain; sources give dates between 410 (Wikipedia) and 435 (OrthodoxWiki), with 433 in Butler and before 423 in OCA",
+     "sources": [
+      "n2",
+      "n3",
+      "n5",
+      "n1"
+     ]
+    },
+    {
+     "claim": "Theodoret tells that neighbours contended for his body and a populous village took it and built a great shrine over his tomb",
+     "sources": [
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Later a monastery bearing his name, Beit-Marun, stood in the Orontes valley between Apamea and Emesa",
+     "sources": [
+      "n3",
+      "n6",
+      "n4"
+     ]
+    },
+    {
+     "claim": "The Maronites take their name from this monastery of Saint Maron",
+     "sources": [
+      "n2",
+      "n3",
+      "n4",
+      "n6"
+     ]
+    },
+    {
+     "claim": "The Maronites live today mainly in Lebanon",
+     "sources": [
+      "n3",
+      "n4"
+     ]
     }
    ]
   },
   {
    "day": "02-15",
    "saints": [
-    "Sfântul Apostol Onisim"
+    "Sfântul Apostol Onisim",
+    "Sfântul Cuvios Eusebiu"
    ],
    "title": "Sfântul Apostol Onisim",
    "sections": [
@@ -5439,6 +7416,15 @@
      "paragraphs": [
       "Biserica Ortodoxă îl prăznuiește pe Sfântul Apostol Onisim la 15 februarie. Este pomenit și la 4 ianuarie, în Soborul Sfinților Șaptezeci de Apostoli, precum și la 22 noiembrie, împreună cu Sfinții Apostoli Filimon și Arhip și cu Sfânta Apfia. În troparul zilei, credincioșii îi cer să mijlocească la Dumnezeul cel milostiv iertarea greșelilor, iar condacul îl asemuiește cu o rază care a luminat lumea, primind strălucirea ei de la Pavel.",
       "Viața lui Onisim arată cât de adânc poate schimba harul lui Dumnezeu un om. Un rob care fugea de pedeapsă a devenit ucenic iubit al unui apostol, frate al fostului său stăpân, păstor de suflete și, la sfârșit, mucenic. Numele lui, „cel folositor”, și-a aflat astfel deplinul înțeles: a fost de folos Bisericii prin slujire, prin propovăduire și prin jertfa vieții. De aceea Biserica îl pomenește cu dragoste și îl cheamă în rugăciunile ei."
+     ]
+    },
+    {
+     "heading": "Sfântul Cuvios Eusebiu, pustnicul din Siria",
+     "paragraphs": [
+      "Cinstirea acestei zile îl cuprinde și pe Sfântul Cuvios Eusebiu, un pustnic din Siria, altul decât istoricul Eusebiu de Cezareea, amintit în alte zile ale anului. A trăit în secolul al IV-lea și la începutul celui următor. Ce știm despre el vine mai ales de la Teodoret, episcopul Cirului, care l-a cunoscut în persoană și i-a scris viața în cartea sa despre monahii Siriei, la puțină vreme după ce bătrânul trecuse la Domnul.",
+      "Când era tânăr, Eusebiu s-a dat în grija unor bărbați încercați în nevoință și a deprins de la ei viața duhovnicească. Mai târziu a ales singurătatea și s-a retras pe o culme de munte, aproape de un sat mare numit Asiha, în ținutul Cirului. Și-a făcut acolo doar o îngrăditură din pietre puse una peste alta, fără lut între ele, și a rămas sub cerul liber până la sfârșitul vieții. Se îmbrăca în piei și mânca mazăre și bob muiate în apă, iar uneori câteva smochine uscate, ca să-și mai întărească trupul slăbit. Răbda fără cârtire gerul iernii și arșița verii. Teodoret scrie că trupul i se uscase atât de mult, încât brâul îi aluneca de pe mijloc, așa că a ajuns să și-l coasă de haină.",
+      "Cuviosul iubea liniștea și nu voia să-și abată mintea de la gândul la Dumnezeu. La început îi lăsa pe câțiva prieteni să intre la el și le vorbea din cuvintele Scripturii. Apoi a închis cu totul intrarea cu o piatră mare și nu mai vorbea decât printr-o mică deschizătură, fără să fie văzut, iar pe acolo își primea și puțina hrană. Teodoret mărturisește cu recunoștință că, într-o vreme când sfântul nu mai stătea de vorbă cu nimeni, pe el îl primea totuși și îl ținea îndelung, vorbindu-i despre cele cerești. Fiindcă tot mai mulți oameni veneau să-i ceară binecuvântarea, bătrânul, deși slab și înaintat în vârstă, a trecut peste zid și s-a mutat lângă o obște de monahi din apropiere, unde și-a făcut o mică îngrăditură într-un colț al zidului.",
+      "Egumenul acelei obști povestea că, în cele șapte săptămâni ale Postului Mare, Eusebiu nu mânca decât cincisprezece smochine uscate. A trăit mai bine de nouăzeci de ani, fără să-și slăbească nevoința, și a adormit în Domnul în prima jumătate a secolului al V-lea. Teodoret își încheie povestirea cerându-i rugăciunile, încredințat că sfântul este viu înaintea lui Dumnezeu. Pentru răbdarea lui statornică, numele Cuviosului Eusebiu a rămas în calendar ca o chemare la rugăciune neîncetată și la o viață simplă."
      ]
     }
    ],
@@ -5514,6 +7500,56 @@
      "kind": "public-domain book",
      "publicDomain": true,
      "note": "John McClintock and James Strong, Harper & Brothers, New York, 1870; US public domain (published before 1931)"
+    },
+    {
+     "id": "n1",
+     "title": "Venerable Eusebius the Hermit of Syria (OCA, Lives of the Saints)",
+     "url": "https://www.oca.org/saints/lives/2018/02/15/100530-venerable-eusebius-the-hermit-of-syria",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n2",
+     "title": "Eusebius the Hermit",
+     "url": "https://en.wikipedia.org/wiki/Eusebius_the_Hermit",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n3",
+     "title": "Theodoret von Cyrus, Mönchsgeschichte, Kap. 18: Eusebius (Bibliothek der Kirchenväter)",
+     "url": "https://bkv.unifr.ch/de/works/cpg-6221/versions/monchsgeschichte-bkv/divisions/20",
+     "kind": "public-domain book",
+     "note": "Theodoret of Cyrrhus, Religious History, German translation by Konstantin Gutberlet, Bibliothek der Kirchenväter, 1. Reihe, Band 50, München 1926; US public domain (published before 1931). Read for facts only: the page itself does not name its edition.",
+     "readOnly": true
+    },
+    {
+     "id": "n4",
+     "title": "Saint Eusebius the Hermit of Asikha (Theodoret, Religious History 18, English translation)",
+     "url": "https://www.johnsanidopoulos.com/2016/02/saint-eusebius-hermit-of-asikha.html",
+     "kind": "church site",
+     "readOnly": true,
+     "note": "English translation by R. M. Price (1985), copyrighted; facts only"
+    },
+    {
+     "id": "n5",
+     "title": "The Venerable Eusebius, February 15 (from the Prologue of Ohrid)",
+     "url": "https://www.orthodox.net/menaion-february/15-the-venerable-eusebius.html",
+     "kind": "church site",
+     "readOnly": true,
+     "note": "Prologue from Ochrid, Lazarica Press 1985; copyrighted, facts only"
+    },
+    {
+     "id": "n6",
+     "title": "Eusebius von Asicha (Ökumenisches Heiligenlexikon)",
+     "url": "https://www.heiligenlexikon.de/BiographienE/Eusebius_von_Asicha.html",
+     "kind": "encyclopedia",
+     "readOnly": true
+    },
+    {
+     "id": "n7",
+     "title": "February 15 (Eastern Orthodox liturgics)",
+     "url": "https://en.wikipedia.org/wiki/February_15_(Eastern_Orthodox_liturgics)",
+     "kind": "encyclopedia"
     }
    ],
    "facts": [
@@ -5754,13 +7790,140 @@
       "s3",
       "s5"
      ]
+    },
+    {
+     "claim": "The Venerable Eusebius commemorated on 15 February is a hermit of Syria, distinct from the historian Eusebius of Caesarea",
+     "sources": [
+      "n1",
+      "n2",
+      "n7"
+     ]
+    },
+    {
+     "claim": "He lived in the 4th century and into the beginning of the 5th",
+     "sources": [
+      "n1",
+      "n6",
+      "n7"
+     ]
+    },
+    {
+     "claim": "His life is known chiefly from Theodoret, bishop of Cyrrhus, who knew him personally and wrote about him in his history of the Syrian monks shortly after his death",
+     "sources": [
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "At first he placed himself under the guidance of experienced ascetics and learned the ascetic life from them",
+     "sources": [
+      "n3",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "He then withdrew to a mountain ridge near a large village called Asikha (Asicha), in the region of Cyrrhus in Syria",
+     "sources": [
+      "n1",
+      "n3",
+      "n4",
+      "n6"
+     ]
+    },
+    {
+     "claim": "He lived in the open air for the rest of his life inside an enclosure of stones not joined with clay",
+     "sources": [
+      "n3",
+      "n4",
+      "n1"
+     ]
+    },
+    {
+     "claim": "He wore skins and ate peas and beans soaked in water, and sometimes dried figs to support his weak body",
+     "sources": [
+      "n1",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "He patiently endured the winter cold and the summer heat",
+     "sources": [
+      "n1",
+      "n3",
+      "n5"
+     ]
+    },
+    {
+     "claim": "His body became so wasted that his belt slipped down, and he sewed it to his tunic",
+     "sources": [
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "He avoided company so as not to turn his mind from God; at first he let a few friends in and taught them from the divine Scriptures",
+     "sources": [
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Later he blocked the entrance with a large stone and spoke only through a small opening without being seen, through which he also received his food",
+     "sources": [
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "When he refused conversation to everyone, he still received Theodoret and kept him long, speaking of heavenly things",
+     "sources": [
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Because many came to ask his blessing, the old and weak man climbed over the wall and moved to a nearby community of monks, where he made a small enclosure in a corner of the wall",
+     "sources": [
+      "n1",
+      "n3",
+      "n4",
+      "n6"
+     ]
+    },
+    {
+     "claim": "The superior of that community said Eusebius ate only fifteen dried figs during the seven weeks of the Great Fast",
+     "sources": [
+      "n1",
+      "n3",
+      "n4",
+      "n2"
+     ]
+    },
+    {
+     "claim": "He lived more than ninety years and died in the first half of the 5th century",
+     "sources": [
+      "n3",
+      "n4",
+      "n5",
+      "n6"
+     ]
+    },
+    {
+     "claim": "Theodoret ends his account by asking for his intercession, confident that the saint lives with God",
+     "sources": [
+      "n3",
+      "n4"
+     ]
     }
    ]
   },
   {
    "day": "02-16",
    "saints": [
-    "Sfinții Mucenici Pamfil și Valentin"
+    "Sfinții Mucenici Pamfil și Valentin",
+    "Sfântul Ierarh Flavian"
    ],
    "title": "Sfinții Mucenici Pamfil și Valentin",
    "sections": [
@@ -5807,6 +7970,21 @@
      "heading": "De ce îi pomenim",
      "paragraphs": [
       "Acești mucenici veneau din locuri diferite, din Fenicia, din Ierusalim, din Egipt și din Capadocia, dar i-a unit aceeași credință. Sfântul Pamfil ne arată că iubirea pentru Sfânta Scriptură și pentru carte poate merge până la jertfa vieții. Iar Porfirie și Iulian, care au murit pentru că au voit să îngroape și să cinstească trupurile fraților lor, ne amintesc cât prețuiește înaintea lui Dumnezeu o faptă de milă făcută cu curaj."
+     ]
+    },
+    {
+     "heading": "Sfântul Ierarh Flavian, patriarhul Constantinopolului",
+     "paragraphs": [
+      "Pe 16 februarie este prăznuit și Sfântul Ierarh Flavian, numit și Mărturisitorul, care a păstorit Biserica Constantinopolului la mijlocul secolului al V-lea. Înainte de alegerea sa, slujea ca preot la marea biserică a capitalei, avea în grijă vasele sfinte și era cunoscut pentru viața lui curată. După moartea patriarhului Proclu, a fost ales în scaunul lui, în anul 446 după unele izvoare, în 447 după altele. Pe tron se afla atunci Teodosie al II-lea, a cărui soră, Pulheria, l-a sprijinit mereu pe noul patriarh.",
+      "Încă de la început și-a atras ura lui Hrisafie, eunucul care avea mare putere la curte, fiindcă a refuzat să-i dea aurul cerut pentru împărat. La 8 noiembrie 448, Flavian a condus în capitală un sinod local. Acolo episcopul Eusebiu al Dorileei l-a învinuit pe arhimandritul Eutihie, care susținea că în Hristos există o singură fire, cea dumnezeiască. Pentru că Eutihie nu a voit să recunoască cele două firi ale Domnului, sinodul l-a caterisit și l-a oprit de la împărtășire. Flavian a trimis o dare de seamă la Roma, iar papa Leon i-a răspuns prin epistola cunoscută drept Tomosul către Flavian."
+     ]
+    },
+    {
+     "heading": "Pătimirea și cinstirea Sfântului Flavian",
+     "paragraphs": [
+      "Eutihie s-a bucurat însă de ocrotirea lui Hrisafie și de sprijinul lui Dioscor, arhiepiscopul Alexandriei. Împăratul a convocat un nou sinod la Efes, care s-a deschis la 8 august 449, sub conducerea lui Dioscor. Eutihie a fost declarat acolo nevinovat, iar Flavian a fost osândit, caterisit și trimis în surghiun, deși legatul papei, Ilarie, s-a împotrivit. Izvoarele vechi spun că patriarhul a fost bătut cu cruzime în acele zile de o mulțime de călugări, chiar dacă autorii povestesc diferit împrejurările. A murit trei zile mai târziu, la 11 august 449, la Hypaepa, în Lidia, și a fost îngropat pe ascuns.",
+      "Papa Leon a numit adunarea de la Efes „sinod tâlhăresc” și a declarat nule hotărârile ei. După moartea lui Teodosie, în anul 450, Pulheria a revenit la conducere, cu soțul ei, împăratul Marcian. Atunci moaștele lui Flavian au fost aduse la Constantinopol, iar un cronicar spune că alaiul a semănat mai degrabă cu un triumf decât cu o înmormântare. În 451, Sinodul de la Calcedon, al IV-lea Ecumenic, l-a osândit pe Eutihie, a primit Tomosul lui Leon și l-a cinstit pe Flavian ca mucenic.",
+      "Unele calendare îl cinstesc și la 18 februarie, în aceeași zi cu Sfântul Leon cel Mare, care l-a apărat. Rămâne în amintirea Bisericii ca un păstor care a primit să sufere, dar nu a trecut sub tăcere adevărul că Hristos este deopotrivă Dumnezeu desăvârșit și om desăvârșit."
      ]
     }
    ],
@@ -5860,6 +8038,53 @@
      "title": "Pamfil din Cezareea",
      "url": "https://ro.wikipedia.org/wiki/Pamfil_din_Cezareea",
      "kind": "encyclopedia"
+    },
+    {
+     "id": "n1",
+     "title": "Flavian of Constantinople",
+     "url": "https://en.wikipedia.org/wiki/Flavian_of_Constantinople",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n2",
+     "title": "Flavian al Constantinopolului",
+     "url": "https://ro.wikipedia.org/wiki/Flavian_al_Constantinopolului",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n3",
+     "title": "Flavian the Confessor (OrthodoxWiki)",
+     "url": "https://orthodoxwiki.org/Flavian_the_Confessor",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n4",
+     "title": "Catholic Encyclopedia (1909), St. Flavian (F. M. Rudge), transcription on heiligenlexikon.de",
+     "url": "https://www.heiligenlexikon.de/CatholicEncyclopedia/Flavian_von_Konstantinopel.html",
+     "kind": "public-domain book",
+     "publicDomain": true,
+     "note": "Catholic Encyclopedia vol. 6, Robert Appleton Company, New York 1909, article by F. M. Rudge; US public domain (published before 1931)"
+    },
+    {
+     "id": "n5",
+     "title": "St. Flavian the Confessor the Patriarch of Constantinople (Pravoslavie.ru, text of the OCA)",
+     "url": "https://pravoslavie.ru/101257.html",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n6",
+     "title": "Saint Leo the Great, Pope of Rome (OCA, Lives of the Saints, 18 February)",
+     "url": "https://www.oca.org/saints/lives/2025/02/18/100573-saint-flavian-the-confessor-patriarch-of-constantinople",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n7",
+     "title": "Orthodox calendar, 16 February (Basilica, Romanian Patriarchate)",
+     "url": "https://basilica.ro/en/orthodox-calendar-february-16/",
+     "kind": "church site",
+     "readOnly": true
     }
    ],
    "facts": [
@@ -6083,13 +8308,206 @@
       "s3",
       "s5"
      ]
+    },
+    {
+     "claim": "The Romanian Orthodox calendar commemorates Saint Flavian the Confessor, Patriarch of Constantinople, on 16 February, together with Pamphilus and Valens",
+     "sources": [
+      "n7",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "Flavian is called the Confessor",
+     "sources": [
+      "n3",
+      "n5"
+     ]
+    },
+    {
+     "claim": "He was archbishop (patriarch) of Constantinople in the middle of the 5th century, until 449",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "He was a presbyter and keeper of the sacred vessels of the Great Church of Constantinople, known for the holiness of his life",
+     "sources": [
+      "n1",
+      "n2",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "He succeeded Patriarch Proclus after Proclus' death",
+     "sources": [
+      "n1",
+      "n3",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "His patriarchate began in 446 according to some sources (Wikipedia, OrthodoxWiki) and in 447 according to others (OCA)",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n6"
+     ]
+    },
+    {
+     "claim": "Theodosius II was emperor; his sister Pulcheria supported Flavian",
+     "sources": [
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "The eunuch Chrysaphius, powerful at court, demanded gold as a gift for the emperor; Flavian refused and Chrysaphius became his enemy",
+     "sources": [
+      "n1",
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "On 8 November 448 Flavian presided over a local synod at Constantinople, where Eusebius of Dorylaeum accused the archimandrite Eutyches",
+     "sources": [
+      "n1",
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Eutyches taught only one nature, the divine, in Christ",
+     "sources": [
+      "n3",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Eutyches refused to confess the two natures and was deposed and excommunicated",
+     "sources": [
+      "n4",
+      "n3",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Flavian sent a report to Pope Leo, who answered with his Dogmatic Letter, the Tome to Flavian",
+     "sources": [
+      "n4",
+      "n2",
+      "n6"
+     ]
+    },
+    {
+     "claim": "Eutyches was protected by Chrysaphius and supported by Dioscorus of Alexandria",
+     "sources": [
+      "n1",
+      "n3",
+      "n5"
+     ]
+    },
+    {
+     "claim": "The emperor summoned a new council at Ephesus, which assembled on 8 August 449 under the presidency of Dioscorus",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "At Ephesus Eutyches was acquitted, and Flavian was condemned, deposed and exiled",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "The papal legate Hilary protested against the condemnation of Flavian",
+     "sources": [
+      "n1",
+      "n4",
+      "n2"
+     ]
+    },
+    {
+     "claim": "Flavian was beaten at the council by monks (led by Barsauma); the exact circumstances are reported differently by the sources",
+     "sources": [
+      "n1",
+      "n3",
+      "n5"
+     ]
+    },
+    {
+     "claim": "He died three days later, on 11 August 449, at Hypaepa in Lydia, and was buried obscurely",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Pope Leo called the council of Ephesus a robber synod and declared its decisions void",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "After Theodosius II died in 450, Pulcheria returned to power with her husband Marcian, who became emperor",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "Flavian's relics were brought to Constantinople; a chronicler said it resembled a triumph more than a funeral",
+     "sources": [
+      "n1",
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "The Council of Chalcedon in 451, the Fourth Ecumenical Council, condemned Eutyches, confirmed Leo's Tome and honoured Flavian as a martyr",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n4",
+      "n6"
+     ]
+    },
+    {
+     "claim": "Flavian is also commemorated on 18 February, the day of Saint Leo the Great",
+     "sources": [
+      "n1",
+      "n3",
+      "n5",
+      "n6"
+     ]
     }
    ]
   },
   {
    "day": "02-17",
    "saints": [
-    "Sfântul Mare Mucenic Teodor Tiron"
+    "Sfântul Mare Mucenic Teodor Tiron",
+    "Sfânta Mariamna"
    ],
    "title": "Sfântul Mare Mucenic Teodor Tiron",
    "sections": [
@@ -6134,6 +8552,15 @@
      "heading": "De ce îl pomenim",
      "paragraphs": [
       "Biserica îl pomenește pe Sfântul Teodor ca pe un tânăr ostaș care a rămas credincios lui Hristos atunci când credința îl costa viața. Troparul lui îl asemuiește cu o pâine bine primită, adusă Sfintei Treimi prin focul muceniciei. Iar coliva din prima sâmbătă a Postului le amintește credincioșilor, an de an, că sfinții nu își uită frații rămași pe pământ și că postul este o pază a curăției sufletului."
+     ]
+    },
+    {
+     "heading": "Sfânta Mariamna, sora Apostolului Filip",
+     "paragraphs": [
+      "Pe 17 februarie este pomenită și Sfânta Mariamna, care a trăit în secolul I. Ea a fost sora Sfântului Apostol Filip, unul dintre cei doisprezece ucenici ai Mântuitorului, despre care Evanghelia după Ioan spune că era din Betsaida (Ioan 1, 44). Mariamna a rămas fecioară, închinându-și întreaga viață lui Hristos, și a mers alături de fratele ei și de Sfântul Apostol Bartolomeu, ajutându-i la vestirea Evangheliei. De aceea, după tradiție, i se mai spune și „fecioara apostolică”.",
+      "După Învierea Domnului, cei trei au pornit să propovăduiască prin cetățile Asiei Mici. Sinaxarul arată că s-au întâlnit și cu Sfântul Ioan Teologul, apoi au ajuns la Ierapole, în Frigia, unde locuitorii cinsteau șerpii și se închinau mai ales unei vipere mari. Acolo au fost primiți în casa unui credincios, iar mulți dintre localnici au părăsit idolii și au primit botezul. Se povestește că soția dregătorului cetății, grav bolnavă, s-a vindecat în chip minunat și a crezut în Hristos.",
+      "Mâniat de credința soției sale, dregătorul i-a arestat pe cei trei. Ei au fost târâți pe ulițe, bătuți și aruncați în închisoare. Sinaxarul spune că, atunci când slujitorii au vrut s-o dezbrace pe Mariamna ca s-o facă de rușine, trupul ei a fost învăluit de o flacără venită de la Dumnezeu, încât nimeni nu s-a mai putut apropia. Apostolul Filip a fost răstignit și și-a dat sufletul pe cruce, iar Bartolomeu a scăpat cu viață. Mariamna și-a îngropat fratele chiar acolo, la Ierapole.",
+      "Despre sfârșitul ei, izvoarele nu spun același lucru. După Sinaxar, Mariamna a plecat în Licaonia, tot în Asia Mică, a adus acolo pe mulți la credință și a trecut la Domnul în pace. Povestea de la Ierapole se regăsește și în Faptele lui Filip, o scriere veche din afara Sfintei Scripturi, alcătuită probabil în secolul al IV-lea; aceasta spune însă că Mariamna s-a îndreptat spre râul Iordan. Sinaxarul Bisericii din Constantinopol o pomenește la 17 februarie. Credincioșii văd în ea o femeie care a slujit Evanghelia cu îndrăzneală, lângă apostoli, și care nu și-a părăsit fratele nici în ceasul morții."
      ]
     }
    ],
@@ -6185,6 +8612,61 @@
      "id": "s7",
      "title": "Theodore's Saturday",
      "url": "https://en.wikipedia.org/wiki/Theodore's_Saturday",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n1",
+     "title": "Saint Mariamne the sister of the Apostle Philip (OCA, Lives of the Saints)",
+     "url": "https://www.oca.org/saints/lives/2023/02/17/100550-saint-mariamne-the-sister-of-the-apostle-philip",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n2",
+     "title": "Saint Mariamne, Sister of Saint Philip the Apostle (Synaxarion, 17 February)",
+     "url": "https://www.johnsanidopoulos.com/2018/02/saint-mariamne-sister-of-saint-philip.html",
+     "kind": "reference",
+     "readOnly": true,
+     "note": "English rendering of the Greek Synaxarion entry; facts only"
+    },
+    {
+     "id": "n3",
+     "title": "The Lois Drewer Calendar of Saints in Byzantine Manuscripts and Frescoes, February 17",
+     "url": "https://ima.princeton.edu/drewer/calendar/February/17",
+     "kind": "scholarly",
+     "note": "Princeton, Index of Medieval Art; cites Synaxarium Ecclesiae Constantinopolitanae, 17 Feb., par. 2"
+    },
+    {
+     "id": "n4",
+     "title": "Acts of Philip",
+     "url": "https://en.wikipedia.org/wiki/Acts_of_Philip",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n5",
+     "title": "The Acts of Philip (New Advent, Fathers)",
+     "url": "https://www.newadvent.org/fathers/0818.htm",
+     "kind": "reference",
+     "readOnly": true,
+     "note": "English translation of the apocryphal Acts of Philip; the page does not name its edition, so used for facts only"
+    },
+    {
+     "id": "n6",
+     "title": "February 17 (Eastern Orthodox liturgics)",
+     "url": "https://en.wikipedia.org/wiki/February_17_(Eastern_Orthodox_liturgics)",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n7",
+     "title": "Mariamna (Ökumenisches Heiligenlexikon)",
+     "url": "https://www.heiligenlexikon.de/BiographienM/Mariamna.html",
+     "kind": "reference",
+     "readOnly": true
+    },
+    {
+     "id": "n8",
+     "title": "Philip the Apostle",
+     "url": "https://en.wikipedia.org/wiki/Philip_the_Apostle",
      "kind": "encyclopedia"
     }
    ],
@@ -6447,13 +8929,167 @@
       "s2",
       "s5"
      ]
+    },
+    {
+     "claim": "Mariamne (Mariamna) is commemorated on 17 February; the Synaxarion of Constantinople lists her on that day",
+     "sources": [
+      "n3",
+      "n6",
+      "n7"
+     ]
+    },
+    {
+     "claim": "She lived in the 1st century",
+     "sources": [
+      "n3",
+      "n6"
+     ]
+    },
+    {
+     "claim": "She was the sister of the Apostle Philip, one of the Twelve",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n6",
+      "n8"
+     ]
+    },
+    {
+     "claim": "Scripture (John 1, 44) says Philip was from Bethsaida",
+     "sources": [
+      "n8",
+      "n7"
+     ]
+    },
+    {
+     "claim": "She remained a virgin (made a vow of virginity)",
+     "sources": [
+      "n1",
+      "n3",
+      "n2"
+     ]
+    },
+    {
+     "claim": "She accompanied her brother Philip and the Apostle Bartholomew and helped them in their preaching",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Tradition calls her 'the Apostolic Virgin'",
+     "sources": [
+      "n1"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "After the Resurrection/Ascension, Philip, Bartholomew and Mariamne went to preach",
+     "sources": [
+      "n2",
+      "n8"
+     ]
+    },
+    {
+     "claim": "Synaxarion: they met Saint John the Theologian",
+     "sources": [
+      "n2",
+      "n5"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "They came to Hierapolis in Phrygia (Asia), whose inhabitants worshipped serpents and especially a great viper",
+     "sources": [
+      "n1",
+      "n2",
+      "n5",
+      "n4"
+     ]
+    },
+    {
+     "claim": "They were received in the house of a believer; many inhabitants were baptized",
+     "sources": [
+      "n2",
+      "n5"
+     ]
+    },
+    {
+     "claim": "It is told that the governor's wife, gravely ill (near death from a snakebite or from diseases), was healed through Philip and believed in Christ",
+     "sources": [
+      "n2",
+      "n5"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "The governor, angered by his wife's conversion, arrested them; they were dragged through the streets, beaten and imprisoned",
+     "sources": [
+      "n1",
+      "n2",
+      "n5",
+      "n8"
+     ]
+    },
+    {
+     "claim": "Synaxarion: when they tried to strip Mariamne, she was covered by a divine flame (cloud of fire) so no one could approach",
+     "sources": [
+      "n2",
+      "n5"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Philip was crucified and died on the cross, while Bartholomew was set free",
+     "sources": [
+      "n1",
+      "n2",
+      "n5",
+      "n8"
+     ]
+    },
+    {
+     "claim": "Mariamne buried her brother Philip at Hierapolis",
+     "sources": [
+      "n1",
+      "n2",
+      "n5"
+     ]
+    },
+    {
+     "claim": "According to the Synaxarion she went to Lycaonia, converted many and reposed in peace",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n7"
+     ]
+    },
+    {
+     "claim": "The Hierapolis story is told in the Acts of Philip, a non-canonical (apocryphal) writing, probably of the 4th century",
+     "sources": [
+      "n4",
+      "n8",
+      "n5"
+     ]
+    },
+    {
+     "claim": "The Acts of Philip says instead that Mariamne went to the river Jordan",
+     "sources": [
+      "n5"
+     ],
+     "tradition": true
     }
    ]
   },
   {
    "day": "02-18",
    "saints": [
-    "Sfântul Ierarh Leon, Episcopul Romei"
+    "Sfântul Ierarh Leon, Episcopul Romei",
+    "Sfântul Agapit Mărturisitorul"
    ],
    "title": "Sfântul Ierarh Leon, Episcopul Romei",
    "years": {
@@ -6503,6 +9139,15 @@
      "paragraphs": [
       "Biserica Ortodoxă îl prăznuiește pe Sfântul Leon la 18 februarie, iar în Apus pomenirea lui se face la 10 noiembrie. Condacul zilei spune că, șezând în scaunul arhieriei, a închis gurile leilor celor gândiți. Îl cinstim ca pe un ierarh care a ajutat Răsăritul și Apusul să mărturisească împreună credința în Hristos, Dumnezeu adevărat și om adevărat, și ca pe un păstor care nu și-a părăsit turma în ceasurile de primejdie."
      ]
+    },
+    {
+     "heading": "Sfântul Agapit Mărturisitorul, episcopul Sinadei",
+     "paragraphs": [
+      "Pe 18 februarie este pomenit și Sfântul Agapit Mărturisitorul, care a fost episcop al Sinadei, o cetate din Frigia. Pe locul ei se află astăzi orașul Șuhut, în Turcia. A trăit în secolul al IV-lea, iar tradiția Bisericii îl cinstește ca mărturisitor și făcător de minuni.",
+      "Viața lui spune că s-a născut în Capadocia, din părinți creștini, pe vremea împăraților Dioclețian și Maximian. Încă de tânăr a dorit să trăiască departe de lume și a ales viața de mănăstire, unde s-a nevoit cu postul și cu rugăciunea. După tradiție, Dumnezeu i-a dat darul minunilor: se povestește că a vindecat mulți bolnavi și că, la rugăciunea lui, a pierit o fiară care ataca oamenii din jurul mănăstirii.",
+      "Auzind de acest monah, împăratul Liciniu l-a luat cu sila în armata sa. Tradiția spune că acolo Agapit a văzut chinurile Sfinților Mucenici Victor, Dorotei, Teodul și Agripa, pomeniți și ei în această zi, și a vrut să le împărtășească sfârșitul. Ei au murit pentru Hristos, iar el, deși lovit cu sulița, a scăpat cu viață. Mai târziu, Sfântul Împărat Constantin cel Mare a aflat că rugăciunea lui aduce vindecare și i-a trimis un slujitor bolnav, care, după tradiție, s-a însănătoșit. Drept răsplată, Agapit a cerut numai să fie slobozit din oaste, ca să se poată întoarce la mănăstire.",
+      "Revenit în obște, a fost hirotonit preot. După moartea episcopului, clerul și credincioșii l-au ales pe el să păstorească Sinada. Și-a călăuzit turma în dreapta credință și într-o viață curată, iar la sfârșit a trecut la Domnul în pace. Amintirea lui s-a păstrat și în izvoare vechi, potrivit cărora istoricul Eusebiu i-a lăudat minunile; în aceste izvoare, cel care a vrut să-l ucidă este împăratul Maximin. În Apus, numele lui este trecut la 24 martie. Pomenirea lui ne arată un monah smerit, pe care nici sabia, nici cinstirile împăratului nu l-au depărtat de Hristos."
+     ]
     }
    ],
    "sources": [
@@ -6546,6 +9191,61 @@
      "title": "Leo the Great",
      "url": "https://orthodoxwiki.org/Leo_the_Great",
      "kind": "reference"
+    },
+    {
+     "id": "n1",
+     "title": "Saint Agapitos the Confessor and Wonderworker, Bishop of Synnada in Phrygia",
+     "url": "https://www.oca.org/saints/lives/2015/02/18/100555-saint-agapitos-the-confessor-and-wonderworker-bishop-of-synnada",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n2",
+     "title": "St. Agapitus the Confessor the Bishop of Synnada in Phrygia (Pravoslavie.ru)",
+     "url": "https://pravoslavie.ru/101256.html",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n3",
+     "title": "Ökumenisches Heiligenlexikon: Agapitus von Synnada",
+     "url": "https://www.heiligenlexikon.de/BiographienA/Agapitus_von_Synnada.html",
+     "kind": "reference",
+     "readOnly": true
+    },
+    {
+     "id": "n4",
+     "title": "February 18 (Eastern Orthodox liturgics)",
+     "url": "https://en.wikipedia.org/wiki/February_18_(Eastern_Orthodox_liturgics)",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n5",
+     "title": "OrthodoxWiki: February 18",
+     "url": "https://en.orthodoxwiki.org/February_18",
+     "kind": "reference"
+    },
+    {
+     "id": "n6",
+     "title": "Suda On Line, alpha 156: Agapetos",
+     "url": "https://www.cs.uky.edu/~raphael/sol/sol-entries/alpha/156",
+     "kind": "scholarly",
+     "readOnly": true
+    },
+    {
+     "id": "n7",
+     "title": "Vollständiges Heiligen-Lexikon (Stadler, 1858), Agapitus, S. (4)",
+     "url": "https://www.zeno.org/Heiligenlexikon-1858/A/Agapitus,+S.+(4)",
+     "kind": "public-domain book",
+     "note": "J. E. Stadler and F. J. Heim (eds.), Vollständiges Heiligen-Lexikon, vol. 1, Augsburg, 1858 (transcribed on zeno.org); public domain (published 1858, over 160 years ago; US public domain as published before 1931). Read for facts only: the page itself does not name its edition.",
+     "readOnly": true
+    },
+    {
+     "id": "n8",
+     "title": "Nominis: Saint Agapet",
+     "url": "https://nominis.cef.fr/contenus/saint/5767/Saint-Agapet.html",
+     "kind": "church site",
+     "readOnly": true
     }
    ],
    "facts": [
@@ -6861,6 +9561,147 @@
      "sources": [
       "s2",
       "s6"
+     ]
+    },
+    {
+     "claim": "Agapitus the Confessor and Wonderworker was bishop of Synnada in Phrygia",
+     "sources": [
+      "n1",
+      "n3",
+      "n4",
+      "n5",
+      "n7"
+     ]
+    },
+    {
+     "claim": "Synnada corresponds to present-day Şuhut in Turkey",
+     "sources": [
+      "n3",
+      "n6"
+     ]
+    },
+    {
+     "claim": "He lived in the 4th century (commemoration dated c. 308-324)",
+     "sources": [
+      "n4",
+      "n5",
+      "n8"
+     ]
+    },
+    {
+     "claim": "Born in Cappadocia of Christian parents in the time of the emperors Diocletian and Maximian",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "From his youth he sought the monastic life and entered a monastery, living in fasting and prayer",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n8"
+     ]
+    },
+    {
+     "claim": "Pious tradition: God gave him the gift of miracles; he healed many sick",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Pious tradition: by his prayer a beast (dragon) that carried off people near the monastery was destroyed",
+     "sources": [
+      "n1",
+      "n3"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Emperor Licinius heard of him and forced him into the army",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n8"
+     ]
+    },
+    {
+     "claim": "Pious tradition: in the army he witnessed the martyrdom of Victor, Dorotheus, Theodulus and Agrippa and wished to share it",
+     "sources": [
+      "n1",
+      "n3"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Victor, Dorotheus, Theodulus and Agrippa are commemorated on the same day, February 18",
+     "sources": [
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Pious tradition: he was wounded by a spear but survived",
+     "sources": [
+      "n1",
+      "n2"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Pious tradition: Saint Constantine the Great heard of his healings and sent him a sick servant, who was healed",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "As a reward he asked only to be released from military service and return to his monastery",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n8"
+     ]
+    },
+    {
+     "claim": "He was ordained priest, and after the bishop's death the clergy and people chose him as bishop",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n8"
+     ]
+    },
+    {
+     "claim": "He guided his flock in the Orthodox faith and virtuous life and died in peace",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n7"
+     ]
+    },
+    {
+     "claim": "Old sources say the historian Eusebius praised his miracles, and name Emperor Maximinus as the one who wanted to kill him",
+     "sources": [
+      "n6",
+      "n7"
+     ]
+    },
+    {
+     "claim": "In the West his name is listed on 24 March",
+     "sources": [
+      "n3",
+      "n7"
      ]
     }
    ]
@@ -7239,7 +10080,8 @@
   {
    "day": "02-20",
    "saints": [
-    "Sfântul Ierarh Leon, Episcopul Cataniei"
+    "Sfântul Ierarh Leon, Episcopul Cataniei",
+    "Sfântul Cuvios Visarion"
    ],
    "title": "Sfântul Ierarh Leon, Episcopul Cataniei",
    "sections": [
@@ -7284,6 +10126,15 @@
      "heading": "De ce îl pomenim",
      "paragraphs": [
       "Biserica îl cinstește pe Sfântul Leon ca pe un păstor care și-a iubit turma: a hrănit săracii, a apărat sfintele icoane și nu a lăsat poporul pradă amăgirii. Viața lui arată că blândețea și curajul pot sta împreună în același om. Îl pomenim în fiecare an la 20 februarie și îi cerem rugăciunile pentru cei care păstoresc Biserica și pentru toți cei aflați în nevoie."
+     ]
+    },
+    {
+     "heading": "Sfântul Cuvios Visarion, făcătorul de minuni din Egipt",
+     "paragraphs": [
+      "Pe 20 februarie este pomenit și Sfântul Cuvios Visarion, pe care tradiția îl numește cel Mare și făcătorul de minuni, unul dintre părinții pustiei egiptene. Sărbătoarea lui cea mai cunoscută este la 6 iunie, zi la care viața lui este istorisită pe larg, dar mai multe calendare ortodoxe îl trec și la 20 februarie, ca pe unul și același sfânt. A trăit în secolul al V-lea; unele calendare pun moartea lui în anul 466, însă data nu este sigură.",
+      "Era egiptean de neam și a primit Botezul încă din tinerețe. A plecat apoi spre Locurile Sfinte, a cercetat obștile de pustnici de lângă Iordan și pe Sfântul Gherasim, iar la întoarcere s-a făcut monah. Izvoarele îl socotesc ucenic al Sfântului Isidor Pelusiotul. Ani îndelungați a pribegit prin pustia Schitului și a Nitriei, fără acoperiș deasupra capului, cu hrană puțină, luată o singură dată pe săptămână. Nu se întindea să doarmă, ci se odihnea stând în picioare sau șezând.",
+      "După tradiție, a primit de la Dumnezeu harul de a face minuni: a făcut dulce apa amară pentru un ucenic însetat, a adus ploaie cu rugăciunea lui și a trecut un râu fără să se ude. Patericul păstrează mai ales o pildă de smerenie. Când un frate căzut în păcat a fost scos din biserică, bătrânul a plecat și el din biserică odată cu fratele, spunând că și el este tot un păcătos. A trecut la Domnul în pace, foarte bătrân.",
+      "Astfel, în ziua aceasta, lângă un episcop milostiv stă un pustnic care nu a avut nimic al său. Amândoi îi arată credinciosului că mila față de cel căzut și smerenia deschid drumul spre Dumnezeu."
      ]
     }
    ],
@@ -7365,6 +10216,45 @@
      "title": "Chiesa di San Leone vescovo di Catania",
      "url": "https://ortodossia.it/luoghi-di-culto/chiesa-di-san-leone-vescovo-di-catania/",
      "kind": "church site"
+    },
+    {
+     "id": "n1",
+     "title": "February 20",
+     "url": "https://en.orthodoxwiki.org/February_20",
+     "kind": "encyclopedia",
+     "note": "OrthodoxWiki calendar page; facts only"
+    },
+    {
+     "id": "n2",
+     "title": "February 20 (Eastern Orthodox liturgics)",
+     "url": "https://en.wikipedia.org/wiki/February_20_(Eastern_Orthodox_liturgics)",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n3",
+     "title": "Ökumenisches Heiligenlexikon: Bessarion von Ägypten",
+     "url": "https://www.heiligenlexikon.de/BiographienB/Bessarion_von_Aegypten.html",
+     "kind": "reference"
+    },
+    {
+     "id": "n4",
+     "title": "Bessarion of Egypt",
+     "url": "https://en.wikipedia.org/wiki/Bessarion_of_Egypt",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n5",
+     "title": "Venerable Bessarion, Wonderworker of Egypt",
+     "url": "https://www.oca.org/saints/lives/2022/06/06/101631-venerable-bessarion-wonderworker-of-egypt",
+     "kind": "church site",
+     "note": "Orthodox Church in America, Lives of the Saints; facts only"
+    },
+    {
+     "id": "n6",
+     "title": "20 février",
+     "url": "https://orthodoxie.com/20-fevrier-2",
+     "kind": "church site",
+     "note": "Orthodoxie.com liturgical calendar; facts only"
     }
    ],
    "facts": [
@@ -7697,6 +10587,110 @@
       "s1",
       "s2",
       "s3"
+     ]
+    },
+    {
+     "claim": "On 20 February Orthodox calendars commemorate Bessarion the Great, the Wonderworker of Egypt, the same saint as on 6 June",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n6"
+     ]
+    },
+    {
+     "claim": "He is called 'the Great' and 'the Wonderworker'",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "He was an Egyptian desert father who lived in the 5th century (4th-5th century)",
+     "sources": [
+      "n4",
+      "n6"
+     ]
+    },
+    {
+     "claim": "Some calendars give 466 as the year of his death; the date is uncertain",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "He was an Egyptian, baptized in his youth",
+     "sources": [
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "He went on pilgrimage to the holy places, visited monasteries near the Jordan and Saint Gerasimus",
+     "sources": [
+      "n3",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "After his return he became a monk; he is considered a disciple of Isidore of Pelusium",
+     "sources": [
+      "n3",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "He wandered in the desert of Scetis / Nitria, living under the open sky",
+     "sources": [
+      "n3",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "He ate only once a week",
+     "sources": [
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "He never lay down to sleep but rested standing or sitting",
+     "sources": [
+      "n3",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Tradition: he received the gift of miracles, sweetened bitter water for a thirsty disciple, brought rain by prayer and crossed a river as on dry land",
+     "sources": [
+      "n3",
+      "n4",
+      "n5"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "The Sayings of the Desert Fathers (Patericon) record his humility: when a fallen brother was sent out of church, he left with him saying he too was a sinner",
+     "sources": [
+      "n3",
+      "n4",
+      "n5"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "He died peacefully at a great age",
+     "sources": [
+      "n4",
+      "n5"
      ]
     }
    ]
@@ -9696,7 +12690,8 @@
   {
    "day": "02-26",
    "saints": [
-    "Sfântul Ierarh Porfirie, Episcopul Gazei"
+    "Sfântul Ierarh Porfirie, Episcopul Gazei",
+    "Sfânta Muceniță Fotini"
    ],
    "title": "Sfântul Ierarh Porfirie, Episcopul Gazei",
    "years": {
@@ -9754,6 +12749,15 @@
      "paragraphs": [
       "Îl pomenim pe Sfântul Porfirie ca pe un om care a ales de bunăvoie sărăcia în locul bogăției și a trecut din liniștea pustiei la grija unei cetăți potrivnice. Viața lui arată un păstor care s-a sprijinit pe post, pe rugăciune și pe răbdare, care a primit cu lacrimi chemarea la episcopie și care nu și-a părăsit oamenii la greu."
      ]
+    },
+    {
+     "heading": "Sfânta Muceniță Fotini, samarineanca",
+     "paragraphs": [
+      "Pe 26 februarie este prăznuită și Sfânta Muceniță Fotini. Tradiția Bisericii de Răsărit o cunoaște ca pe femeia din Samaria cu care Mântuitorul Iisus Hristos a stat de vorbă la fântâna lui Iacov, aproape de cetatea Sihar. Întâlnirea lor este povestită în Evanghelia după Ioan (Ioan 4, 5-42). Femeia venise să scoată apă, iar Domnul i-a cerut să-I dea să bea. I-a vorbit apoi despre apa cea vie, din care cine bea nu mai însetează niciodată, i-a arătat că îi cunoaște tot trecutul și, la sfârșit, i-a spus deschis că El este Mesia.",
+      "Femeia nu a păstrat vestea numai pentru sine. A alergat în cetate și le-a spus oamenilor pe Cine întâlnise, iar mulți samarineni au crezut în Hristos datorită cuvântului ei. De aceea este numită întocmai cu apostolii, iar pentru pătimirile ei, mare muceniță. Se spune că apostolii, când au botezat-o, i-au dat numele Fotini, care în grecește înseamnă „cea luminată”.",
+      "Ce a urmat după cele scrise în Evanghelie aflăm din povestirile bizantine, pe care Biserica le-a păstrat de-a lungul veacurilor. După tradiție, odată cu ea s-au botezat cele cinci surori ale ei, Anatoli, Foto, Fotida, Paraschevi și Chiriachi, și cei doi fii, Victor și Iosi, iar apoi toți au pornit să-L vestească pe Hristos. În vremea prigoanei lui Nero, Fotini propovăduia la Cartagina, în Africa. Sinaxarul istorisește că a mers apoi la Roma, s-a înfățișat de bunăvoie înaintea împăratului și a adus-o la credință chiar pe Domnina, fiica lui, botezată cu numele Antusa. Surorile și fiii ei au fost uciși, împreună cu dregătorul Sebastian și cu Teoclit, un fost vrăjitor care se botezase. Pe Fotini au aruncat-o într-o fântână secată, apoi au închis-o din nou în temniță, până când și-a dat sufletul lui Dumnezeu. Tradiția așază moartea ei în anul 66.",
+      "Bisericile de tradiție greacă o prăznuiesc la 26 februarie, împreună cu tovarășii ei de mucenicie, iar cele de tradiție slavă, la 20 martie. Numele ei se aude și în Duminica Samarinencei, una dintre duminicile de după Paști. Troparul ei o laudă pentru că, luminată de Duhul Sfânt, a băut din apa mântuirii dată de Hristos și a împărțit-o din belșug celor însetați. Ea nu trebuie confundată cu Sfânta Fotinia, fata scăpată din naufragiu, care este cinstită împreună cu Sfântul Cuvios Martinian. În Sfânta Fotini, credincioșii văd o femeie căreia o singură întâlnire cu Hristos i-a schimbat viața și care L-a mărturisit apoi până la moarte."
+     ]
     }
    ],
    "sources": [
@@ -9803,6 +12807,45 @@
      "kind": "public-domain book",
      "publicDomain": true,
      "note": "Translated by George Francis Hill, Oxford, Clarendon Press, 1913; US public domain (published before 1931)"
+    },
+    {
+     "id": "n1",
+     "title": "Photine of Samaria (OrthodoxWiki)",
+     "url": "https://en.orthodoxwiki.org/Photine_of_Samaria",
+     "kind": "reference"
+    },
+    {
+     "id": "n2",
+     "title": "Samaritan woman at the well",
+     "url": "https://en.wikipedia.org/wiki/Samaritan_woman_at_the_well",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n3",
+     "title": "February 26 (Eastern Orthodox liturgics)",
+     "url": "https://en.wikipedia.org/wiki/February_26_(Eastern_Orthodox_liturgics)",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n4",
+     "title": "Photini the Samaritan Woman & her martyred sisters (GOARCH)",
+     "url": "https://www.goarch.org/chapel/saints?contentid=538",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n5",
+     "title": "St Photini, The Samaritan Woman (Pravoslavie.ru)",
+     "url": "https://pravoslavie.ru/79178.html",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n6",
+     "title": "Synaxarion of Saint Photini the Samaritan Woman and Those Martyred With Her (Mystagogy, J. Sanidopoulos)",
+     "url": "https://www.johnsanidopoulos.com/2016/02/synaxarion-of-saint-photini-samaritan.html",
+     "kind": "church site",
+     "readOnly": true
     }
    ],
    "facts": [
@@ -10093,6 +13136,144 @@
       "s1",
       "s4",
       "s5"
+     ]
+    },
+    {
+     "claim": "Photini is commemorated on February 26 in the Greek tradition together with those who suffered with her",
+     "sources": [
+      "n1",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Orthodox tradition identifies Saint Photini with the Samaritan woman who spoke with Christ at Jacob's well",
+     "sources": [
+      "n1",
+      "n2",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "The well was near the Samaritan city of Sychar",
+     "sources": [
+      "n2",
+      "n5"
+     ]
+    },
+    {
+     "claim": "The encounter is told in the Gospel of John, chapter 4, verses 5-42 (John 4:5-42)",
+     "sources": [
+      "n1",
+      "n2",
+      "n5"
+     ]
+    },
+    {
+     "claim": "In John 4 the woman came to draw water, Jesus asked her for a drink, spoke of living water after which one never thirsts, revealed her past, and declared that he is the Messiah",
+     "sources": [
+      "n2",
+      "n6"
+     ]
+    },
+    {
+     "claim": "She told the people of her town about Christ and many came to believe through her",
+     "sources": [
+      "n1",
+      "n2"
+     ]
+    },
+    {
+     "claim": "She is venerated as Great Martyr and Equal-to-the-Apostles",
+     "sources": [
+      "n1",
+      "n2",
+      "n6"
+     ]
+    },
+    {
+     "claim": "Tradition says the Apostles baptized her with the name Photini, meaning the enlightened or luminous one",
+     "sources": [
+      "n1",
+      "n2"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Tradition: she was baptized with her five sisters Anatole, Photo, Photis, Paraskeve and Kyriake and her two sons Victor and Joses, and they all preached Christ",
+     "sources": [
+      "n1",
+      "n5",
+      "n6"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Tradition: during Nero's persecution she was preaching in Carthage, Africa",
+     "sources": [
+      "n1",
+      "n5",
+      "n6"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Tradition: she went to Rome and presented herself before Nero of her own accord",
+     "sources": [
+      "n4",
+      "n5",
+      "n6"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Tradition: she converted Nero's daughter Domnina, who was baptized with the name Anthousa",
+     "sources": [
+      "n5",
+      "n6"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Tradition: her sisters and sons were killed, together with the official Sebastian and Theoclitus, a former sorcerer who had been baptized",
+     "sources": [
+      "n3",
+      "n6"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Tradition: Photini was thrown into a dry well, then imprisoned again until she gave up her soul to God",
+     "sources": [
+      "n2",
+      "n5",
+      "n6"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Tradition dates her martyrdom under Nero to the year 66",
+     "sources": [
+      "n1",
+      "n3",
+      "n4"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "In the Slavic tradition she is commemorated on March 20, and she is also remembered on the Sunday of the Samaritan Woman after Pascha",
+     "sources": [
+      "n1",
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Her apolytikion praises her as illumined by the Holy Spirit, having drunk the water of salvation from Christ and given it abundantly to the thirsty",
+     "sources": [
+      "n4",
+      "n6"
      ]
     }
    ]
