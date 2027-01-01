@@ -1117,7 +1117,8 @@
   {
    "day": "03-04",
    "saints": [
-    "Sfântul Cuvios Gherasim de la Iordan"
+    "Sfântul Cuvios Gherasim de la Iordan",
+    "Sfinții Mucenici Pavel și Iuliana"
    ],
    "title": "Sfântul Cuvios Gherasim de la Iordan",
    "years": {
@@ -1166,6 +1167,15 @@
      "heading": "Asprime și blândețe",
      "paragraphs": [
       "Pustnicul din Licia a fost neînduplecat cu sine: fără foc, fără hrană gătită, cu postul ținut până în ziua Învierii. Cu aproapele și cu făpturile lui Dumnezeu a fost însă blând și răbdător. S-a lăsat îndreptat cu smerenie când a greșit și a rămas apoi statornic în dreapta credință. Lavra lui a arătat cum se pot împleti liniștea chiliei și Liturghia săvârșită împreună. Iar leul care, după tradiție, l-a plâns la mormânt a rămas în amintirea Bisericii ca un semn al păcii pe care o aduce sfințenia."
+     ]
+    },
+    {
+     "heading": "Sfinții Mucenici Pavel și Iuliana din Ptolemaida",
+     "paragraphs": [
+      "Tot pe 4 martie sunt pomeniți doi frați după trup, Pavel și sora lui, Iuliana. Amândoi erau din Ptolemaida, oraș de pe țărmul Feniciei, care se numește astăzi Akko (Acra) și se află în Israel. Mucenicia lor a avut loc în secolul al III-lea, pe când la cârma imperiului se afla Aurelian (270-275). Izvoarele așază moartea lor în anul 273.",
+      "Se povestește că, atunci când Aurelian a venit în Ptolemaida, Pavel și-a făcut semnul Sfintei Cruci sub privirile celor din jurul împăratului. A fost văzut, prins și aruncat în temniță. A doua zi, adus la judecată, a mărturisit fără teamă că este creștin, iar pentru aceasta a fost chinuit cu cruzime. Iuliana, care își vedea fratele suferind, a început să-l mustre pe împărat pentru nedreptatea lui și a fost dată și ea la chinuri. Aurelian i-a făgăduit că o va lua de soție dacă se va lepăda de Hristos, însă fecioara a refuzat și a rămas statornică.",
+      "Viața lor, așa cum a păstrat-o tradiția, vorbește despre multe minuni. După tradiție, cei doi au fost sfâșiați cu unghii de fier și întinși pe paturi de fier înroșite, fără ca tăria lor să fie înfrântă. Tot ea spune că un înger le-a dezlegat lanțurile în temniță și că șerpii veninoși închiși împreună cu ei nu i-au atins. Când Iuliana a fost trimisă cu sila într-o casă de desfrâu, cei care s-au apropiat s-o necinstească ar fi orbit; se spune că ea s-a rugat pentru ei, le-a stropit ochii cu apă și ei au văzut din nou. Trei dintre cei puși să-i chinuie, Codrat, Acachie și Stratonic, au fost mișcați de răbdarea mucenicilor, au crezut în Hristos și au fost uciși îndată. În unele calendare ei sunt pomeniți în aceeași zi cu cei doi frați.",
+      "În cele din urmă, mulțimea care privea chinurile a început să murmure, iar împăratul a poruncit să li se taie capetele. Cei doi au pășit spre moarte cu fețele senine, cântând cuvintele Psalmului 43 despre Dumnezeu, Care i-a izbăvit pe ai Săi de cei ce îi asupreau. Viața lor mai adaugă că Pavel a cerut să fie ucisă întâi sora lui, ca să nu se înfricoșeze văzând moartea lui, și că trupurile lor, lăsate afară din cetate, n-au fost atinse de fiare până când creștinii le-au îngropat cu cinste. Sinaxarul Bisericii din Constantinopol îi trece la 4 martie, iar o altă pomenire a lor se face la 17 august. Frate și soră, au rămas împreună în mărturisire până la capăt, și de aceea sunt cinstiți ca mucenici pe care nicio amenințare nu i-a despărțit de Hristos."
      ]
     }
    ],
@@ -1270,6 +1280,56 @@
      "title": "Saint Gerasimos and Jordanes (Jim Forest)",
      "url": "https://incommunion.org/articles/older-issues/saint-gerasimos-and-jordanes",
      "kind": "reference"
+    },
+    {
+     "id": "n1",
+     "title": "Paul and Juliana",
+     "url": "https://en.wikipedia.org/wiki/Paul_and_Juliana",
+     "kind": "encyclopedia",
+     "note": "CC BY-SA; facts only"
+    },
+    {
+     "id": "n2",
+     "title": "Martyrs Paul and Juliana of Syria",
+     "url": "https://www.oca.org/saints/lives/2025/08/17/102311-martyrs-paul-and-juliana-of-syria",
+     "kind": "church site",
+     "note": "Orthodox Church in America, Lives of the Saints; facts only"
+    },
+    {
+     "id": "n3",
+     "title": "Paulus und Juliana",
+     "url": "https://www.heiligenlexikon.de/BiographienP/Paulus_Juliana.html",
+     "kind": "encyclopedia",
+     "note": "Ökumenisches Heiligenlexikon; facts only"
+    },
+    {
+     "id": "n4",
+     "title": "Holy Martyrs Paul and Juliana of Ptolemais",
+     "url": "https://www.johnsanidopoulos.com/2017/08/holy-martyrs-paul-and-juliana-of.html",
+     "kind": "reference",
+     "note": "Summary of the Greek Synaxarion with its verses for March 4 and August 17; facts only"
+    },
+    {
+     "id": "n5",
+     "title": "Martyr Paul and his sister Juliana (c.273) and with them: Quadratus, Akakius and Stratonicus",
+     "url": "https://liturgika.mk/saint/564?lang=en",
+     "kind": "church site",
+     "note": "Long hagiographic life in a modern translation; facts only",
+     "readOnly": true
+    },
+    {
+     "id": "n6",
+     "title": "The Holy Martyrs Paul and Juliana (Menaion, March 4, from the Prologue)",
+     "url": "https://www.orthodox.net/menaion-march/04-the-holy-martyrs-paul-and-juliana.html",
+     "kind": "church site",
+     "note": "St. Nicholas Russian Orthodox Church, McKinney; facts only"
+    },
+    {
+     "id": "n7",
+     "title": "Holy Martyrs Paul and Juliana",
+     "url": "https://www.fatheralexander.org/booklets/english/saints/paul_juliana.htm",
+     "kind": "church site",
+     "note": "Holy Protection Russian Orthodox Church, Los Angeles; facts only"
     }
    ],
    "facts": [
@@ -1554,13 +1614,194 @@
       "s3",
       "s7"
      ]
+    },
+    {
+     "claim": "Paul and Juliana were brother and sister",
+     "sources": [
+      "n1",
+      "n2",
+      "n4",
+      "n6"
+     ]
+    },
+    {
+     "claim": "They were from Ptolemais in Phoenicia",
+     "sources": [
+      "n2",
+      "n6",
+      "n7"
+     ]
+    },
+    {
+     "claim": "Ptolemais is today Akko (Acre) in Israel",
+     "sources": [
+      "n3",
+      "n1"
+     ]
+    },
+    {
+     "claim": "They suffered in the 3rd century under Emperor Aurelian, who reigned 270-275",
+     "sources": [
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Their martyrdom is dated to the year 273",
+     "sources": [
+      "n1",
+      "n3",
+      "n6",
+      "n7",
+      "n5"
+     ]
+    },
+    {
+     "claim": "When Aurelian came to Ptolemais, Paul made the sign of the Cross, was noticed, arrested and put in prison",
+     "sources": [
+      "n1",
+      "n2",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "The next day, brought to trial, Paul openly confessed his faith in Christ and was cruelly tortured",
+     "sources": [
+      "n1",
+      "n2",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Juliana, seeing her brother's sufferings, denounced the emperor's injustice and was tortured as well",
+     "sources": [
+      "n1",
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "The emperor promised to marry Juliana if she renounced Christ; she refused and remained steadfast; she was a virgin",
+     "sources": [
+      "n1",
+      "n2",
+      "n5",
+      "n3"
+     ]
+    },
+    {
+     "claim": "Hagiography: they were torn with iron hooks/claws and laid on red-hot iron beds or grates without being overcome",
+     "sources": [
+      "n2",
+      "n4",
+      "n5"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Hagiography: an angel loosed their chains in prison",
+     "sources": [
+      "n3",
+      "n4",
+      "n5"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Hagiography: venomous serpents shut in with them did not harm them",
+     "sources": [
+      "n3",
+      "n4",
+      "n5"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Hagiography: Juliana was taken to a brothel and those who tried to approach her were blinded",
+     "sources": [
+      "n1",
+      "n2",
+      "n4"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Hagiography: Juliana prayed for the blinded men, sprinkled water on their eyes and they saw again",
+     "sources": [
+      "n4",
+      "n5"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Three of the torturers, Quadratus (Codrat), Acacius (Acachie) and Stratonicus (Stratonic), were moved by the martyrs' endurance, believed in Christ and were executed",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Quadratus, Acacius and Stratonicus are commemorated together with Paul and Juliana on the same day in some calendars",
+     "sources": [
+      "n4",
+      "s14"
+     ]
+    },
+    {
+     "claim": "The crowd murmured at the tortures and Aurelian ordered the martyrs to be beheaded",
+     "sources": [
+      "n1",
+      "n2"
+     ]
+    },
+    {
+     "claim": "They went to execution with joyful faces singing words of Psalm 43 (Septuagint numbering) about God saving them from those who hated them",
+     "sources": [
+      "n2",
+      "n5",
+      "n1"
+     ]
+    },
+    {
+     "claim": "Hagiography: Paul asked that Juliana be executed first so that she would not be frightened by his death",
+     "sources": [
+      "n5"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Hagiography: their bodies, left outside the city, were not touched by beasts until Christians buried them with honour",
+     "sources": [
+      "n5"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "The Synaxarion of Constantinople lists them on 4 March",
+     "sources": [
+      "s13",
+      "n4"
+     ]
+    },
+    {
+     "claim": "They are also commemorated on 17 August",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ]
     }
    ]
   },
   {
    "day": "03-05",
    "saints": [
-    "Sfântul Mucenic Conon din Isauria"
+    "Sfântul Mucenic Conon din Isauria",
+    "Sfânta Muceniță Iraida"
    ],
    "title": "Sfântul Mucenic Conon din Isauria",
    "sections": [
@@ -1604,6 +1845,15 @@
      "heading": "Lumina aleasă",
      "paragraphs": [
       "Întrebarea pusă Anei în seara nunții, despre lumină și întuneric, poate fi citită ca un rezumat al vieții lui Conon. El a ales lumina pentru sine, apoi le-a deschis-o soției, părinților și oamenilor din ținutul său. Nu a murit de sabie, dar a purtat în trup rănile mărturisirii. Pentru cei care i se roagă, rămâne pilda omului care, prin curăție, post și rugăciune, nu se mai teme de puterea celui rău."
+     ]
+    },
+    {
+     "heading": "Sfânta Muceniță Iraida, fecioara din Egipt",
+     "paragraphs": [
+      "Pe 5 martie este pomenită și Sfânta Muceniță Iraida, o fecioară din Egipt care a primit moarte mucenicească la începutul veacului al IV-lea. Izvoarele îi scriu numele în mai multe feluri: Rais, Irais, Herais sau Raisa. Calendarele ortodoxe o numesc fecioara mucenică din Antinoe, iar unele o pomenesc și toamna, la 23 septembrie. Despre viața ei s-au păstrat puține știri. Unele o arată trăind în Alexandria, altele spun că era dintr-un loc numit Batan sau Tamman. După unele izvoare, tatăl ei, Petru, era preot, iar ea s-a dăruit Domnului de mică, pe la doisprezece ani, trăind în feciorie împreună cu alte fete.",
+      "Erau ani de grea prigoană pentru creștini. Într-o zi, Iraida a ieșit la o fântână să ia apă și a văzut o corabie oprită la mal. Pe ea se aflau, legați în lanțuri, mulți creștini: preoți, diaconi, monahi și monahii, bărbați și femei, duși la judecată pentru credința lor. Când a aflat de ce erau ferecați, fecioara s-a dus la ei și a mărturisit că și ea este creștină, iar paznicii au pus-o în fiare și au dus-o împreună cu ceilalți.",
+      "Corabia a ajuns la Antinoe, unde dregătorul îi judeca pe cei prinși. Izvoarele îi dau acestuia numele de Lucian sau Culcian. După tradiție, când el a rostit cuvinte de batjocură împotriva Dumnezeului creștinilor, tânăra l-a scuipat în față fără să se teamă. Pentru aceasta a fost chinuită cumplit, apoi i s-a tăiat capul cu sabia. Iraida a fost cea dintâi din ceata aceea care și-a dat viața, iar după ea și ceilalți mărturisitori și-au pecetluit credința cu sângele lor. Cele mai multe izvoare așază moartea ei în jurul anului 308, iar altele vorbesc de anul 303.",
+      "Troparul ei o arată vorbind cu Hristos ca o mireasă cu Mirele ei: din dragoste pentru El rabdă chinurile și se aduce pe sine ca jertfă curată. Fata care ieșise doar după apă a aflat în ziua aceea drumul spre viața adevărată. Pilda ei rămâne aceea a unei credințe care nu stă deoparte când frații sunt în lanțuri, ci merge cu ei până la capăt."
      ]
     }
    ],
@@ -1678,6 +1928,55 @@
      "title": "March 5 (Eastern Orthodox liturgics)",
      "url": "https://en.wikipedia.org/wiki/March_5_(Eastern_Orthodox_liturgics)",
      "kind": "encyclopedia"
+    },
+    {
+     "id": "n1",
+     "title": "Virgin Martyr Irais (Rhais) of Antinoe in Egypt, Troparion & Kontakion (commemorated March 5)",
+     "url": "https://www.oca.org/saints/troparia/0578/03/05/100666-virgin-martyr-irais-rhais-of-antinoe-in-egypt",
+     "kind": "church site"
+    },
+    {
+     "id": "n2",
+     "title": "Virgin Martyr Irais (Rhais) of Alexandria (Lives of the Saints, September 23)",
+     "url": "https://www.oca.org/saints/lives/1951/09/23/102706-virgin-martyr-irais-rhais-of-alexandria",
+     "kind": "church site"
+    },
+    {
+     "id": "n3",
+     "title": "Saint Rais",
+     "url": "https://en.wikipedia.org/wiki/Saint_Rais",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n4",
+     "title": "Ökumenisches Heiligenlexikon: Raïs von Alexandria",
+     "url": "https://www.heiligenlexikon.de/BiographienR/Rais_von_Alexandria.html",
+     "kind": "reference"
+    },
+    {
+     "id": "n5",
+     "title": "Holy Virgin Martyr Rhais of Egypt (from the Synaxarion, 23 September)",
+     "url": "https://www.johnsanidopoulos.com/2016/09/holy-virgin-martyr-rhais-of-egypt.html",
+     "kind": "reference",
+     "readOnly": true
+    },
+    {
+     "id": "n6",
+     "title": "Holy Martyr Iraida (Rais) of Alexandria (308), Saint of the Day",
+     "url": "https://www.ancientfaith.com/podcasts/saintoftheday/40928/",
+     "kind": "church site"
+    },
+    {
+     "id": "n7",
+     "title": "Holy Martyr Raisa (Bishop Alexander Mileant, Holy Protection Russian Orthodox Church, Los Angeles)",
+     "url": "https://www.fatheralexander.org/booklets/english/saints/raisa_martyr.htm",
+     "kind": "church site"
+    },
+    {
+     "id": "n8",
+     "title": "Russian Orthodox Christian Menaion Calendar, March 05 (St. Nicholas Russian Orthodox Church, McKinney)",
+     "url": "https://www.orthodox.net/menaion/march-05.html",
+     "kind": "calendar"
     }
    ],
    "facts": [
@@ -1927,13 +2226,151 @@
       "s4",
       "s8"
      ]
+    },
+    {
+     "claim": "The Virgin Martyr Irais (Rhais) of Antinoe in Egypt is commemorated on March 5 in Orthodox calendars",
+     "sources": [
+      "n1",
+      "n8",
+      "s11"
+     ]
+    },
+    {
+     "claim": "She suffered at the beginning of the 4th century, in the great persecution under Diocletian and his successors",
+     "sources": [
+      "n3",
+      "n4",
+      "n5",
+      "n7"
+     ]
+    },
+    {
+     "claim": "Her name is found as Rais, Irais, Herais, Rhais and Raisa as well as Iraida",
+     "sources": [
+      "n3",
+      "n4",
+      "n5",
+      "n7"
+     ]
+    },
+    {
+     "claim": "Some Orthodox calendars also commemorate her on September 23",
+     "sources": [
+      "n2",
+      "n5",
+      "n3"
+     ]
+    },
+    {
+     "claim": "Some accounts say she lived in Alexandria, others that she came from a place called Batan or Tamman in Egypt",
+     "sources": [
+      "n2",
+      "n6",
+      "n7",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "According to some accounts she was the daughter of a Christian priest named Peter",
+     "sources": [
+      "n3",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "At about twelve (12) years of age she dedicated herself to God in virginity together with other maidens",
+     "sources": [
+      "n3",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Going to a well to draw water, she saw a ship by the shore with many Christians in chains: clergy (priests, deacons), monks, nuns, men and women, taken for their faith",
+     "sources": [
+      "n2",
+      "n6",
+      "n5",
+      "n4"
+     ]
+    },
+    {
+     "claim": "She went to them, confessed that she too was a Christian, was put in fetters and taken with the prisoners",
+     "sources": [
+      "n2",
+      "n6",
+      "n7"
+     ]
+    },
+    {
+     "claim": "The ship came to Antinoe (Antinoopolis) in Egypt, where the prisoners were tried",
+     "sources": [
+      "n2",
+      "n6",
+      "n7",
+      "n5"
+     ]
+    },
+    {
+     "claim": "The governor is named Lucianus (Loukianos) or Culcianus",
+     "sources": [
+      "n3",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Hagiographic tradition: when the governor mocked the Christian God, she spat in his face without fear",
+     "sources": [
+      "n3",
+      "n4",
+      "n5"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "She was tortured and beheaded with the sword",
+     "sources": [
+      "n2",
+      "n3",
+      "n5",
+      "n4"
+     ]
+    },
+    {
+     "claim": "She was the first of the company to be martyred; the other prisoners then sealed their confession with their blood",
+     "sources": [
+      "n2",
+      "n6",
+      "n3"
+     ]
+    },
+    {
+     "claim": "Most sources place her death about 308; another gives the year 303",
+     "sources": [
+      "n6",
+      "n7",
+      "n4",
+      "s11",
+      "n3"
+     ]
+    },
+    {
+     "claim": "Her troparion has her speak to Christ as her Bridegroom, enduring suffering for love of Him and offering herself as a pure sacrifice",
+     "sources": [
+      "n1",
+      "n7"
+     ]
     }
    ]
   },
   {
    "day": "03-06",
    "saints": [
-    "Sfinții 42 de Mucenici din Amoreea"
+    "Sfinții 42 de Mucenici din Amoreea",
+    "Aflarea Sfintei Cruci"
    ],
    "title": "Sfinții 42 de Mucenici din Amoreea",
    "years": {
@@ -1980,6 +2417,15 @@
      "heading": "Statornici departe de casă",
      "paragraphs": [
       "Smulși din cetatea lor și ținuți ani la rând într-o țară străină, acești ostași și dregători nu au primit să-și răscumpere viața cu prețul credinței. Nu erau pustnici, ci oameni ai lumii, cu ranguri și răspunderi, iar unii dintre ei își purtau cu smerenie greșelile, ca Teodor. Pomenirea lor arată că mărturisirea lui Hristos nu ține de un anumit fel de viață, ci de credincioșia inimii până la capăt. De aceea, cei care trec prin încercări lungi sau sunt despărțiți de ai lor îi pot chema în rugăciune ca pe niște frați care au cunoscut aceeași durere."
+     ]
+    },
+    {
+     "heading": "Aflarea Sfintei Cruci",
+     "paragraphs": [
+      "În aceeași zi de 6 martie, calendarul face pomenirea aflării Sfintei Cruci a Domnului și a sfintelor piroane, descoperite la Ierusalim prin râvna Sfintei Împărătese Elena, mama împăratului Constantin cel Mare. Calendarele ortodoxe așază această aflare în anul 326. Elena era atunci înaintată în vârstă, dar a pornit spre Țara Sfântă cu dorința de a găsi lemnul pe care a fost răstignit Mântuitorul. Încă din vremea împăratului Adrian, după cum se crede, locul Golgotei fusese acoperit cu pământ și cu un templu păgân, așa că nimeni nu mai știa sigur unde se află Crucea.",
+      "După tradiție, împărăteasa i-a întrebat multă vreme pe creștini și pe evrei, fără folos, până când un bătrân evreu pe nume Iuda i-a arătat locul. Sub templul dărâmat au ieșit la iveală Mormântul Domnului și, aproape de el, trei cruci, tăblița cu scrisul pe care Pilat îl pusese pe cruce (Ioan 19, 19) și piroanele. Sinaxarul vorbește de patru piroane, iar alte scrieri, de trei. Ca să se afle care dintre cele trei este Crucea Domnului, episcopul Macarie al Ierusalimului a cerut un semn de la Dumnezeu. Istoricii vechi, între care Socrate, istorisesc vindecarea unei femei aflate pe moarte. Sinaxarul zilei păstrează o altă relatare: un mort dus la îngropare a fost așezat pe rând pe cele trei cruci și a înviat când l-a atins Crucea lui Hristos. Tot după tradiție, Iuda a crezut atunci în Hristos, a primit botezul cu numele de Chiriac și a ajuns mai târziu episcop al Ierusalimului.",
+      "Lemnul sfânt a fost apoi împărțit. O parte a rămas la Ierusalim, păstrată într-o raclă de argint, iar cealaltă a fost trimisă împăratului la Constantinopol, împreună cu piroanele. Socrate scrie că din piroane Constantin a pus să i se facă zăbala calului și un coif, pe care le purta în război, și adaugă, din spusele locuitorilor Constantinopolului, că partea de Cruce primită de împărat a fost ascunsă în statuia lui de pe coloana de porfir din forul ce îi purta numele. Se mai povestește că locul în care stătea îngropată Crucea era arătat de busuiocul care creștea deasupra.",
+      "Sinaxarul spune că episcopul și împărăteasa au ridicat Crucea înaintea mulțimii adunate, iar această ridicare este pomenită la praznicul Înălțării Sfintei Cruci, pe 14 septembrie. Pomenirea din martie privește chiar aflarea: lemnul ținut atâta vreme sub pământ a fost dat din nou credincioșilor, care se închină de atunci Crucii ca semnului biruinței lui Hristos asupra morții."
      ]
     }
    ],
@@ -2033,6 +2479,47 @@
      "url": "https://basilica.ro/en/orthodox-calendar-march-6/",
      "kind": "calendar",
      "readOnly": true
+    },
+    {
+     "id": "n1",
+     "title": "Uncovering of the Precious Cross and the Precious Nails by Empress Saint Helen in Jerusalem (OCA, Lives of the Saints, March 6)",
+     "url": "https://www.oca.org/saints/lives/2020/03/06/100680-uncovering-of-the-precious-cross-and-the-precious-nails-by-empre",
+     "kind": "church site",
+     "note": "Copyrighted text: facts only"
+    },
+    {
+     "id": "n2",
+     "title": "Socrates Scholasticus, Ecclesiastical History, Book I, Chapter 17 (NPNF, Second Series, vol. 2)",
+     "url": "https://ccel.org/ccel/schaff/npnf202.ii.iv.xvii.html",
+     "kind": "public-domain book",
+     "note": "Translated by A. C. Zenos, Nicene and Post-Nicene Fathers, Second Series, vol. 2, ed. Philip Schaff and Henry Wace, New York 1890; US public domain (published before 1931). Read for facts only: the page itself does not name its edition.",
+     "readOnly": true
+    },
+    {
+     "id": "n3",
+     "title": "True Cross (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/True_Cross",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n4",
+     "title": "March 6 (Eastern Orthodox liturgics) (Wikipedia)",
+     "url": "https://en.wikipedia.org/wiki/March_6_(Eastern_Orthodox_liturgics)",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n5",
+     "title": "Commemoration of the Finding of the Honorable Cross and Nails by Saint Helen (Orthodox Christianity Then and Now)",
+     "url": "https://www.johnsanidopoulos.com/2016/03/commemoration-of-finding-of-honorable.html",
+     "kind": "church site",
+     "note": "Copyrighted text: facts only"
+    },
+    {
+     "id": "n6",
+     "title": "The Universal Exaltation of the Precious and Life-Giving Cross (OCA, Lives of the Saints, September 14)",
+     "url": "https://www.oca.org/saints/lives/2024/09/14/102610-the-universal-exaltation-of-the-precious-and-life-giving-cross",
+     "kind": "church site",
+     "note": "Copyrighted text: facts only"
     }
    ],
    "facts": [
@@ -2232,6 +2719,152 @@
      "sources": [
       "s3",
       "s4"
+     ]
+    },
+    {
+     "claim": "On 6 March the Orthodox Church commemorates the finding (uncovering) of the Precious Cross and the Precious Nails by Empress Saint Helen in Jerusalem",
+     "sources": [
+      "n1",
+      "n4",
+      "n5",
+      "s8"
+     ]
+    },
+    {
+     "claim": "Helen (Elena) was the mother of Emperor Constantine the Great",
+     "sources": [
+      "n1",
+      "n2",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Orthodox calendars date the finding to the year 326",
+     "sources": [
+      "n1",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Helen was already advanced in age when she undertook the search in Jerusalem",
+     "sources": [
+      "n2",
+      "n6"
+     ]
+    },
+    {
+     "claim": "The site of Golgotha and the Sepulchre had been covered with earth and a pagan temple (of Venus), probably in the time of Emperor Hadrian",
+     "sources": [
+      "n2",
+      "n3",
+      "n6"
+     ]
+    },
+    {
+     "claim": "Tradition: Helen questioned Christians and Jews for a long time without success, until an elderly Jew named Jude (Judas) showed her the place",
+     "sources": [
+      "n1",
+      "n5",
+      "n6"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "After the pagan temple was demolished, the Lord's Sepulchre was found and near it three crosses, Pilate's inscription board (John 19:19) and the nails",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n6"
+     ]
+    },
+    {
+     "claim": "The synaxarion account speaks of four nails; other writers say three",
+     "sources": [
+      "n1",
+      "n5",
+      "n6"
+     ]
+    },
+    {
+     "claim": "Bishop Macarius of Jerusalem sought a sign from God to identify the Lord's Cross among the three",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "Older historians such as Socrates relate that a dying woman was healed when touched by the true Cross",
+     "sources": [
+      "n2",
+      "n3",
+      "n5"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "The synaxarion account relates that a dead man being carried to burial was placed on each cross in turn and came back to life when touched by the Cross of Christ",
+     "sources": [
+      "n1",
+      "n5",
+      "n6"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Tradition: Jude believed in Christ, was baptized with the name Kyriakos (Chiriac) and later became bishop of Jerusalem",
+     "sources": [
+      "n6",
+      "n3"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "The Cross was divided: one part stayed in Jerusalem in a silver case, the other was sent to the emperor in Constantinople together with the nails",
+     "sources": [
+      "n2",
+      "n3",
+      "n5",
+      "n6"
+     ]
+    },
+    {
+     "claim": "Socrates writes that Constantine had the nails made into a bridle bit and a helmet which he used in war",
+     "sources": [
+      "n2",
+      "n3",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Socrates reports, from what the inhabitants said, that the part of the Cross sent to Constantine was enclosed in his statue on the porphyry column in the Forum of Constantine",
+     "sources": [
+      "n2",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Tradition: some say basil grew over the place where the Cross lay buried",
+     "sources": [
+      "n5"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Tradition (synaxarion): the bishop and the empress lifted the Cross before the gathered people; this lifting is honoured at the feast of the Exaltation of the Cross on 14 September",
+     "sources": [
+      "n1",
+      "n6"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "The Exaltation of the Holy Cross is celebrated on 14 September",
+     "sources": [
+      "n3",
+      "n6"
      ]
     }
    ]
@@ -4385,7 +5018,9 @@
   {
    "day": "03-12",
    "saints": [
-    "Sfântul Cuvios Teofan Mărturisitorul"
+    "Sfântul Cuvios Teofan Mărturisitorul",
+    "Sfântul Ierarh Grigorie Dialogul",
+    "Sfântul Simeon Noul Teolog"
    ],
    "title": "Sfântul Cuvios Teofan Mărturisitorul",
    "sections": [
@@ -4431,6 +5066,24 @@
      "paragraphs": [
       "Teofan a cunoscut pe rând bogăția palatului, sărăcia chiliei și întunericul temniței. Numele de Mărturisitor i s-a dat pentru că a apărat dreapta credință cu prețul libertății și al sănătății sale, până la moarte. Este cinstit pe 12 martie atât de Biserica Ortodoxă, cât și de Biserica Romano-Catolică.",
       "Cronica pe care a scris-o a rămas o mărturie de preț despre veacurile frământate în care a trăit. Viața lui arată un om învățat care și-a pus darul scrisului în slujba Bisericii și care, la bătrânețe, n-a schimbat adevărul pe liniștea și pe cinstea pe care i le oferea împăratul."
+     ]
+    },
+    {
+     "heading": "Sfântul Ierarh Grigorie Dialogul, episcopul Romei",
+     "paragraphs": [
+      "Pe 12 martie este prăznuit și Sfântul Grigorie, episcop al Romei între anii 590 și 604. S-a născut la Roma, în jurul anului 540, într-o familie bogată și de neam ales. Tatăl său, Gordian, era patrician, iar mama sa, Silvia, și două surori ale tatălui, Tarsila și Emiliana, sunt cinstite și ele între sfinți. Fiind bine învățat, tânărul a urcat repede în dregătoriile cetății, până la aceea de prefect al Romei, cea mai înaltă slujbă civilă de acolo.",
+      "După moartea tatălui, Grigore a ales viața călugărească. Din averea moștenită a înălțat șase mănăstiri în Sicilia, iar casa părintească de pe colina Caelius a prefăcut-o în mănăstire închinată Sfântului Apostol Andrei, unde a primit și el tunderea în monahism. Hirotonit diacon de papa Pelagius al II-lea, a fost trimis în anul 579 ca reprezentant al acestuia la curtea împăratului, la Constantinopol. Acolo și-a păstrat rânduiala de rugăciune și a lucrat la tâlcuirea Cărții lui Iov, cunoscută sub numele de Moralia. Întors la Roma, a fost egumen al mănăstirii sale.",
+      "În anul 590, după ce Pelagius a murit de ciumă, clerul și poporul Romei l-au ales pe Grigore în locul lui. Socotindu-se nevrednic, el i-a scris împăratului Mauriciu să nu întărească alegerea, dar scrisoarea a fost oprită de prefectul cetății. A fost hirotonit episcop la 3 septembrie 590. În anii grei care au urmat, cu Roma amenințată de longobarzi și plină de refugiați, a rânduit hrănirea săracilor din roadele moșiilor Bisericii, spunând că el doar administrează avutul lor. Tot el i-a trimis pe Augustin și pe alți monahi să vestească Evanghelia anglo-saxonilor din Britania.",
+      "Dintre scrierile lui, Cartea regulii pastorale arată cum se cuvine să fie păstorul de suflete, iar din scrisori s-au păstrat peste opt sute. Cele patru cărți ale Dialogurilor povestesc viețile și minunile unor părinți sfinți din Italia, între care Sfântul Benedict de Nursia; de la ele i s-a spus în Răsărit Dialogul. Tradiția Bisericii de Răsărit îl socotește alcătuitorul Liturghiei Darurilor mai înainte sfințite, deși istoricii nu pot spune limpede ce parte a avut la rânduirea ei. A trecut la Domnul la 12 martie 604, iar moaștele lui se află în Bazilica Sfântul Petru din Roma. Este prăznuit în ziua morții sale, ca un păstor smerit, iubitor de săraci."
+     ]
+    },
+    {
+     "heading": "Sfântul Simeon Noul Teolog, egumenul de la Sfântul Mamas",
+     "paragraphs": [
+      "Tot astăzi este pomenit Sfântul Simeon, numit Noul Teolog. S-a născut în anul 949, în Asia Mică, în ținutul Paflagoniei, într-o familie de neam bun; unele izvoare numesc locul Galatia. A învățat carte la Constantinopol, unde era pregătit pentru o slujbă la curtea împărătească. Pe la paisprezece ani l-a cunoscut pe Simeon Evlaviosul, un monah simplu de la mănăstirea Studion, care i-a devenit părinte duhovnicesc și i-a dat să citească scrierile lui Marcu Ascetul.",
+      "Câțiva ani a mai rămas în lume, dar nopțile și le petrecea în priveghere și rugăciune. În scrierile sale povestește că, într-una dintre aceste nopți, a fost învăluit de o lumină dumnezeiască; după tradiție, în lumina aceea l-a văzut și pe bătrânul care îl povățuia. La douăzeci și șapte de ani a intrat în obștea Studionului, apoi, la sfatul părintelui său, s-a mutat la mănăstirea Sfântul Mamas din Constantinopol, ajunsă în mare părăsire. Acolo a fost tuns în monahism, hirotonit preot și, în jurul anului 980, ales egumen. A cârmuit obștea douăzeci și cinci de ani și a îndreptat viața monahilor. Rânduiala aspră i-a ridicat însă împotrivă o parte dintre frați, care l-au atacat după Liturghie; când patriarhul i-a izgonit, egumenul a cerut să fie iertați.",
+      "În jurul anului 1005 a lăsat egumenia. Cinstirea pe care o arăta părintelui său duhovnicesc și învățătura lui despre trăirea harului l-au adus în neînțelegere cu unii ierarhi din capitală. În anul 1009 a fost trimis în surghiun peste Bosfor, lângă Crisopolis, și s-a așezat la o veche biserică a Sfintei Macrina, unde în jurul lui s-a adunat o nouă obște. A trecut la Domnul la 12 martie 1022. Viața lui a scris-o ucenicul său, Nichita Stithatul.",
+      "A lăsat cateheze rostite înaintea monahilor, capete teologice și practice și Imnele iubirii dumnezeiești, scrise în versuri; o parte din ele au intrat în Filocalie. Învățătura lor de căpătâi este că omul curățit prin pocăință, rugăciune și nevoință Îl poate cunoaște pe Dumnezeu prin trăire, ca lumină, nu doar din auzite. De aceea i s-a dat numele de Teolog, pe care înaintea lui îl primiseră doar Sfântul Apostol și Evanghelist Ioan și Sfântul Grigorie de Nazianz. Scrierile lui au pregătit calea isihaștilor din secolul al XIV-lea. În unele Biserici este prăznuit și la 12 octombrie."
      ]
     }
    ],
@@ -4494,6 +5147,73 @@
      "kind": "reference",
      "readOnly": true,
      "note": "Reproduces the OCA life (s4); not counted as independent of s4"
+    },
+    {
+     "id": "n1",
+     "title": "Pope Gregory I",
+     "url": "https://en.wikipedia.org/wiki/Pope_Gregory_I",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n2",
+     "title": "Catholic Encyclopedia (1909), Pope St. Gregory I (\"the Great\")",
+     "url": "https://www.newadvent.org/cathen/06780a.htm",
+     "kind": "public-domain book",
+     "publicDomain": true,
+     "note": "Gilbert Huddleston, Catholic Encyclopedia vol. 6, New York: Robert Appleton Company, 1909; US public domain (published before 1931)"
+    },
+    {
+     "id": "n3",
+     "title": "Saint Gregory Dialogus, Pope of Rome",
+     "url": "https://www.oca.org/saints/lives/2025/03/12/100789-st-gregory-dialogus-the-pope-of-rome",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n4",
+     "title": "Gregory the Dialogist",
+     "url": "https://orthodoxwiki.org/Gregory_the_Dialogist",
+     "kind": "reference",
+     "readOnly": true
+    },
+    {
+     "id": "n5",
+     "title": "Papa Grigore I",
+     "url": "https://ro.wikipedia.org/wiki/Papa_Grigore_I",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n6",
+     "title": "Symeon the New Theologian",
+     "url": "https://en.wikipedia.org/wiki/Symeon_the_New_Theologian",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n7",
+     "title": "Simeon Noul Teolog",
+     "url": "https://ro.wikipedia.org/wiki/Simeon_Noul_Teolog",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n8",
+     "title": "Venerable Simeon the New Theologian",
+     "url": "https://www.oca.org/saints/lives/2025/03/12/100790-venerable-simeon-the-new-theologian",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n9",
+     "title": "Symeon the New Theologian",
+     "url": "https://orthodoxwiki.org/Symeon_the_New_Theologian",
+     "kind": "reference",
+     "readOnly": true
+    },
+    {
+     "id": "n10",
+     "title": "Saint Symeon the New Theologian",
+     "url": "https://www.britannica.com/biography/Saint-Symeon-the-New-Theologian",
+     "kind": "encyclopedia",
+     "readOnly": true
     }
    ],
    "facts": [
@@ -4776,6 +5496,320 @@
      "sources": [
       "s1",
       "s6"
+     ]
+    },
+    {
+     "claim": "Gregory was Bishop (Pope) of Rome from 590 until his death in 604",
+     "sources": [
+      "n1",
+      "n2",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "In the East he is called the Dialogist (Dialogul), after his Dialogues",
+     "sources": [
+      "n1",
+      "n3",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Born in Rome around 540",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Born into a wealthy noble Roman family; his father Gordianus was a patrician",
+     "sources": [
+      "n1",
+      "n2",
+      "n5"
+     ]
+    },
+    {
+     "claim": "His mother Silvia and his paternal aunts Tarsilla and Emiliana are venerated as saints",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "Well educated, he became Prefect of Rome, the highest civil office in the city",
+     "sources": [
+      "n1",
+      "n2",
+      "n5"
+     ]
+    },
+    {
+     "claim": "After his father's death he became a monk, founded six monasteries in Sicily and turned the family home on the Caelian Hill into a monastery of St Andrew, where he was tonsured",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Pope Pelagius II ordained him deacon and in 579 sent him as his envoy (apocrisiarius) to the imperial court in Constantinople",
+     "sources": [
+      "n1",
+      "n2",
+      "n5"
+     ]
+    },
+    {
+     "claim": "In Constantinople, with brethren who accompanied him, he kept a monastic life and worked on the Moralia, a commentary on the Book of Job",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "Back in Rome he became abbot of his monastery",
+     "sources": [
+      "n1",
+      "n2",
+      "n5"
+     ]
+    },
+    {
+     "claim": "In 590, after Pelagius II died of the plague, clergy and people elected Gregory",
+     "sources": [
+      "n1",
+      "n2",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Considering himself unworthy he wrote to Emperor Maurice asking him not to confirm the election; the letter was intercepted by the prefect of the city",
+     "sources": [
+      "n1",
+      "n2"
+     ]
+    },
+    {
+     "claim": "Consecrated bishop on 3 September 590",
+     "sources": [
+      "n1",
+      "n2",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "With Rome threatened by the Lombards and full of refugees, he organised relief for the poor from the produce of the Church estates, regarding himself as steward of the property of the poor",
+     "sources": [
+      "n1",
+      "n2"
+     ]
+    },
+    {
+     "claim": "He sent Augustine and other monks to evangelise the Anglo-Saxons in Britain",
+     "sources": [
+      "n1",
+      "n2",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "His Pastoral Rule describes the true pastor of souls; more than eight hundred of his letters survive",
+     "sources": [
+      "n1",
+      "n3",
+      "n5"
+     ]
+    },
+    {
+     "claim": "The four books of Dialogues tell the lives and miracles of holy fathers of Italy, including St Benedict of Nursia",
+     "sources": [
+      "n1",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Eastern tradition holds him to be the author of the Liturgy of the Presanctified Gifts; his exact role is unclear to historians",
+     "sources": [
+      "n1",
+      "n3",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Died on 12 March 604; his relics rest in St Peter's Basilica in Rome",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n5"
+     ]
+    },
+    {
+     "claim": "The Orthodox Church commemorates him on 12 March, the day of his death",
+     "sources": [
+      "n1",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Symeon is called the New Theologian and is a major Byzantine spiritual father and mystic",
+     "sources": [
+      "n6",
+      "n9",
+      "n10"
+     ]
+    },
+    {
+     "claim": "Born in 949 in Asia Minor, in Paphlagonia; some sources say Galatia",
+     "sources": [
+      "n6",
+      "n7",
+      "n8",
+      "n10"
+     ]
+    },
+    {
+     "claim": "Of a noble family, educated in Constantinople and prepared for a career at the imperial court",
+     "sources": [
+      "n6",
+      "n8",
+      "n9"
+     ]
+    },
+    {
+     "claim": "At about fourteen he met Symeon the Pious (Eulabes), a simple monk of the Studios monastery, who became his spiritual father and gave him the writings of Mark the Ascetic",
+     "sources": [
+      "n6",
+      "n8"
+     ]
+    },
+    {
+     "claim": "He stayed in the world some years, spending nights in vigil and prayer; in his writings he describes being enveloped by divine light during prayer",
+     "sources": [
+      "n6",
+      "n7",
+      "n8"
+     ]
+    },
+    {
+     "claim": "Pious tradition: in that light he also saw his elder Symeon the Pious",
+     "sources": [
+      "n8"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "At twenty-seven he entered the Studios monastery, then on his elder's advice moved to the run-down monastery of St Mamas in Constantinople",
+     "sources": [
+      "n6",
+      "n8"
+     ]
+    },
+    {
+     "claim": "At St Mamas he was tonsured, ordained priest and around 980 made abbot, serving twenty-five years; he restored the monastery and its monastic life",
+     "sources": [
+      "n6",
+      "n8",
+      "n10"
+     ]
+    },
+    {
+     "claim": "His strict discipline angered some monks, who attacked him after the Liturgy; when the patriarch expelled them, Symeon asked that they be pardoned",
+     "sources": [
+      "n6",
+      "n8"
+     ]
+    },
+    {
+     "claim": "Around 1005 he resigned as abbot and lived more retired, writing",
+     "sources": [
+      "n6",
+      "n8"
+     ]
+    },
+    {
+     "claim": "His veneration of his spiritual father and his teaching on the experience of grace brought conflict with church authorities in the capital",
+     "sources": [
+      "n6",
+      "n8",
+      "n10"
+     ]
+    },
+    {
+     "claim": "In 1009 he was exiled across the Bosphorus near Chrysopolis, where he settled at an old church of St Macrina and a new community gathered around him",
+     "sources": [
+      "n6",
+      "n8",
+      "n10"
+     ]
+    },
+    {
+     "claim": "Died on 12 March 1022",
+     "sources": [
+      "n6",
+      "n7",
+      "n9",
+      "n10"
+     ]
+    },
+    {
+     "claim": "His Life was written by his disciple Nicetas Stethatos",
+     "sources": [
+      "n6",
+      "n8"
+     ]
+    },
+    {
+     "claim": "His writings include catecheses/discourses to his monks, theological and practical chapters and the Hymns of Divine Love in verse; parts are in the Philokalia",
+     "sources": [
+      "n6",
+      "n8",
+      "n9",
+      "n10"
+     ]
+    },
+    {
+     "claim": "Central teaching: through repentance, prayer and ascetic effort a person can know God by direct experience, as light",
+     "sources": [
+      "n6",
+      "n9",
+      "n10"
+     ]
+    },
+    {
+     "claim": "The title Theologian had before him been given only to John the Apostle and Evangelist and Gregory of Nazianzus",
+     "sources": [
+      "n6",
+      "n9",
+      "n10"
+     ]
+    },
+    {
+     "claim": "His writings prepared the way for the hesychasts of the 14th century",
+     "sources": [
+      "n6",
+      "n9",
+      "n10"
+     ]
+    },
+    {
+     "claim": "Some churches also celebrate him on 12 October",
+     "sources": [
+      "n6",
+      "n7",
+      "n8",
+      "n9"
      ]
     }
    ]
@@ -8416,7 +9450,8 @@
   {
    "day": "03-22",
    "saints": [
-    "Sfântul Sfințit Mucenic Vasile, preotul din Ancira"
+    "Sfântul Sfințit Mucenic Vasile, preotul din Ancira",
+    "Sfânta Drosida"
    ],
    "title": "Sfântul Sfințit Mucenic Vasile, preotul din Ancira",
    "years": {
@@ -8465,6 +9500,15 @@
      "paragraphs": [
       "Ziua morții Sfântului Vasile cade chiar la praznicul Sfinților Apostoli Petru și Pavel. Unii socotesc că din această pricină pomenirea lui a fost mutată la 22 martie, alții cred că data amintește începutul pătimirilor lui. Ziua de 22 martie s-a păstrat atât în Răsărit, cât și în Apus. Sfântul nu trebuie confundat cu un alt Vasile din Ancira, mirean, cinstit la 1 ianuarie, și nici cu episcopul cu același nume din acea cetate, care a condus partida semiarienilor.",
       "Viața acestui preot are o mare limpezime. A ținut credința cea dreaptă când ereticii aveau puterea și a ținut-o din nou când un împărat a vrut să-i întoarcă pe creștini la idoli. Nu a ridicat poporul la răzvrătire, ci doar a vegheat ca ai săi să nu se lepede de Hristos. De aceea credincioșii îi cer și astăzi rugăciunile, ca să rămână statornici în vremuri grele."
+     ]
+    },
+    {
+     "heading": "Sfânta Drosida, fiica împăratului Traian",
+     "paragraphs": [
+      "Pe 22 martie este pomenită și Sfânta Drosida, pe care tradiția Bisericii o socotește fiica împăratului Traian, a cărui domnie a ținut între anii 98 și 117. Unele calendare îi spun și Drosida din Antiohia. Sub acest împărat creștinii au fost urmăriți cu asprime: în anul 104 s-a dat o lege anume împotriva lor, iar trupurile celor uciși erau lăsate adesea neîngropate, ca să-i înspăimânte pe ceilalți.",
+      "Povestirea vieții ei, așa cum o păstrează sinaxarele, spune că cinci fecioare creștine, Aglaida, Apolinaria, Daria, Mamtusa și Taisia, adunau pe ascuns trupurile mucenicilor, le ungeau cu miresme, le înfășurau în giulgiuri și le îngropau. Drosida credea și ea în Hristos, dar nu primise încă Botezul. Când a aflat de fapta lor, a ieșit în taină din palat și a mers cu ele. Adrian, un sfetnic al împăratului care o voia de soție, a pus străjeri lângă trupurile celor uciși, iar cele șase femei au fost prinse într-o noapte. Traian a poruncit ca fiica lui să fie ținută deoparte, sperând că se va întoarce de la credință, iar pe cele cinci fecioare le-a osândit să fie arse în cuptorul în care se topea arama.",
+      "După tradiție, din arama amestecată cu cenușa lor s-au turnat trepiede pentru o baie publică nouă, dar oricine încerca să treacă pragul cădea mort. Arama a fost atunci topită iarăși și prefăcută în cinci statui ale fecioarelor, puse la intrare spre batjocură. Se povestește că împăratul le-a văzut apoi în vis ca pe cinci miei curați în rai și a auzit că și fiica lui va ajunge acolo. Plin de mânie, a pus să fie încinse două cuptoare mari și a vestit că cei care nu vor să jertfească zeilor se pot arunca singuri în foc. Mulți creștini au ales atunci moartea pentru Hristos.",
+      "Sinaxarul mai spune că Drosida s-a rugat să fie slobozită, iar paznicii ei au adormit. Socotindu-se nevrednică să meargă la Dumnezeu fără haina Botezului, s-a uns cu mir și s-a cufundat de trei ori în apă, chemând numele Preasfintei Treimi. Șapte zile a stat ascunsă, postind și rugându-se, iar în a opta zi s-a aruncat în cuptor. Proloagele Sfântului Nicolae Velimirovici spun doar că, după opt zile, și-a dat sufletul lui Dumnezeu, iar alte izvoare scriu că a murit în pace. Sfântul Ioan Gură de Aur a închinat un cuvânt de laudă unei mucenițe cu același nume, arse pe rug, fără să se știe sigur dacă este aceeași cu fiica lui Traian. Amintirea ei arată o tânără care a lăsat cinstea palatului ca să fie cea din urmă roabă a lui Hristos."
      ]
     }
    ],
@@ -8521,6 +9565,50 @@
      "kind": "reference",
      "readOnly": true,
      "note": "Modern copyrighted translation of the Greek acts (Acta Sanctorum, 22 March); facts only"
+    },
+    {
+     "id": "n1",
+     "title": "Martyr Drosís, daughter of Emperor Trajan (Lives of the Saints, 22 March)",
+     "url": "https://www.oca.org/saints/lives/2026/03/22/100862-martyr-dross-daughter-of-emperor-trajan",
+     "kind": "church site",
+     "note": "Orthodox Church in America; facts only"
+    },
+    {
+     "id": "n2",
+     "title": "Drosis of Antioch - OrthodoxWiki",
+     "url": "https://en.orthodoxwiki.org/Drosis_of_Antioch",
+     "kind": "encyclopedia",
+     "note": "Facts only"
+    },
+    {
+     "id": "n3",
+     "title": "Ökumenisches Heiligenlexikon: Drosis und Gefährtinnen",
+     "url": "https://www.heiligenlexikon.de/BiographienD/Drosis_Gefaehrtinnen.html",
+     "kind": "encyclopedia",
+     "note": "Joachim Schäfer, updated 2023; facts only"
+    },
+    {
+     "id": "n4",
+     "title": "The Prologue from Ochrid, March 22: Saint Drosida",
+     "url": "https://www.ochrid.org/march/22nd.en",
+     "kind": "church site",
+     "readOnly": true,
+     "note": "St Nikolai Velimirović, English translation (Lazarica Press, 1985), copyrighted; facts only"
+    },
+    {
+     "id": "n5",
+     "title": "March 22 (Eastern Orthodox liturgics)",
+     "url": "https://en.wikipedia.org/wiki/March_22_(Eastern_Orthodox_liturgics)",
+     "kind": "encyclopedia",
+     "note": "CC BY-SA; facts only"
+    },
+    {
+     "id": "n6",
+     "title": "John Chrysostom, On Saint Droside Martyr (De sancta Droside martyre), English text",
+     "url": "https://catholiclibrary.org/library/view?chunk.id=00000013&docId=Fathers-Synchronized-EN/John_Chrysostom__De_sancta_Droside_martyre.en.html",
+     "kind": "reference",
+     "readOnly": true,
+     "note": "Modern translation of unknown date; facts only"
     }
    ],
    "facts": [
@@ -8772,6 +9860,182 @@
       "s9",
       "s8"
      ]
+    },
+    {
+     "claim": "Drosida (Drosis) is commemorated on 22 March in the Orthodox calendar",
+     "sources": [
+      "n1",
+      "n3",
+      "n5"
+     ]
+    },
+    {
+     "claim": "By church tradition she was the daughter of Emperor Trajan",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Trajan reigned 98-117",
+     "sources": [
+      "n1",
+      "n2"
+     ]
+    },
+    {
+     "claim": "Some calendars call her Drosis (Drosida) of Antioch",
+     "sources": [
+      "n2",
+      "n5"
+     ]
+    },
+    {
+     "claim": "In 104 Trajan issued a special law against Christians",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "Bodies of martyred Christians were often left unburied to intimidate others",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "Five Christian virgins, Aglaida, Apollinaria, Daria, Mamthusa (Mamousa) and Thaïs, secretly gathered, anointed with spices, shrouded and buried the martyrs' bodies",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "Drosis was a secret Christian, not yet baptized, and left the palace secretly to join them",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "Adrian, an adviser of Trajan and her suitor (fiancé), had guards posted over the bodies; Drosis and the five were caught at night",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Trajan had his daughter held separately, hoping she would change her mind",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "The five virgins were burned in a furnace used for melting copper (Prologue: thrown into molten copper)",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Tradition says the copper mixed with their ashes was made into tripods for a new public bath and whoever entered died; the copper was then recast into five naked statues of the virgins placed at the entrance in mockery",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Tradition says Trajan saw in a dream five pure lambs in Paradise and was told his daughter would join them",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Trajan had two great furnaces heated and proclaimed that Christians unwilling to sacrifice could cast themselves into the fire; many Christians chose martyrdom",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "The account says she prayed to be freed and the guards fell asleep",
+     "sources": [
+      "n1",
+      "n2"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Considering herself unworthy to go to God unbaptized, she anointed herself with chrism and immersed herself three times in water in the name of the Holy Trinity",
+     "sources": [
+      "n1",
+      "n2",
+      "n4"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "She hid seven days in fasting and prayer and on the eighth day cast herself into the furnace",
+     "sources": [
+      "n1",
+      "n2"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "The Prologue of St Nikolai Velimirović says only that after eight days she gave up her soul to God",
+     "sources": [
+      "n4",
+      "n2"
+     ]
+    },
+    {
+     "claim": "Some sources say she reposed in peace",
+     "sources": [
+      "n1",
+      "n4"
+     ]
+    },
+    {
+     "claim": "John Chrysostom wrote a homily in praise of a martyr Drosis who was burned on a pyre",
+     "sources": [
+      "n3",
+      "n6"
+     ]
+    },
+    {
+     "claim": "It is uncertain whether that martyr is the same as Trajan's daughter; the traditions seem to overlap",
+     "sources": [
+      "n3",
+      "n6"
+     ]
+    },
+    {
+     "claim": "In her prayer she gave up her imperial rank to be the lowliest handmaiden in Christ's Kingdom",
+     "sources": [
+      "n1",
+      "n2"
+     ],
+     "tradition": true
     }
    ]
   },
@@ -11585,7 +12849,8 @@
   {
    "day": "03-30",
    "saints": [
-    "Sfântul Cuvios Ioan Scărarul"
+    "Sfântul Cuvios Ioan Scărarul",
+    "Sfântul Proroc Ioad"
    ],
    "title": "Sfântul Cuvios Ioan Scărarul",
    "sections": [
@@ -11630,6 +12895,15 @@
      "heading": "Treaptă cu treaptă",
      "paragraphs": [
       "Un monah despre care nu știm nici patria, nici anul nașterii a lăsat Bisericii una dintre cele mai iubite cărți ale ei. Cartea lui nu cere salturi mari, ci un urcuș răbdător, de la lepădarea de sine până la iubirea de Dumnezeu. Troparul zilei îl laudă pentru lacrimile cu care a făcut roditor pustiul, iar viața lui arată cât de departe poate duce smerenia ascultării."
+     ]
+    },
+    {
+     "heading": "Sfântul Proroc Ioad, omul lui Dumnezeu din Iuda",
+     "paragraphs": [
+      "Pe 30 martie este pomenit și Sfântul Proroc Ioad, un om al lui Dumnezeu din secolul al X-lea înainte de Hristos. Istoria lui se află în cartea a treia a Regilor, la capitolul 13, unde Scriptura nu îi spune numele, ci îl numește numai „omul lui Dumnezeu” venit din Iuda. În calendar poartă numele Ioad, iar istoricul Iosif Flaviu îl numește Iadon. Nu trebuie confundat cu Sfântul Proroc Ioil, pomenit la 19 octombrie.",
+      "Pe atunci, Ieroboam, regele lui Israel, înălțase la Betel un altar și îl abătuse pe popor spre slujirea idolilor. Trimis prin cuvântul Domnului, prorocul a sosit din Iuda tocmai când regele stătea lângă altar ca să aducă jertfă. El a strigat împotriva altarului, vestind că în casa lui David se va naște un fiu cu numele Iosia, care va arde pe acel altar pe preoții înălțimilor. Scriptura spune că, drept semn, altarul s-a despicat și cenușa de pe el s-a vărsat. Când Ieroboam a întins mâna și a poruncit să fie prins, mâna i s-a uscat, iar la rugăciunea prorocului s-a vindecat. Regele l-a poftit la el și i-a făgăduit o răsplată, însă Ioad a refuzat. Dumnezeu îi poruncise să nu mănânce pâine, să nu bea apă în acel loc și să nu se întoarcă pe drumul pe care venise (3 Regi 13, 9), așa că a plecat pe altă cale.",
+      "Scriptura povestește că în Betel trăia un proroc bătrân. Aflând de la fiii săi cele petrecute, a pornit călare pe asin după omul lui Dumnezeu și l-a găsit șezând sub un stejar. I-a spus că este și el proroc și că un înger i-ar fi poruncit să-l aducă în casa lui, dar mințea. Ioad l-a crezut, s-a întors și a mâncat la el. Pe când stăteau la masă, cuvântul Domnului a venit prin bătrân și i-a vestit oaspetelui că, pentru neascultare, trupul lui nu va ajunge în mormântul părinților săi. Pe drum, un leu l-a ucis. Leul a rămas lângă trup, alături de asin, fără să mănânce trupul și fără să se atingă de asin. Bătrânul proroc l-a adus în cetate, l-a plâns și l-a îngropat în propriul mormânt, iar fiilor le-a cerut ca, după moarte, să-i așeze oasele lângă ale lui.",
+      "Multe generații mai târziu, regele Iosia al lui Iuda a pângărit altarul de la Betel, arzând pe el oase scoase din morminte. Văzând însă semnul de pe mormântul omului lui Dumnezeu, a poruncit ca oasele lui să fie lăsate în pace, după cum istorisește 4 Regi 23, 15-18. Prorocul Ioad rămâne pentru Biserică pilda celui care a vorbit fără teamă în fața regelui, dar și un îndemn la trezvie: porunca lui Dumnezeu se păzește și atunci când cineva pretinde că aduce o descoperire nouă."
      ]
     }
    ],
@@ -11699,6 +12973,58 @@
      "kind": "reference",
      "readOnly": true,
      "note": "Catalog page only (title and volume); the book itself is a modern copyrighted translation and is not used"
+    },
+    {
+     "id": "n1",
+     "title": "Prophet Joad",
+     "url": "https://www.oca.org/saints/lives/2005/03/30/100945-prophet-joad",
+     "kind": "church site"
+    },
+    {
+     "id": "n2",
+     "title": "March 30 (Eastern Orthodox liturgics)",
+     "url": "https://en.wikipedia.org/wiki/March_30_(Eastern_Orthodox_liturgics)",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n3",
+     "title": "Template:March 30 - OrthodoxWiki",
+     "url": "https://en.orthodoxwiki.org/Template:March_30",
+     "kind": "reference"
+    },
+    {
+     "id": "n4",
+     "title": "Ökumenisches Heiligenlexikon: Joad",
+     "url": "https://www.heiligenlexikon.de/BiographienJ/Joad.html",
+     "kind": "reference"
+    },
+    {
+     "id": "n5",
+     "title": "Iddo (prophet)",
+     "url": "https://en.wikipedia.org/wiki/Iddo_(prophet)",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n6",
+     "title": "The Prophet Joel, the Man of God From Judah (Orthodox Christianity Then and Now)",
+     "url": "https://www.johnsanidopoulos.com/2011/03/man-of-god-from-judah.html",
+     "kind": "church site"
+    },
+    {
+     "id": "n7",
+     "title": "Bible (King James)/1 Kings, Wikisource",
+     "url": "https://en.wikisource.org/wiki/Bible_(King_James)/1_Kings",
+     "kind": "public-domain book",
+     "publicDomain": true,
+     "note": "King James Version, 1611; public domain (published centuries ago; US public domain)"
+    },
+    {
+     "id": "n8",
+     "title": "Pulpit Commentary on 1 Kings 13",
+     "url": "https://biblehub.com/commentaries/pulpit/1_kings/13.htm",
+     "kind": "public-domain book",
+     "note": "The Pulpit Commentary, ed. H. D. M. Spence and J. S. Exell, London 1880-1919; US public domain (published before 1931). Read for facts only: the page itself does not name its edition.",
+     "readOnly": true
     }
    ],
    "facts": [
@@ -11979,6 +13305,162 @@
       "s3",
       "s7",
       "s8"
+     ]
+    },
+    {
+     "claim": "The Orthodox calendar commemorates the Prophet Joad on 30 March",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "He lived in the 10th century BC",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "His story is in 3 Kings (1 Kings) 13, where he is not named but called only 'a man of God' who came from Judah",
+     "sources": [
+      "n1",
+      "n5",
+      "n7"
+     ]
+    },
+    {
+     "claim": "The name Joad is the one used by Orthodox calendars for this man of God",
+     "sources": [
+      "n1",
+      "n4",
+      "n6"
+     ]
+    },
+    {
+     "claim": "Josephus calls the man of God Jadon",
+     "sources": [
+      "n5",
+      "n8"
+     ]
+    },
+    {
+     "claim": "He is not to be confused with the Prophet Joel, commemorated on 19 October",
+     "sources": [
+      "n1",
+      "n6"
+     ]
+    },
+    {
+     "claim": "King Jeroboam of Israel had set up his own altar at Bethel and led the people into idolatry",
+     "sources": [
+      "n1",
+      "n4",
+      "n6"
+     ]
+    },
+    {
+     "claim": "By the word of the Lord the prophet came from Judah to Bethel while Jeroboam stood at the altar to sacrifice",
+     "sources": [
+      "n1",
+      "n7",
+      "n8"
+     ]
+    },
+    {
+     "claim": "He cried against the altar that a son named Josiah would be born to the house of David and would burn the priests of the high places on it",
+     "sources": [
+      "n1",
+      "n7",
+      "n8"
+     ]
+    },
+    {
+     "claim": "As a sign the altar was split and its ashes poured out",
+     "sources": [
+      "n7",
+      "n8"
+     ]
+    },
+    {
+     "claim": "Jeroboam stretched out his hand ordering his arrest; the hand withered and was restored at the prophet's prayer",
+     "sources": [
+      "n1",
+      "n4",
+      "n6",
+      "n7"
+     ]
+    },
+    {
+     "claim": "The king invited him home and offered a reward; he refused because God had commanded him not to eat bread, drink water or return by the same way (3 Kings 13, 9), and left by another road",
+     "sources": [
+      "n1",
+      "n6",
+      "n7"
+     ]
+    },
+    {
+     "claim": "An old prophet living in Bethel heard of it from his sons, rode after him on an ass and found him sitting under an oak",
+     "sources": [
+      "n1",
+      "n7",
+      "n8"
+     ]
+    },
+    {
+     "claim": "The old prophet claimed that an angel had told him to bring him home, but he lied; the man of God went back and ate with him",
+     "sources": [
+      "n1",
+      "n5",
+      "n6",
+      "n7"
+     ]
+    },
+    {
+     "claim": "At the table the word of the Lord came through the old prophet announcing that, for his disobedience, his body would not come to the tomb of his fathers",
+     "sources": [
+      "n1",
+      "n7"
+     ]
+    },
+    {
+     "claim": "On the way a lion killed him; the lion stayed by the body beside the ass and touched neither",
+     "sources": [
+      "n1",
+      "n4",
+      "n7"
+     ]
+    },
+    {
+     "claim": "The old prophet brought the body to the city, mourned and buried him in his own tomb, and asked his sons to lay his bones beside his",
+     "sources": [
+      "n1",
+      "n5",
+      "n7"
+     ]
+    },
+    {
+     "claim": "Much later (about 300 years) King Josiah defiled Jeroboam's altar at Bethel by burning bones taken from tombs on it",
+     "sources": [
+      "n5",
+      "n8"
+     ]
+    },
+    {
+     "claim": "Seeing the monument of the man of God, Josiah ordered his bones left undisturbed, as told in 4 Kings (2 Kings) 23, 15-18",
+     "sources": [
+      "n5",
+      "n8"
+     ]
+    },
+    {
+     "claim": "His story is read as a lesson in vigilance: God's command must be kept even against someone claiming a new revelation from an angel",
+     "sources": [
+      "n6",
+      "n8"
      ]
     }
    ]

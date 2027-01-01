@@ -4,7 +4,8 @@
   {
    "day": "05-01",
    "saints": [
-    "Sfântul Proroc Ieremia"
+    "Sfântul Proroc Ieremia",
+    "Sfânta Cuvioasă Isidora"
    ],
    "title": "Sfântul Proroc Ieremia",
    "sections": [
@@ -50,6 +51,15 @@
      "paragraphs": [
       "Suferințele descrise în cărțile lui i-au adus numele de proroc al lacrimilor, dar lacrimile lui nu au fost de deznădejde. Același om care vestea pieirea cetății se ruga pentru ea și cumpăra un ogor în mijlocul asediului, încredințat că Dumnezeu nu-Și va uita poporul. Pomenirea lui, la 1 mai, îi pune pe credincioși în fața unui om care a spus adevărul cu prețul singurătății și al temniței, fără să înceteze vreodată să-și iubească neamul."
      ]
+    },
+    {
+     "heading": "Sfânta Cuvioasă Isidora de la Tabenisi",
+     "paragraphs": [
+      "Tot la 1 mai, calendarul o pomenește pe Sfânta Cuvioasă Isidora, monahia egipteană care a primit să fie socotită nebună de dragul lui Hristos. Unele calendare ortodoxe o cinstesc în această zi, altele la 10 mai, când Candela îi istorisește mai pe larg viața. Aici amintim doar câteva lucruri din mărturia veche despre ea.",
+      "Aproape tot ce știm despre Isidora vine din Istoria lavsiacă a lui Paladie, scrisă la începutul secolului al V-lea. Ea a viețuit în secolul al IV-lea la Tabenisi, în Tebaida, într-o obște de maici care urma rânduiala Cuviosului Pahomie cel Mare și număra cam patru sute de surori. Isidora se purta ca o femeie fără minte, ca și cum ar fi fost chinuită de un duh necurat, așa că celelalte o ocoleau. Lucra neîncetat la bucătărie, își înfășura capul cu o cârpă, pe când surorile purtau glugile monahale, nu se așeza niciodată la masă și se hrănea cu resturile lăsate de celelalte. Oricât era lovită și ocărâtă, nu răspundea cu niciun cuvânt rău.",
+      "După tradiție, așa cum o consemnează Paladie, un înger l-a trimis la această mănăstire pe Avva Pitirim, pustnic vestit din muntele Porfirit, care până atunci nu-și părăsise chilia. Fiindcă era bătrân și cunoscut, părinții i-au îngăduit să intre la maici. Când i-au adus-o pe Isidora, pe care surorile o socoteau bolnavă la minte, bătrânul s-a plecat până la pământ înaintea ei. Le-a spus surorilor că ea este maica duhovnicească a lor și a lui și că se roagă să fie găsit vrednic de ea în ziua judecății. Atunci fiecare și-a mărturisit greșeala: una turnase peste ea apa în care se spălaseră vasele, alta o bătuse cu pumnii, iar alta îi unsese nările cu muștar.",
+      "Cuvioasa nu a putut îndura multă vreme cinstea care i se arăta acum și cererile de iertare ale surorilor. După câteva zile a plecat pe ascuns din mănăstire, și nimeni nu a mai aflat unde a mers sau cum și-a încheiat viața. Se socotește că s-a săvârșit pe la anul 365. Pomenirea ei arată că Dumnezeu vede adevărata măsură a unui suflet acolo unde oamenii nu văd decât slăbiciune."
+     ]
     }
    ],
    "sources": [
@@ -87,6 +97,54 @@
      "kind": "church site",
      "readOnly": true,
      "note": "English translation 1985, Lazarica Press; copyrighted, facts only"
+    },
+    {
+     "id": "n1",
+     "title": "Palladius, The Lausiac History, transl. W. K. Lowther Clarke (1918), chapters 33-34 (the Tabennesiot women's monastery; the nun who feigned madness)",
+     "url": "https://www.tertullian.org/fathers/palladius_lausiac_02_text.htm",
+     "kind": "public-domain book",
+     "note": "English translation by W. K. Lowther Clarke, London: SPCK, 1918; US public domain (published before 1931); transcription by Roger Pearse on tertullian.org. Read for facts only: the page itself does not name its edition.",
+     "readOnly": true
+    },
+    {
+     "id": "n2",
+     "title": "Saint Isidora",
+     "url": "https://en.wikipedia.org/wiki/Saint_Isidora",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n3",
+     "title": "Saint Isidora the Fool-for-Christ, commemorated on 1 May (English translation from D. Tsasmes, Meterikon, vol. I, Thessaloniki 1990), imoph.org",
+     "url": "https://www.imoph.org/Theology_en/E3d5026AgiaIsidora.pdf",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n4",
+     "title": "Orthodox Church in America, Blessed Isidora the Fool of Tabenna in Egypt (10 May)",
+     "url": "https://www.oca.org/saints/lives/2000/05/10/101345-blessed-isidora-the-fool-of-tabenna-in-egypt",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n5",
+     "title": "Mănăstirea Sihăstria Putnei, Sfânta Cuvioasă Isidora, cea nebună pentru Hristos (1 mai), troparul",
+     "url": "https://www.sihastriaputnei.ro/sites/default/files/attachments/2026/04/1_mai_troparul_sf._cuv._isidora_cea_nebuna_pentru_hristos_0.pdf",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n6",
+     "title": "May 1 (Eastern Orthodox liturgics)",
+     "url": "https://en.wikipedia.org/wiki/May_1_(Eastern_Orthodox_liturgics)",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n7",
+     "title": "Basilica.ro (Romanian Patriarchate), Orthodox calendar, May 1: Prophet Jeremiah; ... Blessed Isidora",
+     "url": "https://basilica.ro/en/orthodox-calendar-may-1/",
+     "kind": "church site",
+     "readOnly": true
     }
    ],
    "facts": [
@@ -312,13 +370,149 @@
       "s1",
       "s2"
      ]
+    },
+    {
+     "claim": "The Romanian Orthodox calendar commemorates the Venerable Isidora, the fool for Christ, on 1 May, together with the Prophet Jeremiah",
+     "sources": [
+      "n5",
+      "n7"
+     ]
+    },
+    {
+     "claim": "Some Orthodox calendars commemorate Isidora on 1 May, others on 10 May",
+     "sources": [
+      "n3",
+      "n6",
+      "n4",
+      "n2"
+     ]
+    },
+    {
+     "claim": "Isidora was an Egyptian nun who pretended to be mad for Christ's sake (a fool for Christ)",
+     "sources": [
+      "n1",
+      "n3",
+      "n4",
+      "n2"
+     ]
+    },
+    {
+     "claim": "Almost all that is known of her comes from the Lausiac History of Palladius, written in 419-420, i.e. early in the fifth century",
+     "sources": [
+      "n2",
+      "n1"
+     ]
+    },
+    {
+     "claim": "She lived in the fourth century and died about 365 (the OCA text also says 'sixth century' but gives c. 365)",
+     "sources": [
+      "n2",
+      "n6",
+      "n4"
+     ]
+    },
+    {
+     "claim": "She lived in the women's monastery of Tabennisi in the Thebaid, Egypt, which followed the rule of Pachomius the Great",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "The women's monastery had about four hundred sisters",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "She feigned madness and possession by a demon, and the other sisters avoided her and would not eat with her",
+     "sources": [
+      "n1",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "She worked constantly in the kitchen, wore a rag on her head while the others wore cowls, never sat at table and lived on crumbs and leftovers",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Although beaten and insulted, she never insulted anyone nor grumbled",
+     "sources": [
+      "n1",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Palladius tells that an angel sent the famous hermit Piteroum (Pitirim) of Mount Porphyrites to the Tabennesiot women's monastery",
+     "sources": [
+      "n1",
+      "n3"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Pitirim had never before left his cell; the fathers let him enter the women's monastery because he was famous and old",
+     "sources": [
+      "n1",
+      "n3"
+     ]
+    },
+    {
+     "claim": "The sisters regarded her as mentally afflicted; when she was brought, Pitirim fell down before her",
+     "sources": [
+      "n1",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Pitirim told the sisters that she was the spiritual mother (amma) of him and of them, and that he prayed to be found worthy of her on the day of judgment",
+     "sources": [
+      "n1",
+      "n3"
+     ]
+    },
+    {
+     "claim": "The sisters confessed their wrongs: one had poured dish-water over her, another had struck her with her fists, another had smeared mustard on her nose",
+     "sources": [
+      "n1",
+      "n3"
+     ]
+    },
+    {
+     "claim": "A few days later, unable to bear the honour and the apologies, she left the monastery secretly; no one learned where she went or how she died",
+     "sources": [
+      "n1",
+      "n3",
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "She is believed to have died about the year 365",
+     "sources": [
+      "n2",
+      "n4",
+      "n6"
+     ]
     }
    ]
   },
   {
    "day": "05-02",
    "saints": [
-    "Aducerea moaștelor Sfântului Ierarh Atanasie cel Mare"
+    "Aducerea moaștelor Sfântului Ierarh Atanasie cel Mare",
+    "Sfântul Ierarh Atanasie al III-lea Patelarie, Patriarhul Constantinopolului"
    ],
    "title": "Aducerea moaștelor Sfântului Ierarh Atanasie cel Mare",
    "years": {
@@ -367,6 +561,15 @@
      "paragraphs": [
       "Numele Atanasie vine din limba greacă și înseamnă „nemuritor”. Marele arhiepiscop al Alexandriei și-a împlinit parcă numele: a rămas viu în amintirea Bisericii prin mărturisirea lui neclintită că Iisus Hristos este Fiul lui Dumnezeu, de o ființă cu Tatăl. Troparul lui îl numește stâlp al dreptei credințe.",
       "Viața lui arată că adevărul nu se apără cu puterea lumii, ci cu răbdare și statornicie. A fost izgonit de mai multe ori, dar nu și-a părăsit turma și nu și-a schimbat mărturisirea. Cei care îi cer astăzi rugăciunile învață de la el să rămână credincioși chiar și atunci când par să fie singuri."
+     ]
+    },
+    {
+     "heading": "Sfântul Ierarh Atanasie Patelarie, ctitor la Galați",
+     "paragraphs": [
+      "Pe 2 mai este pomenit și un alt ierarh cu același nume, care a trăit la mai bine de un mileniu după marele arhiepiscop al Alexandriei. Sfântul Atanasie al III-lea Patelarie s-a născut în insula Creta, într-o familie grecească de vază, și la botez a primit numele Alexie. Deși era om învățat, l-a atras viața călugărească. A intrat ca frate într-o mănăstire din Tesalonic, cu numele Anania, apoi a trecut la mănăstirea Esfigmenu din Muntele Athos. Mai târziu, în Țara Sfântă, a fost tuns în monahism cu numele Atanasie.",
+      "Întors la Tesalonic, a primit hirotonia de preot. Viața lui spune că a vestit Evanghelia printre munteni și moldoveni și că le-a tălmăcit Psaltirea din limba greacă. Patriarhul Chiril Lukaris l-a chemat la Constantinopol ca predicator al Patriarhiei, iar apoi Atanasie a devenit mitropolit al Tesalonicului. Pe 25 martie 1634, chiar de praznicul Bunei Vestiri, a fost așezat în scaunul patriarhal, dar l-a pierdut după puțină vreme, când Chiril a revenit. S-a retras atunci în Sfântul Munte, unde a ridicat un schit pe locul în care se află azi schitul Sfântului Andrei.",
+      "Cu timpul și-a găsit adăpost în Moldova, sub ocrotirea domnitorului Vasile Lupu. La Galați a întemeiat mănăstirea Sfântul Nicolae, ca metoc al Mănăstirii Sfânta Ecaterina de pe Muntele Sinai. În 1652 a fost rechemat în scaunul patriarhal, însă după cincisprezece zile s-a retras și a plecat din nou spre Moldova. În aprilie 1653 a ajuns la Moscova, unde țarul Alexei și patriarhul Nikon l-au primit cu cinste. La cererea lui Nikon a scris o rânduială a Liturghiei arhierești, folosită și azi în Biserica Rusă.",
+      "În decembrie 1653 a pornit înapoi spre Galați, dar s-a îmbolnăvit pe drum și s-a oprit la mănăstirea Schimbării la Față de la Mhar, lângă orașul Lubnî, în Ucraina. Acolo a trecut la Domnul pe 5 aprilie 1654. Monahii de acolo l-au îngropat șezând, după obiceiul grecesc. Pe 1 februarie 1662 trupul i-a fost scos din mormânt și cinstit ca al unui sfânt, iar pomenirea i s-a rânduit pe 2 mai, odată cu Sfântul Atanasie cel Mare. După tradiție, trupul a fost aflat atunci neputrezit, iar la racla lui s-au săvârșit multe minuni. În anii 1930, moaștele au fost mutate la Harkov, iar din 1947 se păstrează în catedrala Bunei Vestiri din acest oraș. Ierarhul care a slujit și pe pământul românesc rămâne o pildă de răbdare în încercări."
      ]
     }
    ],
@@ -437,6 +640,37 @@
      "title": "May 2 (Eastern Orthodox liturgics)",
      "url": "https://en.wikipedia.org/wiki/May_2_(Eastern_Orthodox_liturgics)",
      "kind": "calendar"
+    },
+    {
+     "id": "n1",
+     "title": "OCA, Lives of the Saints: Saint Athanasius of Lubensk, Patriarch of Constantinople (May 2)",
+     "url": "https://www.oca.org/saints/lives/1948/05/02/101272-saint-athanasius-of-lubensk-patriarch-of-constantinople",
+     "kind": "church"
+    },
+    {
+     "id": "n2",
+     "title": "Athanasius III of Constantinople (Wikipedia, English)",
+     "url": "https://en.wikipedia.org/wiki/Athanasius_III_of_Constantinople",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n3",
+     "title": "Atanasie Patelarie (Wikipedia, română)",
+     "url": "https://ro.wikipedia.org/wiki/Atanasie_al_III-lea_al_Constantinopolului",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n4",
+     "title": "Ökumenisches Heiligenlexikon: Athanasios III. Patelaros",
+     "url": "https://www.heiligenlexikon.de/BiographienA/Athanasios_III_Patelaros.html",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n5",
+     "title": "Basilica.ro, Orthodox calendar, May 2: Saint Athanasius III Patelarios, Patriarch of Constantinople",
+     "url": "https://basilica.ro/en/orthodox-calendar-may-2/",
+     "kind": "calendar",
+     "readOnly": true
     }
    ],
    "facts": [
@@ -686,6 +920,163 @@
       "s6",
       "s5",
       "s7"
+     ]
+    },
+    {
+     "claim": "The Romanian Orthodox calendar commemorates Saint Athanasius III Patelarios, Patriarch of Constantinople, on 2 May",
+     "sources": [
+      "n5",
+      "n1"
+     ]
+    },
+    {
+     "claim": "He was born on the island of Crete into the Greek Patelarios family and was baptized Alexios (Alexis)",
+     "sources": [
+      "n1",
+      "n2",
+      "n4",
+      "n3"
+     ]
+    },
+    {
+     "claim": "He was an educated man but was drawn to the monastic life",
+     "sources": [
+      "n1",
+      "n4"
+     ]
+    },
+    {
+     "claim": "He became a novice in a monastery in Thessalonica with the name Ananias, then went to Esphigmenou Monastery on Mount Athos",
+     "sources": [
+      "n1",
+      "n4"
+     ]
+    },
+    {
+     "claim": "He was tonsured with the name Athanasius in the monasteries of the Holy Land (Palestine)",
+     "sources": [
+      "n1",
+      "n4"
+     ]
+    },
+    {
+     "claim": "After returning to Thessalonica he was ordained priest",
+     "sources": [
+      "n1",
+      "n4"
+     ]
+    },
+    {
+     "claim": "His Life says he preached among the Wallachians/Vlachs and Moldavians and translated the Psalter from Greek for them",
+     "sources": [
+      "n1",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Patriarch Cyril I Lukaris made him preacher of the Patriarchate; he later became Metropolitan of Thessalonica",
+     "sources": [
+      "n1",
+      "n4",
+      "n2"
+     ]
+    },
+    {
+     "claim": "He was enthroned as Patriarch on 25 March 1634, the feast of the Annunciation, and lost the throne shortly afterwards when Cyril returned",
+     "sources": [
+      "n1",
+      "n2",
+      "n4",
+      "n3"
+     ]
+    },
+    {
+     "claim": "He withdrew to Mount Athos and built a skete where the St. Andrew skete now stands",
+     "sources": [
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "He found refuge in Moldavia under Prince Vasile Lupu and founded the St. Nicholas Monastery in Galați as a metochion of St. Catherine's Monastery, Sinai",
+     "sources": [
+      "n2",
+      "n4",
+      "n1",
+      "n3"
+     ]
+    },
+    {
+     "claim": "In 1652 he became Patriarch again and withdrew after fifteen days, leaving again for Moldavia",
+     "sources": [
+      "n1",
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "In April 1653 he reached Moscow and was received with honour by Tsar Alexis and Patriarch Nikon",
+     "sources": [
+      "n1",
+      "n2",
+      "n4",
+      "n3"
+     ]
+    },
+    {
+     "claim": "At Nikon's request he wrote an order of the hierarchical (episcopal) Liturgy still used in the Russian Church",
+     "sources": [
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "In December 1653 he set out back towards Galați, fell ill and stopped at the Transfiguration Monastery of Mhar near Lubny, Ukraine",
+     "sources": [
+      "n1",
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "He died there on 5 April 1654",
+     "sources": [
+      "n1",
+      "n2",
+      "n4",
+      "n3"
+     ]
+    },
+    {
+     "claim": "He was buried in a sitting position, according to Greek custom",
+     "sources": [
+      "n1",
+      "n4",
+      "n2"
+     ]
+    },
+    {
+     "claim": "On 1 February 1662 his relics were uncovered and he was glorified as a saint; his feast was set on 2 May, together with Athanasius the Great",
+     "sources": [
+      "n1",
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "By tradition his body was found incorrupt and many miracles happened at his relics",
+     "sources": [
+      "n4",
+      "n2"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "His relics were moved to Kharkiv in the 1930s and have been kept in the Annunciation Cathedral since 1947",
+     "sources": [
+      "n2",
+      "n4",
+      "n1"
      ]
     }
    ]
@@ -2976,6 +3367,7 @@
    "day": "05-09",
    "saints": [
     "Sfântul Proroc Isaia",
+    "Sfântul Mucenic Hristofor",
     "Aducerea moaștelor Sfântului Ierarh Nicolae la Bari"
    ],
    "title": "Sfântul Proroc Isaia",
@@ -3022,6 +3414,15 @@
      "heading": "Proorocul și ierarhul din aceeași zi",
      "paragraphs": [
       "Cărbunele aprins care i-a curățit buzele a făcut din Isaia glasul prin care, cu multe veacuri înainte, a fost vestit Emanuel, „Dumnezeu cu noi”. Tot în această zi este cinstit și Sfântul Nicolae, care, veacuri mai târziu, a păstorit turma aceluiași Hristos. Proorocul L-a așteptat și L-a vestit, ierarhul L-a slujit. Moaștele purtate peste mare de la Mira la Bari le amintesc credincioșilor că sfinții nu sunt departe de cei care îi roagă, oriunde ar fi."
+     ]
+    },
+    {
+     "heading": "Sfântul Mucenic Hristofor, purtătorul de Hristos",
+     "paragraphs": [
+      "Calendarul de 9 mai îl cinstește și pe Sfântul Mucenic Hristofor, din secolul al III-lea, care a pătimit sub împăratul Decius (249-251), în jurul anului 250, în Licia, în Asia Mică. Despre viața lui se știu puține lucruri sigure, iar istorisirile păstrate nu se potrivesc întru totul între ele. Numele grecesc Hristofor înseamnă „purtător de Hristos”. Până la botez, spun aceleași relatări, s-a numit Reprobus, adică „cel lepădat”.",
+      "Mărturia lui a început înainte de botez. Văzând cum erau chinuiți creștinii, i-a mustrat pe prigonitori și a răbdat fără mânie lovitura pe care i-a dat-o unul dintre ei. Împăratul a trimis după el 200 de ostași, iar el i-a urmat de bunăvoie, fără să se împotrivească. După tradiție, pe drum toiagul lui uscat a înverzit, iar la rugăciunea lui pâinea s-a înmulțit, încât nimănui nu i-a lipsit hrana. Ostașii au crezut în Hristos și au primit botezul împreună cu el de la Sfântul Sfințit Mucenic Vavila, episcopul Antiohiei. Atunci a primit și numele de Hristofor.",
+      "Adus înaintea lui Decius, Hristofor nu a vrut să jertfească idolilor. Împăratul a încercat să-l biruiască prin ispită și a trimis la el două femei cu viață desfrânată, Calinica și Achilina. Prin cuvântul lui, ele s-au întors la Hristos, s-au mărturisit creștine și au murit ca mucenițe. Viețile lui povestesc că nici chinurile, nici focul nu l-au vătămat pe mucenic, până când a fost tăiat cu sabia. Condacul zilei îl laudă pentru că, deși era înfricoșător la putere și la înfățișare, s-a dat singur în mâinile celor care îl căutau și i-a adus pe mulți la credință.",
+      "Cinstirea lui s-a răspândit devreme, în Răsărit și în Apus. Mai târziu, în Apus, mai ales prin Legenda de aur, culegere din secolul al XIII-lea, s-a făcut cunoscută povestea uriașului care trecea oamenii peste un râu și a purtat pe umeri un Prunc tot mai greu, Care i s-a descoperit a fi Hristos. De aici vine și cinstirea lui ca ocrotitor al călătorilor. Unele relatări vechi îl descriu cu cap de câine, dar Sinaxarul grecesc explică faptul că aceste cuvinte arătau doar cât de aspră îi era înfățișarea și socotește greșită o asemenea icoană. Tot așa, credința că cine îi privește icoana nu poate muri fără veste în ziua aceea este o superstiție, nu o învățătură a Bisericii. Chipul lui se vede pe pereții unor biserici vechi din România, iar mai multe locuri, între care orașul Rab din Croația, spun că păstrează părți din moaștele lui. Hristofor rămâne pilda celui care L-a purtat pe Hristos în inimă până la sânge."
      ]
     }
    ],
@@ -3100,6 +3501,50 @@
      "id": "s12",
      "title": "New St. George Church (Bucharest)",
      "url": "https://en.wikipedia.org/wiki/New_St._George_Church",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n1",
+     "title": "Martyr Christopher of Lycia, and, with him, the Martyrs Callinika and Aquilina (OCA, May 9)",
+     "url": "https://www.oca.org/saints/lives/2016/05/09/101334-martyr-christopher-of-lycia-and-with-him-the-martyrs-callinika-a",
+     "kind": "church site"
+    },
+    {
+     "id": "n2",
+     "title": "Saint Christopher",
+     "url": "https://en.wikipedia.org/wiki/Saint_Christopher",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n3",
+     "title": "Christopher of Lycia (OrthodoxWiki)",
+     "url": "https://en.orthodoxwiki.org/Christopher_of_Lycia",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n4",
+     "title": "Catholic Encyclopedia (1908), St. Christopher",
+     "url": "https://www.newadvent.org/cathen/03728a.htm",
+     "kind": "public-domain book",
+     "publicDomain": true,
+     "note": "F. Mershman, Catholic Encyclopedia vol. 3, New York 1908; US public domain (published before 1931)"
+    },
+    {
+     "id": "n5",
+     "title": "Christopher the Martyr of Lycea (GOARCH, May 9)",
+     "url": "https://www.goarch.org/chapel/saints?contentid=47",
+     "kind": "church site"
+    },
+    {
+     "id": "n6",
+     "title": "Saint Christopher (Encyclopaedia Britannica)",
+     "url": "https://www.britannica.com/biography/Saint-Christopher",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n7",
+     "title": "Sfântul Cristofor",
+     "url": "https://ro.wikipedia.org/wiki/Sf%C3%A2ntul_Cristofor",
      "kind": "encyclopedia"
     }
    ],
@@ -3436,6 +3881,180 @@
       "s10"
      ],
      "tradition": true
+    },
+    {
+     "claim": "Christopher is commemorated by the Eastern Orthodox Church on May 9",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n5",
+      "n7"
+     ]
+    },
+    {
+     "claim": "He suffered in the 3rd century under Emperor Decius, who reigned 249-251",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n5",
+      "n6"
+     ]
+    },
+    {
+     "claim": "He died around the year 250, in Lycia in Asia Minor",
+     "sources": [
+      "n1",
+      "n6"
+     ]
+    },
+    {
+     "claim": "Almost nothing certain is known of his life; the accounts disagree with one another",
+     "sources": [
+      "n2",
+      "n4",
+      "n6",
+      "n3"
+     ]
+    },
+    {
+     "claim": "The Greek name Christophoros means Christ-bearer",
+     "sources": [
+      "n1",
+      "n2",
+      "n4",
+      "n5",
+      "n7"
+     ]
+    },
+    {
+     "claim": "Before baptism he was called Reprobus (Reprebus), i.e. the reprobate",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n5"
+     ]
+    },
+    {
+     "claim": "He rebuked the persecutors of Christians and humbly bore being struck by one of them",
+     "sources": [
+      "n1",
+      "n2",
+      "n5"
+     ]
+    },
+    {
+     "claim": "200 soldiers were sent to bring him, and he went willingly without resistance",
+     "sources": [
+      "n1",
+      "n2",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Tradition: on the way his dry staff blossomed and bread was multiplied at his prayer",
+     "sources": [
+      "n1",
+      "n2"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "The soldiers believed and were baptized with him by Saint Babylas, bishop of Antioch; he then received the name Christopher",
+     "sources": [
+      "n1",
+      "n2",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Before Decius he refused to sacrifice to idols; two women of loose life, Callinica and Aquilina, were sent to seduce him, were converted and died as martyrs",
+     "sources": [
+      "n1",
+      "n2",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Tradition: torments and fire did not harm him; he was finally beheaded with the sword",
+     "sources": [
+      "n1",
+      "n2"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "He was beheaded",
+     "sources": [
+      "n1",
+      "n2",
+      "n5",
+      "n6"
+     ]
+    },
+    {
+     "claim": "The kontakion praises him as terrifying in strength and countenance, surrendering willingly to those who sought him and leading others to martyrdom",
+     "sources": [
+      "n2",
+      "n5",
+      "n3"
+     ]
+    },
+    {
+     "claim": "His veneration spread early in both East and West",
+     "sources": [
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "The story of carrying travelers across a river and bearing the Christ Child who grew heavy is a later Western legend, best known through the 13th-century Golden Legend",
+     "sources": [
+      "n2",
+      "n4",
+      "n6"
+     ]
+    },
+    {
+     "claim": "He is venerated as patron of travelers",
+     "sources": [
+      "n2",
+      "n3",
+      "n6",
+      "n7"
+     ]
+    },
+    {
+     "claim": "Some old accounts describe him as dog-headed; the Greek Synaxarion explains this as meaning only a frightful countenance and calls dog-headed icons erroneous; OrthodoxWiki says they are not generally supported by the Orthodox Church",
+     "sources": [
+      "n5",
+      "n3",
+      "n2"
+     ]
+    },
+    {
+     "claim": "The belief that whoever looks at his icon cannot die suddenly that day is a superstition not supported by the Orthodox Church",
+     "sources": [
+      "n5",
+      "n3"
+     ]
+    },
+    {
+     "claim": "Images of Saint Christopher are painted on the walls of old churches in Romania",
+     "sources": [
+      "n2",
+      "n7"
+     ]
+    },
+    {
+     "claim": "Several places, among them Rab in Croatia, claim to hold relics of the saint",
+     "sources": [
+      "n2",
+      "n3",
+      "n1"
+     ]
     }
    ]
   },
@@ -8205,7 +8824,8 @@
   {
    "day": "05-22",
    "saints": [
-    "Sfântul Mucenic Vasilisc"
+    "Sfântul Mucenic Vasilisc",
+    "Sfântul Mucenic Marcel"
    ],
    "title": "Sfântul Mucenic Vasilisc",
    "sections": [
@@ -8245,6 +8865,15 @@
      "paragraphs": [
       "Pe Vasilisc îl știm mai ales din câteva rânduri ale sinaxarelor: un creștin din Pont, rudă cu un mare mucenic, care a mers cu picioarele însângerate până la locul morții și a vorbit cu blândețe în fața celui care îl judeca. Stihurile din sinaxar se joacă cu numele său, asemănător cu al vasiliscului, și spun că, plecându-și capul sub sabie, a călcat capul vrăjmașului nevăzut.",
       "La aproape un veac după mucenicia lui, biserica ridicată deasupra mormântului său a fost ultimul popas al unui mare păstor izgonit. În lumina credinței Bisericii, aceasta arată că sfinții nu rămân închiși în trecut: ei sunt vii la Dumnezeu și își primesc frații în ceasul plecării din lume."
+     ]
+    },
+    {
+     "heading": "Sfântul Mucenic Marcel, pătimitor prin plumb topit",
+     "paragraphs": [
+      "În aceeași zi, alături de Sfântul Vasilisc, calendarul Bisericii noastre îl pomenește și pe Sfântul Mucenic Marcel. Izvoarele grecești îl numesc Markellos, iar calendarele ortodoxe de limbă engleză îl trec sub numele de Marcellus. Despre viața lui pe pământ nu ni s-a păstrat aproape nimic. Scurtele notițe din calendare nu spun unde s-a născut, în ce cetate L-a mărturisit pe Hristos și nici sub care împărat a fost judecat.",
+      "Ceea ce a rămas în amintirea Bisericii este felul în care a murit. Mineiul grecesc, în partea de sinaxar a slujbei din 22 mai, îi închină un singur rând: mucenicul a fost silit să bea plumb care clocotea și astfel și-a încheiat pătimirea. Marele Sinaxarist grecesc de astăzi redă aceeași știre cu o mică deosebire, spunând că Marcel a fost aruncat în plumb clocotit. Calendarele de limbă engleză scriu, la rândul lor, că a murit pus în plumb topit. Fiindcă relatările nu se potrivesc întru totul, le-am amintit pe fiecare; în toate, plumbul încins este unealta chinului.",
+      "În Mineiu, pomenirea lui vine îndată după cea a Sfântului Vasilisc și este urmată de aceea a unui alt mucenic, despre care se spune doar că și-a dat viața târât de cai. Astfel, în aceeași zi stau împreună câțiva mărturisitori ai lui Hristos, despre care Biserica a păstrat puțin mai mult decât numele și chipul morții lor.",
+      "Tocmai această lipsă de amănunte are înțelesul ei. Marcel nu a lăsat scrieri și nu are o viață povestită pe larg, dar Biserica i-a păstrat numele în slujbele ei și îl cheamă în rugăciune. Pentru credincioși, el rămâne pilda omului pe care nici cea mai cumplită durere nu l-a despărțit de Hristos, chiar dacă lumea nu i-a reținut povestea."
      ]
     }
    ],
@@ -8309,6 +8938,35 @@
      "title": "May 22 (Eastern Orthodox liturgics)",
      "url": "https://en.wikipedia.org/wiki/May_22_(Eastern_Orthodox_liturgics)",
      "kind": "calendar"
+    },
+    {
+     "id": "n1",
+     "title": "Martyrs Basiliscus and Marcellus; Commemoration of the Holy Fathers of the Second Ecumenical Council (Basilica.ro, Orthodox calendar, May 22)",
+     "url": "https://basilica.ro/en/orthodox-calendar-may-22/",
+     "kind": "church site",
+     "readOnly": true,
+     "note": "News agency of the Romanian Patriarchate; calendar page of the day, facts only"
+    },
+    {
+     "id": "n2",
+     "title": "Μηναῖον, 22 Μαΐου: Μνήμη τοῦ Ἁγίου Μάρτυρος Βασιλίσκου, with the Synaxarion (Greek Orthodox Archdiocese of America, Digital Chant Stand texts)",
+     "url": "https://glt.goarch.org/texts/May/May22.html",
+     "kind": "liturgical text",
+     "readOnly": true,
+     "note": "Greek Menaion text for May 22; the page does not name its edition, so it is used for facts only"
+    },
+    {
+     "id": "n3",
+     "title": "Μέγας Συναξαριστής: 22 Μαΐου",
+     "url": "https://www.synaxarion.gr/gr/m/5/d/22/sxsaintlist.aspx",
+     "kind": "church reference",
+     "readOnly": true
+    },
+    {
+     "id": "n4",
+     "title": "May 22 (OrthodoxWiki)",
+     "url": "https://orthodoxwiki.org/May_22",
+     "kind": "encyclopedia"
     }
    ],
    "facts": [
@@ -8550,6 +9208,75 @@
       "s8"
      ],
      "tradition": true
+    },
+    {
+     "claim": "The Romanian Orthodox calendar commemorates the Martyr Marcellus (Marcel) on May 22, together with the Martyr Basiliscus",
+     "sources": [
+      "n1",
+      "s9"
+     ]
+    },
+    {
+     "claim": "Marcellus is called Markellos in Greek sources and Marcellus in English-language Orthodox calendars",
+     "sources": [
+      "n2",
+      "n3",
+      "s9",
+      "n4"
+     ]
+    },
+    {
+     "claim": "The calendar notices give no birthplace, city, date or emperor for the martyr Marcellus",
+     "sources": [
+      "n2",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Greek synaxarion sources for 22 May say Markellos died by boiling lead: the Menaion Synaxarion says he was made to drink it, the Great Synaxaristes that he was thrown into it",
+     "sources": [
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "English-language Orthodox calendars say Marcellus died by being placed in molten lead",
+     "sources": [
+      "s9",
+      "n4"
+     ]
+    },
+    {
+     "claim": "All sources agree that Marcellus suffered martyrdom by molten (boiling) lead",
+     "sources": [
+      "n2",
+      "n3",
+      "s9",
+      "n4"
+     ]
+    },
+    {
+     "claim": "In the Menaion Synaxarion his notice comes right after Basiliscus and is followed by a martyr (Kodros/Codratus) who died dragged by horses",
+     "sources": [
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "A martyr Codratus (Kodros) who died dragged by horses is commemorated on the same day, May 22",
+     "sources": [
+      "n3",
+      "s9",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Marcellus is commemorated in the Church's services: he is listed in the Synaxarion read at the Matins of May 22",
+     "sources": [
+      "n2",
+      "n3"
+     ]
     }
    ]
   },
@@ -11087,7 +11814,8 @@
   {
    "day": "05-30",
    "saints": [
-    "Sfântul Cuvios Isaachie Mărturisitorul"
+    "Sfântul Cuvios Isaachie Mărturisitorul",
+    "Sfântul Cuvios Varlaam"
    ],
    "title": "Sfântul Cuvios Isaachie Mărturisitorul",
    "sections": [
@@ -11134,6 +11862,15 @@
      "heading": "Îndrăzneala unui om al rugăciunii",
      "paragraphs": [
       "Un pustnic fără nicio putere lumească a ieșit în calea unui împărat care pleca la război și i-a cerut să lase Biserica în pace. Isaachie nu a căutat slavă și nu s-a temut de închisoare; a vorbit pentru păstorii izgoniți și pentru credincioșii rămași fără locașuri de rugăciune. După ce furtuna a trecut, s-a întors la viața de rugăciune, de data aceasta între zidurile unei mănăstiri din mijlocul cetății. Pentru această mărturisire a dreptei credințe îl numim Mărturisitorul, iar credincioșii îi cer și astăzi ajutorul în rugăciune."
+     ]
+    },
+    {
+     "heading": "Sfântul Cuvios Varlaam, sihastrul",
+     "paragraphs": [
+      "Pe 30 mai este pomenit și Sfântul Cuvios Varlaam. Sinaxarele grecești îl trec la 30 mai printre cuvioși, dar nu spun limpede cine a fost, unde și când a trăit. Unii autori cred că pomenirea din această zi îl privește pe pustnicul din vechea povestire a lui Varlaam și Ioasaf, cel care l-a adus la credință pe fiul unui împărat din India. De aceea amintim aici, pe scurt, ce păstrează tradiția despre dascălul lui Ioasaf.",
+      "După tradiție, în India domnea pe atunci un împărat păgân, Avenir, care îi prigonea pe creștini. Când i s-a născut un fiu, Ioasaf, astrologii i-au vestit că băiatul va primi cândva credința lui Hristos. Ca să împiedice acest lucru, împăratul și-a crescut copilul închis într-un palat, departe de orice creștin. Povestirea spune că Varlaam, un monah bătrân care se nevoia în pustia Senaarului, a aflat de tânărul prinț, și-a schimbat haina călugărească cu una mirenească și a ajuns la el ca un negustor. I-a vestit Evanghelia, iar Ioasaf a crezut și a cerut să fie botezat.",
+      "Potrivit aceleiași povestiri, tatăl său a încercat multă vreme să-l abată de la credință, dar nu a reușit. Până la urmă, Avenir însuși s-a făcut creștin, a lăsat domnia și și-a încheiat viața ca pustnic. Ioasaf a cârmuit o vreme singur, apoi a renunțat și el la tron și a plecat în pustie, să-și caute dascălul. După ce l-a găsit, au trăit amândoi în rugăciune și osteneală până la sfârșitul bătrânului. Se povestește că Varlaam, înainte de a trece la Domnul, a slujit Sfânta Liturghie și și-a împărtășit ucenicul, iar Ioasaf l-a îngropat și a rămas mai departe în peștera lui.",
+      "Această povestire a fost una dintre cele mai citite cărți ale Evului Mediu și s-a tradus în multe limbi ale Răsăritului și ale Apusului. Tradiția a legat-o de numele Sfântului Ioan Damaschin, însă mulți cercetători nu primesc această atribuire. La noi, cărturarul Udriște Năsturel, mare dregător al Țării Românești, a tălmăcit-o în românește la mijlocul secolului al XVII-lea. Calendarul grecesc îi pomenește pe Varlaam și pe Ioasaf împreună la 26 august, iar cel slav la 19 noiembrie. Cuviosul Varlaam rămâne pentru credincioși chipul bătrânului care și-a lăsat liniștea pustiei ca să ducă unui suflet tânăr vestea cea bună a lui Hristos."
      ]
     }
    ],
@@ -11182,6 +11919,50 @@
      "title": "May 30 (Eastern Orthodox liturgics)",
      "url": "https://en.wikipedia.org/wiki/May_30_(Eastern_Orthodox_liturgics)",
      "kind": "calendar"
+    },
+    {
+     "id": "n1",
+     "title": "Saint Barlaam the Hermit, Who Converted Prince Joasaph (May 30), Orthodox Christianity Then and Now",
+     "url": "https://www.johnsanidopoulos.com/2017/05/saint-barlaam-hermit-who-converted.html",
+     "kind": "church site"
+    },
+    {
+     "id": "n2",
+     "title": "Barlaam and Josaphat, Catholic Encyclopedia (1907)",
+     "url": "https://www.newadvent.org/cathen/02297a.htm",
+     "kind": "public-domain book",
+     "publicDomain": true,
+     "note": "Francis Mershman, The Catholic Encyclopedia, vol. 2, New York: Robert Appleton Company, 1907; US public domain (published before 1931)"
+    },
+    {
+     "id": "n3",
+     "title": "Barlaam and Josaphat",
+     "url": "https://en.wikipedia.org/wiki/Barlaam_and_Josaphat",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n4",
+     "title": "Udriște Năsturel",
+     "url": "https://ro.wikipedia.org/wiki/Udri%C8%99te_N%C4%83sturel",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n5",
+     "title": "Năsturel, Udriște, Enciclopedia Treccani",
+     "url": "https://www.treccani.it/enciclopedia/udriste-nasturel/",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n6",
+     "title": "Saints and Feasts of May 30, Orthodox Christianity Then and Now",
+     "url": "https://www.johnsanidopoulos.com/2018/05/saints-and-feasts-of-may-30.html",
+     "kind": "calendar"
+    },
+    {
+     "id": "n7",
+     "title": "Lives of the Saints, November 19, Orthodox Church in America",
+     "url": "https://www.oca.org/saints/lives/2026/11/19",
+     "kind": "church site"
     }
    ],
    "facts": [
@@ -11384,6 +12165,133 @@
      "sources": [
       "s1",
       "s2"
+     ]
+    },
+    {
+     "claim": "On May 30 the Greek Orthodox calendar commemorates a Venerable Barlaam",
+     "sources": [
+      "n6",
+      "s7",
+      "n1"
+     ]
+    },
+    {
+     "claim": "The synaxaria do not make clear who the Barlaam of May 30 was; the commemoration may refer to Barlaam, the spiritual teacher of Joasaph",
+     "sources": [
+      "s7",
+      "n1"
+     ]
+    },
+    {
+     "claim": "Barlaam was the hermit who, according to the story of Barlaam and Joasaph, converted the son of an Indian king",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "According to tradition, the pagan King Abenner (Avenir) of India persecuted the Christians",
+     "sources": [
+      "n2",
+      "n3",
+      "n1"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "According to tradition, astrologers foretold that his son Joasaph would become a Christian, so the king kept the prince confined, away from Christians",
+     "sources": [
+      "n2",
+      "n3",
+      "n1"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "According to the story, Barlaam was an old monk living as a hermit in the desert of Senaar",
+     "sources": [
+      "n2",
+      "n1"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "According to the story, Barlaam changed his monastic garb and came to the prince disguised as a merchant",
+     "sources": [
+      "n1"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "According to the story, Joasaph believed Barlaam's teaching and asked to be baptized",
+     "sources": [
+      "n1",
+      "n3"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "According to the story, the king tried to turn Joasaph from the faith but failed",
+     "sources": [
+      "n2",
+      "n3"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "According to the story, King Abenner later became a Christian, gave up the throne and lived as a hermit",
+     "sources": [
+      "n2",
+      "n3",
+      "n1"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "According to the story, Joasaph ruled alone for a time, then gave up the throne, went into the desert, found Barlaam and lived with him until Barlaam's death",
+     "sources": [
+      "n2",
+      "n1",
+      "n3"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "According to the story, before his death Barlaam served the Divine Liturgy and gave communion to Joasaph, who buried him and stayed on in his cave",
+     "sources": [
+      "n1"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "The story of Barlaam and Joasaph was very popular in the Middle Ages and was translated into many languages of East and West",
+     "sources": [
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "The Greek text was traditionally attributed to Saint John of Damascus, but many scholars reject this attribution",
+     "sources": [
+      "n2",
+      "n3",
+      "n7"
+     ]
+    },
+    {
+     "claim": "Udriște Năsturel, a high dignitary and scholar of Wallachia, translated Barlaam and Joasaph into Romanian in the mid-17th century (1648 or 1649)",
+     "sources": [
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Barlaam and Joasaph are commemorated together on 26 August in the Greek calendar and on 19 November in the Slavic tradition",
+     "sources": [
+      "n2",
+      "n3",
+      "n7"
      ]
     }
    ]

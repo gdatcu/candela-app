@@ -4,7 +4,8 @@
   {
    "day": "04-01",
    "saints": [
-    "Sfânta Cuvioasă Maria Egipteanca"
+    "Sfânta Cuvioasă Maria Egipteanca",
+    "Sfântul Mucenic Gherontie"
    ],
    "title": "Sfânta Cuvioasă Maria Egipteanca",
    "sections": [
@@ -59,6 +60,15 @@
      "paragraphs": [
       "Maria a rămas în amintirea credincioșilor ca femeia oprită la ușa bisericii, care a putut trece pragul abia după ce a plâns înaintea icoanei Maicii Domnului. Troparul ei spune că în ea s-a păstrat chipul lui Dumnezeu, pentru că și-a luat crucea și a urmat lui Hristos. Viața ei arată că nicio cădere nu e mai adâncă decât mila lui Dumnezeu și că pocăința se lucrează cu răbdare, până la sfârșit."
      ]
+    },
+    {
+     "heading": "Sfântul Mucenic Gherontie, mărturisitor prin sabie",
+     "paragraphs": [
+      "Printre sfinții zilei de 1 aprilie se află și Sfântul Mucenic Gherontie. Știrile despre viața lui sunt foarte puține: nu i se cunosc locul nașterii, familia sau anii dinaintea pătimirii. Sinaxarele îl trec la 1 aprilie împreună cu un alt mucenic, Vasilide, iar cei doi sunt pomeniți de obicei alături. Amândoi au mărturisit credința în secolul al III-lea și și-au încheiat viața sub sabie, fiind tăiați pentru credința lor.",
+      "Stihurile care însoțesc pomenirea lor spun, în puține cuvinte, că Vasilide și Gherontie, trecuți prin sabie, au primit răsplata de la Cuvântul, Împăratul tuturor. Un lexicon al sfinților tipărit la Augsburg în anul 1858 notează că erau cinstiți de greci și, după tradiție, că au fost uciși undeva în Grecia. Numele lor apare la 1 aprilie și în unele calendare apusene, semn că amintirea lor a trecut dincolo de Răsărit.",
+      "La 13 aprilie, unele calendare ortodoxe o pomenesc pe o anume Teodosia, socotită fiica împăratului Hadrian, împreună cu un eunuc care se numea tot Gherontie. Cercetătorii au observat că titlul ei, „Vasilissa”, adică prințesa, sună foarte asemănător cu numele lui Vasilide. De aceea, unii cred că perechea de la 13 aprilie s-a ivit din pomenirea de astăzi, iar alții, dimpotrivă, că Vasilide ar fi apărut dintr-o citire greșită a acestui titlu. Întrebarea a rămas deschisă, dar ea nu atinge cinstirea pe care Biserica o dă mucenicului.",
+      "Mucenicul Gherontie nu trebuie confundat cu Cuviosul Gherontie, canonarh al Lavrei Peșterilor de la Kiev, care a trăit în secolul al XIV-lea și este pomenit în alte calendare ortodoxe tot la 1 aprilie. Calendarul Patriarhiei Române îl trece la această dată pe Gherontie ca mucenic. Din viața lui n-au rămas decât numele și felul morții, dar puținul acesta ajunge ca să-l arate ca pe un martor credincios al lui Hristos, pe care Biserica nu l-a lăsat uitării."
+     ]
     }
    ],
    "sources": [
@@ -106,6 +116,61 @@
      "id": "s7",
      "title": "Sunday of St. Mary of Egypt (GOARCH)",
      "url": "https://www.goarch.org/chapel/saints?contentid=900",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n1",
+     "title": "Orthodox calendar, April 1: St Mary of Egypt; Martyr Gerontius; Venerable Makarios; Venerable Barsanuphius (Basilica, Romanian Patriarchate)",
+     "url": "https://basilica.ro/en/orthodox-calendar-april-1/",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n2",
+     "title": "Lives of the Saints, April 1 (Orthodox Church in America)",
+     "url": "https://www.oca.org/saints/lives/2025/04/01",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n3",
+     "title": "April 1 (Eastern Orthodox liturgics)",
+     "url": "https://en.wikipedia.org/wiki/April_1_(Eastern_Orthodox_liturgics)",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n4",
+     "title": "April 1 (OrthodoxWiki)",
+     "url": "https://orthodoxwiki.org/April_1",
+     "kind": "reference"
+    },
+    {
+     "id": "n5",
+     "title": "Holy Martyrs Gerontios and Basilides (John Sanidopoulos, Orthodox Christianity Then and Now)",
+     "url": "https://www.johnsanidopoulos.com/2019/04/holy-martyrs-gerontios-and-basilides.html",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n6",
+     "title": "Basilides et Gerontius, SS., in Vollständiges Heiligen-Lexikon, vol. 1 (zeno.org)",
+     "url": "https://www.zeno.org/Heiligenlexikon-1858/A/Basilides,+SS.+(2)",
+     "kind": "public-domain book",
+     "publicDomain": true,
+     "note": "Vollständiges Heiligen-Lexikon, vol. 1, Augsburg 1858, p. 406; public domain (published 1858, US public domain as published before 1931; marked 'Gemeinfrei' by zeno.org)"
+    },
+    {
+     "id": "n7",
+     "title": "Basilides und Gerontios (Ökumenisches Heiligenlexikon)",
+     "url": "https://www.heiligenlexikon.de/BiographienB/Basilides_Gerontios.html",
+     "kind": "reference",
+     "readOnly": true
+    },
+    {
+     "id": "n8",
+     "title": "Iconological Synaxarion: April 1 (Greek Orthodox Metropolis of Pittsburgh)",
+     "url": "https://www.imoph.org/pdfs/IconologicalSynaxarion/04-April/01AprEng.pdf",
      "kind": "church site",
      "readOnly": true
     }
@@ -364,6 +429,86 @@
      "sources": [
       "s6",
       "s7"
+     ]
+    },
+    {
+     "claim": "The Martyrs Gerontius and Basilides are commemorated together on 1 April",
+     "sources": [
+      "n2",
+      "n4",
+      "n3"
+     ]
+    },
+    {
+     "claim": "Gerontius and Basilides suffered martyrdom in the 3rd century",
+     "sources": [
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "They were put to death by the sword (beheaded)",
+     "sources": [
+      "n2",
+      "n5",
+      "n6"
+     ]
+    },
+    {
+     "claim": "No further details of their lives (birthplace, family) are recorded beyond their martyrdom by the sword",
+     "sources": [
+      "n2",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Synaxarion verses: Basilides with Gerontius, by the sword, partook of rewards from the Word, King of all",
+     "sources": [
+      "n5"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "A saints' lexicon printed in Augsburg in 1858 (Vollständiges Heiligen-Lexikon) says they were venerated by the Greeks and executed in Greece for the faith",
+     "sources": [
+      "n6"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "They are also listed on 1 April in Western (Catholic) calendars of saints",
+     "sources": [
+      "n6",
+      "n7"
+     ]
+    },
+    {
+     "claim": "On 13 April some Orthodox calendars commemorate Theodosia, said to be a daughter of Emperor Hadrian, with a eunuch named Gerontius",
+     "sources": [
+      "n5",
+      "n7"
+     ]
+    },
+    {
+     "claim": "Scholars link the two commemorations through the similarity of Basilides and Theodosia's title Basilissa (princess); one view holds the 13 April pair derives from today's martyrs, another that Basilides arose from a misreading of Basilissa",
+     "sources": [
+      "n5",
+      "n7"
+     ]
+    },
+    {
+     "claim": "A different saint, Venerable Gerontius, canonarch of the Kiev Caves, lived in the 14th century and is also commemorated on 1 April",
+     "sources": [
+      "n2",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "The calendar of the Romanian Patriarchate lists Martyr Gerontius on 1 April, distinct from the Kiev canonarch",
+     "sources": [
+      "n1",
+      "n8"
      ]
     }
    ]
@@ -731,7 +876,8 @@
   {
    "day": "04-03",
    "saints": [
-    "Sfântul Cuvios Nichita Mărturisitorul"
+    "Sfântul Cuvios Nichita Mărturisitorul",
+    "Sfântul Cuvios Ilie"
    ],
    "title": "Sfântul Cuvios Nichita Mărturisitorul",
    "years": {
@@ -779,6 +925,15 @@
      "heading": "Căderea și ridicarea unui mărturisitor",
      "paragraphs": [
       "Viața Cuviosului Nichita nu este aceea a unui om care n-a greșit niciodată. Într-un ceas de slăbiciune, cedând rugăminților fraților săi de suferință, a primit ce nu trebuia, dar nu și-a căutat scuze, ci și-a îndreptat greșeala cu prețul a încă șase ani de temniță. Troparul lui îl numește stâlp neclintit și păzitor al sfintei Predanii. Pomenirea de la 3 aprilie amintește că o pocăință sinceră poate face dintr-o cădere începutul unei mărturisiri mai curate."
+     ]
+    },
+    {
+     "heading": "Sfântul Cuvios Ilie (Ilirie), pustnicul din muntele Mirsinon",
+     "paragraphs": [
+      "În aceeași zi de 3 aprilie, calendarul îl pomenește și pe Sfântul Cuvios Ilie, un nevoitor despre care s-a păstrat foarte puțin. Numele lui se întâlnește în mai multe forme: în unele calendare românești apare ca Ilirie, iar calendarele ortodoxe grecești și cele de limbă engleză îl numesc Illyrios sau Illyricus. Este vorba de același sfânt, cinstit la aceeași dată.",
+      "Tot ce știm despre el este că a trăit ca monah, în nevoință, pe un munte numit Mirsinon. Calendarele ortodoxe de limbă engleză, între care și cel al Bisericii Ortodoxe din America, așază acest munte în Peloponez. Nu se cunosc nici anul nașterii, nici anul morții lui, iar o viață scrisă, cu fapte și cuvinte ale lui, nu a ajuns până la noi. Calendarul Bisericii Ortodoxe din America îi dă și numele de făcător de minuni, fără să istorisească vreuna; după tradiție, așadar, Dumnezeu l-a învrednicit de acest dar, chiar dacă amintirea faptelor s-a pierdut.",
+      "Locul nevoinței lui nu este sigur. Un autor ortodox de astăzi presupune că Mirsinonul ar trebui căutat în Asia Mică, în munții Latros, care în vremea bizantină erau plini de mănăstiri și de pustnici. Este doar o părere, pe care celelalte izvoare nu o confirmă. Același autor notează că sfântul s-a mutat la Domnul în pace, iar stihurile sinaxarului grecesc, pe care le redă, spun că de pe Mirsinon cuviosul s-a suit la ceruri, asemenea lui Hristos, Care S-a înălțat de pe Muntele Măslinilor.",
+      "Din viața lui nu au rămas povești bogate, ci doar numele, muntele și pomenirea din sinaxare. Tocmai de aceea, pomenirea lui îl duce pe credincios cu gândul la mulțimea sfinților neștiuți, care au bineplăcut lui Dumnezeu în tăcere și au fost cunoscuți deplin numai de El."
      ]
     }
    ],
@@ -850,6 +1005,46 @@
      "url": "https://doxologia.ro/sfantul-cuvios-nichita-marturisitorul",
      "kind": "calendar",
      "readOnly": true
+    },
+    {
+     "id": "n1",
+     "title": "Sfântul Cuvios Ilirie, 3 aprilie",
+     "url": "https://doxologia.ro/sfantul-cuvios-ilirie",
+     "kind": "calendar",
+     "readOnly": true
+    },
+    {
+     "id": "n2",
+     "title": "Saint Illyricus of Mount Myrsinon in the Peloponnesus (Lives of the Saints, April 3)",
+     "url": "https://www.oca.org/saints/lives/0579/04/03",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n3",
+     "title": "April 3 (Eastern Orthodox liturgics)",
+     "url": "https://en.wikipedia.org/wiki/April_3_(Eastern_Orthodox_liturgics)",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n4",
+     "title": "Russian Orthodox Christian Menaion Calendar for April",
+     "url": "https://orthodox.net/menaion/april.html",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n5",
+     "title": "Saint Illyrios of Myrsinonos",
+     "url": "https://www.johnsanidopoulos.com/2018/04/saint-illyrios-of-myrsinonos.html",
+     "kind": "reference",
+     "readOnly": true
+    },
+    {
+     "id": "n6",
+     "title": "Beşparmak Mountains (Latmus)",
+     "url": "https://en.wikipedia.org/wiki/Latmus",
+     "kind": "encyclopedia"
     }
    ],
    "facts": [
@@ -1114,13 +1309,99 @@
       "s4",
       "s9"
      ]
+    },
+    {
+     "claim": "Saint Illyricus (Illyrios) of Mount Myrsinon is commemorated on 3 April",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "A Romanian church calendar (doxologia.ro) gives his name as Ilirie",
+     "sources": [
+      "n1"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "In Greek and English-language Orthodox calendars he is called Illyrios or Illyricus (Illyrius)",
+     "sources": [
+      "n2",
+      "n3",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "He lived as a monk in asceticism on Mount Myrsinon",
+     "sources": [
+      "n2",
+      "n3",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "English-language Orthodox calendars, including that of the Orthodox Church in America, place Mount Myrsinon in the Peloponnese",
+     "sources": [
+      "n2",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "The dates of his birth and death are unknown",
+     "sources": [
+      "n2",
+      "n5"
+     ]
+    },
+    {
+     "claim": "No detailed Life of him has come down; only his asceticism on Myrsinon is recorded",
+     "sources": [
+      "n5",
+      "n2"
+     ]
+    },
+    {
+     "claim": "The OCA calendar calls him Wonderworker without recounting any miracle",
+     "sources": [
+      "n2"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "A modern Orthodox writer (J. Sanidopoulos) suggests Myrsinon may have been on Mount Latros in Asia Minor",
+     "sources": [
+      "n5"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "In Byzantine times Mount Latros (Latmus) in Asia Minor was a flourishing monastic centre with many monks",
+     "sources": [
+      "n5",
+      "n6"
+     ]
+    },
+    {
+     "claim": "A modern Orthodox writer notes that he reposed in peace and quotes the Synaxarion verse saying Illyrios went up from Myrsinon to heaven like Christ from the Mount of Olives",
+     "sources": [
+      "n5"
+     ],
+     "tradition": true
     }
    ]
   },
   {
    "day": "04-04",
    "saints": [
-    "Sfântul Cuvios Iosif Imnograful"
+    "Sfântul Cuvios Iosif Imnograful",
+    "Sfântul Cuvios Gheorghe de la Maleon"
    ],
    "title": "Sfântul Cuvios Iosif Imnograful",
    "sections": [
@@ -1167,6 +1448,15 @@
      "paragraphs": [
       "În multe zile ale anului, canonul de la Utrenie este lucrarea Cuviosului Iosif, chiar dacă puțini dintre cei care îl ascultă îi știu numele. Omul care a îndurat robia și exilul pentru icoane a lăsat în urmă laude pentru Maica Domnului și pentru sfinți, cântate și astăzi în toată lumea ortodoxă. Amintirea lui arată cum frumusețea slujbelor a crescut din viața curată și din răbdarea unor mărturisitori ca el."
      ]
+    },
+    {
+     "heading": "Sfântul Cuvios Gheorghe de la Maleon",
+     "paragraphs": [
+      "Pe 4 aprilie este pomenit și Sfântul Cuvios Gheorghe de la Maleon, un monah despre care s-au păstrat puține știri. Maleonul este un munte din Peloponez, aflat în apropierea capului Malea. Izvoarele dau date diferite pentru vremea în care a trăit: cele mai multe îl așază în secolul al IX-lea, iar altele vorbesc de secolele al V-lea și al VI-lea.",
+      "Încă din copilărie, Gheorghe L-a iubit pe Dumnezeu și și-a dorit viața călugărească. Părinții lui îi pregătiseră însă o nuntă și îi găsiseră chiar mireasa. Tânărul nu a vrut să urmeze acest drum: și-a lăsat casa părintească și a intrat într-o mănăstire de pe muntele Maleon. Acolo s-a dăruit cu totul nevoinței. Troparul lui spune, în chip de imagine, că a făcut să rodească pustia stearpă cu râurile lacrimilor sale și că ostenelile lui au adus rod însutit.",
+      "Cu vremea, lângă el s-au adunat ucenici, care au alcătuit o obște. Mulți oameni urcau la el ca să-i ceară sfat și îndrumare pentru suflet. Cuviosul căuta totuși liniștea rugăciunii și se ferea de forfota vizitatorilor. Celor care îl rugau le trimitea scrisori de folos duhovnicesc, prin care îi povățuia de departe.",
+      "Sinaxarul spune că avea darul de a cunoaște cele viitoare și că și-a vestit sfârșitul ucenicilor cu trei ani mai înainte. După tradiție, când s-a apropiat ceasul, i-a adunat în jurul său, le-a dat cele din urmă povețe și a trecut în pace la Domnul. În slujba lui, cântările îl numesc înger pământesc și făcător de minuni. Viața lui arată că tăcerea unui munte îndepărtat, trăită în rugăciune, poate aduce lumină multor suflete."
+     ]
     }
    ],
    "sources": [
@@ -1204,6 +1494,62 @@
      "kind": "public-domain book",
      "publicDomain": true,
      "note": "Article by H. Leigh Bennett in John Julian, A Dictionary of Hymnology, 1907; US public domain (published before 1931)"
+    },
+    {
+     "id": "n1",
+     "title": "Lives of all saints commemorated on April 4: Venerable George of Mount Maleon in the Peloponnesus (OCA)",
+     "url": "https://www.oca.org/saints/all-lives/1982/04/04",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n2",
+     "title": "George the Righteous of Maleon - OrthodoxWiki",
+     "url": "https://orthodoxwiki.org/George_the_Righteous_of_Maleon",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n3",
+     "title": "George the Righteous of Maleon (Greek Orthodox Archdiocese of America)",
+     "url": "https://www.goarch.org/chapel/saints?contentid=6",
+     "kind": "church site",
+     "readOnly": true,
+     "note": "Reading and apolytikion under copyright (Holy Transfiguration Monastery, Narthex Press); used for facts only"
+    },
+    {
+     "id": "n4",
+     "title": "Saint George of Mount Maleon in Peloponnesos (John Sanidopoulos, Orthodox Christianity Then and Now)",
+     "url": "https://www.johnsanidopoulos.com/2016/04/saint-george-of-mount-maleon-in.html",
+     "kind": "church site",
+     "readOnly": true,
+     "note": "Orthodox hagiographical site, synaxarion summary; facts only"
+    },
+    {
+     "id": "n5",
+     "title": "April 4 (Eastern Orthodox liturgics)",
+     "url": "https://en.wikipedia.org/wiki/April_4_(Eastern_Orthodox_liturgics)",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n6",
+     "title": "April 4 (Metropolitan Cantor Institute, Byzantine Catholic Archeparchy of Pittsburgh)",
+     "url": "https://mci.archpitt.org/menaion/04-04.html",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n7",
+     "title": "Georg der Kleine (von Maleon) - Ökumenisches Heiligenlexikon",
+     "url": "https://www.heiligenlexikon.de/BiographienG/Georg_der_Kleine.html",
+     "kind": "encyclopedia",
+     "readOnly": true
+    },
+    {
+     "id": "n8",
+     "title": "Saint Georges de Maleon - Nominis (Conférence des évêques de France)",
+     "url": "https://nominis.cef.fr/contenus/saint/6438/Saint-Georges-de-Maleon.html",
+     "kind": "church site",
+     "readOnly": true
     }
    ],
    "facts": [
@@ -1452,6 +1798,145 @@
      "sources": [
       "s1",
       "s3"
+     ]
+    },
+    {
+     "claim": "George of Maleon is commemorated on April 4",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n5",
+      "n7"
+     ]
+    },
+    {
+     "claim": "He is commemorated on the same day as Joseph the Hymnographer",
+     "sources": [
+      "n1",
+      "n5",
+      "n6"
+     ]
+    },
+    {
+     "claim": "He was a monk and ascetic on Mount Maleon in the Peloponnese",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n6"
+     ]
+    },
+    {
+     "claim": "Maleon lies near Cape Malea in the Peloponnese",
+     "sources": [
+      "n7",
+      "n8"
+     ]
+    },
+    {
+     "claim": "Most sources place him in the 9th century",
+     "sources": [
+      "n1",
+      "n2",
+      "n4",
+      "n6"
+     ]
+    },
+    {
+     "claim": "Other sources place him in the 5th-6th century or in the 6th century",
+     "sources": [
+      "n5",
+      "n7",
+      "n8"
+     ]
+    },
+    {
+     "claim": "From childhood he loved God and took up the monastic life from youth",
+     "sources": [
+      "n3",
+      "n4",
+      "n8"
+     ]
+    },
+    {
+     "claim": "His parents arranged a marriage and chose a bride for him, but he refused",
+     "sources": [
+      "n1",
+      "n2",
+      "n4",
+      "n7"
+     ]
+    },
+    {
+     "claim": "He left his parents' home and entered a monastery on Mount Maleon",
+     "sources": [
+      "n1",
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "His apolytikion says that with streams of tears he made the barren desert fruitful and his labours bore fruit a hundredfold",
+     "sources": [
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "A community of disciples gathered around him",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Many people came to him seeking spiritual counsel",
+     "sources": [
+      "n4",
+      "n8"
+     ]
+    },
+    {
+     "claim": "Despite the many who came to him he sought stillness and silence for prayer",
+     "sources": [
+      "n4",
+      "n8"
+     ]
+    },
+    {
+     "claim": "He sent letters of spiritual counsel to those who asked for guidance",
+     "sources": [
+      "n4",
+      "n8"
+     ]
+    },
+    {
+     "claim": "Pious tradition: he had the gift of foreseeing the future and foretold his death to his disciples three years before it happened",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n4"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Pious tradition: when his end drew near he gathered his disciples, gave them final counsels and reposed in peace",
+     "sources": [
+      "n4",
+      "n3"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "The service to him calls him an earthly angel and a wonderworker",
+     "sources": [
+      "n1",
+      "n2",
+      "n6"
      ]
     }
    ]
@@ -1839,7 +2324,8 @@
   {
    "day": "04-06",
    "saints": [
-    "Sfântul Ierarh Eutihie, Patriarhul Constantinopolului"
+    "Sfântul Ierarh Eutihie, Patriarhul Constantinopolului",
+    "Sfântul Cuvios Platonida"
    ],
    "title": "Sfântul Ierarh Eutihie, Patriarhul Constantinopolului",
    "years": {
@@ -1893,6 +2379,15 @@
      "heading": "Statornicia unui păstor",
      "paragraphs": [
       "Doisprezece ani de surghiun nu l-au putut face pe Eutihie să semneze o învățătură pe care o știa străină de Evanghelie. A apărat adevărul că Fiul lui Dumnezeu a luat un trup omenesc deplin, care a cunoscut foamea, setea și durerea. Iar la sfârșit a mărturisit limpede credința Bisericii în învierea trupului. Biserica Ortodoxă face pomenirea lui la 6 aprilie."
+     ]
+    },
+    {
+     "heading": "Sfânta Cuvioasă Platonida de la Nisibi",
+     "paragraphs": [
+      "O altă pomenire a zilei este cea a Cuvioasei Platonida, o maică din primele veacuri creștine. A trăit în Nisibi, cetate veche din Mesopotamia, pe locul căreia se află astăzi orașul Nusaybin, în Turcia. La început a fost diaconiță, adică una dintre femeile care aveau pe atunci o slujire rânduită în Biserică. Mai târziu s-a retras în pustia din preajma cetății și a întemeiat acolo o mănăstire de maici.",
+      "Obștea ei avea o rânduială foarte aspră. Surorile mâncau o singură dată pe zi, iar vremea rămasă de la rugăciune o dăruiau muncii și ascultărilor primite. Vinerea, zi în care creștinii își aduc aminte de Patimile Mântuitorului pe Cruce, orice lucru înceta: maicile rămâneau în biserică de dimineața până seara, iar între slujbe ascultau citiri din Sfânta Scriptură și din tâlcuirile ei. Pentru ucenicele sale, stareța a fost o pildă vie de nevoință, de blândețe și de iubire față de aproapele. A ajuns la adânci bătrâneți și a adormit în pace în anul 308.",
+      "Rânduiala lăsată de ea nu s-a pierdut după moartea ei. O ucenică a ei, tot diaconiță, a luat conducerea obștii, în care trăiau cincizeci de maici, și a păzit cu grijă obiceiul vinerii închinate rugăciunii și citirii. În această mănăstire s-a nevoit și nepoata noii starețe, Sfânta Cuvioasă Muceniță Fevronia, care a pătimit la Nisibi în vremea prigoanei lui Dioclețian și este pomenită la 25 iunie. Viața Fevroniei păstrează și o amintire despre Platonida: după tradiție, în zilele de vineri ea însăși le citea surorilor din zori până la ceasul al treilea, iar apoi îi dădea cartea ucenicei sale, ca să continue până la vecernie.",
+      "Cuvioasa de la Nisibi nu trebuie confundată cu Sfânta Cuvioasă Platonida de la Argeș, soția domnitorului Neagoe Basarab, care a primit același nume la călugărie și are pomenirea în altă zi. Prin maica Platonida, Biserica își amintește de o obște de femei care, în ani de prigoană, au trăit în rugăciune, în muncă și în ascultare, și au dat Bisericii o muceniță."
      ]
     }
    ],
@@ -1951,6 +2446,84 @@
      "url": "https://www.ochrid.org/april/6th",
      "kind": "reference",
      "readOnly": true
+    },
+    {
+     "id": "n1",
+     "title": "Saint Platonis of Nisibis, Syria",
+     "url": "https://www.oca.org/saints/lives/2026/04/06/101010-saint-platonis-of-nisibis-syria",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n2",
+     "title": "Ökumenisches Heiligenlexikon: Platonides von Nisibis",
+     "url": "https://www.heiligenlexikon.de/BiographienP/Platonides_von_Nisibis.html",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n3",
+     "title": "Saint Platonida of Nisibis in Syria (Orthodox Christianity Then and Now)",
+     "url": "https://www.johnsanidopoulos.com/2017/04/saint-platonida-of-nisibis-in-syria.html",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n4",
+     "title": "April 6 (Eastern Orthodox liturgics)",
+     "url": "https://en.wikipedia.org/wiki/April_6_(Eastern_Orthodox_liturgics)",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n5",
+     "title": "April 6 (OrthodoxWiki)",
+     "url": "https://orthodoxwiki.org/April_6",
+     "kind": "reference"
+    },
+    {
+     "id": "n6",
+     "title": "Prologue from Ochrid, June 25: The Venerable Female-Martyr Febronia",
+     "url": "https://www.ochrid.org/june/25th.en",
+     "kind": "reference",
+     "readOnly": true
+    },
+    {
+     "id": "n7",
+     "title": "Holy Martyr Febronia of Nisibis (Orthodox Christianity Then and Now)",
+     "url": "https://www.johnsanidopoulos.com/2018/06/holy-martyr-febronia-of-nisibis.html",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n8",
+     "title": "Ökumenisches Heiligenlexikon: Febronia von Nisibis",
+     "url": "https://www.heiligenlexikon.de/BiographienF/Febronia_von_Nisibis.html",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n9",
+     "title": "Orthodox calendar, April 6 (Romanian Patriarchate, basilica.ro): Holy Hierarch Eutychios, patriarch of Constantinople; Ven. Gregory of Sinai and Platonida",
+     "url": "https://basilica.ro/en/orthodox-calendar-april-6/",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n10",
+     "title": "Despina Milița",
+     "url": "https://ro.wikipedia.org/wiki/Despina_Mili%C8%9Ba",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n11",
+     "title": "Holy Synod Approves Canonization of 16 Saintly Women (basilica.ro)",
+     "url": "https://basilica.ro/en/holy-synod-approves-canonization-of-16-saintly-women/",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n12",
+     "title": "Febronia of Nisibis",
+     "url": "https://en.wikipedia.org/wiki/Febronia_of_Nisibis",
+     "kind": "encyclopedia"
     }
    ],
    "facts": [
@@ -2234,6 +2807,140 @@
       "s1",
       "s2",
       "s5"
+     ]
+    },
+    {
+     "claim": "The Romanian Orthodox calendar commemorates the Venerable Platonida on 6 April, together with Patriarch Eutychius of Constantinople",
+     "sources": [
+      "n9",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Platonida (Platonis) is the venerable nun of Nisibis commemorated on 6 April",
+     "sources": [
+      "n1",
+      "n2",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "She lived in the early Christian centuries (died c. 300-308)",
+     "sources": [
+      "n1",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Nisibis was a town in Mesopotamia; today it is Nusaybin in Turkey",
+     "sources": [
+      "n2",
+      "n8",
+      "n12",
+      "n7"
+     ]
+    },
+    {
+     "claim": "She was at first a deaconess",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "She later withdrew into the desert near Nisibis and founded a women's monastery there",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "The rule of her monastery was very strict; the sisters ate only once a day and spent the time outside prayer in labours and obediences",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "On Fridays, the day recalling Christ's sufferings on the Cross, all work stopped and the nuns stayed in church from morning to evening, reading Holy Scripture and commentaries between services",
+     "sources": [
+      "n1",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "She was a living example of strict asceticism, meekness and love of neighbour for the sisters",
+     "sources": [
+      "n1",
+      "n3"
+     ]
+    },
+    {
+     "claim": "She reached a great old age and reposed peacefully in the year 308",
+     "sources": [
+      "n1",
+      "n3",
+      "n2"
+     ]
+    },
+    {
+     "claim": "After her, a disciple of hers, also a deaconess, headed the convent and kept her rule, especially the Friday devoted to prayer and reading",
+     "sources": [
+      "n7",
+      "n6"
+     ]
+    },
+    {
+     "claim": "The convent at Nisibis had fifty nuns",
+     "sources": [
+      "n7",
+      "n6",
+      "n8"
+     ]
+    },
+    {
+     "claim": "The martyr Febronia lived in that convent and was the niece of its abbess (Bryene/Bryaena)",
+     "sources": [
+      "n7",
+      "n6",
+      "n8"
+     ]
+    },
+    {
+     "claim": "Febronia suffered martyrdom at Nisibis under Diocletian",
+     "sources": [
+      "n7",
+      "n6",
+      "n8",
+      "n12"
+     ]
+    },
+    {
+     "claim": "Febronia is commemorated on 25 June",
+     "sources": [
+      "n7",
+      "n6",
+      "n8"
+     ]
+    },
+    {
+     "claim": "According to the Life of Febronia, on Fridays Platonida read to the sisters from dawn to the third hour and then gave the book to her disciple to read until vespers",
+     "sources": [
+      "n7"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Saint Platonida of Argeș is a different person: the wife of Prince Neagoe Basarab, who took the name Platonida as a nun and has her feast on another day (26 September)",
+     "sources": [
+      "n10",
+      "n11"
      ]
     }
    ]
@@ -4296,7 +5003,8 @@
   {
    "day": "04-12",
    "saints": [
-    "Sfântul Mucenic Sava de la Buzău"
+    "Sfântul Mucenic Sava de la Buzău",
+    "Sfântul Cuvios Vasile Mărturisitorul"
    ],
    "title": "Sfântul Mucenic Sava de la Buzău",
    "years": {
@@ -4347,6 +5055,14 @@
      "paragraphs": [
       "Numele râului Buzău a rămas legat de tânărul cântăreț care a ales moartea în locul unei înțelegeri viclene. Biserica Ortodoxă Română îl prăznuiește la 12 aprilie, iar alte Biserici Ortodoxe îl pomenesc la 15 aprilie. În orașul Buzău, o biserică și o catedrală îi poartă numele.",
       "Viața lui arată o credință simplă și statornică. Sava nu a căutat cuvinte mari și nici nu a ieșit în fața prigonitorilor din mândrie, dar nu a primit să fie acoperit de jurământul altora și nici să-și ascundă credința printr-un vicleșug. Pentru această mărturie curată, Biserica îl cinstește ca pe unul dintre cei dintâi mucenici ai locurilor noastre."
+     ]
+    },
+    {
+     "heading": "Sfântul Vasile Mărturisitorul, episcopul Pariei",
+     "paragraphs": [
+      "Pe 12 aprilie este prăznuit și Sfântul Vasile Mărturisitorul, episcop al cetății Parion în veacul al VIII-lea. Parion era un vechi oraș grecesc din Misia, așezat pe țărmul Helespontului, iar printre cei care l-au întemeiat s-au aflat și coloniști veniți din insula Paros. Din el au rămas astăzi doar ruine, în apropierea satului Kemer. Înainte de a fi episcop, Vasile fusese monah; de aceea calendarul îl numește cuvios. Locuitorii din Parion l-au ales ei înșiși episcop, fiindcă îl socoteau un păstor adevărat al turmei lui Hristos.",
+      "Vasile a păstorit în anii în care puterea imperială lupta împotriva sfintelor icoane. Împăratul Constantin al V-lea, supranumit Copronim, care a domnit între anii 741 și 775, a adunat în anul 754 un sinod la Hieria. Sinodul a osândit cinstirea icoanelor, iar episcopilor li s-a cerut să semneze hotărârile prin care se poruncea înlăturarea lor. Episcopul Pariei nu a primit să-și pună semnătura. Nu i-a lăsat pe iconoclaști să intre în eparhia lui și a ocolit orice legătură cu ei.",
+      "Pentru această statornicie a avut mult de pătimit. A fost prigonit, a răbdat foame și lipsuri, iar restul zilelor și le-a petrecut în surghiun, mutându-se mereu dintr-un loc în altul. Nici atunci nu s-a lepădat de credința Bisericii, ci a rămas dreptmăritor până la sfârșit și a trecut la Domnul în pace. Anul morții lui nu se cunoaște cu siguranță. Nu trebuie confundat cu un alt cuvios cu același nume, Vasile Mărturisitorul, tovarășul Sfântului Procopie Decapolitul, care este pomenit la 28 februarie. Episcopul Pariei a rămas în amintirea Bisericii ca un păstor care a apărat icoanele nu cu puterea, ci cu răbdarea și cu o credință care n-a căutat liniștea cu prețul adevărului."
      ]
     }
    ],
@@ -4404,6 +5120,65 @@
      "title": "Biserica Sfântul Sava, Buzău",
      "url": "https://mapcarta.com/W364133494",
      "kind": "reference"
+    },
+    {
+     "id": "n1",
+     "title": "Saint Basil the Confessor, Bishop of Parium",
+     "url": "https://www.oca.org/saints/lives/2024/04/12/101061-saint-basil-the-confessor-bishop-of-parium",
+     "kind": "church",
+     "readOnly": true
+    },
+    {
+     "id": "n2",
+     "title": "Basil the Confessor",
+     "url": "https://en.wikipedia.org/wiki/Basil_the_Confessor",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n3",
+     "title": "Basil the Confessor",
+     "url": "https://orthodoxwiki.org/Basil_the_Confessor",
+     "kind": "reference"
+    },
+    {
+     "id": "n4",
+     "title": "Basil the Confessor, Bishop of Parios",
+     "url": "https://www.goarch.org/chapel/saints?contentid=16",
+     "kind": "church",
+     "readOnly": true
+    },
+    {
+     "id": "n5",
+     "title": "Synaxarion of Saint Basil the Confessor, Bishop of Parium",
+     "url": "https://www.johnsanidopoulos.com/2018/04/synaxarion-of-saint-basil-confessor.html",
+     "kind": "church",
+     "readOnly": true
+    },
+    {
+     "id": "n6",
+     "title": "Basilius von Parion (Ökumenisches Heiligenlexikon)",
+     "url": "https://www.heiligenlexikon.de/BiographienB/Basilius_von_Parion.html",
+     "kind": "reference",
+     "readOnly": true
+    },
+    {
+     "id": "n7",
+     "title": "Parium",
+     "url": "https://en.wikipedia.org/wiki/Parium",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n8",
+     "title": "Council of Hieria",
+     "url": "https://en.wikipedia.org/wiki/Council_of_Hieria",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n9",
+     "title": "April 12: Our Venerable Father and Confessor Basil, Bishop of Parium",
+     "url": "https://byzantinela.com/apr-12-2023/",
+     "kind": "church",
+     "readOnly": true
     }
    ],
    "facts": [
@@ -4668,6 +5443,135 @@
      "sources": [
       "s7",
       "s8"
+     ]
+    },
+    {
+     "claim": "Saint Basil the Confessor, Bishop of Parium, is commemorated on April 12",
+     "sources": [
+      "n1",
+      "n3",
+      "n6"
+     ]
+    },
+    {
+     "claim": "Basil was bishop of Parium and lived in the 8th century",
+     "sources": [
+      "n1",
+      "n3",
+      "n9"
+     ]
+    },
+    {
+     "claim": "Parium (Parion) was a Greek city in Mysia on the Hellespont",
+     "sources": [
+      "n7",
+      "n6"
+     ]
+    },
+    {
+     "claim": "Colonists from the island of Paros were among the founders of Parium",
+     "sources": [
+      "n7",
+      "n5"
+     ]
+    },
+    {
+     "claim": "The ruins of Parium lie near the village of Kemer",
+     "sources": [
+      "n7",
+      "n6"
+     ]
+    },
+    {
+     "claim": "Basil was a monk before he became bishop; he is styled 'our venerable father and confessor'",
+     "sources": [
+      "n2",
+      "n9"
+     ]
+    },
+    {
+     "claim": "He was elected bishop by the inhabitants of Parium, who saw him as a true pastor of Christ's flock",
+     "sources": [
+      "n1",
+      "n9"
+     ]
+    },
+    {
+     "claim": "He lived during the time of the iconoclasts",
+     "sources": [
+      "n4",
+      "n5",
+      "n1"
+     ]
+    },
+    {
+     "claim": "Emperor Constantine V, called Copronymos, reigned 741-775",
+     "sources": [
+      "n1",
+      "n3"
+     ]
+    },
+    {
+     "claim": "In 754 Constantine V convened a council at Hieria that condemned the veneration of icons",
+     "sources": [
+      "n2",
+      "n8",
+      "n6"
+     ]
+    },
+    {
+     "claim": "Basil refused to sign the council's orders for the abolition of the icons",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n6"
+     ]
+    },
+    {
+     "claim": "He did not allow the iconoclasts into his diocese and avoided all contact with them",
+     "sources": [
+      "n1",
+      "n3",
+      "n6"
+     ]
+    },
+    {
+     "claim": "For his zeal he suffered persecution, hunger and deprivation",
+     "sources": [
+      "n1",
+      "n3",
+      "n6"
+     ]
+    },
+    {
+     "claim": "He spent the rest of his life in exile or wandering from place to place",
+     "sources": [
+      "n6",
+      "n5"
+     ]
+    },
+    {
+     "claim": "He remained faithful to the Orthodox Church until his death and reposed in peace",
+     "sources": [
+      "n1",
+      "n9",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "The year of his death is uncertain: one list gives 754, another gives 760 with a question mark",
+     "sources": [
+      "n6",
+      "n2"
+     ]
+    },
+    {
+     "claim": "He is distinct from the Venerable Basil the Confessor, companion of Procopius of Decapolis, commemorated on February 28",
+     "sources": [
+      "n2",
+      "n3"
      ]
     }
    ]
@@ -5156,7 +6060,7 @@
      "heading": "Doi păstori departe de turma lor",
      "paragraphs": [
       "Pe Pahomie și pe Martin îi despart mai bine de o mie de ani, dar viețile lor se aseamănă. Unul a lăsat singur scaunul episcopal ca să se roage în tăcere, celălalt a fost smuls din scaun pentru că n-a vrut să tacă despre adevărul credinței. Amândoi și-au încheiat zilele departe de casă, unul la Kiev, celălalt în Crimeea.",
-      "Învățătura pentru care a pătimit Martin a fost întărită de Sinodul al VI-lea Ecumenic, ținut la Constantinopol în 680. Bisericile slave și Biserica noastră îl pomenesc la 14 aprilie, iar Biserica greacă la 13 aprilie. Pomenirea lor în aceeași zi pune alături smerenia unuia și statornicia celuilalt în dreapta credință."
+      "Învățătura pentru care a pătimit Martin a fost întărită de Sinodul al VI-lea Ecumenic, ținut la Constantinopol în anii 680-681. Bisericile slave și Biserica noastră îl pomenesc la 14 aprilie, iar Biserica greacă la 13 aprilie. Pomenirea lor în aceeași zi pune alături smerenia unuia și statornicia celuilalt în dreapta credință."
      ]
     }
    ],
@@ -5249,6 +6153,18 @@
      "title": "Lateran Council of 649",
      "url": "https://en.wikipedia.org/wiki/Lateran_Council_of_649",
      "kind": "encyclopedia"
+    },
+    {
+     "id": "s16",
+     "title": "Third Council of Constantinople",
+     "url": "https://en.wikipedia.org/wiki/Third_Council_of_Constantinople",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s17",
+     "title": "Sixth Ecumenical Council (OrthodoxWiki)",
+     "url": "https://orthodoxwiki.org/Sixth_Ecumenical_Council",
+     "kind": "reference"
     }
    ],
    "facts": [
@@ -5539,10 +6455,11 @@
      "tradition": true
     },
     {
-     "claim": "His position was endorsed by the Sixth Ecumenical Council (Third Council of Constantinople) in 680",
+     "claim": "His position was endorsed by the Sixth Ecumenical Council (Third Council of Constantinople), held in 680-681",
      "sources": [
       "s9",
-      "s15"
+      "s16",
+      "s17"
      ]
     },
     {
@@ -6396,7 +7313,8 @@
   {
    "day": "04-17",
    "saints": [
-    "Sfântul Sfințit Mucenic Simeon, Episcopul Persiei"
+    "Sfântul Sfințit Mucenic Simeon, Episcopul Persiei",
+    "Sfântul Cuvios Acachie"
    ],
    "title": "Sfântul Sfințit Mucenic Simeon, Episcopul Persiei",
    "sections": [
@@ -6452,6 +7370,15 @@
      "paragraphs": [
       "Sfântul Simeon și-ar fi putut cumpăra viața cu o singură plecăciune în fața soarelui. A ales să stea lângă turma lui până la capăt și să treacă la Domnul abia după ce i-a văzut pe toți ai săi mergând spre moarte cu nădejdea învierii. Până și privirea întoarsă de la bătrânul Usthazan a fost o chemare la pocăință, iar bătrânul a înțeles-o. Mucenicul Persiei rămâne chipul episcopului care își întărește turma mai ales prin propria pildă."
      ]
+    },
+    {
+     "heading": "Sfântul Cuvios Acachie, episcopul Melitinei",
+     "paragraphs": [
+      "Pe 17 aprilie este pomenit și Sfântul Cuvios Acachie, episcop al Melitinei, o cetate din Armenia romană, aflată lângă orașul de astăzi Malatya, în Turcia. El a trăit la sfârșitul secolului al IV-lea și în prima jumătate a secolului al V-lea. Nu este același cu un alt Acachie al Melitinei, mărturisitor din vremea prigoanei lui Decius, prăznuit la 31 martie, și nici cu ceilalți sfinți cu acest nume din alte zile ale anului.",
+      "S-a născut chiar în Melitina. După tradiție, părinții lui au rămas multă vreme fără copii, l-au cerut de la Dumnezeu în rugăciune și au făgăduit să-l dea slujirii Bisericii. Tânărul a crescut lângă episcopul cetății, care fusese de față la Sinodul al II-lea Ecumenic, la Constantinopol, în anul 381. Acesta l-a făcut mai întâi citeț, iar apoi l-a hirotonit preot. Acachie a dus o viață de post și nevoință, de aceea calendarul îl numește cuvios. A fost și un dascăl prețuit: între cei pe care i-a învățat s-a aflat tânărul Eftimie, viitorul Sfânt Eftimie cel Mare.",
+      "După moartea episcopului, Acachie a fost ales să-i urmeze în scaun. În anul 431 a venit la Efes, la Sinodul al III-lea Ecumenic, care a osândit învățătura lui Nestorie. Acolo a stat alături de Sfântul Chiril al Alexandriei și a apărat cinstirea Fecioarei Maria ca Născătoare de Dumnezeu și a mărturisit că în Mântuitorul Hristos sunt două firi, dumnezeiască și omenească. De la el s-au păstrat o cuvântare rostită în fața părinților sinodului și două scrisori trimise Sfântului Chiril. Spre sfârșitul vieții s-a unit cu episcopul Rabula al Edesei ca să lupte mai departe împotriva rătăcirii nestoriene.",
+      "Sinaxarele spun că Dumnezeu a lucrat multe minuni prin rugăciunile lui. După tradiție, într-o vară fără ploaie, pe când slujea Liturghia sub cerul liber, a căzut o ploaie atât de bogată, încât apa s-a amestecat cu vinul din Sfântul Potir. Se mai povestește că a zidit o biserică a Maicii Domnului pe o insulă din râul Azar și că, atunci când bolta ei, lucrată fără grijă, amenința să cadă în timpul slujbei, a rămas nemișcată până când episcopul a ieșit cel din urmă din biserică, fără ca vreun om să fie lovit. A trecut la Domnul în pace, pe la anul 435, după sinaxare, deși unii cercetători socotesc că a mai trăit câțiva ani. Cuviosul Acachie rămâne pilda ierarhului care a păzit cu smerenie credința în Fiul lui Dumnezeu întrupat din Fecioara Maria."
+     ]
     }
    ],
    "sources": [
@@ -6504,6 +7431,62 @@
      "title": "Simeon bar Sabbaʿe (Syriaca.org)",
      "url": "https://syriaca.org/person/9",
      "kind": "reference"
+    },
+    {
+     "id": "n1",
+     "title": "St Acacius, Bishop of Melitene (from the Prologue of Ochrid), Orthodox Christian Menaion, April 17",
+     "url": "https://orthodox.net/menaion-april/17-st-acacius-bishop-of-melitene.html",
+     "kind": "church site",
+     "readOnly": true,
+     "note": "modern translation (Lazarica Press 1985); facts only"
+    },
+    {
+     "id": "n2",
+     "title": "April 17: Saint Acacius, Bishop of Melitene (Apostoliki Diakonia of the Church of Greece)",
+     "url": "https://apostoliki-diakonia.gr/en/eortologio/april-en/17-apriliou-en/",
+     "kind": "church site",
+     "readOnly": true
+    },
+    {
+     "id": "n3",
+     "title": "April 17 (Eastern Orthodox liturgics)",
+     "url": "https://en.wikipedia.org/wiki/April_17_(Eastern_Orthodox_liturgics)",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n4",
+     "title": "Acacio di Melitene (Enciclopedia Italiana, 1929, and Enciclopedia on line)",
+     "url": "https://www.treccani.it/enciclopedia/acacio-di-melitene_(Enciclopedia-Italiana)",
+     "kind": "encyclopedia",
+     "readOnly": true
+    },
+    {
+     "id": "n5",
+     "title": "Sant' Acacio di Militene, Vescovo, 17 aprile (Santi e Beati)",
+     "url": "https://www.santiebeati.it/dettaglio/93003",
+     "kind": "reference",
+     "readOnly": true
+    },
+    {
+     "id": "n6",
+     "title": "Achatius von Melitene (Ökumenisches Heiligenlexikon)",
+     "url": "https://www.heiligenlexikon.de/BiographienA/Achatius_von_Melitene.htm",
+     "kind": "reference",
+     "readOnly": true
+    },
+    {
+     "id": "n7",
+     "title": "St. Acacius (Catholic Encyclopedia, vol. 1)",
+     "url": "https://www.newadvent.org/cathen/01083a.htm",
+     "kind": "public-domain book",
+     "publicDomain": true,
+     "note": "Thomas Campbell, The Catholic Encyclopedia, vol. 1, Robert Appleton Company, New York, 1907; US public domain (published before 1931)"
+    },
+    {
+     "id": "n8",
+     "title": "Acathius I of Melitene",
+     "url": "https://en.wikipedia.org/wiki/Acathius_I_of_Melitene",
+     "kind": "encyclopedia"
     }
    ],
    "facts": [
@@ -6782,6 +7765,183 @@
       "s1",
       "s3",
       "s6"
+     ]
+    },
+    {
+     "claim": "Saint Acacius, Bishop of Melitene, is commemorated by the Orthodox Church on April 17",
+     "sources": [
+      "s3",
+      "n2",
+      "n3"
+     ]
+    },
+    {
+     "claim": "Melitene was a city in (Roman) Armenia",
+     "sources": [
+      "n1",
+      "n2",
+      "n8"
+     ]
+    },
+    {
+     "claim": "Melitene is near / is modern Malatya in Turkey",
+     "sources": [
+      "n6",
+      "n8"
+     ]
+    },
+    {
+     "claim": "He lived in the late 4th and the first half of the 5th century (priest under a bishop present at the council of 381, bishop at Ephesus in 431, died around 435 or somewhat later)",
+     "sources": [
+      "n1",
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "He is distinct from an earlier Acacius of Melitene, a confessor under the persecution of Decius, commemorated on 31 March",
+     "sources": [
+      "s3",
+      "n3",
+      "n7",
+      "n8"
+     ]
+    },
+    {
+     "claim": "He was born in Melitene",
+     "sources": [
+      "n1",
+      "n2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "According to his Life, his parents were long childless, prayed for a son and vowed to dedicate him to God",
+     "sources": [
+      "s3"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "He was given to / raised by the bishop of Melitene (Otreius), who took part in the Second Ecumenical Council at Constantinople in 381",
+     "sources": [
+      "n1",
+      "n2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He was made a reader (lector) of the church of Melitene",
+     "sources": [
+      "s3",
+      "n5"
+     ]
+    },
+    {
+     "claim": "The bishop ordained him to the priesthood",
+     "sources": [
+      "n1",
+      "n2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He lived an ascetic life in his native city",
+     "sources": [
+      "n1",
+      "n2"
+     ]
+    },
+    {
+     "claim": "He was the teacher of the young Euthymius, later Saint Euthymius the Great",
+     "sources": [
+      "s3",
+      "n5"
+     ]
+    },
+    {
+     "claim": "After the bishop's death Acacius was chosen bishop of Melitene",
+     "sources": [
+      "n1",
+      "n2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He took part in the Third Ecumenical Council at Ephesus in 431, which condemned Nestorius' teaching",
+     "sources": [
+      "n1",
+      "n2",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "At Ephesus he stood with Saint Cyril of Alexandria for the Orthodox faith",
+     "sources": [
+      "n1",
+      "n2"
+     ]
+    },
+    {
+     "claim": "He confessed the Virgin as Theotokos and the two natures of Christ",
+     "sources": [
+      "n2",
+      "n4",
+      "s3"
+     ]
+    },
+    {
+     "claim": "A homily he delivered at the council and two letters to Cyril of Alexandria survive",
+     "sources": [
+      "n4",
+      "n6"
+     ]
+    },
+    {
+     "claim": "Towards the end of his life he joined Rabbula of Edessa in combating Nestorianism",
+     "sources": [
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "He was endowed with grace and worked many miracles, according to the synaxaria",
+     "sources": [
+      "n1",
+      "n2"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "According to his Life, during a drought, while he served the Liturgy in an open field, rain fell and mixed with the wine in the chalice",
+     "sources": [
+      "s3"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "According to his Life, he built a church of the Theotokos on an island of the river Azar; its badly built dome threatened to fall during the Liturgy but stayed until he left last, harming no one",
+     "sources": [
+      "s3"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "He reposed in peace around 435 according to the synaxaria",
+     "sources": [
+      "n1",
+      "n2",
+      "s3",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Some scholars date his death somewhat later (about 437, after 438, or before 449)",
+     "sources": [
+      "n4",
+      "n5",
+      "n6"
      ]
     }
    ]
@@ -8872,7 +10032,7 @@
      "heading": "Cinstirea sfântului",
      "paragraphs": [
       "Cinstirea Sfântului Gheorghe a pornit de la mormântul lui din Lida, numită în vechime și Diospolis, astăzi Lod, în Israel. Pelerinii care au trecut pe acolo între secolele al VI-lea și al VIII-lea vorbesc despre Lida ca despre locul în care se odihneau moaștele lui. La 3 noiembrie, Biserica pomenește sfințirea bisericii de la Lida, ridicată în vremea Sfântului Împărat Constantin, și așezarea moaștelor în ea. În Răsărit, Gheorghe a fost socotit de la început între cei mai mari mucenici, de aceea îl numim Mare Mucenic.",
-      "La români, Sfântul Gheorghe este unul dintre sfinții cei mai iubiți. Multe biserici îi poartă hramul, iar numele lui îl poartă orașul Sfântu Gheorghe și unul dintre brațele Dunării. Chipul lui, doborând balaurul, se vede și pe un steag lucrat în anul 1500, pe care Ștefan cel Mare l-a dăruit Mănăstirii Zografu de la Muntele Athos. Ca ocrotitor al ostașilor, sfântul este patronul spiritual al Forțelor Terestre ale Armatei Române, care își serbează ziua tot la 23 aprilie.",
+      "La români, Sfântul Gheorghe este unul dintre sfinții cei mai iubiți. Multe biserici îi poartă hramul, iar numele lui îl poartă orașul Sfântu Gheorghe și unul dintre brațele Dunării. Chipul lui, doborând balaurul, se vede și pe un steag de luptă pe care Ștefan cel Mare l-a dăruit Mănăstirii Zografu de la Muntele Athos. Ca ocrotitor al ostașilor, sfântul este patronul spiritual al Forțelor Terestre ale Armatei Române, care își serbează ziua tot la 23 aprilie.",
       "Când ziua de 23 aprilie cade în Postul Mare, în Săptămâna Patimilor sau chiar în ziua Paștilor, în Bisericile ortodoxe prăznuirea sfântului se mută de obicei în lunea din Săptămâna Luminată, ca sărbătoarea să fie ținută cu toată bucuria. În preajma zilei lui, în unele sate s-a păstrat obiceiul de a pune ramuri verzi la stâlpii porților, la uși sau la grajduri, din credința populară că ele feresc casa și vitele de rele. Este un obicei al satului, nu o rânduială a Bisericii."
      ]
     },
@@ -8885,19 +10045,19 @@
    ],
    "sources": [
     {
-     "id": "en_wiki",
+     "id": "s1",
      "title": "Saint George",
      "url": "https://en.wikipedia.org/wiki/Saint_George",
      "kind": "encyclopedia"
     },
     {
-     "id": "ro_wiki",
+     "id": "s2",
      "title": "Sfântul Gheorghe",
      "url": "https://ro.wikipedia.org/wiki/Sf%C3%A2ntul_Gheorghe",
      "kind": "encyclopedia"
     },
     {
-     "id": "catholic_enc",
+     "id": "s3",
      "title": "Catholic Encyclopedia (1909), St. George",
      "url": "https://www.newadvent.org/cathen/06453a.htm",
      "kind": "public-domain book",
@@ -8905,309 +10065,312 @@
      "note": "Herbert Thurston, Catholic Encyclopedia vol. 6, New York, Robert Appleton, 1909; US public domain (published before 1931). Used for facts only."
     },
     {
-     "id": "orthodoxwiki",
+     "id": "s4",
      "title": "George the Trophy-bearer",
      "url": "https://orthodoxwiki.org/George_the_Trophy-bearer",
      "kind": "reference"
     },
     {
-     "id": "en_wiki_day",
+     "id": "s5",
      "title": "Saint George's Day",
      "url": "https://en.wikipedia.org/wiki/Saint_George%27s_Day",
      "kind": "encyclopedia"
     },
     {
-     "id": "greekreporter",
+     "id": "s6",
      "title": "Why Saint George Name Day Will be Celebrated Later This Year (2016)",
      "url": "https://greekreporter.com/2016/04/26/why-saint-george-name-day-will-be-celebrated-later-this-year/",
      "kind": "reference"
     },
     {
-     "id": "tion",
+     "id": "s7",
      "title": "Sfântul Gheorghe: simbol al curajului (tion.ro, 2025)",
      "url": "https://www.tion.ro/romania/sfantul-gheorghe-simbol-al-curajului-peste-1-milion-de-romani-ii-poarta-numele-2050618/",
      "kind": "reference"
     },
     {
-     "id": "stancileprutului",
+     "id": "s8",
      "title": "St. George (traditions), Stâncile Prutului",
      "url": "https://stancileprutului.md/en/traditions/st-george/",
      "kind": "reference"
     },
     {
-     "id": "mapn",
+     "id": "s9",
      "title": "April 23 – Day of the Land Forces (Romanian Ministry of National Defence)",
      "url": "https://english.mapn.ro/cpresa/3130_april-23---day-of-the-land-forces",
      "kind": "reference"
     },
     {
-     "id": "activenews",
-     "title": "23 aprilie: Sfântul Gheorghe, purtătorul de biruință (ActiveNews)",
-     "url": "https://www.activenews.ro/cultura/23-aprilie-Sfantul-Gheorghe-purtatorul-de-biruinta.-Stefan-cel-Mare-si-Sfant-l-a-avut-pe-steagul-sau-de-lupta-in-toate-bataliile-33625",
-     "kind": "reference"
-    },
-    {
-     "id": "commons_flag",
+     "id": "s10",
      "title": "File:Steagul de lupta al lui Stefan cel Mare.jpg",
      "url": "https://commons.wikimedia.org/wiki/File:Steagul_de_lupta_al_lui_Stefan_cel_Mare.jpg",
      "kind": "reference"
+    },
+    {
+     "id": "s11",
+     "title": "George (Wiktionary, etymology)",
+     "url": "https://en.wiktionary.org/wiki/George",
+     "kind": "reference"
+    },
+    {
+     "id": "s12",
+     "title": "Stephen the Great",
+     "url": "https://en.wikipedia.org/wiki/Stephen_the_Great",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s13",
+     "title": "Sfântu Gheorghe",
+     "url": "https://en.wikipedia.org/wiki/Sf%C3%A2ntu_Gheorghe",
+     "kind": "encyclopedia"
     }
    ],
    "facts": [
     {
      "claim": "Very little historically certain is known about his life; his historical existence is accepted because of an early cult at Lydda",
      "sources": [
-      "en_wiki",
-      "catholic_enc"
+      "s1",
+      "s3"
      ]
     },
     {
      "claim": "Born in Cappadocia to a Christian family",
      "sources": [
-      "en_wiki",
-      "ro_wiki",
-      "orthodoxwiki"
+      "s1",
+      "s2",
+      "s4"
      ]
     },
     {
      "claim": "Born in the late 3rd century",
      "sources": [
-      "orthodoxwiki",
-      "activenews"
+      "s4",
+      "s1"
      ]
     },
     {
      "claim": "His mother was from Lydda in Palestine; after the father's death she returned there with her son",
      "sources": [
-      "orthodoxwiki",
-      "en_wiki"
+      "s4",
+      "s1"
      ]
     },
     {
      "claim": "Tradition names his parents Gerontius and Polychronia",
      "sources": [
-      "en_wiki",
-      "ro_wiki"
+      "s1",
+      "s2"
      ],
      "tradition": true
     },
     {
      "claim": "The name George comes from the Greek for farmer, tiller of the earth",
      "sources": [
-      "ro_wiki",
-      "activenews"
+      "s2",
+      "s11"
      ]
     },
     {
      "claim": "He became a soldier in the Roman army and rose quickly in rank",
      "sources": [
-      "orthodoxwiki",
-      "en_wiki",
-      "ro_wiki"
+      "s4",
+      "s1",
+      "s2"
      ]
     },
     {
      "claim": "Tradition says he reached the ranks of tribune and comes",
      "sources": [
-      "orthodoxwiki"
+      "s4"
      ],
      "tradition": true
     },
     {
      "claim": "He served in the guard of emperor Diocletian, stationed at Nicomedia, the eastern imperial capital",
      "sources": [
-      "orthodoxwiki",
-      "en_wiki"
+      "s4",
+      "s1"
      ]
     },
     {
      "claim": "Diocletian issued his edict of persecution against Christians in 303",
      "sources": [
-      "orthodoxwiki",
-      "ro_wiki"
+      "s4",
+      "s2"
      ]
     },
     {
      "claim": "He confessed openly before the emperor that he was a Christian and was imprisoned and tortured",
      "sources": [
-      "orthodoxwiki",
-      "ro_wiki",
-      "activenews"
+      "s4",
+      "s2"
      ]
     },
     {
      "claim": "The synaxarion lists tortures: spear, stone slab on the chest, the wheel, pit of lime, iron shoes with nails, beating with ox sinews; he survived each, many believed",
      "sources": [
-      "ro_wiki",
-      "activenews"
+      "s2"
      ],
      "tradition": true
     },
     {
      "claim": "Tradition says empress Alexandra confessed Christ after seeing his sufferings and was martyred too",
      "sources": [
-      "en_wiki",
-      "orthodoxwiki",
-      "activenews"
+      "s1",
+      "s4"
      ],
      "tradition": true
     },
     {
      "claim": "Beheaded on 23 April 303",
      "sources": [
-      "en_wiki",
-      "orthodoxwiki",
-      "ro_wiki"
+      "s1",
+      "s4",
+      "s2"
      ]
     },
     {
      "claim": "Eastern tradition places his death at Nicomedia, before the city walls",
      "sources": [
-      "orthodoxwiki",
-      "ro_wiki"
+      "s4",
+      "s2"
      ]
     },
     {
      "claim": "Scholars hold that he suffered at or near Lydda (Diospolis); the Nicomedia setting is secondary",
      "sources": [
-      "catholic_enc",
-      "en_wiki"
+      "s3",
+      "s1"
      ]
     },
     {
      "claim": "His body was buried at Lydda",
      "sources": [
-      "orthodoxwiki",
-      "en_wiki"
+      "s4",
+      "s1"
      ]
     },
     {
      "claim": "His Acts, in many languages, are full of marvels and give no reliable history",
      "sources": [
-      "catholic_enc",
-      "en_wiki"
+      "s3",
+      "s1"
      ]
     },
     {
      "claim": "The decree attributed to Pope Gelasius (late 5th century, 494 or 495) lists him among saints whose names are revered but whose deeds are known only to God",
      "sources": [
-      "catholic_enc",
-      "en_wiki"
+      "s3",
+      "s1"
      ]
     },
     {
      "claim": "Icons show him on a white horse spearing a dragon",
      "sources": [
-      "en_wiki",
-      "orthodoxwiki"
+      "s1",
+      "s4"
      ]
     },
     {
      "claim": "The dragon story is not in the earliest hagiographies; it is a late medieval addition",
      "sources": [
-      "en_wiki",
-      "catholic_enc",
-      "ro_wiki"
+      "s1",
+      "s3",
+      "s2"
      ]
     },
     {
      "claim": "The dragon legend spread mainly through the 13th-century Golden Legend of Jacobus de Voragine",
      "sources": [
-      "en_wiki",
-      "catholic_enc"
+      "s1",
+      "s3"
      ]
     },
     {
      "claim": "Legend: a dragon near Silene in Libya received victims; the lot fell on the king's daughter; George slew it and the townspeople were baptized",
      "sources": [
-      "en_wiki",
-      "catholic_enc",
-      "orthodoxwiki"
+      "s1",
+      "s3",
+      "s4"
      ],
      "tradition": true
     },
     {
      "claim": "The dragon in the icon symbolizes evil overcome by faith",
      "sources": [
-      "orthodoxwiki",
-      "tion"
+      "s4",
+      "s7"
      ]
     },
     {
      "claim": "Often painted with St Demetrius: George on a white horse, Demetrius on a red one",
      "sources": [
-      "en_wiki",
-      "orthodoxwiki"
+      "s1",
+      "s4"
      ]
     },
     {
      "claim": "Lydda, also called Diospolis, is now Lod in Israel; the cult began at his tomb there",
      "sources": [
-      "en_wiki",
-      "catholic_enc"
+      "s1",
+      "s3"
      ]
     },
     {
      "claim": "Pilgrims from the 6th to the 8th century describe Lydda as the resting place of his relics",
      "sources": [
-      "catholic_enc",
-      "en_wiki"
+      "s3",
+      "s1"
      ]
     },
     {
      "claim": "On 3 November the Church commemorates the dedication of his church at Lydda under Constantine and the placing of his relics there",
      "sources": [
-      "orthodoxwiki",
-      "en_wiki"
+      "s4",
+      "s1"
      ]
     },
     {
      "claim": "In the East he was counted from the beginning among the greatest martyrs (megalomartyr)",
      "sources": [
-      "catholic_enc",
-      "en_wiki"
+      "s3",
+      "s1"
      ]
     },
     {
      "claim": "Many Romanian churches bear his name; the town Sfântu Gheorghe and a branch of the Danube are named after him",
      "sources": [
-      "ro_wiki",
-      "activenews"
+      "s2",
+      "s13"
      ]
     },
     {
      "claim": "St George slaying the dragon appears on the battle banner of Ștefan cel Mare sent to Zografu Monastery on Mount Athos",
      "sources": [
-      "ro_wiki",
-      "activenews"
-     ]
-    },
-    {
-     "claim": "The banner of Ștefan cel Mare dates from 1500",
-     "sources": [
-      "activenews",
-      "commons_flag"
+      "s2",
+      "s12",
+      "s10"
      ]
     },
     {
      "claim": "He is the spiritual patron of the Romanian Land Forces, whose day is 23 April",
      "sources": [
-      "ro_wiki",
-      "mapn"
+      "s2",
+      "s9"
      ]
     },
     {
      "claim": "When 23 April falls in Great Lent, Holy Week or on Easter day, Orthodox churches move his feast to Easter Monday (Bright Monday)",
      "sources": [
-      "en_wiki_day",
-      "greekreporter"
+      "s5",
+      "s6"
      ]
     },
     {
      "claim": "Folk custom: green branches are put on gate posts, doors and stables around his day, believed to protect house and animals from evil",
      "sources": [
-      "tion",
-      "stancileprutului"
+      "s7",
+      "s8"
      ]
     }
    ]
@@ -9215,7 +10378,8 @@
   {
    "day": "04-24",
    "saints": [
-    "Sfinții Ierarhi Mărturisitori Ilie Iorest, Sava Brancovici și Iosif din Maramureș"
+    "Sfinții Ierarhi Mărturisitori Ilie Iorest, Sava Brancovici și Iosif din Maramureș",
+    "Sfântul Mucenic Sava Stratilat"
    ],
    "title": "Sfinții Ierarhi Mărturisitori Ilie Iorest, Sava Brancovici și Iosif din Maramureș",
    "sections": [
@@ -9260,6 +10424,15 @@
      "heading": "Statornicie în vremuri grele",
      "paragraphs": [
       "Niciunul dintre acești trei ierarhi nu a avut o păstorire liniștită. Iorest și-a pierdut scaunul după numai trei ani, Sava a murit după o lungă întemnițare, iar Iosif a stat ani la rând departe de slujirea lui. Credincioșii din Ardeal și din Maramureș îi pomenesc ca pe niște păstori care au ales mai degrabă să sufere decât să-și lase turma fără păstor."
+     ]
+    },
+    {
+     "heading": "Sfântul Mucenic Sava Stratilat și cei șaptezeci de ostași",
+     "paragraphs": [
+      "Pe 24 aprilie este pomenit și Sfântul Mucenic Sava Stratilat, un ofițer din armata romană a secolului al III-lea. Era got de neam și, pentru vitejia lui, a ajuns la rangul de stratilat, cuvânt grecesc prin care era numit conducătorul unei oștiri. A slujit la Roma în anii domniei lui Aurelian, între 270 și 275. Nu este aceeași persoană cu ierarhul Sava Brancovici, prăznuit tot astăzi, și nici cu Sfântul Sava Gotul, un alt mucenic de același neam, alături de care este adesea amintit.",
+      "Sava era creștin încă din tinerețe și se silea să trăiască după poruncile Evangheliei. Îi ajuta pe cei lipsiți și mergea adesea prin temnițe, ca să-i cerceteze și să-i mângâie pe creștinii închiși pentru credința lor. Viețile lui povestesc că, pentru viața curată pe care o ducea, Dumnezeu i-a dat darul de a-i vindeca pe bolnavi și de a izgoni duhurile necurate în numele lui Hristos.",
+      "Când împăratul a aflat că unul dintre comandanții lui este creștin, i-a poruncit să se lepede de Hristos. Sava și-a aruncat atunci centura ostășească, semnul slujbei lui în armată, și a mărturisit deschis că nu își va părăsi credința. Sinaxarul spune că a fost supus la multe chinuri: l-au bătut, l-au ars cu făclii și l-au aruncat într-un cazan cu smoală, dar el a rămas nevătămat. Văzând acestea, șaptezeci de ostași au crezut în Hristos și, fiindcă nu au vrut să se lepede de El, au fost uciși cu sabia. Tot după tradiție, în noaptea care a urmat, pe când Sava se ruga în temniță, Mântuitorul i s-a arătat într-o lumină mare și l-a îndemnat să nu se teamă. A doua zi mucenicul a fost osândit la moarte și aruncat într-un râu, unde s-a înecat, în anul 272. Mai multe izvoare spun că acest râu a fost Tibrul, care trece prin Roma.",
+      "Amintirea lui a rămas vie și în Răsărit, și în Apus. Vechiul Martirologiu Roman îl pomenește și el la 24 aprilie, ca pe un ofițer care a murit pentru Hristos la Roma. Condacul lui, în glasul al 4-lea, îl numește luptător nebiruit, care a învins uneltirile barbarilor și pe vrăjmașul cel nevăzut. Sava avea rang, putere și cinste, dar le-a socotit pe toate mai prejos decât credința în Hristos."
      ]
     }
    ],
@@ -9359,6 +10532,48 @@
      "id": "s16",
      "title": "Stoika, Yosyp (Encyclopedia of Ukraine)",
      "url": "https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CS%5CT%5CStoikaYosyp.htm",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n1",
+     "title": "Martyr Savva Stratelates “the General” of Rome, and 70 soldiers with him",
+     "url": "https://www.oca.org/saints/lives/2011/04/24/101188-martyr-savva-stratelates-the-general-of-rome-and-70-soldiers-wit",
+     "kind": "church site"
+    },
+    {
+     "id": "n2",
+     "title": "Sabbas Stratelates",
+     "url": "https://en.wikipedia.org/wiki/Sabbas_Stratelates",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n3",
+     "title": "April 24: The Holy Martyr Sabas the Soldier [Stratelates] (Apostoliki Diakonia of the Church of Greece)",
+     "url": "https://apostoliki-diakonia.gr/en/eortologio/april-en/24-apriliou-en/",
+     "kind": "church site"
+    },
+    {
+     "id": "n4",
+     "title": "Holy Martyr Savvas the General and Goth (+ 272)",
+     "url": "https://www.johnsanidopoulos.com/2018/04/holy-martyr-savvas-general-and-goth-272.html",
+     "kind": "reference"
+    },
+    {
+     "id": "n5",
+     "title": "April 24 (Eastern Orthodox liturgics)",
+     "url": "https://en.wikipedia.org/wiki/April_24_(Eastern_Orthodox_liturgics)",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "n6",
+     "title": "Martyr Sabbas Stratelates “the General” of Rome (Pravoslavie.ru)",
+     "url": "https://pravoslavie.ru/103166.html",
+     "kind": "church site"
+    },
+    {
+     "id": "n7",
+     "title": "Saba or Sabas (McClintock and Strong, Cyclopedia of Biblical, Theological and Ecclesiastical Literature)",
+     "url": "https://www.biblicalcyclopedia.com/S/saba-or-sabas.html",
      "kind": "encyclopedia"
     }
    ],
@@ -9630,6 +10845,148 @@
       "s3",
       "s9",
       "s15"
+     ]
+    },
+    {
+     "claim": "Sabbas Stratelates was a Roman army officer of the 3rd century",
+     "sources": [
+      "n1",
+      "n2",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Sabbas was of Gothic origin",
+     "sources": [
+      "n1",
+      "n2",
+      "n3",
+      "n4",
+      "n7"
+     ]
+    },
+    {
+     "claim": "For his bravery he attained the rank of stratelates (military commander)",
+     "sources": [
+      "n1",
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "He served at Rome under Emperor Aurelian, who reigned 270-275",
+     "sources": [
+      "n1",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Sava Brancovici is also commemorated on 24 April",
+     "sources": [
+      "s2",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Sabbas Stratelates is distinct from, though often paired with, Saint Sabbas the Goth",
+     "sources": [
+      "n2",
+      "n7"
+     ]
+    },
+    {
+     "claim": "He was a Christian from his youth and followed the commands of Christ",
+     "sources": [
+      "n1",
+      "n4"
+     ]
+    },
+    {
+     "claim": "He helped the needy and visited Christians in prison",
+     "sources": [
+      "n1",
+      "n3",
+      "n4",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Pious tradition: for his pure life God gave him the gift of healing the sick and casting out demons",
+     "sources": [
+      "n1",
+      "n3"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "When the emperor learned he was a Christian and demanded apostasy, he threw down his military belt and confessed his faith",
+     "sources": [
+      "n1",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "Pious tradition (synaxarion): he was beaten, burned with torches and thrown into a cauldron of pitch, yet remained unharmed",
+     "sources": [
+      "n1",
+      "n4",
+      "n5"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "Seventy soldiers came to believe in Christ on seeing this and were beheaded with the sword",
+     "sources": [
+      "n1",
+      "n3",
+      "n5"
+     ]
+    },
+    {
+     "claim": "Pious tradition: at night in prison Christ appeared to him in a great light and encouraged him not to fear",
+     "sources": [
+      "n1",
+      "n3"
+     ],
+     "tradition": true
+    },
+    {
+     "claim": "He was condemned and drowned in a river in the year 272",
+     "sources": [
+      "n1",
+      "n3",
+      "n4"
+     ]
+    },
+    {
+     "claim": "The river was the Tiber at Rome",
+     "sources": [
+      "n2",
+      "n4"
+     ]
+    },
+    {
+     "claim": "He is venerated both in the Eastern Orthodox Church and in the Catholic Church (East and West)",
+     "sources": [
+      "n2",
+      "n5",
+      "n7"
+     ]
+    },
+    {
+     "claim": "The Roman Martyrology commemorates Sabas, the military officer martyred at Rome, on 24 April",
+     "sources": [
+      "n5",
+      "n7"
+     ]
+    },
+    {
+     "claim": "His kontakion, in tone 4, calls him an invincible athlete/soldier who overcame the snares of the barbarians and the invisible foe",
+     "sources": [
+      "n4",
+      "n6"
      ]
     }
    ]

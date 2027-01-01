@@ -106,8 +106,8 @@ describe('livesLoader service', () => {
 
   // Item 29: in these months every calendar line of each day is told, so the reader's „Tot în această zi” line never
   // shows there (from July it shows wherever a month leaves a line out)
-  const ALL_LINES_TOLD_MONTHS = [1, 2];
-  it('tells every calendar line of each day of January and February', () => {
+  const ALL_LINES_TOLD_MONTHS = [1, 2, 3, 4, 5, 6];
+  it('tells every calendar line of each day of January to June', () => {
     for (const month of ALL_LINES_TOLD_MONTHS) {
       const file = path.resolve(process.cwd(), 'public/data/lives', `${String(month).padStart(2, '0')}.json`);
       const data = JSON.parse(fs.readFileSync(file, 'utf8')) as SaintLivesMonth;
