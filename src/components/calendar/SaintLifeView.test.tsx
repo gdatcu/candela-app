@@ -18,10 +18,17 @@ const readMonth = (mm: string): SaintLivesMonth =>
 const january = readMonth('01');
 const february = readMonth('02');
 const march = readMonth('03');
+const april = readMonth('04');
 const lifeOf = (day: string): SaintLife =>
-  [...january.lives, ...february.lives, ...march.lives].find((l) => l.day === day)!;
+  [...january.lives, ...february.lives, ...march.lives, ...april.lives].find((l) => l.day === day)!;
 const monthFor = (url: string): SaintLivesMonth =>
-  url.endsWith('/03.json') ? march : url.endsWith('/02.json') ? february : january;
+  url.endsWith('/04.json')
+    ? april
+    : url.endsWith('/03.json')
+      ? march
+      : url.endsWith('/02.json')
+        ? february
+        : january;
 
 function serveLives() {
   const fetchMock = vi.fn(
@@ -44,6 +51,7 @@ describe('Saint life reader', () => {
     expect(formatLifeDay('01-30')).toBe('30 ianuarie');
     expect(formatLifeDay('02-29')).toBe('29 februarie');
     expect(formatLifeDay('03-25')).toBe('25 martie');
+    expect(formatLifeDay('04-23')).toBe('23 aprilie');
   });
 
   it('opens the life in the reader with its sections, its sources and a link to report a mistake', async () => {
@@ -151,5 +159,17 @@ describe('Saint life reader', () => {
     const life = lifeOf('03-25');
     expect(await screen.findByRole('heading', { level: 2, name: life.title })).toBeInTheDocument();
     expect(fetchSpy).toHaveBeenCalledWith('/data/lives/03.json');
+  });
+
+  it('in the app: Azi on 23 April opens St George from the April file', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2027, 3, 23, 10, 0, 0));
+    const fetchSpy = serveLives();
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Citește viața întreagă' }));
+    const life = lifeOf('04-23');
+    expect(await screen.findByRole('heading', { level: 2, name: life.title })).toBeInTheDocument();
+    expect(fetchSpy).toHaveBeenCalledWith('/data/lives/04.json');
   });
 });
