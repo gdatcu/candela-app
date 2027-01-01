@@ -36,8 +36,8 @@ describe('livesLoader service', () => {
     delete (navigator as { onLine?: boolean }).onLine;
   });
 
-  it('has January to May and knows which days have a life', () => {
-    expect(LIVES_MONTHS).toEqual([1, 2, 3, 4, 5]);
+  it('has January to June and knows which days have a life', () => {
+    expect(LIVES_MONTHS).toEqual([1, 2, 3, 4, 5, 6]);
     expect(hasSaintLife('01-17')).toBe(true);
     expect(hasSaintLife('02-29')).toBe(true);
     expect(hasSaintLife('03-01')).toBe(true);
@@ -46,7 +46,9 @@ describe('livesLoader service', () => {
     expect(hasSaintLife('04-30')).toBe(true);
     expect(hasSaintLife('05-01')).toBe(true);
     expect(hasSaintLife('05-31')).toBe(true);
-    expect(hasSaintLife('06-01')).toBe(false);
+    expect(hasSaintLife('06-01')).toBe(true);
+    expect(hasSaintLife('06-30')).toBe(true);
+    expect(hasSaintLife('07-01')).toBe(false);
     expect(hasSaintLife('12-31')).toBe(false);
     expect(hasSaintLife('1-17')).toBe(false);
     expect(getLivesMonthUrl(1)).toBe('/data/lives/01.json');
@@ -54,6 +56,7 @@ describe('livesLoader service', () => {
     expect(getLivesMonthUrl(3)).toBe('/data/lives/03.json');
     expect(getLivesMonthUrl(4)).toBe('/data/lives/04.json');
     expect(getLivesMonthUrl(5)).toBe('/data/lives/05.json');
+    expect(getLivesMonthUrl(6)).toBe('/data/lives/06.json');
   });
 
   it('loads a month once, keeps it in memory and finds the day', async () => {

@@ -8,7 +8,7 @@ import { APP_VERSION } from './appUpdater';
 export const LIVES_CACHE_NAME = 'candela-lives-v1';
 
 /** Months that have a file. Every day of a listed month has a life (tests/security/livesDataIntegrity.test.ts). */
-export const LIVES_MONTHS: readonly number[] = [1, 2, 3, 4, 5];
+export const LIVES_MONTHS: readonly number[] = [1, 2, 3, 4, 5, 6];
 
 export const LIVES_REPORT_ISSUE_URL = 'https://github.com/gdatcu/candela-app/issues/new';
 

@@ -143,7 +143,10 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 
 ## v2.6.41 — Full saints' lives, May
 - [x] May's 31 lives (Sts Constantine and Helen, St John the Evangelist and the Romanian saints of the month included), written and checked by the same rules as January to April
-- [ ] June to December, one month per PR, then the movable feasts (Triod, Easter, Penticostar), then the other saints of each day
+
+## v2.6.42 — Full saints' lives, June
+- [x] June's 30 lives (the Nativity of St John the Baptist, Sts Peter and Paul, the Twelve Apostles and the Romanian saints of the month included), written and checked by the same rules as January to May
+- [ ] July to December, one month per PR, then the movable feasts (Triod, Easter, Penticostar), then the other saints of each day
 
 ## Audio outside git (29–30 Dec 2026)
 - [x] The MP3s are served from the site only, listed with size and SHA-256 in `src/data/audio-manifest.json` and checked live before and after every deploy; since 30 Dec they are also gone from the git history
