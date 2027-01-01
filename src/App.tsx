@@ -294,6 +294,14 @@ export function App() {
     setActiveTab(tab);
   };
 
+  // The logo and the app's name in the header: Azi, day view, today's date, at the top.
+  const handleGoHome = () => {
+    handleSelectTab('azi');
+    setCalendarView('day');
+    handleResetToday();
+    window.scrollTo({ top: 0 });
+  };
+
   const handleOpenMoreSection = (section: MoreDeepLink['section']) => {
     setMoreTarget({ section, nonce: Date.now() });
     setActiveTab('mai-multe');
@@ -337,6 +345,7 @@ export function App() {
         onToggleTheme={handleToggleTheme}
         onOpenSearch={() => setSearchOpen(true)}
         onOpenSettings={() => handleOpenMoreSection('setari')}
+        onGoHome={handleGoHome}
       />
 
       <main className="mx-auto max-w-2xl px-4 pb-24 pt-4">

@@ -17,6 +17,7 @@ import {
   Wine,
 } from 'lucide-react';
 import { getDailyLectionary } from '../../services/dailyLectionary';
+import { lifeButtonLabel } from '../../services/livesLoader';
 import { getUpcomingRedCrossFeast } from '../../services/liturgicalTools';
 import { shareOrDownloadQuoteCard } from '../../services/shareCard';
 import type { CalendarDay, FastingType, OnomasticaEntry } from '../../types/orthodox';
@@ -225,7 +226,7 @@ export function TodayCard({
                 className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-xl border border-pergament-gold/50 bg-pergament-surface/70 px-3.5 text-left text-sm font-semibold text-pergament-accent transition-colors hover:border-pergament-gold dark:border-nocturn-gold/40 dark:bg-nocturn-elevated/80 dark:text-nocturn-gold dark:hover:border-nocturn-gold"
               >
                 <BookOpen className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>Citește viața întreagă</span>
+                <span>{lifeButtonLabel(day.monthDayKey)}</span>
               </button>
             )}
           </div>

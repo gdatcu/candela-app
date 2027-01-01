@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, ExternalLink, Flag } from 'lucide-react';
-import { lifeReportUrl, loadSaintLife } from '../../services/livesLoader';
+import { lifeKind, lifeReportUrl, loadSaintLife, uncoveredSaints } from '../../services/livesLoader';
 import type { PrayerSection, SaintLife, UserPreferences } from '../../types/orthodox';
 import { TextReader } from '../reader/TextReader';
 
@@ -88,11 +88,21 @@ export function SaintLifeView({
     heading: section.heading,
     paragraphs: section.paragraphs,
   }));
+  const others = uncoveredSaints(life);
+  const isFeast = lifeKind(life.saints[0] ?? '') === 'feast';
 
   return (
     <TextReader
       title={life.title}
-      subtitle={`Pomenit în calendar pe ${formatLifeDay(life.day)}`}
+      subtitle={`${isFeast ? 'Praznic' : 'Pomenire'} în calendar: ${formatLifeDay(life.day)}`}
+      headerExtra={
+        others.length > 0 ? (
+          <p className="mt-2 text-sm text-pergament-muted dark:text-nocturn-muted">
+            Tot în această zi, calendarul mai pomenește: {others.join('; ')}. Candela va adăuga și aceste
+            pomeniri.
+          </p>
+        ) : undefined
+      }
       sections={sections}
       preferences={preferences}
       onBack={onBack}
