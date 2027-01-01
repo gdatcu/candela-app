@@ -1,5 +1,8 @@
+import fs from 'node:fs';
+import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import calendarFixed from '../data/calendar-fixed.json';
+import type { SaintLivesMonth } from '../types/orthodox';
 import { APP_VERSION } from './appUpdater';
 import {
   clearLivesMemoryCache,
@@ -99,6 +102,18 @@ describe('livesLoader service', () => {
     ).toEqual(['Sfânta Emilia (mama Sfântului Vasile cel Mare)']);
     expect(uncoveredSaints({ day: '06-29', saints: ['Sfinții Apostoli Petru și Pavel'] })).toEqual([]);
     expect(uncoveredSaints({ day: '13-01', saints: [] })).toEqual([]);
+  });
+
+  // Item 29: in these months every calendar line of each day is told, so the reader's „Tot în această zi” line never
+  // shows there (from July it shows wherever a month leaves a line out)
+  const ALL_LINES_TOLD_MONTHS = [1, 2];
+  it('tells every calendar line of each day of January and February', () => {
+    for (const month of ALL_LINES_TOLD_MONTHS) {
+      const file = path.resolve(process.cwd(), 'public/data/lives', `${String(month).padStart(2, '0')}.json`);
+      const data = JSON.parse(fs.readFileSync(file, 'utf8')) as SaintLivesMonth;
+      expect(data.lives.length, `month ${month}`).toBeGreaterThanOrEqual(28);
+      for (const life of data.lives) expect(uncoveredSaints(life), life.day).toEqual([]);
+    }
   });
 
   it('loads a month once, keeps it in memory and finds the day', async () => {

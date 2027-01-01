@@ -79,12 +79,9 @@ describe('Saint life reader', () => {
     expect(await screen.findByRole('heading', { level: 2, name: life.title })).toBeInTheDocument();
     expect(fetchSpy).toHaveBeenCalledWith('/data/lives/01.json');
     expect(screen.getByText('Pomenire în calendar: 17 ianuarie')).toBeInTheDocument();
-    // The day's other calendar line is named, so nothing seems told that is not
-    expect(
-      screen.getByText(
-        'Tot în această zi, calendarul mai pomenește: Sfântul Cuvios Antonie cel Nou din Veria. Candela va adăuga și aceste pomeniri.'
-      )
-    ).toBeInTheDocument();
+    // Every calendar line of the day is told (item 29): St Anthony the New of Veria has his own section
+    expect(life.saints).toContain('Sfântul Cuvios Antonie cel Nou din Veria');
+    expect(screen.queryByText(/Tot în această zi/)).not.toBeInTheDocument();
     for (const section of life.sections) {
       expect(screen.getByRole('heading', { level: 3, name: section.heading })).toBeInTheDocument();
     }
@@ -119,7 +116,7 @@ describe('Saint life reader', () => {
     expect(onBack).toHaveBeenCalledTimes(1);
   });
 
-  it('calls a feast a feast and names the calendar lines the page does not tell yet', async () => {
+  it('calls a feast a feast and names any calendar line a page does not tell', async () => {
     serveLives();
     const { unmount } = render(
       <SaintLifeView
@@ -132,12 +129,34 @@ describe('Saint life reader', () => {
     );
     expect(await screen.findByRole('heading', { level: 2, name: lifeOf('01-01').title })).toBeInTheDocument();
     expect(screen.getByText('Praznic în calendar: 1 ianuarie')).toBeInTheDocument();
+    // 1 January tells all three calendar lines, St Emilia included (item 29)
+    expect(screen.queryByText(/Tot în această zi/)).not.toBeInTheDocument();
+    unmount();
+
+    // A page that leaves a calendar line out (as a month after June may) names it, so nothing seems told that is not
+    clearLivesMemoryCache();
+    const withoutEmilia: SaintLivesMonth = {
+      ...january,
+      lives: january.lives.map((l) => (l.day === '01-01' ? { ...l, saints: l.saints.slice(0, 2) } : l)),
+    };
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, status: 200, json: async () => withoutEmilia }) as unknown as Response));
+    const partial = render(
+      <SaintLifeView
+        monthDayKey="01-01"
+        preferences={loadPreferences()}
+        onBack={vi.fn()}
+        onChangeFontSize={vi.fn()}
+        onToggleReadingFont={vi.fn()}
+      />
+    );
+    expect(await screen.findByRole('heading', { level: 2, name: lifeOf('01-01').title })).toBeInTheDocument();
     expect(
       screen.getByText(
         'Tot în această zi, calendarul mai pomenește: Sfânta Emilia (mama Sfântului Vasile cel Mare). Candela va adăuga și aceste pomeniri.'
       )
     ).toBeInTheDocument();
-    unmount();
+    partial.unmount();
+    serveLives();
 
     // 29 June: the feast of Sts Peter and Paul, whose page tells the day's only calendar line
     render(
