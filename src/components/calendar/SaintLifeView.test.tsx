@@ -21,20 +21,23 @@ const march = readMonth('03');
 const april = readMonth('04');
 const may = readMonth('05');
 const june = readMonth('06');
+const july = readMonth('07');
 const lifeOf = (day: string): SaintLife =>
-  [...january.lives, ...february.lives, ...march.lives, ...april.lives, ...may.lives, ...june.lives].find((l) => l.day === day)!;
+  [...january.lives, ...february.lives, ...march.lives, ...april.lives, ...may.lives, ...june.lives, ...july.lives].find((l) => l.day === day)!;
 const monthFor = (url: string): SaintLivesMonth =>
-  url.endsWith('/06.json')
-    ? june
-    : url.endsWith('/05.json')
-      ? may
-      : url.endsWith('/04.json')
-        ? april
-        : url.endsWith('/03.json')
-          ? march
-          : url.endsWith('/02.json')
-            ? february
-            : january;
+  url.endsWith('/07.json')
+    ? july
+    : url.endsWith('/06.json')
+      ? june
+      : url.endsWith('/05.json')
+        ? may
+        : url.endsWith('/04.json')
+          ? april
+          : url.endsWith('/03.json')
+            ? march
+            : url.endsWith('/02.json')
+              ? february
+              : january;
 
 function serveLives() {
   const fetchMock = vi.fn(
@@ -60,6 +63,7 @@ describe('Saint life reader', () => {
     expect(formatLifeDay('04-23')).toBe('23 aprilie');
     expect(formatLifeDay('05-21')).toBe('21 mai');
     expect(formatLifeDay('06-24')).toBe('24 iunie');
+    expect(formatLifeDay('07-20')).toBe('20 iulie');
   });
 
   it('opens the life in the reader with its sections, its sources and a link to report a mistake', async () => {
@@ -265,6 +269,19 @@ describe('Saint life reader', () => {
     const life = lifeOf('06-24');
     expect(await screen.findByRole('heading', { level: 2, name: life.title })).toBeInTheDocument();
     expect(fetchSpy).toHaveBeenCalledWith('/data/lives/06.json');
+  });
+
+  it('in the app: Azi on 20 July opens the Prophet Elijah from the July file, with no untold line', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date(2027, 6, 20, 10, 0, 0));
+    const fetchSpy = serveLives();
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(screen.getByRole('button', { name: 'Citește viața întreagă' }));
+    const life = lifeOf('07-20');
+    expect(await screen.findByRole('heading', { level: 2, name: life.title })).toBeInTheDocument();
+    expect(fetchSpy).toHaveBeenCalledWith('/data/lives/07.json');
+    expect(screen.queryByText(/Tot în această zi/)).not.toBeInTheDocument();
   });
 
   it('in the app: the logo and the name go back to Azi on today\u2019s date, from another day, a life or another tab', async () => {

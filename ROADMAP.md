@@ -146,7 +146,6 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 
 ## v2.6.42 — Full saints' lives, June
 - [x] June's 30 lives (the Nativity of St John the Baptist, Sts Peter and Paul, the Twelve Apostles and the Romanian saints of the month included), written and checked by the same rules as January to May
-- [ ] July to December, one month per PR, then the movable feasts (Triod, Easter, Penticostar)
 
 ## v2.6.43 — Azi button labels and the logo
 - [x] The Azi button says what it opens (*Citește despre praznic*, *Citește istoria zilei*, *Citește viețile sfinților*, *Citește viața întreagă*), checked on every day of the fixed calendar; the reader names the day's calendar lines it does not tell yet; the logo and the name open Azi on today's date
@@ -158,7 +157,11 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 
 ## v2.6.45 — The day's other saints, March to June
 - [x] Every calendar line of each day of January to June is told; 2 May's second line corrected to St Athanasius III Patelarios
-- [ ] July to December, one month per PR (each month decides whether it tells every calendar line), then the movable feasts
+- [x] July in 2.6.46, telling every calendar line from the start
+
+## v2.6.46 — Full saints' lives, July
+- [x] July's 31 pages tell every calendar line of the day from the start (56 lines), written and checked by the same rules as January to June; 23 July's second line corrected to Sts Apollinaris, Vitalis and Valeria
+- [ ] August to December, one month per PR, each telling every calendar line from the start, then the movable feasts (Triod, Easter, Penticostar)
 
 ## Audio outside git (29–30 Dec 2026)
 - [x] The MP3s are served from the site only, listed with size and SHA-256 in `src/data/audio-manifest.json` and checked live before and after every deploy; since 30 Dec they are also gone from the git history
