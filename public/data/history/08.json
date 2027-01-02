@@ -1,0 +1,1058 @@
+{
+ "month": 8,
+ "events": [
+  {
+   "day": "08-01",
+   "kind": "ro",
+   "year": 1943,
+   "title": "Bombardamentul american asupra rafinăriilor din Ploiești",
+   "paragraphs": [
+    "La 1 august 1943, în vremea celui de-Al Doilea Război Mondial, Ploieștiul a trecut prin una dintre cele mai grele zile din istoria sa. Un număr de 178 de bombardiere americane B-24, pornite de pe aerodromurile din jurul orașului Benghazi, în Libia, au lovit rafinăriile din preajma Ploieștiului, de unde Germania își lua o mare parte din combustibil. Ca să ajungă neobservate și să țintească mai bine, avioanele au coborât foarte aproape de pământ.",
+    "Apărarea antiaeriană era însă puternică, iar jertfele au fost grele: 310 aviatori americani au murit, iar printre cei uciși au fost și mulți localnici. Aviatorii căzuți au fost înmormântați de autoritățile românești în cimitirul Bolovani din Ploiești. Rafinăriile avariate au fost refăcute în doar câteva săptămâni."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "1 august",
+     "url": "https://ro.wikipedia.org/wiki/1_august",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Over the Cauldron of Ploesti: The American Air War in Romania",
+     "url": "https://www.nationalww2museum.org/war/articles/over-cauldron-ploesti-american-air-war-romania",
+     "kind": "museum"
+    },
+    {
+     "id": "s3",
+     "title": "Operation Tidal Wave",
+     "url": "https://en.wikipedia.org/wiki/Operation_Tidal_Wave",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 1 August 1943 American B-24 bombers attacked the oil refineries around Ploiești (Operation Tidal Wave)",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The raid involved 178 B-24 Liberator bombers that flew from airfields near Benghazi, Libya",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The Ploiești refineries were a major source of oil for Nazi Germany",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The bombers attacked at very low altitude to avoid detection and bomb more accurately",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The air defences were strong; 310 American airmen were killed and Romanian civilians also died",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The dead airmen were buried by the Romanians in the Bolovani (Bolovan) cemetery in Ploiești",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The damaged refineries were repaired within weeks",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "08-02",
+   "kind": "ro",
+   "year": 1891,
+   "oldStyle": true,
+   "title": "Se naște compozitorul Mihail Jora",
+   "paragraphs": [
+    "La 2 august 1891, după calendarul de atunci, se năștea la Roman Mihail Jora, unul dintre cei mai de seamă compozitori români ai veacului trecut. Și-a făcut studiile muzicale la Leipzig, între 1912 și 1914, unde l-a avut profesor de pian pe Robert Teichmüller.",
+    "Întors în țară, s-a dăruit muzicii românești ca autor, dirijor și dascăl. Între 1928 și 1933 s-a ocupat de programul muzical și de orchestra Radioului, iar la Conservatorul din București a pus temeliile unei adevărate școli românești de compoziție. După venirea comuniștilor la putere a fost îndepărtat o vreme din viața artistică, pentru că nu le-a primit ideile, și a fost repus în drepturi abia în 1953. S-a stins din viață la București, la 10 mai 1971."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "2 august",
+     "url": "https://ro.wikipedia.org/wiki/2_august",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Jora, Mihail (Grove Music Online)",
+     "url": "https://www.oxfordmusiconline.com/grovemusic/grovemusic/abstract/10.1093/gmo/9781561592630.001.0001/omo-9781561592630-e-0000014479",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "Mihail Jora",
+     "url": "https://en.wikipedia.org/wiki/Mihail_Jora",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "The Romanian composer Mihail Jora was born on 2 August 1891 (old style; 14 August new style)",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He was born in Roman, Romania",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He studied in Leipzig (1912-1914), with Robert Teichmüller as his piano teacher",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He was a composer and conductor; from 1928 to 1933 he directed the music programme and orchestra of the Romanian Radio",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "As a professor at the Bucharest conservatory he laid the foundation of a Romanian school of composition",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Opposed to the communist regime, he was excluded from artistic life and rehabilitated in 1953",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He died in Bucharest on 10 May 1971",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "08-03",
+   "kind": "bor",
+   "year": 2007,
+   "title": "Slujba de înmormântare a Patriarhului Teoctist",
+   "paragraphs": [
+    "La 3 august 2007, în Catedrala Patriarhală din București, Biserica Ortodoxă Română și-a luat rămas-bun de la Preafericitul Părinte Teoctist, care trecuse la Domnul cu câteva zile înainte, la 30 iulie. La slujbă au luat parte ierarhi și clerici din țară și de peste hotare, între care Patriarhul Ecumenic Bartolomeu, iar mii de credincioși au venit să-l petreacă pe ultimul drum.",
+    "Născut în 1915 într-o familie cu unsprezece copii, Patriarhul Teoctist a păstorit Biserica noastră din 1986 și până la sfârșitul vieții. Tot el a readus în atenție gândul ridicării Catedralei Mântuirii Neamului din București."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Patriarch Teoctist Arăpașu",
+     "url": "https://patriarhia.ro/en/history-of-the-romanian-orthodox-church/patriarchs-of-romania/patriarch-teoctist-arapasu/",
+     "kind": "church"
+    },
+    {
+     "id": "s2",
+     "title": "Delegazione della Santa Sede ai funerali del Patriarca ortodosso Teoctist",
+     "url": "https://press.vatican.va/content/salastampa/it/bollettino/pubblico/2007/08/01/0410/01110.html",
+     "kind": "church"
+    },
+    {
+     "id": "s3",
+     "title": "Romanian Patriarch Mourned at Sumptuous Funeral",
+     "url": "https://www.christiantoday.com/news/romanian-patriarch-mourned-at-sumptuous-funeral",
+     "kind": "newspaper"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "The funeral of Patriarch Teoctist took place on 3 August 2007 at the Patriarchal Cathedral in Bucharest",
+     "sources": [
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "Patriarch Teoctist died on 30 July 2007 (a Monday)",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Church representatives from abroad attended, including Ecumenical Patriarch Bartholomew and a Vatican delegation, and thousands of faithful gathered",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He was born in 1915 into a family of eleven children",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He was Patriarch of the Romanian Orthodox Church from 1986 until his death",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He revived the project of the People's Salvation Cathedral",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "08-04",
+   "kind": "bor",
+   "year": 1948,
+   "title": "Decretul 177 pune cultele sub controlul statului comunist",
+   "paragraphs": [
+    "La 4 august 1948, în primii ani ai regimului comunist, a fost dat Decretul nr. 177, care stabilea felul în care aveau să fie rânduite de acum înainte toate cultele din țară. Pe hârtie, noua lege garanta libertatea de conștiință și libertatea religioasă, iar cultele erau declarate libere să se organizeze și să lucreze.",
+    "În fapt, decretul a așezat viața bisericească sub controlul strict al statului. Un cult putea funcționa numai dacă era recunoscut printr-un decret al autorităților, iar recunoașterea putea fi retrasă pe aceeași cale. Libertatea religioasă a ajuns să însemne, în mare, doar săvârșirea slujbelor, sub supravegherea Ministerului Cultelor. Această lege a rânduit viața cultelor, între ele și a Bisericii Ortodoxe Române, până la căderea comunismului, în 1989."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Aspecte privind Decretul nr. 177 din 4 august 1948 pentru regimul general al cultelor religioase (CEEOL, revista ASTRA)",
+     "url": "https://www.ceeol.com/search/article-detail?id=766730",
+     "kind": "academic"
+    },
+    {
+     "id": "s2",
+     "title": "The Legal Status of Religious Freedom in Romania: Legal Provisions and Cross-Cutting Issues (Religions, MDPI)",
+     "url": "https://www.mdpi.com/2077-1444/16/4/504",
+     "kind": "academic"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Decree no. 177 on the general regime of religious denominations was issued on 4 August 1948",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "On paper the decree guaranteed freedom of conscience and religious freedom and declared denominations free to organise",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "In fact it gave the communist state strict control over religious life; denominations needed recognition by decree, which could be withdrawn the same way, under the Ministry of Cults",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "Religious freedom was in practice reduced to the celebration of services under rigid state control",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The decree regulated the life of the denominations, including the Romanian Orthodox Church, throughout the communist period until 1989",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "08-05",
+   "kind": "ro",
+   "year": 1922,
+   "title": "Se naște scriitorul Marin Preda",
+   "paragraphs": [
+    "La 5 august 1922 se năștea, în satul Siliștea-Gumești din județul Teleorman, Marin Preda, unul dintre cei mai însemnați prozatori români de după război. Lumea satului din câmpia Dunării, pe care o cunoscuse încă din copilărie, a devenit miezul operei sale.",
+    "Cel mai cunoscut roman al său, „Moromeții”, apărut în 1955, urmărește viața unei familii de țărani și schimbările prin care trece satul românesc. Au urmat, între altele, „Risipitorii”, în 1962, iar mai târziu cărți despre viața de la oraș și despre anii grei ai istoriei apropiate. A fost membru al Academiei Române și s-a stins din viață în 1980."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "5 august",
+     "url": "https://ro.wikipedia.org/wiki/5_august",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "PREDA, Marin (Enciclopedia Italiana)",
+     "url": "https://www.treccani.it/enciclopedia/marin-preda_(Enciclopedia-Italiana)/",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "Marin Preda",
+     "url": "https://www.britannica.com/biography/Marin-Preda",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "The Romanian writer Marin Preda was born on 5 August 1922 in Siliștea-Gumești, Teleorman county",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He was one of the most important Romanian prose writers after the Second World War",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "His work centres on peasant life in the Danube plain and has a strong autobiographical character",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "His best-known novel, Moromeții, published in 1955, follows a peasant family and the changes in village life",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He later wrote Risipitorii (1962) and novels set in the city and in the troubled recent history of the country",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He was a member of the Romanian Academy and died in 1980",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "08-06",
+   "kind": "ro",
+   "year": 1917,
+   "title": "Începe bătălia de la Mărășești",
+   "paragraphs": [
+    "La 6 august 1917, în anii Primului Război Mondial, armata germană condusă de mareșalul August von Mackensen a pornit un atac puternic în apropiere de Mărășești. Planul era ca frontul să fie rupt, iar armata română să fie zdrobită.",
+    "Ostașii români, aflați sub comanda generalului Eremia Grigorescu, au ținut piept atacurilor în lupte grele, care s-au întins pe mai multe săptămâni. Pierderile au fost foarte mari de ambele părți, dar încercarea germană de a nimici armata română nu a reușit. De aceea, numele Mărășeștilor a rămas legat de jertfa miilor de soldați căzuți atunci."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "The start of the Battle of Mărășești",
+     "url": "https://europecentenary.eu/the-start-of-the-battle-of-marasesti/",
+     "kind": "history"
+    },
+    {
+     "id": "s2",
+     "title": "Mausoleum of Mărășești",
+     "url": "https://en.wikipedia.org/wiki/Mausoleum_of_M%C4%83r%C4%83%C8%99e%C8%99ti",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 6 August 1917 the German Ninth Army under Field Marshal August von Mackensen attacked near Mărășești, starting the Battle of Mărășești",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The German aim was to break the front and crush the Romanian army",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The Romanian troops were commanded by General Eremia Grigorescu",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The fighting lasted for weeks and losses were very heavy on both sides, with thousands of Romanian soldiers killed",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The German attempt to destroy the Romanian army failed",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "08-07",
+   "kind": "bor",
+   "year": 2025,
+   "title": "Proclamarea canonizării Sfinților Paisie și Cleopa de la Sihăstria",
+   "paragraphs": [
+    "La 7 august 2025, la Mănăstirea Sihăstria, a avut loc proclamarea locală a canonizării a doi mari duhovnici ai veacului trecut, Sfinții Cuvioși Paisie Olaru și Cleopa Ilie. După slujba de proclamare, credincioșii veniți în număr mare s-au putut închina la moaștele lor, așezate în biserica mănăstirii.",
+    "Sfântul Sinod al Bisericii Ortodoxe Române hotărâse trecerea lor în rândul sfinților în iulie 2024, rânduind să fie pomeniți la 2 decembrie. Proclamarea generală a celor șaisprezece sfinți români noi avusese loc la 4 februarie 2025, în anul în care Patriarhia Română și-a sărbătorit centenarul și i-a cinstit în chip deosebit pe duhovnicii și mărturisitorii secolului al douăzecilea."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "In Romania, 20,000 believers participate in canonization of new saints",
+     "url": "https://spzh.eu/en/news/87697-in-romania-20-000-believers-participate-in-canonization-of-new-saints-",
+     "kind": "church"
+    },
+    {
+     "id": "s2",
+     "title": "Patriarch Daniel Honours Saints Paisius and Cleopas of Sihăstria",
+     "url": "https://basilica.ro/en/patriarch-daniel-saints-paisius-cleopas-canonization-sihastria/",
+     "kind": "church",
+     "readOnly": true
+    },
+    {
+     "id": "s3",
+     "title": "Relics of Saints Paisie Olaru and Cleopa Ilie from Sihăstria Monastery exhumed",
+     "url": "https://orthodoxtimes.com/relics-of-saints-paisie-olaru-and-cleopa-ilie-from-sihastria-monastery-exhumed/",
+     "kind": "church"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 7 August 2025 (a Thursday) the local proclamation of the canonization of Saints Paisie Olaru and Cleopa Ilie took place at Sihăstria Monastery",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "Paisie Olaru and Cleopa Ilie were 20th-century spiritual fathers of Sihăstria Monastery",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "After the proclamation their relics, placed in the monastery church, were venerated by many faithful",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The Holy Synod approved their canonization in July 2024, with their feast set on 2 December",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The general proclamation of the sixteen new Romanian saints took place on 4 February 2025, in the centenary year of the Patriarchate dedicated to the 20th-century spiritual fathers and confessors",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "08-08",
+   "kind": "ro",
+   "year": 1870,
+   "oldStyle": true,
+   "title": "Se proclamă „Republica de la Ploiești”",
+   "paragraphs": [
+    "La 8 august 1870, după calendarul de atunci, un grup de liberali radicali din Ploiești a încercat să-l înlăture pe domnitorul Carol și să vestească republica. Conduși de Alexandru Candiano-Popescu, care s-a declarat singur prefect al Prahovei, răsculații au pus stăpânire pe telegraf și pe prefectură, nădăjduind că și alte orașe le vor urma pilda.",
+    "Mișcarea s-a stins însă în mai puțin de o zi, iar autoritățile au restabilit repede ordinea. Cei acuzați au fost judecați, dar instanța i-a achitat. Întâmplarea a stârnit multe zâmbete, iar Ion Luca Caragiale, care o văzuse cu ochii lui în tinerețe, a povestit-o cu umor, așa încât „Republica de la Ploiești” a rămas o pagină neobișnuită a istoriei noastre."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Die Republik von Ploiești: komischer Putsch mit nachhaltiger Wirkung (Radio România Internațional)",
+     "url": "https://www.rri.ro/de/feature-reportage/pro-memoria-zur-geschichte-rumaeniens/die-republik-von-ploiesti-komischer-putsch-mit-nachhaltiger-wirkung-id628778.html",
+     "kind": "history"
+    },
+    {
+     "id": "s2",
+     "title": "Republic of Ploiești",
+     "url": "https://en.wikipedia.org/wiki/Republic_of_Ploie%C8%99ti",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 8 August 1870 radical liberals in Ploiești staged a short-lived revolt to depose Prince Carol and proclaim a republic (the 'Republic of Ploiești')",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The revolt was led by Alexandru Candiano-Popescu, who named himself prefect of Prahova; the rebels seized the telegraph office and the prefecture, hoping other towns would join",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The movement collapsed in less than a day and order was restored",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The accused were put on trial and acquitted",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The episode became a subject of ridicule and was satirized by Ion Luca Caragiale, who had witnessed it as a young man",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "08-09",
+   "kind": "ro",
+   "year": 1601,
+   "title": "Moartea lui Mihai Viteazul la Câmpia Turzii",
+   "paragraphs": [
+    "La 9 august 1601, domnitorul Mihai Viteazul a fost ucis în tabăra sa de lângă Turda, pe locul unde se află astăzi orașul Câmpia Turzii. Uciderea lui a fost poruncită de generalul imperial Giorgio Basta, care îl învinuia că ar fi păstrat legături cu otomanii.",
+    "Cu un an mai devreme, în 1600, Mihai Viteazul adusese pentru scurtă vreme sub aceeași stăpânire Țara Românească, Transilvania și Moldova. De aceea, numele său a rămas legat de această întâie unire a celor trei țări românești, chiar dacă ea nu a durat mult."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Romania Marks 425 Years Since the Death of Michael the Brave",
+     "url": "https://basilica.ro/en/michael-the-brave-425th-anniversary-death-romania/",
+     "kind": "church",
+     "readOnly": true
+    },
+    {
+     "id": "s2",
+     "title": "Câmpia Turzii",
+     "url": "https://en.wikipedia.org/wiki/C%C3%A2mpia_Turzii",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "9 august",
+     "url": "https://ro.wikipedia.org/wiki/9_august",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 9 August 1601 Michael the Brave (Mihai Viteazul) was killed in his camp near Turda, at the site of today's Câmpia Turzii",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The killing was ordered by the imperial general Giorgio Basta, who accused Michael of keeping contacts with the Ottomans",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "In 1600 Michael the Brave briefly brought Wallachia, Transylvania and Moldavia under one rule, as ruler of the three Romanian principalities",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "08-10",
+   "kind": "bor",
+   "year": 2003,
+   "title": "Trece la Domnul părintele Constantin Galeriu",
+   "paragraphs": [
+    "La 10 august 2003 a trecut la Domnul, în București, părintele Constantin Galeriu, unul dintre cei mai iubiți duhovnici și predicatori ai Ortodoxiei românești din vremea noastră. Se născuse la 21 noiembrie 1918, într-o familie de țărani din satul Răcătău-Răzeși, în județul Bacău, și a primit hirotonia în 1943.",
+    "A slujit întâi la Podu Văleni, apoi, între 1947 și 1973, într-o parohie din Ploiești. În 1950 și apoi în 1952-1953 a fost închis de regimul comunist din pricina credinței și a lucrării sale de preot. Din 1973 a predat la Institutul Teologic din București, iar ca paroh în Capitală a adunat în jurul său deopotrivă oameni simpli, studenți și intelectuali. Cei care l-au cunoscut își amintesc că nu a purtat ură nici celor care l-au persecutat."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Constantin Galeriu",
+     "url": "https://ro.wikipedia.org/wiki/Constantin_Galeriu",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Father Constantin Galeriu (obituary)",
+     "url": "https://www.the-independent.com/news/obituaries/father-constantin-galeriu-36930.html",
+     "kind": "newspaper"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Father Constantin Galeriu died in Bucharest on 10 August 2003",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He was born on 21 November 1918 in Răcătău-Răzeși, Bacău county, into a peasant family",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He was ordained priest in 1943 and served first at Podu Văleni, then in a Ploiești parish from 1947 to 1973",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He was imprisoned by the communist regime in 1950 and again in 1952-1953",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "From 1973 he taught at the Theological Institute in Bucharest",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "As a parish priest in Bucharest he drew ordinary believers, students and intellectuals",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He did not hold hatred against those who persecuted or attacked him",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "08-11",
+   "kind": "ro",
+   "year": 1999,
+   "title": "Eclipsa totală de Soare văzută din România",
+   "paragraphs": [
+    "La 11 august 1999, România a putut vedea ultima eclipsă totală de Soare a secolului al XX-lea. Umbra Lunii traversase mai întâi Europa, pornind de la țărmurile Angliei, iar în jurul orei 14:07 a acoperit și Bucureștiul, care se afla chiar pe linia centrală a eclipsei. Acolo, întunericul deplin a ținut puțin peste două minute.",
+    "Punctul de maximă întunecare a fost atins în sudul țării, aproape de Râmnicu Vâlcea, unde faza totală a durat 2 minute și 23 de secunde, cel mai mult de pe tot traseul. De la noi, umbra și-a continuat drumul spre Marea Neagră și Turcia, ajungând până în India."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "11 august",
+     "url": "https://ro.wikipedia.org/wiki/11_august",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "1999 Total Solar Eclipse: Path Description (NASA)",
+     "url": "https://eclipse.gsfc.nasa.gov/SEmono/TSE1999/T99PathDesc.html",
+     "kind": "science"
+    },
+    {
+     "id": "s3",
+     "title": "1999, Romania (Total) – Williams College Solar Eclipse Expeditions",
+     "url": "https://sites.williams.edu/eclipse/1999-romania-total/",
+     "kind": "science"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 11 August 1999 the last total solar eclipse of the 20th century was visible from Romania",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The Moon's shadow first crossed Europe starting from the coast of England",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Bucharest lay on the central line of the eclipse and was in totality around 14:07 local time (11:07 UT), for a little over two minutes (2 min 22 s)",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The greatest eclipse occurred in south-central Romania near Râmnicu Vâlcea, with the maximum totality of 2 minutes 23 seconds",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "After Romania the shadow continued over the Black Sea and Turkey and reached as far as India",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "08-13",
+   "kind": "bor",
+   "year": 2026,
+   "title": "Se binecuvântează racla Sfintei Maria Brâncoveanu",
+   "paragraphs": [
+    "La 13 august 2026, Preafericitul Părinte Patriarh Daniel a binecuvântat la București noua raclă în care au fost așezate moaștele Sfintei Maria Brâncoveanu și ale fiilor ei, Ștefan și Matei. Doamna Maria a fost soția Sfântului Constantin Brâncoveanu, iar după martiriul soțului și al fiilor ei a adus osemintele domnitorului la București, în biserica Sfântul Gheorghe Nou.",
+    "Sfântul Sinod a trecut-o în rândul sfinților în 2025, împreună cu alte femei cu viață sfântă din istoria Bisericii noastre. Când moaștele ei au fost scoase din mormânt, în biserica Sfântul Gheorghe Nou, au fost aflate acolo și moaștele celor doi fii ai săi, care acum se odihnesc alături de mama lor."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Patriarch Daniel blesses reliquary of St Maria Brâncoveanu and her sons",
+     "url": "https://basilica.ro/en/patriarch-daniel-reliquary-st-maria-brancoveanu-sons/",
+     "kind": "church",
+     "readOnly": true
+    },
+    {
+     "id": "s2",
+     "title": "Patriarch Daniel segnete Reliquienschrein der heiligen Maria Brâncoveanu",
+     "url": "https://orthodoxnews.de/de/nachrichten/88550-patriarch-daniel-segnete-reliquienschrein-der-heiligen-maria-brncoveanu.html",
+     "kind": "church"
+    },
+    {
+     "id": "s3",
+     "title": "Holy Synod Approves Canonization of 16 Saintly Women",
+     "url": "https://basilica.ro/en/holy-synod-approves-canonization-of-16-saintly-women/",
+     "kind": "church",
+     "readOnly": true
+    },
+    {
+     "id": "s4",
+     "title": "Saint Constantine Brancoveanu and those with him",
+     "url": "https://www.oca.org/saints/lives/2025/08/16/149014-saint-constantine-brancoveanu-and-those-with-him",
+     "kind": "church"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 13 August 2026 (a Thursday) Patriarch Daniel blessed the new reliquary holding the relics of St Maria Brâncoveanu and her sons Ștefan (Stephen) and Matei (Matthew)",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "Maria Brâncoveanu was the wife of Prince Constantin Brâncoveanu; after the martyrdom of her husband and sons she brought his relics to the church of St George the New in Bucharest",
+     "sources": [
+      "s2",
+      "s4"
+     ]
+    },
+    {
+     "claim": "The Holy Synod of the Romanian Orthodox Church canonized her in 2025, together with other holy women",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "When her relics were exhumed at St George the New church, the relics of her sons Ștefan and Matei were also found, and they now rest together in the reliquary",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "08-14",
+   "kind": "bor",
+   "year": 1987,
+   "title": "Viitorul Patriarh Daniel este hirotonit ierodiacon",
+   "paragraphs": [
+    "La 14 august 1987, la doar câteva zile după ce intrase în monahism la Mănăstirea Sihăstria, monahul Daniel, viitorul Patriarh al Bisericii Ortodoxe Române, a fost hirotonit ierodiacon, iar a doua zi, de praznicul Adormirii Maicii Domnului, a primit hirotonia de ieromonah. Naș de călugărie îi fusese părintele Cleopa Ilie, duhovnicul cunoscut al Sihăstriei.",
+    "Se născuse la 22 iulie 1951, în satul Dobrești din județul Timiș. Studiase teologia la Sibiu și la București, unde l-a avut îndrumător pe părintele Dumitru Stăniloae. În 1990 a fost ales mitropolit al Moldovei și Bucovinei, iar la 12 septembrie 2007 a fost ales Patriarh, fiind întronizat la 30 septembrie în același an."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "President of the Holy Synod: Daniel, Patriarch of the Romanian Orthodox Church",
+     "url": "https://patriarhia.ro/en/holy-synod/daniel-archbishop-of-bucharest-metropolitan-of-muntenia-and-dobruja-successor-to-the-throne-of-caesarea-of-cappadocia-and-patriarch-of-the-romanian-orthodox-church/",
+     "kind": "church"
+    },
+    {
+     "id": "s2",
+     "title": "Patriarch Daniel of Romania Marks 32nd Anniversary of Episcopal Ordination",
+     "url": "https://www.pravmir.com/patriarch-daniel-of-romania-marks-32nd-anniversary-of-episcopal-ordination/",
+     "kind": "church"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 14 August 1987 the monk Daniel, the future Patriarch, received his first ordination (to the diaconate, as hierodeacon), and the next day, 15 August 1987, he was ordained hieromonk (priest)",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He had entered monastic life at Sihăstria Monastery a few days earlier, in August 1987, receiving the name Daniel, with Elder Cleopa Ilie as his monastic godfather",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He was born on 22 July 1951 in Dobrești, Timiș county",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He studied theology in Sibiu and Bucharest, where his doctoral supervisor was Fr Dumitru Stăniloae",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "In 1990 he was elected Metropolitan of Moldavia and Bukovina; on 12 September 2007 he was elected Patriarch and was enthroned on 30 September 2007",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "08-15",
+   "kind": "bor",
+   "year": 1714,
+   "oldStyle": true,
+   "title": "Martiriul Sfinților Brâncoveni la Constantinopol",
+   "paragraphs": [
+    "La 15 august 1714, de praznicul Adormirii Maicii Domnului, după calendarul de atunci, domnitorul Constantin Brâncoveanu a primit moartea martirică la Constantinopol, împreună cu sfetnicul Ianache Văcărescu și cu cei patru fii ai lui: Constantin, Ștefan, Radu și Matei. Avea 60 de ani. Condusese Țara Românească din 1688, mai bine de un sfert de veac, și ridicase ori înnoise multe biserici și mănăstiri.",
+    "După ce au fost duși la Constantinopol și chinuiți luni în șir, au fost siliți să-și părăsească credința creștină și să primească islamul. Au rămas statornici în credință. Trupurile lor au fost aruncate în mare, iar creștinii le-au scos din apă. Moaștele domnitorului odihnesc astăzi la București, în biserica Sfântul Gheorghe Nou, ctitoria sa. Biserica Ortodoxă Română i-a trecut în rândul sfinților în 1992 și îi pomenește la 16 august."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Saint Constantine Brancoveanu and those with him",
+     "url": "https://www.oca.org/saints/lives/2025/08/16/149014-saint-constantine-brancoveanu-and-those-with-him",
+     "kind": "church"
+    },
+    {
+     "id": "s2",
+     "title": "Constantin Brâncoveanu",
+     "url": "https://en.wikipedia.org/wiki/Constantin_Br%C3%A2ncoveanu",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 15 August 1714, the feast of the Dormition, Prince Constantin Brâncoveanu, his four sons and his counsellor Ianache Văcărescu were put to death in Constantinople",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "His sons were Constantin, Ștefan, Radu and Matei",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "Brâncoveanu was born in 1654 and was 60 years old when he died",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He ruled Wallachia from 1688 and built or restored many churches and monasteries",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "Imprisoned and tortured in Constantinople for months, they were asked to renounce Christ and convert to Islam, and refused",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "Their bodies were thrown into the sea and recovered by Christians",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "His relics rest in the church of St George the New in Bucharest, which he founded",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The Romanian Orthodox Church canonized them in 1992; their feast is on 16 August",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "08-31",
+   "kind": "ro",
+   "year": 1989,
+   "title": "Se votează la Chișinău legea limbii de stat și a alfabetului latin",
+   "paragraphs": [
+    "La 31 august 1989, la Chișinău, Sovietul Suprem al Republicii Sovietice Socialiste Moldovenești a adoptat legea prin care limba vorbită de majoritatea locuitorilor a devenit limbă de stat. În aceeași zi a fost votată și legea care a adus înapoi scrierea cu alfabetul latin, așa cum se scrie româna și în România.",
+    "Votul a venit după Marea Adunare Națională, când mulțimi foarte mari de oameni s-au strâns în centrul orașului și au cerut aceste două lucruri. Pentru cei de peste Prut a fost un pas de mare însemnătate. Din 1990, ziua de 31 august este sărbătoare națională în Republica Moldova, iar din 2013 Ziua Limbii Române este marcată și în România."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Ziua Limbii Române",
+     "url": "https://ro.wikipedia.org/wiki/Limba_noastr%C4%83_(s%C4%83rb%C4%83toare)",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Romanian Language Day celebrated in Moldova, Romania on August 31",
+     "url": "https://www.moldpres.md/eng/society/romanian-language-day-celebrated-in-moldova-romania-on-august-31",
+     "kind": "news agency"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 31 August 1989 the Supreme Soviet of the Moldavian SSR in Chisinau adopted the law making the language of the majority the state language",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "On the same day, 31 August 1989, the law on the return to the Latin alphabet was adopted",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The vote followed the Great National Assembly held in the centre of Chisinau, attended by very large crowds",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "Since 1990, 31 August has been a national holiday in the Republic of Moldova",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "Since 2013 Romanian Language Day on 31 August has also been marked in Romania",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  }
+ ]
+}

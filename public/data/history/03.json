@@ -1,0 +1,1859 @@
+{
+ "month": 3,
+ "events": [
+  {
+   "day": "03-03",
+   "kind": "bor",
+   "year": 1929,
+   "title": "Se naște Părintele Teofil Părăian",
+   "paragraphs": [
+    "La 3 martie 1929, în satul Topârcea de lângă Sibiu, a venit pe lume Ioan Părăian, pe care credincioșii l-au cunoscut mai târziu drept Părintele Teofil. S-a născut fără vedere, dar nu s-a lăsat învins: a învățat în școli pentru nevăzători, iar între 1948 și 1952 a urmat cursurile de teologie de la Sibiu. Încă din tinerețe, părintele Arsenie Boca l-a deprins cu rugăciunea inimii.",
+    "În 1953 a fost primit în obștea de la Sâmbăta de Sus, la Mănăstirea Brâncoveanu, unde a luat la călugărie numele Teofil și a trăit până la sfârșitul vieții. A fost făcut diacon în 1960, iar preot abia în 1983.",
+    "După 1990 a vorbit în sute de conferințe, mai ales pentru tineri și studenți, despre credința trăită cu bucurie. A trecut la Domnul în 2009, iar mulți îl pomenesc și azi ca pe un duhovnic blând și luminos."
+   ],
+   "sources": [
+    {
+     "id": "s2",
+     "title": "Teofil Părăian",
+     "url": "https://ro.wikipedia.org/wiki/Teofil_P%C4%83r%C4%83ian",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "Die Spiritualität des Altvaters Theofilos Părăian – des Vaters der Freude (1929-2009)",
+     "url": "https://www.cbrom.de/index.php/de/spiritualitaet/artikel/1748-die-spiritualitaet-des-altvaters-theofilos-paraian-des-vaters-der-freude-1929-2009",
+     "kind": "church"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Teofil Părăian, baptised Ioan, was born on 3 March 1929 in the village of Topârcea, near Sibiu",
+     "sources": [
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He was blind from birth and studied at schools for the blind before studying theology at Sibiu between 1948 and 1952",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "In his youth he learned the prayer of the heart from Father Arsenie Boca",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "In 1953 he entered the Brâncoveanu Monastery at Sâmbăta de Sus, where he was tonsured a monk with the name Teofil and lived for the rest of his life",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He was ordained deacon in 1960 and priest in 1983",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "After 1990 he gave hundreds of lectures, many of them for young people and students",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He died on 29 October 2009",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "03-04",
+   "kind": "ro",
+   "year": 1977,
+   "title": "Marele cutremur din 1977",
+   "paragraphs": [
+    "În seara zilei de 4 martie 1977, România a fost zguduită de unul dintre cele mai distrugătoare cutremure din istoria ei. Mișcarea pământului a pornit de la mare adâncime și a lovit cel mai greu Bucureștiul și sudul țării.",
+    "În capitală s-au prăbușit aproximativ 33 de clădiri înalte, cu multe etaje, iar pagube mari au suferit și alte orașe, între care Craiova și Zimnicea. Peste 1.500 de oameni și-au pierdut viața, iar alte câteva mii au fost rănite.",
+    "A fost una dintre cele mai mari încercări prin care a trecut țara în secolul trecut. În multe familii, cei pieriți în acea seară sunt pomeniți și astăzi în rugăciune."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "4 martie",
+     "url": "https://ro.wikipedia.org/wiki/4_martie",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "1977 Vrancea earthquake",
+     "url": "https://en.wikipedia.org/wiki/1977_Vrancea_earthquake",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "Reconnaissance report of geotechnical observations for the 4 March 1977 Romanian earthquake (U.S. Geological Survey, Open File Report 77-375)",
+     "url": "https://pubs.usgs.gov/of/1977/0375/report.pdf",
+     "kind": "report"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On the evening of 4 March 1977 a catastrophic earthquake struck Romania",
+     "sources": [
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The earthquake had an intermediate-depth focus and the damage was heaviest in Bucharest and in southern Romania",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "About 33 multistory buildings collapsed in Bucharest",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Other towns, including Craiova and Zimnicea, were also badly damaged",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Over 1,500 people were killed and thousands more were injured",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "It was one of the most destructive earthquakes in Romania's history",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "03-05",
+   "kind": "bor",
+   "year": 1910,
+   "title": "Se naște viitorul Patriarh Iustin Moisescu",
+   "paragraphs": [
+    "La 5 martie 1910 s-a născut, în satul Cândești din județul Argeș, cel care avea să devină Patriarhul Iustin Moisescu. A rămas de mic fără tată și a învățat la Câmpulung Muscel, la seminarul deschis pentru copiii rămași orfani în război. Patriarhul Miron Cristea l-a trimis apoi, cu bursă, să studieze teologia la Atena, unde și-a susținut doctoratul în 1937, cu o lucrare despre Evagrie Ponticul.",
+    "S-a făcut cunoscut ca profesor de Noul Testament, iar în 1956 a fost ales mitropolit al Ardealului. La scurt timp a trecut în scaunul de mitropolit al Moldovei, pe care l-a păstorit două decenii. În 1977 a fost chemat în fruntea Bisericii noastre, ca patriarh, și a slujit până la trecerea sa la Domnul, în 1986.",
+    "În anii patriarhatului său s-a pornit tipărirea seriei de traduceri din Sfinții Părinți numite „Părinți și Scriitori Bisericești”, iar în 1982 a văzut lumina tiparului o nouă ediție sinodală a Bibliei."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "5 martie",
+     "url": "https://ro.wikipedia.org/wiki/5_martie",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Patriarhul Iustin Moisescu",
+     "url": "https://patriarhia.ro/istoria-bisericii-ortodoxe-romane/patriarhii-romaniei/patriarhul-iustin-moisescu/",
+     "kind": "church",
+     "readOnly": true
+    },
+    {
+     "id": "s3",
+     "title": "Patriarch Iustin of Romania",
+     "url": "https://en.wikipedia.org/wiki/Patriarch_Iustin_of_Romania",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Iustin Moisescu, later Patriarch of the Romanian Orthodox Church, was born on 5 March 1910 in Cândești, Argeș County",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "Orphaned of his father by the war, he studied at the seminary for war orphans in Câmpulung Muscel",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Patriarch Miron Cristea sent him with a scholarship to study theology in Athens, where he received his doctorate in 1937 with a thesis on Evagrius Ponticus",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He was a professor of the New Testament and in 1956 was elected Metropolitan of Transylvania",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "From 1957 he was Metropolitan of Moldavia and Suceava for about twenty years",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He was elected Patriarch in 1977 and led the Church until his death in 1986",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Under him the collection „Părinți și Scriitori Bisericești” was begun and a new synodal edition of the Bible was printed in 1982",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "03-06",
+   "kind": "bor",
+   "year": 1939,
+   "title": "Trece la Domnul Patriarhul Miron Cristea",
+   "paragraphs": [
+    "La 6 martie 1939 a trecut la Domnul, la Cannes, în Franța, Patriarhul Miron Cristea, cel dintâi patriarh al Bisericii Ortodoxe Române. Se născuse în 1868, la Toplița, în Transilvania, și păstorise mai întâi ca episcop al Caransebeșului.",
+    "În 1918 s-a numărat printre cei care au lucrat pentru unirea Transilvaniei cu România. În anul următor a fost ales mitropolit primat al țării întregite, iar în 1925, când Biserica noastră a fost ridicată la rangul de Patriarhie, a devenit primul ei patriarh.",
+    "Numele lui a rămas legat de unul dintre cele mai frumoase momente din istoria Ortodoxiei românești, iar credincioșii îl pomenesc drept întâiul patriarh al Bisericii lor."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "6 martie",
+     "url": "https://ro.wikipedia.org/wiki/6_martie",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Patriarhul Miron Cristea",
+     "url": "https://patriarhia.ro/istoria-bisericii-ortodoxe-romane/patriarhii-romaniei/patriarhul-miron-cristea/",
+     "kind": "church",
+     "readOnly": true
+    },
+    {
+     "id": "s3",
+     "title": "Miron Cristea",
+     "url": "https://www.britannica.com/biography/Miron-Cristea",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Patriarch Miron Cristea died on 6 March 1939 in Cannes, France",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He was born in 1868 in Toplița, in Transylvania",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Before becoming metropolitan he was bishop of Caransebeș",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "In 1918 he took part in the actions for the union of Transylvania with Romania",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "In 1919 he was chosen Metropolitan Primate of Romania",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "In 1925 he became the first Patriarch of the Romanian Orthodox Church",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "03-08",
+   "kind": "bor",
+   "year": 1961,
+   "title": "Trece la Domnul preotul Gala Galaction, traducător al Bibliei",
+   "paragraphs": [
+    "La 8 martie 1961 a trecut la Domnul, la București, preotul și scriitorul Gala Galaction. Sub acest nume semna Grigore Pișculescu, născut în 1879 la Didești, în județul Teleorman. A studiat teologia și a scris povestiri și romane străbătute de simțire creștină, între care „Bisericuța din Răzoare”.",
+    "Lucrarea cea mai de preț a vieții lui rămâne tălmăcirea Sfintei Scripturi în limba română, făcută împreună cu preotul Vasile Radu și tipărită în 1938. Traducerea lor, scrisă într-o limbă curată și frumoasă, a fost multă vreme prețuită de cititori. În 1947 a fost primit ca membru al Academiei Române."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "8 martie",
+     "url": "https://ro.wikipedia.org/wiki/8_martie",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Gala Galaction",
+     "url": "https://en.wikipedia.org/wiki/Gala_Galaction",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "Galaction, Gala (The Great Soviet Encyclopedia, 3rd edition, via The Free Dictionary)",
+     "url": "https://encyclopedia2.thefreedictionary.com/Galaction,+Gala",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s4",
+     "title": "Galaction, Gala (Encyclopaedia Judaica, via Encyclopedia.com)",
+     "url": "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/galaction-galadeg",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Gala Galaction died on 8 March 1961 in Bucharest",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "Gala Galaction was the pen name of the priest Grigore Pișculescu",
+     "sources": [
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "claim": "He was born in 1879 in Didești, Teleorman County",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He studied theology and wrote stories and novels marked by Christian feeling, among them „Bisericuța din Răzoare”",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Together with the priest Vasile Radu he translated the Bible into Romanian; the translation was published in 1938 and was valued for its literary quality",
+     "sources": [
+      "s2",
+      "s4"
+     ]
+    },
+    {
+     "claim": "He became a member of the Romanian Academy in 1947",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "03-09",
+   "kind": "ro",
+   "year": 1944,
+   "title": "Se stinge naturalistul Grigore Antipa",
+   "paragraphs": [
+    "La 9 martie 1944 s-a stins din viață Grigore Antipa, unul dintre cei mai de seamă naturaliști ai României. Născut în 1867 la Botoșani și rămas orfan de mic, a studiat în Germania, la Jena, sub îndrumarea cunoscutului biolog Ernst Haeckel.",
+    "Mai bine de cinci decenii a condus Muzeul de Istorie Naturală din București, pentru care a obținut o clădire nouă. El a adus aici dioramele, scene în care animalele sunt înfățișate ca în locurile unde trăiesc, așa încât vizitatorul să le vadă ca în natură. A cercetat cu răbdare Dunărea, Delta și Marea Neagră, iar în 1932 a întemeiat la Constanța un institut pentru studiul mării.",
+    "A fost membru al Academiei Române, iar muzeul din București îi poartă astăzi numele."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "9 martie",
+     "url": "https://ro.wikipedia.org/wiki/9_martie",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Grigore Antipa",
+     "url": "https://en.wikipedia.org/wiki/Grigore_Antipa",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "Grigore Antipa (1867 - 1944), Academy of Romanian Scientists",
+     "url": "https://www.aosr.ro/wp-content/uploads/2018/07/GRIGORE-ANTIPA.pdf",
+     "kind": "academy"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Grigore Antipa died on 9 March 1944",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He was born in 1867 in Botoșani and was orphaned in childhood",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He studied at the University of Jena under the naturalist Ernst Haeckel",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He directed the Natural History Museum in Bucharest for more than five decades, until his death, and obtained a new building for it",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He introduced dioramas, three-dimensional scenes showing animals in their natural setting, in the museum",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He studied the Danube, the Danube Delta and the Black Sea, and in 1932 founded the oceanographic institute in Constanța",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He was a member of the Romanian Academy, and the natural history museum in Bucharest bears his name",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "03-11",
+   "kind": "bor",
+   "year": 1987,
+   "title": "Trece la Domnul părintele profesor Ioan G. Coman",
+   "paragraphs": [
+    "La 11 martie 1987 a trecut la Domnul părintele profesor Ioan G. Coman, unul dintre cei mai de seamă teologi români ai secolului trecut. Se născuse în 1902, în satul Dâmbroca din județul Buzău.",
+    "Preot și profesor de teologie, și-a închinat viața cercetării scrierilor Sfinților Părinți, adică patrologiei, domeniu în care a fost socotit unul dintre cei mai buni cunoscători din țară. Stăpânea foarte bine greaca veche și latina, așa că putea citi operele părinților în limba lor și le putea explica studenților cu limpezime.",
+    "A fost și un bun cunoscător al istoriei bizantine. Lucrările lui, scrise în românește, dar și în franceză și germană, au rămas un sprijin de preț pentru generații de preoți și profesori."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "11 martie",
+     "url": "https://ro.wikipedia.org/wiki/11_martie",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Ioan G. Coman",
+     "url": "https://orthodoxwiki.org/Ioan_G._Coman",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "11 March 1987 – Priest and theology professor Ioan Coman passed away",
+     "url": "https://basilica.ro/en/11-march-1987-priest-and-theology-professor-ioan-coman-passed-away/",
+     "kind": "church",
+     "readOnly": true
+    }
+   ],
+   "facts": [
+    {
+     "claim": "The priest and theology professor Ioan G. Coman died on 11 March 1987",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He was born in 1902 in Dâmbroca, Buzău County",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He was a priest and a professor of theology",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He was a theologian, a classicist and a Byzantinist",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "03-12",
+   "kind": "ro",
+   "year": 1965,
+   "title": "Moare criticul literar George Călinescu",
+   "paragraphs": [
+    "La 12 martie 1965 a murit George Călinescu, unul dintre cei mai mari critici și istorici literari pe care i-a avut România. Se născuse la București, în 1899.",
+    "Opera lui de căpetenie este marea sa „Istorie a literaturii române”, apărută în 1941, o carte uriașă în care îi înfățișează pe scriitorii români de la primele începuturi până în vremea lui. A scris pagini adânci despre viața și opera lui Mihai Eminescu, iar ca romancier a lăsat „Enigma Otiliei”, publicată în 1938.",
+    "Cărțile lui sunt citite și astăzi de elevi, studenți și profesori, care găsesc în ele un ghid sigur prin frumusețea și bogăția literaturii române."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "12 martie",
+     "url": "https://ro.wikipedia.org/wiki/12_martie",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "George Călinescu",
+     "url": "https://en.wikipedia.org/wiki/George_C%C4%83linescu",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "Călinescu, George (The Great Soviet Encyclopedia, 3rd edition, via The Free Dictionary)",
+     "url": "https://encyclopedia2.thefreedictionary.com/Calinescu,+George",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s4",
+     "title": "George Călinescu",
+     "url": "https://www.britannica.com/biography/George-Calinescu",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "George Călinescu died on 12 March 1965",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He was born in Bucharest in 1899",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He was one of the most important Romanian literary critics and literary historians",
+     "sources": [
+      "s2",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "claim": "His History of Romanian Literature from Its Origins to the Present appeared in 1941",
+     "sources": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "claim": "He wrote major studies on the life and work of Mihai Eminescu",
+     "sources": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "claim": "He wrote the novel „Enigma Otiliei” (Otilia's Riddle), published in 1938",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "03-13",
+   "kind": "ro",
+   "year": 1936,
+   "title": "Premiera operei „Oedip” de George Enescu",
+   "paragraphs": [
+    "La 13 martie 1936, pe scena Operei din Paris, a avut loc premiera operei „Oedip”, capodopera compozitorului român George Enescu. Lucrarea spune povestea lui Oedip așa cum a fost ea păstrată de tragediile lui Sofocle, pe un libret în limba franceză scris de poetul Edmond Fleg.",
+    "Enescu a început să noteze primele teme muzicale pentru această operă încă din 1910 și a lucrat la ea mai bine de două decenii, cu răbdare și migală. Premiera a fost primită cu căldură, iar astăzi „Oedip” este socotită una dintre marile opere ale secolului al XX-lea.",
+    "Pentru muzica românească, acea seară pariziană a însemnat o cinste deosebită și o recunoaștere a talentului lui Enescu în fața lumii întregi."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "13 martie",
+     "url": "https://ro.wikipedia.org/wiki/13_martie",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Œdipe (opera)",
+     "url": "https://en.wikipedia.org/wiki/%C5%92dipe_(opera)",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "Oedipe - Royal Opera House Covent Garden (2016)",
+     "url": "https://www.opera-online.com/en/items/productions/oedipe-royal-opera-house-covent-garden-2016-2016",
+     "kind": "music"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "George Enescu's opera Œdipe had its world premiere at the Paris Opéra on 13 March 1936",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The French libretto was written by the poet Edmond Fleg",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The opera is based on the story of Oedipus as told by Sophocles",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Enescu began sketching the music in 1910 and worked on the opera for more than two decades",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The premiere was well received, and the work is regarded as Enescu's masterpiece and one of the great operas of the 20th century",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "03-14",
+   "kind": "ro",
+   "year": 1895,
+   "title": "Se inaugurează Fundația Universitară „Carol I”",
+   "paragraphs": [
+    "La 14 martie 1895, regele Carol I a inaugurat la București Fundația Universitară „Carol I”, al cărei palat adăpostește astăzi Biblioteca Centrală Universitară. Regele a dorit ca tinerii studenți din toată țara să aibă un loc de studiu, cu o bibliotecă deschisă lor, iar clădirea a fost ridicată între 1891 și 1893, după planurile arhitectului francez Paul Gottereau.",
+    "Generații întregi de studenți au învățat aici. În decembrie 1989, în zilele Revoluției, un incendiu a mistuit peste 500.000 de volume și aproape 3.700 de manuscrise. Biblioteca a fost refăcută cu sprijinul multor oameni din țară și din străinătate și și-a redeschis porțile în 2001."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "14 martie",
+     "url": "https://ro.wikipedia.org/wiki/14_martie",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "History – „Carol I” Central University Library",
+     "url": "https://www.bcub.ro/en/history/",
+     "kind": "library"
+    },
+    {
+     "id": "s3",
+     "title": "Central University Library, Bucharest",
+     "url": "https://en.wikipedia.org/wiki/Central_University_Library,_Bucharest",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 14 March 1895 King Carol I inaugurated the Carol I University Foundation in Bucharest, whose building now houses the Central University Library",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The foundation was created at the initiative of King Carol I for the students of the university, with a library open to them",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The building was designed by the French architect Paul Gottereau and built between 1891 and 1893",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "In December 1989, during the Revolution, a fire destroyed over 500,000 volumes and about 3,700 manuscripts",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "After reconstruction with help from Romania and abroad, the library reopened in November 2001",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "03-16",
+   "kind": "bor",
+   "year": 1705,
+   "oldStyle": true,
+   "title": "Antim Ivireanul este ales episcop al Râmnicului",
+   "paragraphs": [
+    "La 16 martie 1705, după calendarul de atunci, ieromonahul Antim Ivireanul a fost ales episcop al Râmnicului. Venit din Georgia, el condusese mai înainte tipografia domnească din București și fusese egumen al Mănăstirii Snagov.",
+    "Ajuns episcop, Antim a înființat o tipografie la Râmnic și a tipărit acolo nouă cărți, dintre care trei în limba română. În 1708 a devenit mitropolit al Țării Românești. Cărțile lui de slujbă au ajutat ca limba română să intre tot mai mult în bisericile noastre, iar Biserica îl cinstește astăzi în rândul sfinților."
+   ],
+   "sources": [
+    {
+     "id": "s2",
+     "title": "Antim Ivireanul",
+     "url": "https://ro.wikipedia.org/wiki/Antim_Ivireanul",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "Muzeul de Artă Veche Românească „Mitropolit Antim Ivireanu” (Ghidul muzeelor, INP-cIMeC)",
+     "url": "https://ghidulmuzeelor.cimec.ro/idEN.asp?k=1",
+     "kind": "institution"
+    },
+    {
+     "id": "s4",
+     "title": "Anthimus of Iberia",
+     "url": "https://www.britannica.com/biography/Anthimus-of-Iberia",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "x3",
+     "title": "Antimos of Iberia",
+     "url": "https://orthodoxwiki.org/Antimos_of_Iberia",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 16 March 1705 Antim Ivireanul (Anthim the Iberian) was elected Bishop of Râmnic",
+     "sources": [
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "Antim came to Wallachia from Georgia",
+     "sources": [
+      "s2",
+      "s4"
+     ]
+    },
+    {
+     "claim": "Before becoming bishop he headed the princely printing press in Bucharest and was abbot of Snagov Monastery",
+     "sources": [
+      "s2",
+      "s4"
+     ]
+    },
+    {
+     "claim": "As bishop he established a printing press at Râmnic",
+     "sources": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "claim": "As bishop of Râmnic he printed nine books, three of them in Romanian",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "In 1708 he became Metropolitan of Wallachia",
+     "sources": [
+      "s2",
+      "s4"
+     ]
+    },
+    {
+     "claim": "His printing of liturgical books helped introduce the Romanian language into church services",
+     "sources": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "claim": "He is venerated as a saint (hieromartyr) in the Romanian Orthodox Church",
+     "sources": [
+      "s2",
+      "x3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "03-17",
+   "kind": "ro",
+   "year": 1941,
+   "title": "Moare diplomatul Nicolae Titulescu",
+   "paragraphs": [
+    "La 17 martie 1941 s-a stins din viață la Cannes, în Franța, Nicolae Titulescu, unul dintre cei mai cunoscuți diplomați pe care i-a avut România. Născut la Craiova, a fost profesor de drept și a intrat de tânăr în politică, ajungând ministru de finanțe.",
+    "Ca ministru de externe, în 1927 și între 1932 și 1936, și ca reprezentant al țării la Liga Națiunilor, a lucrat pentru pace și pentru securitatea comună a statelor Europei. Îndepărtat din guvern în 1936, și-a încheiat viața departe de țară."
+   ],
+   "sources": [
+    {
+     "id": "s2",
+     "title": "Nicolae Titulescu",
+     "url": "https://ro.wikipedia.org/wiki/Nicolae_Titulescu",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "Nicolae Titulescu",
+     "url": "https://www.britannica.com/biography/Nicolae-Titulescu",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Nicolae Titulescu died on 17 March 1941 in Cannes, France",
+     "sources": [
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He was born in Craiova",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He was a professor of law who entered politics and became minister of finance",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He was foreign minister in 1927 and from 1932 to 1936",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He represented Romania at the League of Nations and advocated collective security in Europe",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He was removed from the government in 1936 and died in exile abroad",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "03-18",
+   "kind": "ro",
+   "year": 1906,
+   "title": "Traian Vuia zboară cu aparatul său la Montesson",
+   "paragraphs": [
+    "La 18 martie 1906, la Montesson, lângă Paris, inventatorul român Traian Vuia a zburat cu aparatul construit de el, numit „Vuia I”. După o scurtă rulare pe roți, avionul s-a ridicat de la pământ și a zburat cam 12 metri.",
+    "A fost unul dintre primele zboruri în care un aparat mai greu decât aerul a decolat numai cu ajutorul motorului și al roților proprii, fără catapultă. Născut la Surducu Mic, în actualul județ Timiș, Vuia studiase dreptul, dar pasiunea lui a rămas zborul. Pentru ideea sa primise încă din 1903 un brevet. S-a stins din viață în 1950, la București."
+   ],
+   "sources": [
+    {
+     "id": "s2",
+     "title": "Traian Vuia",
+     "url": "https://ro.wikipedia.org/wiki/Traian_Vuia",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "Traian Vuia (Early Aviators)",
+     "url": "https://earlyaviators.com/evuia1.htm",
+     "kind": "history"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 18 March 1906 at Montesson near Paris Traian Vuia flew his aircraft Vuia I",
+     "sources": [
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The flight covered about 12 metres",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Vuia I took off using only its own engine and wheeled landing gear, without a catapult or external means",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Vuia was born in Surducu Mic, in present-day Timiș County",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Vuia studied law and obtained a doctorate in law",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He received a patent for his airplane-automobile in 1903",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Traian Vuia died in Bucharest in 1950",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "03-19",
+   "kind": "ro",
+   "year": 1917,
+   "oldStyle": true,
+   "title": "Se naște pianistul Dinu Lipatti",
+   "paragraphs": [
+    "La 19 martie 1917 (după calendarul de atunci), în București, venea pe lume Dinu Lipatti, unul dintre cei mai mari pianiști pe care i-a dat România. A crescut într-o familie iubitoare de muzică, iar la botez l-a avut naș pe George Enescu. Primii pași serioși la pian i-a făcut cu profesoara Florica Musicescu.",
+    "La un concurs de la Viena, pianistul Alfred Cortot a părăsit juriul, nemulțumit că tânărul român nu primise premiul întâi, și l-a chemat să studieze la Paris. Lipatti a dat apoi concerte în multe țări ale Europei și s-a stabilit la Geneva, unde s-a stins, bolnav, în 1950. Înregistrările lui au rămas o comoară pentru iubitorii muzicii."
+   ],
+   "sources": [
+    {
+     "id": "s2",
+     "title": "Dinu Lipatti",
+     "url": "https://ro.wikipedia.org/wiki/Dinu_Lipatti",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "Lipatti, Dinu",
+     "url": "https://www.encyclopedia.com/literature-and-arts/performing-arts/music-history/dinu-lipatti",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Dinu Lipatti was born in Bucharest on 19 March 1917 (Old Style; 1 April New Style)",
+     "sources": [
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He is regarded as an exceptional pianist, among the most important Romanian pianists",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He grew up in a musical family and George Enescu was his godfather",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He studied piano with Florica Musicescu",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "At the Vienna competition Alfred Cortot left the jury in protest because Lipatti did not receive first prize, and invited him to study in Paris",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He gave concerts in several European countries and settled in Geneva, where he died of illness in 1950",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He made recordings of his performances",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "03-20",
+   "kind": "ro",
+   "year": 1820,
+   "oldStyle": true,
+   "title": "Se naște Alexandru Ioan Cuza",
+   "paragraphs": [
+    "La 20 martie 1820, după calendarul de atunci, se năștea Alexandru Ioan Cuza, cel care avea să domnească peste Principatele Unite. Provenea dintr-o veche familie boierească din Moldova și a învățat la Paris, apoi în Italia, la Pavia și Bologna.",
+    "A luat parte la mișcarea revoluționară de la 1848, iar la începutul anului 1859 a fost ales domn al Moldovei și apoi al Țării Românești. Unirea celor două țări sub un singur domn a pus temelia României de azi. În anii domniei lui au avut loc reforma agrară și reorganizarea învățământului. Silit să abdice în 1866, a murit în exil, la Heidelberg, în 1873."
+   ],
+   "sources": [
+    {
+     "id": "s2",
+     "title": "Alexandru Ioan Cuza",
+     "url": "https://ro.wikipedia.org/wiki/Alexandru_Ioan_Cuza",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "Alexandru Ioan Cuza",
+     "url": "https://www.britannica.com/biography/Alexandru-Ioan-Cuza",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Alexandru Ioan Cuza was born on 20 March 1820 (Old Style)",
+     "sources": [
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He came from an old Moldavian boyar family",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He studied in Paris and in Italy, at Pavia and Bologna",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He took part in the revolutionary movement of 1848 in Moldavia",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "In 1859 he was elected prince of Moldavia and then of Wallachia, becoming the first ruler of the United Principalities",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "His reign saw a land reform and the reorganisation of education",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He was forced to abdicate in 1866 and died in exile in Heidelberg in 1873",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "03-22",
+   "kind": "bor",
+   "year": 1909,
+   "oldStyle": true,
+   "title": "Nifon Niculescu este ales episcop al Dunării de Jos",
+   "paragraphs": [
+    "La 22 martie 1909, după calendarul de atunci, arhiereul Nifon Niculescu a primit, prin alegere, scaunul de episcop al Dunării de Jos, care își avea sediul la Galați. Născut la București, învățase la Seminarul Central și la Facultatea de Teologie, apoi slujise ani la rând ca preot la Biserica Albă din Capitală.",
+    "Rămas văduv, s-a călugărit la Mănăstirea Cernica și a fost ridicat arhiereu-vicar al Mitropoliei Ungrovlahiei. A păstorit eparhia de la Dunăre până în 1922. Era un liturghisitor vestit și un bun cunoscător al muzicii psaltice, despre care a publicat o carte de cântări bisericești."
+   ],
+   "sources": [
+    {
+     "id": "s2",
+     "title": "Nifon Niculescu",
+     "url": "https://ro.wikipedia.org/wiki/Nifon_Niculescu",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "Nifon Nicolescu (Mircea Păcurariu, Dicționarul Teologilor Români, arhivă)",
+     "url": "https://web.archive.org/web/2019/http://www.biserica.org/WhosWho/DTR/N/NifonNicolescu.html",
+     "kind": "dictionary"
+    },
+    {
+     "id": "s4",
+     "title": "Nifon Niculescu",
+     "url": "https://en.wikipedia.org/wiki/Nifon_Niculescu",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 22 March 1909 Nifon Niculescu was elected Bishop of the Lower Danube, with his see at Galați",
+     "sources": [
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He was born in Bucharest and studied at the Central Seminary and the Faculty of Theology in Bucharest",
+     "sources": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "claim": "He served as a priest at the White Church (Biserica Albă) in Bucharest",
+     "sources": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "claim": "Left a widower, he became a monk at Cernica Monastery and then vicar bishop of the Metropolis of Ungro-Wallachia",
+     "sources": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "claim": "He led the diocese of the Lower Danube until 1922",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He was noted as a celebrant of the liturgy and for psaltic church music, publishing a book of church music",
+     "sources": [
+      "s3",
+      "s4"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "03-23",
+   "kind": "bor",
+   "year": 1902,
+   "oldStyle": true,
+   "title": "Trece la Domnul episcopul Iosif Goldiș al Aradului",
+   "paragraphs": [
+    "La 23 martie 1902 (după calendarul de atunci) s-a stins la Arad episcopul Iosif Goldiș. Născut în 1836 la Socodor, în părțile Aradului, el a studiat la Institutul teologic din Arad, apoi dreptul și filosofia.",
+    "S-a călugărit la Mănăstirea Hodoș-Bodrog, a predat la Institutul teologic din Arad și a fost vreme îndelungată dascăl de română la liceul de stat al orașului. A condus apoi, ca vicar, Consistoriul ortodox de la Oradea. În 1899 a devenit episcop al Aradului, păstorind până la sfârșitul vieții. Academia Română l-a ales membru corespondent."
+   ],
+   "sources": [
+    {
+     "id": "s2",
+     "title": "Iosif Goldiș (Mircea Păcurariu, Dicționarul Teologilor Români, arhivă)",
+     "url": "https://web.archive.org/web/2019/http://www.biserica.org/WhosWho/DTR/G/IosifGoldis.html",
+     "kind": "dictionary"
+    },
+    {
+     "id": "s3",
+     "title": "Iosif Goldiș",
+     "url": "https://ro.wikipedia.org/wiki/Iosif_Goldi%C8%99",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Bishop Iosif Goldiș died in Arad on 23 March 1902",
+     "sources": [
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He was born in 1836 in Socodor, Arad county",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He studied at the Theological Institute in Arad and then law and philosophy",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He became a monk at Hodoș-Bodrog Monastery",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He taught at the Theological Institute in Arad and was for many years a teacher of Romanian language and literature at the state high school in Arad",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He was vicar of the Orthodox consistory in Oradea and in 1899 was elected Bishop of Arad, serving until his death",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He was a corresponding member of the Romanian Academy",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "03-24",
+   "kind": "ro",
+   "year": 1818,
+   "oldStyle": true,
+   "title": "Se deschide școala lui Gheorghe Lazăr la Sfântul Sava",
+   "paragraphs": [
+    "La 24 martie 1818, după calendarul de atunci, un hrisov domnesc a hotărât ca în clădirile Mănăstirii Sfântul Sava din București să funcționeze o școală nouă, condusă de Gheorghe Lazăr. Dascălul, născut la Avrig, în Transilvania, învățase la Sibiu, Cluj și Viena și îi convinsese pe boieri că țara are nevoie de o școală modernă.",
+    "Lazăr a început să predea aici științele în limba română, lucru nou pentru acea vreme. Școala lui este socotită cea dintâi școală tehnică superioară din Țara Românească, iar Universitatea Politehnica din București își leagă începuturile de numele lui."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "24 martie",
+     "url": "https://ro.wikipedia.org/wiki/24_martie",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Short History, University Politehnica of Bucharest (arhivă)",
+     "url": "https://web.archive.org/web/20180303092613/http:/www.upb.ro/en/short-history.html",
+     "kind": "university"
+    },
+    {
+     "id": "s3",
+     "title": "Politehnica University of Bucharest",
+     "url": "https://en.wikipedia.org/wiki/Politehnica_University_of_Bucharest",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 24 March 1818 a princely edict established at Saint Sava in Bucharest the new school led by Gheorghe Lazăr",
+     "sources": [
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "Gheorghe Lazăr was born in Avrig, Transylvania, and studied in Sibiu, Cluj and Vienna",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He had convinced the local noblemen of the need for a modern school",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "At Saint Sava Lazăr taught in the Romanian language",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "It is regarded as the first higher technical school in Wallachia, and Politehnica University of Bucharest traces its origins to it",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "03-25",
+   "kind": "ro",
+   "year": 101,
+   "title": "Începe primul război al lui Traian cu dacii",
+   "paragraphs": [
+    "La 25 martie 101, împăratul roman Traian a plecat din Roma cu gândul de a porni război împotriva dacilor. Istoricii socotesc de la această zi începutul primului război dintre romani și daci, care erau conduși atunci de regele Decebal.",
+    "Primul război s-a încheiat în 102, iar Traian a sărbătorit la Roma biruința asupra dacilor. Un al doilea război a început în 105, iar în 106 Dacia a fost cucerită și o mare parte din ea a fost alipită Imperiului Roman. Aceste fapte stau la începutul unei lungi istorii a ținuturilor noastre."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "25 martie",
+     "url": "https://ro.wikipedia.org/wiki/25_martie",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Roman Military Diplomas (Brigham Young University Library)",
+     "url": "https://files.lib.byu.edu/exhibits/romanplates/documents/roman_military_diplomas.pdf",
+     "kind": "library"
+    },
+    {
+     "id": "s3",
+     "title": "Trajan",
+     "url": "https://www.livius.org/articles/person/trajan",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s4",
+     "title": "Trajan's Dacian Wars",
+     "url": "https://en.wikipedia.org/wiki/Trajan's_Dacian_Wars",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "The first Dacian war of Trajan is dated from 25 March 101, when Trajan left Rome to fight the Dacians",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The Dacians were led by King Decebalus",
+     "sources": [
+      "s1",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "claim": "The first war ended in 102 with Trajan's first Dacian triumph",
+     "sources": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "claim": "The second Dacian war began in 105 and in 106 Dacia was conquered and annexed by the Roman Empire",
+     "sources": [
+      "s3",
+      "s4"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "03-26",
+   "kind": "bor",
+   "year": 1977,
+   "title": "Trece la Domnul Patriarhul Justinian Marina",
+   "paragraphs": [
+    "La 26 martie 1977 a trecut la Domnul, la București, Patriarhul Justinian Marina. Născut în 1901 în județul Vâlcea, a învățat la seminarul din Râmnicu Vâlcea, a fost învățător și preot de parohie, iar mai târziu director al aceluiași seminar.",
+    "Rămas văduv de tânăr, a intrat în treapta arhieriei, iar în 1948 a fost ales patriarh. A păstorit Biserica vreme de 29 de ani, în anii grei ai regimului comunist. În timpul său, Sfântul Sinod a hotărât, în 1950, trecerea în rândul sfinților a unor ierarhi și cuvioși români. Trupul lui odihnește la Mănăstirea Radu Vodă din București."
+   ],
+   "sources": [
+    {
+     "id": "s2",
+     "title": "Justinian Marina (Mircea Păcurariu, Dicționarul Teologilor Români, arhivă)",
+     "url": "https://web.archive.org/web/2019/http://www.biserica.org/WhosWho/DTR/M/JustinianMarina.html",
+     "kind": "dictionary"
+    },
+    {
+     "id": "s3",
+     "title": "Justinian Marina",
+     "url": "https://en.wikipedia.org/wiki/Justinian_Marina",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Patriarch Justinian Marina died in Bucharest on 26 March 1977",
+     "sources": [
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He was born in 1901 in Vâlcea County",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He studied at the St. Nicholas seminary in Râmnicu Vâlcea, worked as a teacher and parish priest, and later directed the same seminary",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "After being widowed he became a bishop and in 1948 he was elected Patriarch",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He led the Church for 29 years, from 1948 to 1977, under the communist regime",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "In 1950 the Holy Synod decided for the first time to canonize several Romanian hierarchs and monks",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He was buried at the Radu Vodă Monastery in Bucharest",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "03-27",
+   "kind": "ro",
+   "year": 1918,
+   "oldStyle": true,
+   "title": "Sfatul Țării votează unirea Basarabiei cu România",
+   "paragraphs": [
+    "La 27 martie 1918, după calendarul de atunci, Sfatul Țării, adunarea care conducea Basarabia în acei ani, a hotărât unirea cu Regatul României. Votul a fost limpede: 86 de membri au fost pentru, 3 împotrivă, iar 36 s-au abținut.",
+    "Sfatul Țării proclamase mai înainte, în același an, Republica Democratică Moldovenească. Unirea a fost votată cu câteva condiții: împărțirea pământului către țărani, păstrarea unei autonomii locale și respectarea drepturilor tuturor locuitorilor."
+   ],
+   "sources": [
+    {
+     "id": "s2",
+     "title": "Union of Bessarabia with Romania",
+     "url": "https://en.wikipedia.org/wiki/Union_of_Bessarabia_with_Romania",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "The Union Act of Democratic Moldavian Republic of Bessarabia",
+     "url": "https://europecentenary.eu/the-union-act-of-democratic-moldavian-republic-of-bessarabia/",
+     "kind": "history"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 27 March 1918 (Old Style; 9 April New Style) Sfatul Țării voted for the union of Bessarabia with the Kingdom of Romania",
+     "sources": [
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The vote was 86 for, 3 against and 36 abstentions",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Before the union Sfatul Țării had proclaimed the Moldavian Democratic Republic",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The union was voted with conditions: agrarian reform, local autonomy and respect for the rights of all inhabitants",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "03-28",
+   "kind": "ro",
+   "year": 1923,
+   "title": "Se promulgă Constituția României din 1923",
+   "paragraphs": [
+    "La 28 martie 1923 a fost promulgată, prin decret regal, noua Constituție a României. Era legea de temelie a țării întregite după Marea Unire din 1918 și garanta drepturile și libertățile cetățenilor într-un regim parlamentar.",
+    "Textul definea România ca stat național, unitar și indivizibil și așeza votul universal al bărbaților la baza vieții politice. Constituția a funcționat până în 1938, când a fost înlocuită, iar după august 1944 a fost repusă parțial în vigoare, pentru câțiva ani."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "28 martie",
+     "url": "https://ro.wikipedia.org/wiki/28_martie",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "A Century of Constitutionalism (Challenges of the Knowledge Society, 2023)",
+     "url": "https://cks.univnt.ro/download/cks_2023_articles%252F3_CKS_2023_PUBLIC_LAW%252FCKS_2023_PUBLIC_LAW_022.pdf",
+     "kind": "academic"
+    },
+    {
+     "id": "s3",
+     "title": "1923 Constitution of Romania",
+     "url": "https://en.wikipedia.org/wiki/1923_Constitution_of_Romania",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "The Constitution of Romania was promulgated by royal decree on 28 March 1923",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "It was the constitution of Romania after the union of 1918 with Bessarabia, Bukovina and Transylvania (the Great Union)",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "It guaranteed civil rights and freedoms within a parliamentary regime",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "It defined Romania as a unitary (and indivisible) national state and was based on universal male suffrage",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "It remained in force until February 1938 and was partly restored after 23 August 1944",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "03-29",
+   "kind": "ro",
+   "year": 2004,
+   "title": "România devine membră a NATO",
+   "paragraphs": [
+    "La 29 martie 2004, România a devenit membră a Alianței Nord-Atlantice (NATO). În aceeași zi au intrat în alianță și Bulgaria, Estonia, Letonia, Lituania, Slovacia și Slovenia, iar această lărgire a fost cea mai mare din istoria ei.",
+    "Ceremonia a avut loc la Washington: prim-miniștrii celor șapte țări au înmânat documentele de aderare secretarului de stat american Colin Powell. Din acel moment, România a devenit, cu drepturi depline, parte a Tratatului Nord-Atlantic."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "29 martie",
+     "url": "https://ro.wikipedia.org/wiki/29_martie",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Seven new members join NATO",
+     "url": "https://nato.int/en/news-and-events/articles/news/2004/03/29/seven-new-members-join-nato",
+     "kind": "institution"
+    },
+    {
+     "id": "s3",
+     "title": "Seven Nations Join North Atlantic Treaty Organization (U.S. Department of State)",
+     "url": "https://2001-2009.state.gov/r/pa/ei/rls/30895.htm",
+     "kind": "government"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 29 March 2004 Romania became a member of NATO, together with Bulgaria, Estonia, Latvia, Lithuania, Slovakia and Slovenia",
+     "sources": [
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "It was the largest enlargement in the history of NATO",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "In Washington the prime ministers of the seven countries handed their instruments of accession to US Secretary of State Colin Powell",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "With this act the seven countries formally became parties to the North Atlantic Treaty",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "03-30",
+   "kind": "bor",
+   "year": 1989,
+   "title": "Trece la Domnul monahul Nicolae Steinhardt de la Rohia",
+   "paragraphs": [
+    "La 30 martie 1989 a trecut la Domnul monahul Nicolae Steinhardt, părintele Nicolae de la Rohia. Născut în 1912 la Pantelimon, lângă București, într-o familie de evrei, el a fost scriitor și un om de aleasă cultură.",
+    "Închis de regimul comunist, a primit botezul ortodox chiar în închisoare. Mai târziu a fost tuns în monahism la Mănăstirea Rohia, din Maramureș, unde și-a petrecut ultimii ani. Cartea sa cea mai cunoscută, „Jurnalul fericirii”, este o mărturie despre anii de temniță și despre credință."
+   ],
+   "sources": [
+    {
+     "id": "s2",
+     "title": "Nicolae Steinhardt",
+     "url": "https://en.wikipedia.org/wiki/Nicolae_Steinhardt",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "Steinhardt, N. (Yale LUX, fișă de autoritate)",
+     "url": "https://lux.collections.yale.edu/data/person/19d0ca79-9ba2-4f09-956c-d62ef2ab17db",
+     "kind": "library"
+    },
+    {
+     "id": "x2",
+     "title": "The Christocentric School of Rohia Monastery Around Father Nicolae Steinhardt (Religions, MDPI)",
+     "url": "https://www.mdpi.com/2077-1444/17/10/1141/pdf?version=1790676083",
+     "kind": "academic"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Nicolae Steinhardt died on 30 March 1989",
+     "sources": [
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He was born in 1912 in Pantelimon near Bucharest into a Jewish family",
+     "sources": [
+      "s2",
+      "x2"
+     ]
+    },
+    {
+     "claim": "He was a writer and a prominent intellectual",
+     "sources": [
+      "s2",
+      "x2"
+     ]
+    },
+    {
+     "claim": "He was imprisoned by the communist regime and was baptized Orthodox in prison",
+     "sources": [
+      "s2",
+      "x2"
+     ]
+    },
+    {
+     "claim": "He became a monk at Rohia Monastery in Maramureș, where he lived until the end of his life",
+     "sources": [
+      "s2",
+      "x2"
+     ]
+    },
+    {
+     "claim": "His best-known book is Jurnalul fericirii (The Journal of Joy), about his prison years and faith",
+     "sources": [
+      "s2",
+      "x2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "03-31",
+   "kind": "ro",
+   "year": 2024,
+   "title": "România intră în spațiul Schengen pe cale aeriană și maritimă",
+   "paragraphs": [
+    "La 31 martie 2024, România și Bulgaria au intrat în spațiul Schengen pentru călătoriile pe calea aerului și pe mare. De la această dată, cei care zboară sau călătoresc pe apă între România și celelalte țări Schengen nu mai sunt opriți la controlul de frontieră al persoanelor.",
+    "Pentru granițele de uscat, pasul a urmat mai târziu, printr-o hotărâre separată. Ziua a venit după mulți ani de așteptare, în care țara noastră îndeplinise deja condițiile cerute."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "31 martie",
+     "url": "https://ro.wikipedia.org/wiki/31_martie",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "Bulgaria and Romania join the Schengen area (European Commission)",
+     "url": "https://ec.europa.eu/commission/presscorner/detail/en/ip_24_1722",
+     "kind": "institution"
+    },
+    {
+     "id": "s4",
+     "title": "Spațiul Schengen",
+     "url": "https://ro.wikipedia.org/wiki/Spa%C8%9Biul_Schengen",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 31 March 2024 Romania and Bulgaria joined the Schengen area for air and sea travel",
+     "sources": [
+      "s1",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "From that date checks on persons at internal air and sea borders with the other Schengen countries were lifted",
+     "sources": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "claim": "Checks at land borders were lifted later, by a separate decision",
+     "sources": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "claim": "The accession came after many years in which Romania had already met the Schengen requirements",
+     "sources": [
+      "s3",
+      "s4"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,765 @@
+{
+ "month": 5,
+ "events": [
+  {
+   "day": "05-01",
+   "kind": "ro",
+   "year": 1831,
+   "oldStyle": true,
+   "title": "Se înființează Arhivele Statului în Țara Românească",
+   "paragraphs": [
+    "La 1 mai 1831, după calendarul de atunci, au luat ființă în Țara Românească Arhivele Statului. Nașterea lor a venit odată cu intrarea în vigoare a Regulamentului Organic, una dintre primele legi de organizare modernă a țării, care cerea ca actele statului să fie strânse și păstrate cu rânduială.",
+    "În Moldova, o instituție de același fel a fost înființată la 1 ianuarie 1832. Din acel moment, hrisoavele domnești, condicile și hârtiile cancelariilor nu au mai fost lăsate la voia întâmplării, ci au fost adunate într-un loc anume, sub grija unor oameni pricepuți. Arhivele au devenit astfel memoria scrisă a țării, la care istoricii se întorc și astăzi pentru a cunoaște viața înaintașilor."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Arhivele Naționale ale României",
+     "url": "https://ro.wikipedia.org/wiki/Arhivele_Na%C8%9Bionale_ale_Rom%C3%A2niei",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "x3",
+     "title": "Romanian National Military Archives (Committee of Military Archives)",
+     "url": "https://cam.hypotheses.org/tag/romania",
+     "kind": "archive"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 1 May 1831 the State Archives of Wallachia were established, when the Organic Regulation came into force there",
+     "sources": [
+      "s1",
+      "x3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The Organic Regulation was among the first modern administrative laws and contained the first regulations on the archives",
+     "sources": [
+      "s1",
+      "x3"
+     ]
+    },
+    {
+     "claim": "In Moldavia the archives were established on 1 January 1832, when the Organic Regulation came into force there",
+     "sources": [
+      "s1",
+      "x3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "05-02",
+   "kind": "ro",
+   "year": 1893,
+   "title": "Se stinge din viață George Barițiu",
+   "paragraphs": [
+    "La 2 mai 1893 s-a stins din viață George Barițiu, unul dintre cei mai de seamă cărturari ai românilor din Transilvania. Născut în 1812, a fost mai întâi profesor, iar o bună parte a vieții și-a petrecut-o la Brașov, unde a dat românilor ardeleni cele dintâi gazete în limba lor.",
+    "În 1838 a scos la Brașov „Gazeta de Transilvania”, împreună cu suplimentul ei literar, „Foaie pentru minte, inimă și literatură”. Prin ele, cititorii români au primit știri, învățătură și pagini de literatură, iar mișcarea națională a căpătat un glas. Barițiu a condus Astra, asociația pentru cultura poporului român, a fost membru fondator al Academiei Române și, la bătrânețe, președintele ei."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "George Barițiu",
+     "url": "https://ro.wikipedia.org/wiki/George_Bari%C8%9Biu",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Socio-Economic Issues in George Barițiu’s Writings (Ovidius University Annals)",
+     "url": "https://stec.univ-ovidius.ro/html/anale/RO/2022-issue2/Section%203/10.pdf",
+     "kind": "academic"
+    },
+    {
+     "id": "x2",
+     "title": "Președinții Academiei Române",
+     "url": "https://acad.ro/membri/presedinti.php",
+     "kind": "academy"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "George Barițiu died on 2 May 1893",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "George Barițiu was born in 1812",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He worked as a teacher and spent many years in Brașov",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "In 1838 he founded in Brașov the Gazeta de Transilvania with its literary supplement Foaie pentru minte, inimă și literatură, the first Romanian newspapers of Transylvania",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He was president of ASTRA and a founding member of the Romanian Academy",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He was president of the Romanian Academy late in his life, in 1893",
+     "sources": [
+      "s1",
+      "x2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "05-03",
+   "kind": "ro",
+   "year": 1891,
+   "oldStyle": true,
+   "title": "Regele Carol I întemeiază Fundația Universitară",
+   "paragraphs": [
+    "La 3 mai 1891, după calendarul de atunci, regele Carol I a trimis președintelui Consiliului de Miniștri o scrisoare în care își arăta dorința de a ridica, pentru studenții tuturor facultăților din țară, un așezământ cu o bibliotecă mereu deschisă. Această scrisoare este socotită actul de întemeiere al Fundației Universitare „Carol I”.",
+    "Clădirea a fost proiectată de arhitectul francez Paul Gottereau și a fost zidită între 1891 și 1893, iar fundația a fost inaugurată la 14 martie 1895. Astăzi, în aceeași clădire se află Biblioteca Centrală Universitară „Carol I” din București, unde generații întregi de tineri au citit, au studiat și s-au pregătit pentru viață."
+   ],
+   "sources": [
+    {
+     "id": "s2",
+     "title": "History – Biblioteca Centrală Universitară „Carol I”",
+     "url": "https://www.bcub.ro/en/history/",
+     "kind": "library"
+    },
+    {
+     "id": "s3",
+     "title": "Central University Library, Bucharest",
+     "url": "https://en.wikipedia.org/wiki/Central_University_Library,_Bucharest",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "x1",
+     "title": "3 mai",
+     "url": "https://ro.wikipedia.org/wiki/3_mai",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 3 May 1891 King Carol I wrote to the President of the Council of Ministers about founding an establishment with an always open library for university youth, considered the founding act of the Carol I University Foundation",
+     "sources": [
+      "s2",
+      "x1"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The building was designed by the French architect Paul Gottereau and built between 1891 and 1893",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The Carol I University Foundation was inaugurated on 14 March 1895",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Today the building houses the Carol I Central University Library in Bucharest",
+     "sources": [
+      "s2",
+      "s3",
+      "x1"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "05-04",
+   "kind": "ro",
+   "year": 1955,
+   "title": "Se stinge din viață George Enescu",
+   "paragraphs": [
+    "La 4 mai 1955 a murit la Paris George Enescu, unul dintre cei mai mari muzicieni ai României. Venise pe lume în 1881, la Liveni, și încă de copil a fost trimis să studieze vioara la Viena; mai târziu și-a continuat învățătura la Conservatorul din Paris.",
+    "A fost violonist, compozitor, dirijor și profesor, iar numele lui a fost cunoscut în marile săli de concert ale lumii. Dintre lucrările sale, românii iubesc mai ales cele două Rapsodii române, în care a prins farmecul cântecului popular, și opera „Oedip”. Prin muzica lui, sufletul satului românesc a ajuns să fie ascultat și prețuit departe de hotarele țării."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "George Enescu",
+     "url": "https://ro.wikipedia.org/wiki/George_Enescu",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "George Enesco – Britannica",
+     "url": "https://www.britannica.com/biography/George-Enesco",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "George Enescu died in Paris on 4 May 1955",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He was born in 1881 at Liveni",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He studied violin at the Vienna Conservatory as a child and then studied at the Paris Conservatory",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He was a violinist, composer, conductor and teacher",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "His works include two Romanian Rhapsodies and the opera Oedipe",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "05-05",
+   "kind": "bor",
+   "year": 1875,
+   "oldStyle": true,
+   "title": "Trece la Domnul Nifon, primul mitropolit primat al României",
+   "paragraphs": [
+    "La 5 mai 1875, după calendarul de atunci, mitropolitul Nifon Rusailă, cel dintâi mitropolit primat al României, a trecut la Domnul. Numele lui este legat de anii în care Moldova și Țara Românească au devenit un singur stat, iar Biserica celor două țări a început să fie cârmuită ca o singură Biserică.",
+    "Mitropolitul Nifon a luat parte la lucrarea Unirii Principatelor și a fost primul președinte al Senatului României, într-o vreme în care ierarhii stăteau alături de oamenii politici la marile hotărâri ale țării. A fost înmormântat în cimitirul Mănăstirii Cernica, unde odihnesc mulți dintre părinții care au slujit cu dragoste Biserica neamului nostru."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Nifon Rusailă",
+     "url": "https://ro.wikipedia.org/wiki/Nifon_Rusail%C4%83",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Romania’s first Metropolitan-Primate Remembered on 145th Anniversary of Repose – Pravmir",
+     "url": "https://www.pravmir.com/romania-s-first-metropolitan-primate-remembered-on-145th-anniversary-of-repose/",
+     "kind": "church-news"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Metropolitan Nifon Rusailă reposed on 5 May 1875",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "Nifon Rusailă was the first Metropolitan-Primate of Romania",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He took part in the Union of the Romanian Principalities",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He was the first president of the Romanian Senate",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He is buried in the cemetery of Cernica Monastery",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "05-06",
+   "kind": "bor",
+   "year": 1639,
+   "oldStyle": true,
+   "title": "Se sfințește biserica Sfinții Trei Ierarhi din Iași",
+   "paragraphs": [
+    "La 6 mai 1639, după calendarul de atunci, mitropolitul Varlaam al Moldovei a sfințit la Iași biserica Sfinții Trei Ierarhi, ctitoria domnitorului Vasile Lupu, zidită între 1637 și 1639. Hramul ei îi cinstește pe Sfinții Ioan Gură de Aur, Vasile cel Mare și Grigorie Teologul, iar zidurile de afară sunt bogat împodobite cu sculpturi în piatră, lucrate cu migală, ca o dantelă.",
+    "Doi ani mai târziu, în 1641, în această biserică au fost așezate moaștele Sfintei Cuvioase Parascheva. Pe lângă mănăstire au funcționat o tipografie și o școală, din care avea să crească mai târziu Academia domnească din Iași. Așa a devenit Trei Ierarhi nu doar un loc de rugăciune, ci și o vatră de carte pentru toată Moldova."
+   ],
+   "sources": [
+    {
+     "id": "x2",
+     "title": "Mănăstirea Sfinții Trei Ierarhi din Iași",
+     "url": "https://ro.wikipedia.org/wiki/Biserica_Trei_Ierarhi_din_Ia%C8%99i",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Monastère des Trois Saints Hiérarques Iasi (site-ul mănăstirii)",
+     "url": "https://www.manastireasftreiierarhi.ro/fr/index",
+     "kind": "church"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 6 May 1639 Metropolitan Varlaam consecrated the church of the Three Holy Hierarchs in Iași",
+     "sources": [
+      "x2",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The church was built by Prince Vasile Lupu between 1637 and 1639",
+     "sources": [
+      "x2",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The church is dedicated to Saints Basil the Great, Gregory the Theologian and John Chrysostom (the Three Holy Hierarchs)",
+     "sources": [
+      "x2",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The church has a rich carved decoration",
+     "sources": [
+      "x2",
+      "s2"
+     ]
+    },
+    {
+     "claim": "In 1641, two years after the consecration, the relics of Saint Parascheva were placed in the church",
+     "sources": [
+      "x2",
+      "s2"
+     ]
+    },
+    {
+     "claim": "A printing press and a school functioned at the monastery; the school later became the Princely Academy",
+     "sources": [
+      "x2",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "05-09",
+   "kind": "ro",
+   "year": 1877,
+   "oldStyle": true,
+   "title": "Proclamarea independenței României",
+   "paragraphs": [
+    "La 9 mai 1877, după calendarul de atunci, Mihail Kogălniceanu a citit în Adunarea Deputaților actul prin care România își declara independența față de Imperiul Otoman. În aceeași zi, hotărârea a fost primită și de Senat, iar a doua zi, la 10 mai, domnitorul Carol I a semnat-o.",
+    "Independența a trebuit apoi apărată cu arma, în războiul din 1877–1878, în care ostașii români au luptat alături de armata rusă. La încheierea păcii, statul român a fost recunoscut ca stat de sine stătător, iar Dobrogea a revenit României. Pentru români, ziua a rămas una dintre marile sărbători ale istoriei lor, în care sunt pomeniți cu recunoștință cei care și-au dat viața pentru țară."
+   ],
+   "sources": [
+    {
+     "id": "x1",
+     "title": "9 mai",
+     "url": "https://ro.wikipedia.org/wiki/9_mai",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "King’s Day – RRI Encyclopaedia (Radio România Internațional)",
+     "url": "https://www.rri.ro/en/features-and-reports/rri-encyclopaedia/kings-day-id892181.html",
+     "kind": "public-media"
+    },
+    {
+     "id": "s3",
+     "title": "Romanian War of Independence",
+     "url": "https://en.wikipedia.org/wiki/Romanian_War_of_Independence",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s4",
+     "title": "Romania proclaims its independence – Radio România Internațional",
+     "url": "https://www.rri.ro/en/features-and-reports/the-history-show/romania-proclaims-its-independence-id129990.html",
+     "kind": "public-media"
+    },
+    {
+     "id": "s5",
+     "title": "150 years since monarchy was established in Romania – Radio România Internațional",
+     "url": "https://www.rri.ro/en/news-and-current-affairs/today-in-the-news/150-years-since-monarchy-was-established-in-romania-id68455.html",
+     "kind": "public-media"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 9 May 1877 Mihail Kogălniceanu read in the Chamber of Deputies the declaration of Romania's independence from the Ottoman Empire",
+     "sources": [
+      "x1",
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The Senate also approved the declaration the same day, so both chambers proclaimed independence on 9 May",
+     "sources": [
+      "x1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The next day, 10 May 1877, Prince Carol I signed (agreed to) the proclamation of independence",
+     "sources": [
+      "s3",
+      "s5"
+     ]
+    },
+    {
+     "claim": "Romania took part in the Russo-Turkish war of 1877–1878 on the Russian side",
+     "sources": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "claim": "After the war of 1877–1878 Romania's independence was recognised and Romania obtained Dobruja",
+     "sources": [
+      "s3",
+      "s4"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "05-11",
+   "kind": "bor",
+   "year": 2004,
+   "title": "Trece la Domnul părintele Dionisie de la Colciu",
+   "paragraphs": [
+    "La 11 mai 2004 a trecut la Domnul, în Sfântul Munte Athos, ieroschimonahul Dionisie Ignat, starețul chiliei Sfântul Gheorghe de la Colciu, care ține de Mănăstirea Vatopedi. Român de neam, a trăit la Athos vreme de multe decenii, în rugăciune și în ascultare, și a ajuns unul dintre cei mai căutați duhovnici ai Sfântului Munte.",
+    "La el au venit după sfat monahi, stareți și pelerini din multe țări. A fost legat printr-o strânsă prietenie duhovnicească de Sfântul Paisie Aghioritul, care îl prețuia mult. La 31 august 2025, Patriarhia Ecumenică l-a canonizat sub numele de Sfântul Cuvios Dionisie Vatopedinul, cu pomenire anuală la 11 mai."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Dionisie Ignat",
+     "url": "https://ro.wikipedia.org/wiki/Dionisie_Ignat",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Elder Dionisie Ignat commemorated on Mount Athos on the 17th anniversary of his repose – Orthodox Times",
+     "url": "https://orthodoxtimes.com/elder-dionisie-ignat-commemorated-on-mount-athos-on-the-17th-anniversary-of-his-repose/",
+     "kind": "church-news"
+    },
+    {
+     "id": "s3",
+     "title": "Patriarchal and Synodal Act of Canonisation of Saint Dionysios of Kolitsou – Orthodoxia News Agency",
+     "url": "https://www.orthodoxianewsagency.gr/foreignnews/patriarchal-and-synodal-act-of-canonisation-of-saint-dionysios-of-kolitsou/",
+     "kind": "church-news"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Hieroschemamonk Dionisie Ignat reposed on Mount Athos on 11 May 2004",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He was the abbot of the Cell of Saint George at Colciu (Kolitsou), belonging to Vatopedi Monastery",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He was of Romanian origin and lived for many decades as a monk on Mount Athos",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He was a spiritual father for many monks, abbots and pilgrims",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He had close spiritual ties with Saint Paisios the Athonite, who held him in high regard",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "On 31 August 2025 the Ecumenical Patriarchate canonised him as Saint Dionysios of Vatopedi (of Kolitsou), with his feast on 11 May",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "05-13",
+   "kind": "bor",
+   "year": 1906,
+   "title": "Se sfințește Catedrala Mitropolitană din Sibiu",
+   "paragraphs": [
+    "La 13 mai 1906, adică la 30 aprilie după calendarul iulian folosit atunci de Biserică, a fost sfințită noua catedrală mitropolitană din Sibiu. Slujba a fost săvârșită de mitropolitul Ioan Mețianu, împreună cu alți ierarhi și cu un mare sobor de preoți, în fața unei mulțimi de credincioși.",
+    "Gândul unei catedrale la Sibiu îi aparținuse Sfântului Andrei Șaguna, care a dat cel dintâi o sumă însemnată pentru zidire. Lucrările au început abia în 1902, după planurile arhitecților Virgil Nagy și József Kommer din Budapesta, care s-au inspirat din biserica Sfânta Sofia de la Constantinopol. De atunci, catedrala a rămas biserica de căpătâi a Mitropoliei Ardealului."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Catedrala Mitropolitană din Sibiu",
+     "url": "https://ro.wikipedia.org/wiki/Catedrala_Mitropolitan%C4%83_din_Sibiu",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Sibiu marked 119 years since Cathedral inspired by Constantinople’s Hagia Sophia was inaugurated – Orthodox Times",
+     "url": "https://orthodoxtimes.com/sibiu-marked-119-years-since-cathedral-inspired-by-constantinoples-hagia-sophia-was-inaugurated/",
+     "kind": "church-news"
+    },
+    {
+     "id": "s3",
+     "title": "The Orthodox Cathedral – Patrimoniu Sibiu (Primăria Sibiu)",
+     "url": "https://patrimoniu.sibiu.ro/biserici_en/biserica/57",
+     "kind": "heritage"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "The Metropolitan Cathedral in Sibiu was consecrated on 30 April (old calendar) / 13 May 1906",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "Metropolitan Ioan Mețianu led the consecration, together with other bishops and priests",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The idea of building the cathedral belonged to Andrei Șaguna, who made the first major donation",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Construction began in 1902",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The plans were drawn up by the architects Virgil Nagy and József Kommer of Budapest",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The design was inspired by Hagia Sophia in Constantinople",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The cathedral is the seat of the Metropolis of Transylvania (Ardeal)",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "05-14",
+   "kind": "bor",
+   "year": 2017,
+   "title": "Proclamarea canonizării Sfinților de la Putna",
+   "paragraphs": [
+    "La 14 mai 2017, la Mănăstirea Putna, a avut loc proclamarea solemnă a canonizării Sfântului Ierarh Iacob Putneanul, mitropolitul Moldovei, și a Sfinților Cuvioși Sila, Paisie și Natan, nevoitori ai Sihăstriei Putnei. Slujba a fost săvârșită de Preafericitul Părinte Patriarh Daniel, împreună cu mai mulți ierarhi, în mijlocul unei mari mulțimi de credincioși.",
+    "Hotărârea de a-i trece în rândul sfinților fusese luată de Sfântul Sinod în iunie 2016. Sfântul Iacob a păstorit Mitropolia Moldovei între 1750 și 1760 și s-a îngrijit mult de tipărirea cărților bisericești și de școli, iar cei trei cuvioși s-au nevoit în secolul al XVIII-lea la Sihăstria Putnei, în preajma marii mănăstiri a lui Ștefan cel Mare."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Iacob Putneanul",
+     "url": "https://ro.wikipedia.org/wiki/Iacob_Putneanul",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "New Romanian saints to be officially proclaimed in May – Pravoslavie.ru",
+     "url": "https://pravoslavie.ru/102947.html",
+     "kind": "church-news"
+    },
+    {
+     "id": "s3",
+     "title": "Four saints of Putna Monastery canonized by Romanian Orthodox Church – Pravoslavie.ru",
+     "url": "https://pravoslavie.ru/103466.html",
+     "kind": "church-news"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 14 May 2017 the canonization of Saint Iacob Putneanul and of Saints Sila, Paisie and Natan of Sihăstria Putnei was solemnly proclaimed at Putna Monastery",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "Patriarch Daniel presided over the celebration, with other hierarchs",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The Holy Synod decided their canonization in June 2016",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Iacob Putneanul was Metropolitan of Moldavia from 1750 to 1760 and cared for the printing of church books and for schools",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "Silas, Paisios and Nathan lived as monks at Sihăstria Putnei in the eighteenth century",
+     "sources": [
+      "s2",
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "05-15",
+   "kind": "ro",
+   "year": 1848,
+   "title": "Marea Adunare Națională de la Blaj",
+   "paragraphs": [
+    "La 15 mai 1848, iar după calendarul iulian folosit atunci de români la 3 mai, o mare mulțime de români din toată Transilvania s-a adunat la Blaj, pe câmpul care de atunci poartă numele de Câmpia Libertății. Pentru românii din Ardeal a fost clipa în care și-au rostit deschis și împreună dorința de a trăi liberi și în dreptate.",
+    "Cei adunați au cerut ca românii să fie recunoscuți drept națiune egală în drepturi cu celelalte națiuni ale Transilvaniei și s-au împotrivit alipirii Transilvaniei la Ungaria. Adunarea a rămas un moment de temelie pentru istoria românilor ardeleni. În toamna aceluiași an, pe același câmp s-a ținut o nouă mare adunare."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Câmpia Libertății",
+     "url": "https://en.wikipedia.org/wiki/C%C3%A2mpia_Libert%C4%83%C8%9Bii",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Sibiu and the Revolution of 1848 – Patrimoniu Sibiu (Primăria Sibiu)",
+     "url": "https://patrimoniu.sibiu.ro/istorie_en/istorie/22",
+     "kind": "heritage"
+    },
+    {
+     "id": "s3",
+     "title": "Andrei Șaguna",
+     "url": "https://ro.wikipedia.org/wiki/Andrei_%C8%98aguna",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "x1",
+     "title": "15 mai",
+     "url": "https://ro.wikipedia.org/wiki/15_mai",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "The National Assembly of the Romanians of Transylvania met at Blaj, on the Field of Liberty, on 15 May 1848",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "In the Julian calendar then used by the Romanians the date was 3 May",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The assembly asked that the Romanians be recognised as a nation with equal rights and protested against the union of Transylvania with Hungary",
+     "sources": [
+      "x1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "A second assembly was held on the same field in the autumn of the same year",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -73,9 +73,11 @@ describe('Layer 4 — Static Security & Privacy Policy Checks', () => {
     const rule = htaccess.match(/<FilesMatch "([^"]+)">\s*\n\s*Header always set Cache-Control "no-cache"\s*\n\s*<\/FilesMatch>/);
     expect(rule, 'no-cache rule for data/lives/MM.json').not.toBeNull();
     const pattern = new RegExp(rule![1]);
-    const lives = fs.readdirSync(path.join(ROOT_DIR, 'public/data/lives'));
-    expect(lives.length).toBeGreaterThan(0);
-    for (const file of lives) expect(pattern.test(file), file).toBe(true);
+    for (const dir of ['public/data/lives', 'public/data/history']) {
+      const files = fs.readdirSync(path.join(ROOT_DIR, dir));
+      expect(files.length, dir).toBeGreaterThan(0);
+      for (const file of files) expect(pattern.test(file), `${dir}/${file}`).toBe(true);
+    }
     for (const other of ['version.json', 'index.html', 'sw.js', 'manifest.webmanifest', 'audio-manifest.json', '13.json']) {
       expect(pattern.test(other), other).toBe(false);
     }

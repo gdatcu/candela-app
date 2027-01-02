@@ -1,0 +1,2013 @@
+{
+ "month": 2,
+ "events": [
+  {
+   "day": "02-01",
+   "kind": "ro",
+   "year": 1920,
+   "title": "Se inaugurează Universitatea românească din Cluj",
+   "paragraphs": [
+    "La 1 februarie 1920, în prezența regelui Ferdinand I, a fost inaugurată oficial Universitatea românească din Cluj. Serbările s-au desfășurat de la 31 ianuarie până la 2 februarie și au adunat profesori, studenți și numeroase personalități ale vremii.",
+    "Noua școală înaltă avea patru facultăți: Drept, Medicină, Științe, precum și Litere și Filosofie. Primul ei rector a fost lingvistul Sextil Pușcariu, iar lecția de deschidere, intitulată „Datoria vieții noastre”, fusese rostită de istoricul Vasile Pârvan la 3 noiembrie 1919.",
+    "Universitatea a purtat multă vreme numele regelui Ferdinand I. Din ea s-a dezvoltat, în timp, actuala Universitate „Babeș-Bolyai”, unul dintre cele mai mari centre universitare ale țării."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Babeș-Bolyai University",
+     "url": "https://en.wikipedia.org/wiki/Babe%C8%99-Bolyai_University",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Theodor Angheluță (MacTutor History of Mathematics)",
+     "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Angheluta/",
+     "kind": "university"
+    },
+    {
+     "id": "s3",
+     "title": "Istoric – Universitatea Babeș-Bolyai",
+     "url": "https://www.ubbcluj.ro/ro/despre/prezentare/istoric",
+     "kind": "university"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "The Romanian University of Cluj was officially opened by King Ferdinand I on 1 February 1920; the inauguration festivities lasted from 31 January to 2 February 1920",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The new university had four faculties: Law, Medicine, Sciences, and Letters and Philosophy",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The first rector of the university was Sextil Pușcariu",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The inaugural lecture, \"The Duty of Our Life\", was delivered by Vasile Pârvan on 3 November 1919",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The university was named King Ferdinand I University and is the forerunner of today's Babeș-Bolyai University, the largest Romanian university",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "02-02",
+   "kind": "ro",
+   "year": 1948,
+   "title": "Moare aviatoarea Smaranda Brăescu",
+   "paragraphs": [
+    "La 2 februarie 1948 a murit la Cluj Smaranda Brăescu, prima femeie din România care a obținut brevet de parașutistă. Născută în 1897, ea a fost una dintre cele mai curajoase figuri ale începuturilor aviației românești.",
+    "În 1932, la Sacramento, în Statele Unite, a stabilit un record mondial de altitudine pentru saltul cu parașuta, iar faptele ei au făcut-o cunoscută în țară și peste hotare. A zburat și ca pilot, iar în anii grei ai războiului a făcut parte din Escadrila Albă, care transporta răniții de pe front.",
+    "Ultimii ani ai vieții i-au fost grei și plini de suferință. Astăzi, o stradă din București îi poartă numele, ca semn de prețuire pentru curajul și dăruirea ei."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Smaranda Brăescu",
+     "url": "https://en.wikipedia.org/wiki/Smaranda_Br%C4%83escu",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Smaranda Brăescu – Institutul Cultural Român Madrid",
+     "url": "https://www.icr.ro/madrid/personalitati-romanesti-prezentate-de-institutul-cultural-roman-de-la-madrid-smaranda-braescu/es",
+     "kind": "institution"
+    },
+    {
+     "id": "s3",
+     "title": "Who was Smaranda Brăescu and why a street in Bucharest bears her name",
+     "url": "https://www.bucharest.ro/articles/who-was-smaranda-braescu-and-why-a-street-in-bucharest-bears-her-name-the-tragic-story-of-romania-s-first-female-parachutist-593",
+     "kind": "article"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Smaranda Brăescu died in Cluj on 2 February 1948",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "She was born in 1897 and was the first Romanian woman to obtain a parachutist licence",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "In 1932 she set a world altitude record for a parachute jump at Sacramento, California, United States",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "During the Second World War she flew with the White Squadron, a medical evacuation unit",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "A street in Bucharest bears her name",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "02-03",
+   "kind": "bor",
+   "year": 1916,
+   "title": "A trecut la Domnul mitropolitul Ioan Mețianu",
+   "paragraphs": [
+    "La 3 februarie 1916 a trecut la Domnul, la Sibiu, mitropolitul Ioan Mețianu, păstorul ortodocșilor români din Transilvania și Ungaria. Se născuse în 1828 la Zărnești și slujise mai întâi ca preot de mir și protopop, fiind un apropiat colaborator al mitropolitului Andrei Șaguna.",
+    "Vreme de peste două decenii a fost episcop al Aradului. Acolo a sprijinit școlile confesionale românești, a înființat o tipografie eparhială și a scos foaia bisericească „Biserica și școala”. Din 1899 a condus Mitropolia Ardealului.",
+    "Sub îndrumarea lui s-a zidit noua catedrală mitropolitană din Sibiu, iar aproape 800 de școli confesionale din arhiepiscopie s-au bucurat de grija sa. Numele lui a rămas legat de o vreme de rânduială și de zidire a vieții bisericești în Ardeal."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Ioan Mețianu",
+     "url": "https://en.wikipedia.org/wiki/Ioan_Me%C8%9Bianu",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Metianu, Ioan (1828-1916) – Österreichisches Biographisches Lexikon",
+     "url": "https://www.biographien.ac.at/oebl/oebl_M/Metianu_Ioan_1828_1916.xml",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Metropolitan Ioan Mețianu died in Sibiu on 3 February 1916",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He was born in 1828 in Zărnești and served as a parish priest and archpriest before becoming a bishop",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He was a close collaborator of Metropolitan Andrei Șaguna",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "As Bishop of Arad (1875-1898) he supported Romanian confessional schools, founded a diocesan printing press and the periodical Biserica și școala",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He was Metropolitan of Transylvania from 1899 until his death, the metropolitan of the Orthodox Romanians in Transylvania and Hungary",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "As metropolitan he led the building of the new cathedral in Sibiu and cared for nearly 800 confessional schools",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "02-04",
+   "kind": "bor",
+   "year": 1925,
+   "title": "Sfântul Sinod hotărăște înființarea Patriarhiei Române",
+   "paragraphs": [
+    "La 4 februarie 1925, Sfântul Sinod a luat hotărârea ca Biserica Ortodoxă Română să fie ridicată la rangul de Patriarhie, iar mitropolitul primat la rangul de patriarh. De atunci înainte, întâistătătorul Bisericii noastre poartă titlul de patriarh.",
+    "Decizia a fost adusă apoi în fața Parlamentului, care a aprobat-o, iar legea pentru înființarea Patriarhiei a fost promulgată de regele Ferdinand I. La 1 noiembrie 1925, mitropolitul Miron Cristea a fost întronizat în Catedrala Patriarhală din București ca primul patriarh al României.",
+    "La împlinirea unui veac, în aceeași zi de 4 februarie, în anul 2025, Biserica a proclamat în Catedrala Patriarhală canonizarea unor mărturisitori și părinți duhovnicești din secolul trecut, printre care și părintele Dumitru Stăniloae."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Patriarchate of Romania marks 101 years since its establishment",
+     "url": "https://orthodoxtimes.com/patriarchate-of-romania-marks-101-years-since-its-establishment/",
+     "kind": "church news"
+    },
+    {
+     "id": "s2",
+     "title": "History of the Romanian Orthodox Church",
+     "url": "https://patriarhia.ro/en/history-of-the-romanian-orthodox-church/",
+     "kind": "church"
+    },
+    {
+     "id": "s4",
+     "title": "Romanian Orthodox Church",
+     "url": "https://en.wikipedia.org/wiki/Romanian_Orthodox_Church",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s5",
+     "title": "Dumitru Stăniloae",
+     "url": "https://en.wikipedia.org/wiki/Dumitru_St%C4%83niloae",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 4 February 1925 the Holy Synod decided to raise the Romanian Orthodox Church to the rank of Patriarchate and the Metropolitan-Primate to the rank of Patriarch; since 1925 the primate bears the title of patriarch",
+     "sources": [
+      "s1",
+      "s2",
+      "s4"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The decision was approved by Parliament and the law establishing the Patriarchate was promulgated by King Ferdinand I",
+     "sources": [
+      "s1",
+      "s2",
+      "s4"
+     ]
+    },
+    {
+     "claim": "On 1 November 1925 Miron Cristea was enthroned at the Patriarchal Cathedral in Bucharest as the first Patriarch of Romania",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "On 4 February 2025, at the centenary, the canonization of twentieth-century confessors and spiritual fathers, among them Dumitru Stăniloae, was proclaimed at the Patriarchal Cathedral",
+     "sources": [
+      "s1",
+      "s5"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "02-05",
+   "kind": "ro",
+   "year": 1990,
+   "title": "Ia ființă Muzeul Țăranului Român",
+   "paragraphs": [
+    "La 5 februarie 1990, la București, a luat ființă, sub numele și în forma de astăzi, Muzeul Țăranului Român. Noua instituție ducea mai departe o tradiție începută încă din 1906, când fusese întemeiat un muzeu dedicat artei țărănești.",
+    "Muzeul se află într-o clădire în stil neoromânesc, începută în 1912, cu arcade și cu un turn care amintesc de vechile mănăstiri. Colecțiile lui adună costume populare, țesături, ceramică, obiecte de lemn și icoane, mărturii despre credința și viața de odinioară a satului românesc.",
+    "În 1996, muzeul a primit distincția „Muzeul european al anului”, o recunoaștere deosebită pentru o instituție reînființată cu doar câțiva ani înainte."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "National Museum of the Romanian Peasant",
+     "url": "https://en.wikipedia.org/wiki/National_Museum_of_the_Romanian_Peasant",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "National Museum of the Romanian Peasant – Google Arts & Culture (museum page)",
+     "url": "https://artsandculture.google.com/partner/national-museum-of-the-romanian-peasant",
+     "kind": "museum"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "The Museum of the Romanian Peasant, in its present name and form, was founded (reopened) in Bucharest on 5 February 1990",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The museum continues an institution first founded in 1906 as a museum of peasant art",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "Its building, in Neo-Romanian style inspired by traditional architecture, was begun in 1912",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "Its collections include costumes, textiles, ceramics, wooden objects and icons",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "In 1996 the museum received the European Museum of the Year Award",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "02-06",
+   "kind": "bor",
+   "year": 2026,
+   "title": "Sunt proclamate sfinte 16 femei din istoria Bisericii noastre",
+   "paragraphs": [
+    "La 6 februarie 2026, Biserica noastră a proclamat solemn, în Catedrala Patriarhală din București, canonizarea a 16 femei cu viață sfântă. Preafericitul Părinte Patriarh Daniel a slujit Sfânta Liturghie alături de membrii Sfântului Sinod, iar la sfârșitul ei a fost citit tomosul sinodal.",
+    "Hotărârea de canonizare fusese luată de Sfântul Sinod în vara anului 2025. Între noile sfinte se află mucenițe, monahii, soții de domnitori și mame de sfinți, precum Sfânta Doamnă Maria Brâncoveanu și Sfânta Filoteea, maica Sfântului Calinic de la Cernica, care s-a nevoit la Mănăstirea Pasărea.",
+    "Tot atunci a fost rânduită o sărbătoare comună, Soborul Sfintelor Femei Române, care se prăznuiește în a treia duminică după Învierea Domnului."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Romanian Orthodox Church proclaimed canonisation of 16 Holy Women in Bucharest ceremony",
+     "url": "https://orthodoxtimes.com/romanian-orthodox-church-proclaimed-canonisation-of-16-holy-women-in-bucharest-ceremony/",
+     "kind": "church news"
+    },
+    {
+     "id": "s2",
+     "title": "16 canonized holy women appear in Romanian Orthodox Church",
+     "url": "https://spzh.eu/en/news/90684-16-canonized-holy-women-appear-in-romanian-orthodox-church",
+     "kind": "church news"
+    },
+    {
+     "id": "s3",
+     "title": "Romanian Church Canonizes 16 Holy Women in Bucharest",
+     "url": "https://europeantimes.news/2026/02/canonization-of-16-romanian-saints-held-in-bucharest/",
+     "kind": "news"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 6 February 2026 the canonization of 16 Romanian holy women was solemnly proclaimed at the Patriarchal Cathedral in Bucharest",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "Patriarch Daniel celebrated the Divine Liturgy together with the members of the Holy Synod, and the synodal act of proclamation was read at its end",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The Holy Synod had decided the canonization in 2025 (session of 1-2 July 2025)",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Among the new saints are Saint Maria Brâncoveanu and Saint Philothea of Pasărea, mother of Saint Callinicus of Cernica",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "A feast of the Synaxis of the Holy Romanian Women was instituted on the third Sunday after Easter (Resurrection)",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "02-07",
+   "kind": "bor",
+   "year": 1915,
+   "title": "Se naște viitorul Patriarh Teoctist",
+   "paragraphs": [
+    "La 7 februarie 1915 s-a născut, în satul Tocileni din județul Botoșani, Toader Arăpașu, viitorul Patriarh Teoctist. Era al zecelea dintre cei unsprezece copii ai unei familii credincioase.",
+    "Încă din adolescență a ales viața de mănăstire, mai întâi la Vorona, iar în 1935, la Mănăstirea Bistrița din Neamț, a primit tunderea în monahism și numele Teoctist. A urmat Facultatea de Teologie din București, apoi a slujit Biserica drept episcop al Aradului, mitropolit al Olteniei și mitropolit al Moldovei.",
+    "În 1986 a devenit întâistătătorul Bisericii noastre, ca Patriarh al României. A păstorit vreme de peste două decenii, în ani de mari schimbări pentru țară, până la trecerea sa la Domnul, la 30 iulie 2007."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Patriarch Teoctist Arăpașu",
+     "url": "https://patriarhia.ro/en/history-of-the-romanian-orthodox-church/patriarchs-of-romania/patriarch-teoctist-arapasu/",
+     "kind": "church"
+    },
+    {
+     "id": "s2",
+     "title": "Teoctist Arăpașu",
+     "url": "https://en.wikipedia.org/wiki/Teoctist_Ar%C4%83pa%C8%99u",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Patriarch Teoctist (Toader Arăpașu) was born on 7 February 1915 in Tocileni, Botoșani County",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He was the tenth of eleven children of a pious family",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He entered monastic life at Vorona and was tonsured a monk in 1935 at Bistrița Monastery (Neamț), receiving the name Teoctist",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He studied at the Faculty of Orthodox Theology in Bucharest and later served as Bishop of Arad, Metropolitan of Oltenia and Metropolitan of Moldavia",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He became Patriarch of the Romanian Orthodox Church in 1986 and led it until his death on 30 July 2007",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "02-08",
+   "kind": "ro",
+   "year": 1880,
+   "oldStyle": true,
+   "title": "Marile puteri recunosc independența României",
+   "paragraphs": [
+    "La 8 februarie 1880, după calendarul de atunci (20 februarie pe stil nou), Franța, Germania și Marea Britanie au recunoscut oficial independența României, printr-un schimb de note identice.",
+    "Independența țării fusese confirmată de Congresul de la Berlin din 1878. Recunoașterea venită apoi din partea acestor trei mari puteri ale Europei a încheiat un drum lung și greu pentru tânărul stat român.",
+    "Prin notele din 1880 au început și relațiile diplomatice dintre România și aceste state. Germania socotește și astăzi ziua de 20 februarie 1880 drept începutul legăturilor diplomatice cu România."
+   ],
+   "sources": [
+    {
+     "id": "w1",
+     "title": "8 februarie",
+     "url": "https://ro.wikipedia.org/wiki/8_februarie",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Romania and Germany – 140 years of diplomatic relations",
+     "url": "https://www.auswaertiges-amt.de/en/aussenpolitik/laenderinformationen/rumaenien-node/maas-aurescu-2308994",
+     "kind": "government"
+    },
+    {
+     "id": "s3",
+     "title": "Germany–Romania relations",
+     "url": "https://en.wikipedia.org/wiki/Germany%E2%80%93Romania_relations",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 8 February 1880 (Old Style), i.e. 20 February 1880 (New Style), France, Germany and Great Britain recognized the independence of Romania in an exchange of identical notes",
+     "sources": [
+      "w1",
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The recognition followed the 1878 Congress of Berlin, which had confirmed Romania's independence",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "20 February 1880 marked the start of diplomatic relations between Romania and Germany",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "02-09",
+   "kind": "ro",
+   "year": 1934,
+   "title": "Se semnează Înțelegerea Balcanică",
+   "paragraphs": [
+    "La 9 februarie 1934, la Atena, miniștrii de externe ai Greciei, Iugoslaviei, României și Turciei au semnat Pactul Înțelegerii Balcanice. Cele patru state își garantau reciproc granițele din Balcani, stabilite prin tratatele de pace de după Primul Război Mondial.",
+    "Din partea României, la încheierea acordului a lucrat cu stăruință diplomatul Nicolae Titulescu, care vedea în alianțele regionale o cale de a păstra pacea într-o parte a Europei numită pe atunci „butoiul cu pulbere” al continentului.",
+    "Pentru România, pactul completa un sistem de alianțe menit să-i ocrotească hotarele, alături de înțelegerile încheiate mai înainte cu Polonia și cu statele Micii Înțelegeri. Era o încercare de a așeza regiunea pe temelia bunei vecinătăți."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Balkan Pact (1934)",
+     "url": "https://en.wikipedia.org/wiki/Balkan_Pact_(1934)",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Nicolae Titulescu, the League of Nations and the Soviets",
+     "url": "https://europecentenary.eu/nicolae-titulescu-the-league-of-nations-and-the-soviets/",
+     "kind": "article"
+    },
+    {
+     "id": "s3",
+     "title": "90 years since the signing of the Balkan Pact",
+     "url": "https://www.rri.ro/en/features-and-reports/the-history-show/90-years-since-the-signing-of-the-balkan-pact-id698738.html",
+     "kind": "public radio"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 9 February 1934, in Athens, Greece, Yugoslavia, Romania and Turkey (through their foreign ministers) signed the Balkan Pact (Balkan Entente)",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The signatories mutually guaranteed the Balkan borders established after the First World War by the peace treaties",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Nicolae Titulescu worked to bring about the Balkan Pact and described the Balkans as the powder keg of Europe",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "For Romania the pact was part of a system of alliances designed to defend its borders, together with the earlier alliance with Poland and the Little Entente",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "02-10",
+   "kind": "bor",
+   "year": 1930,
+   "title": "Se naște arhimandritul Ioanichie Bălan",
+   "paragraphs": [
+    "La 10 februarie 1930 s-a născut, în satul Stănița din județul Neamț, Ioan Bălan, cunoscut mai târziu drept arhimandritul Ioanichie Bălan, duhovnic și scriitor bisericesc al Mănăstirii Sihăstria.",
+    "A urmat cursurile Liceului Comercial din Roman, apoi, la 4 noiembrie 1949, a venit în obștea Sihăstriei. La 14 aprilie 1953 a primit tunderea în monahism, cu numele Ioanichie. A trăit în preajma părinților Cleopa și Paisie, despre care a lăsat mai multe cărți.",
+    "Scrierile sale, între care „Patericul românesc” și „Vetre de sihăstrie românească”, au făcut cunoscute viețile călugărilor și sihaștrilor din țara noastră. În 1992 a fost ridicat la rangul de arhimandrit, iar la 22 noiembrie 2007 a trecut la Domnul, la Sihăstria."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Ioanichie Bălan",
+     "url": "https://ro.wikipedia.org/wiki/Ioanichie_B%C4%83lan",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Father Ioanichie Bălan",
+     "url": "https://christisrisen.yourwebsitespace.com/ioanichie_balan.html",
+     "kind": "orthodox website"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Ioanichie (Ioan) Bălan was born on 10 February 1930 in Stănița, Neamț County",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "After the commercial high school in Roman he joined Sihăstria Monastery on 4 November 1949",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He was tonsured a monk with the name Ioanichie on 14 April 1953",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He lived near Elders Cleopa and Paisie of Sihăstria, wrote books about them, and authored the Romanian Patericon and The Hearths of the Romanian Hermitage (Vetre de sihăstrie românească)",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He was raised to archimandrite in 1992 and died at Sihăstria on 22 November 2007",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "02-12",
+   "kind": "bor",
+   "year": 1938,
+   "title": "A trecut la Domnul preotul Iosif Trifa, întemeietorul „Oastei Domnului”",
+   "paragraphs": [
+    "La 12 februarie 1938 a trecut la Domnul, la Sibiu, preotul Iosif Trifa, întemeietorul mișcării de înnoire duhovnicească „Oastea Domnului”. Se născuse la 3 martie 1888 și își dedicase viața slujirii și scrisului bisericesc.",
+    "Prin scrisul său, părintele Trifa a chemat oamenii simpli la o viață curată, la lepădarea de beție și de vorbele urâte și la citirea Sfintei Scripturi. Mișcarea pe care a pornit-o a adunat în scurtă vreme mulți credincioși, mai ales de la sate.",
+    "În timpul vieții au existat neînțelegeri între el și ierarhia vremii, iar părintele a fost oprit de la slujire. În 1990, această hotărâre a fost ridicată de Sfântul Sinod, iar „Oastea Domnului” a fost recunoscută ca lucrare în sânul Bisericii noastre."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Iosif Trifa",
+     "url": "https://en.wikipedia.org/wiki/Iosif_Trifa",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "\"Lord's Army\" Spiritual Movement",
+     "url": "https://noul.tezaur-oasteadomnului.ro/lords-army-spiritual-movement/",
+     "kind": "church movement"
+    },
+    {
+     "id": "s3",
+     "title": "Army of the Lord",
+     "url": "https://orthodoxwiki.org/Army_of_the_Lord",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Fr. Iosif Trifa, founder of the Army of the Lord (Oastea Domnului), died in Sibiu on 12 February 1938 after heart surgery",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "Iosif Trifa was born on 3 March 1888",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He was a Romanian Orthodox priest and a prolific religious writer and publisher",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The movement fought drunkenness and swearing and called people to a renewed Christian life based on the Bible",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He was sanctioned (defrocked) by the church hierarchy in his lifetime; in 1990 the Holy Synod revoked the sanction and recognized the Army of the Lord",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "02-13",
+   "kind": "ro",
+   "year": 1880,
+   "title": "Se naște sociologul Dimitrie Gusti",
+   "paragraphs": [
+    "La 13 februarie 1880 s-a născut la Iași Dimitrie Gusti, socotit părintele sociologiei românești. A fost profesor la universitățile din Iași și București, membru al Academiei Române din 1919 și președinte al acesteia între 1944 și 1946.",
+    "Între 1925 și 1948 a condus cercetările monografice ale satelor românești. Echipe de studenți și cercetători mergeau în sate din toate provinciile țării, ca să cunoască îndeaproape viața, obiceiurile și rânduielile oamenilor de acolo.",
+    "Rodul cel mai cunoscut al acestei munci este Muzeul Satului din București, pe care l-a întemeiat în 1936 și care îi poartă astăzi numele. Acolo pot fi văzute case și gospodării țărănești aduse din toate regiunile țării."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Dimitrie Gusti",
+     "url": "https://en.wikipedia.org/wiki/Dimitrie_Gusti",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "The story of sociologist Dimitrie Gusti, after whom the Village Museum in Bucharest is named",
+     "url": "https://www.bucharest.ro/articles/the-story-of-sociologist-dimitrie-gusti-after-whom-the-village-museum-in-bucharest-is-named-503",
+     "kind": "article"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Dimitrie Gusti was born in Iași on 13 February 1880",
+     "sources": [
+      "s1",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He was a professor at the universities of Iași and Bucharest, a member of the Romanian Academy from 1919 and its president between 1944 and 1946",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Between 1925 and 1948 he led monographic research teams studying Romanian villages",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "In 1936 he founded the Village Museum in Bucharest, which bears his name and shows peasant houses brought from all regions of Romania",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He is considered the father of Romanian sociology, the founder of a new Romanian school of sociology",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "02-14",
+   "kind": "ro",
+   "year": 1888,
+   "oldStyle": true,
+   "title": "Se inaugurează Ateneul Român",
+   "paragraphs": [
+    "La 14 februarie 1888, după calendarul de atunci, a fost inaugurat la București Ateneul Român, clădirea cu cupolă de pe Calea Victoriei care avea să devină un simbol al vieții culturale românești.",
+    "Lucrările începuseră în 1886, după planurile arhitectului francez Albert Galleron. O parte din bani a fost strânsă prin subscripție publică, iar îndemnul „Dați un leu pentru Ateneu” a rămas cunoscut bucureștenilor până astăzi.",
+    "Clădirea a fost ridicată pe un teren care aparținuse familiei Văcăreștilor. Astăzi, sala Ateneului este casa Filarmonicii „George Enescu”, iar concertele ei adună aici, an de an, numeroși iubitori de muzică."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Ateneul Român",
+     "url": "https://ro.wikipedia.org/wiki/Ateneul_Rom%C3%A2n",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "The Romanian Athenaeum, București",
+     "url": "https://centenar.infocons.ro/en/tablouri/ateneul-roman-3/",
+     "kind": "cultural project"
+    },
+    {
+     "id": "s3",
+     "title": "\"George Enescu\" Philharmonic – CIMEC",
+     "url": "https://www.cimec.ro/muzica/inst/FilEnescuEngl.htm",
+     "kind": "institution"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "The Romanian Athenaeum in Bucharest was inaugurated on 14 February 1888 (Old Style), in February 1888",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "It stands on Calea Victoriei and was built between 1886 and 1888 to plans by the French architect Albert Galleron",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "Part of the funds came from a public subscription with the slogan \"Give a leu for the Athenaeum\"",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "It was built on land that had belonged to the Văcărescu family",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The Athenaeum is today the home of the George Enescu Philharmonic",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "02-15",
+   "kind": "bor",
+   "year": 1823,
+   "oldStyle": true,
+   "title": "Se naște episcopul Melchisedec Ștefănescu",
+   "paragraphs": [
+    "La 15 februarie 1823, după calendarul de atunci, s-a născut în satul Gârcina, lângă Piatra Neamț, Mihail Ștefănescu, viitorul episcop Melchisedec. Provenea dintr-o familie de preoți și a învățat la Seminarul de la Socola, apoi la Academia Teologică din Kiev.",
+    "A sprijinit Unirea Principatelor ca deputat în Divanul ad-hoc, apoi a păstorit ca episcop la Dunărea de Jos și, până la trecerea sa la Domnul, în 1892, ca episcop al Romanului.",
+    "A fost și un cărturar al Bisericii, autor al multor lucrări de istorie, și unul dintre ierarhii care au lucrat cu cea mai mare stăruință pentru recunoașterea autocefaliei Bisericii Ortodoxe Române. Pentru această osteneală, mulți îl numesc astăzi „părintele autocefaliei”."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Melchisedec Ștefănescu",
+     "url": "https://en.wikipedia.org/wiki/Melchisedec_%C8%98tef%C4%83nescu",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Archbishop of Roman and Bacau hopes Bishop Melchisedec Ştefănescu will soon be canonized",
+     "url": "https://orthodoxtimes.com/archbishop-of-roman-and-bacau-hopes-bishop-melchisedec-stefanescu-will-soon-be-canonized/",
+     "kind": "church news"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Melchisedec (Mihail) Ștefănescu was born in Gârcina, near Piatra Neamț, on 15 February 1823 (Old Style; 27 February New Style)",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He came from a family of priests and studied at the Socola seminary and at the Kiev Theological Academy",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He supported the union of the Principalities as a deputy in the Ad hoc Divan",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He served as bishop of the Lower Danube and then as bishop of Roman until his death in 1892",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He was a historian who published many works and worked for the recognition of the autocephaly of the Romanian Orthodox Church",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "02-16",
+   "kind": "ro",
+   "year": 1968,
+   "title": "Se reînființează județele României",
+   "paragraphs": [
+    "La 16 februarie 1968 a fost adoptată Legea nr. 2 privind organizarea administrativă a teritoriului României. Prin ea s-a renunțat la regiunile și raioanele introduse după modelul sovietic, iar țara a fost împărțită din nou în județe, orașe și comune.",
+    "Harta trasată atunci a rămas, cu puține îndreptări făcute în anii care au urmat, temelia organizării de astăzi. Cele mai multe dintre județele pe care le cunoaștem, cu orașele lor de reședință, își au forma din acel an. Pentru mulți oameni, revenirea la vechiul nume de județ a însemnat și o întoarcere la o rânduială cunoscută din bătrâni."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Legea nr. 2/1968, republicată în 1981",
+     "url": "https://ro.wikisource.org/wiki/Legea_nr._2/1968,_republicat%C4%83_%C3%AEn_1981",
+     "kind": "primary source"
+    },
+    {
+     "id": "s2",
+     "title": "16 februarie",
+     "url": "https://ro.wikipedia.org/wiki/16_februarie",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "The Evolution of the Administrative and Territorial Organization of Cluj County between 1968 and 2006",
+     "url": "https://geografie.ubbcluj.ro/ccau/rsld/RSLD_2006/RSLD_2006_19.pdf",
+     "kind": "academic"
+    },
+    {
+     "id": "s4",
+     "title": "Counties of Romania",
+     "url": "https://en.wikipedia.org/wiki/Counties_of_Romania",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 16 February 1968 Law no. 2 on the administrative organization of the territory of Romania was adopted, restoring the county (județ)",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The law divided the territory into counties, towns and communes",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The regions and raions of the Soviet model were abandoned and replaced by counties",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The county organization set up in 1968 has remained, with only small later changes, the basis of the current administrative organization",
+     "sources": [
+      "s4",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "02-17",
+   "kind": "bor",
+   "year": 1918,
+   "title": "Moaștele Sfântului Dimitrie cel Nou, furate și aduse înapoi",
+   "paragraphs": [
+    "În noaptea de 16 spre 17 februarie 1918, pe când Bucureștiul se afla sub ocupație străină, în timpul Primului Război Mondial, racla cu moaștele Sfântului Cuvios Dimitrie cel Nou a fost luată din catedrala Mitropoliei. Un grup de soldați bulgari voia să o ducă dincolo de Dunăre.",
+    "Vestea a tulburat orașul, căci sfântul este socotit ocrotitorul Bucureștilor, iar moaștele sale fuseseră aduse aici în 1774, la sfârșitul unui război ruso-turc. Făptașii au fost prinși în scurt timp, iar racla a fost adusă înapoi la locul ei de cinste, pe Dealul Mitropoliei, unde credincioșii vin și astăzi să se închine."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "The theft of the relics of Saint Dimitri Basarabov from the Metropolitan Cathedral of Bucharest",
+     "url": "https://europecentenary.eu/the-theft-of-the-relics-of-saint-dimitri-basarabov-from-the-metropolitan-cathedral-of-bucharest-a-bizarre-incident-during-the-german-occupation/",
+     "kind": "history article"
+    },
+    {
+     "id": "s2",
+     "title": "Dimitrie cel Nou",
+     "url": "https://ro.wikipedia.org/wiki/Dimitrie_cel_Nou",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "In the night of 16 to 17 February 1918 the relics of Saint Dimitrie the New (Basarabov) were stolen from the Metropolitan Cathedral of Bucharest",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "At that time Bucharest was under occupation during the First World War",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "Bulgarian soldiers took the relics intending to carry them across the Danube",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "Saint Dimitrie the New is regarded as the patron saint of Bucharest",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The relics came to Bucharest in 1774, at the end of the Russian-Turkish war of 1768-1774",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The thieves were caught soon afterwards and the relics were returned to the Metropolitan church",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "02-18",
+   "kind": "bor",
+   "year": 1912,
+   "oldStyle": true,
+   "title": "Nicodim Munteanu este ales episcop al Hușilor",
+   "paragraphs": [
+    "La 18 februarie 1912, după calendarul de atunci, arhiereul Nicodim Munteanu a fost ales episcop al Hușilor, iar la 3 martie 1912 a fost înscăunat. Fiu al satului Pipirig din Neamț, el slujise ca vicar al Mitropoliei Moldovei, cu titlul de Băcăuanul, după ce condusese Seminarul „Sfântul Andrei” din Galați.",
+    "A cârmuit eparhia Hușilor mai bine de un deceniu, până la 31 decembrie 1923, când s-a retras la Mănăstirea Neamț. Acolo a fost stareț între 1924 și 1935. Drumul său avea să ducă apoi la scaunul de mitropolit al Moldovei, iar în 1939 la cel de patriarh al Bisericii Ortodoxe Române."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Nicodim Munteanu",
+     "url": "https://ro.wikipedia.org/wiki/Nicodim_Munteanu",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "NICODIM (Munteanu) (November 1936 – June 1937)",
+     "url": "https://mitropolia.md/en/nicodim-munteanu-november-1936-june-1937/",
+     "kind": "church"
+    },
+    {
+     "id": "s3",
+     "title": "Patriarch Nicodim Munteanu",
+     "url": "https://patriarhia.ro/en/history-of-the-romanian-orthodox-church/patriarchs-of-romania/patriarch-nicodim-munteanu/",
+     "kind": "church"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 18 February 1912 Nicodim Munteanu was elected bishop of Huși",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He was enthroned as bishop of Huși on 3 March 1912",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He was born in Pipirig, Neamț County",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "From 1909 he was vicar bishop of the Metropolis of Moldavia with the title Băcăuanul",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Before that he was director of the St Andrew Seminary in Galați",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "On 31 December 1923 he left the see of Huși and was abbot of Neamț Monastery from 1924 to 1935",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He later became Metropolitan of Moldavia and in 1939 Patriarch of the Romanian Orthodox Church",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "02-19",
+   "kind": "ro",
+   "year": 1876,
+   "title": "Se naște Constantin Brâncuși",
+   "paragraphs": [
+    "La 19 februarie 1876 s-a născut, în satul Hobița, Constantin Brâncuși. De la vârsta de șapte ani a păzit turma familiei și a învățat să cioplească lemnul, îndeletnicire care i-a rămas dragă toată viața.",
+    "A urmat Școala de Belle-Arte din București, apoi s-a stabilit la Paris, unde a lucrat cea mai mare parte a vieții. Sculpturile sale, cu forme simple și curate, l-au așezat printre marii înnoitori ai artei din vremea sa. Coloana fără sfârșit poartă în ea amintirea stâlpilor cioplați ai caselor țărănești. A murit la Paris în 1957."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Constantin Brâncuși",
+     "url": "https://en.wikipedia.org/wiki/Constantin_Br%C3%A2ncu%C8%99i",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Constantin Brancusi",
+     "url": "https://www.britannica.com/biography/Constantin-Brancusi",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Constantin Brâncuși was born on 19 February 1876 in Hobița",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "From the age of seven he herded the family flock and learned to carve wood",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He studied at the Bucharest School of Fine Arts and later lived and worked in Paris",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He is regarded as a pioneer of modern sculpture",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The Endless Column draws on Romanian peasant and folk forms",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He died in Paris in 1957",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "02-20",
+   "kind": "ro",
+   "year": 1880,
+   "title": "România stabilește relații diplomatice cu Germania și Franța",
+   "paragraphs": [
+    "La 20 februarie 1880, în timpul domniei lui Carol I, au fost stabilite relațiile diplomatice dintre România și Germania, iar în aceeași zi și cele dintre România și Franța. Pentru Germania, pasul a venit după Congresul de la Berlin și a însemnat recunoașterea independenței statului român.",
+    "Legătura cu Germania avea și o latură de familie, căci dinastia domnitoare a României se trăgea din ramura de Sigmaringen a casei de Hohenzollern. Relațiile începute atunci au trecut prin vremuri grele, dar astăzi cele două țări sunt partenere și aliate, membre ale Uniunii Europene și ale NATO."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Germany–Romania relations",
+     "url": "https://en.wikipedia.org/wiki/Germany%E2%80%93Romania_relations",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Participarea Ambasadei Germaniei la festivitățile de la Castelul Peleș",
+     "url": "https://rumaenien.diplo.de/ro-ro/vertretungen/botschaft/2648670-2648670",
+     "kind": "government"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Diplomatic relations between Romania and Germany were established on 20 February 1880",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "Relations between Romania and France were also established on 20 February 1880, during the reign of Carol I",
+     "sources": [
+      "s2",
+      "s1"
+     ]
+    },
+    {
+     "claim": "Germany recognized the independence of Romania following the Congress of Berlin",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The Romanian royal family had German ancestry, from the Sigmaringen branch of the Hohenzollern dynasty",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "Today the two countries are partners and allies, both members of the European Union and NATO",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "02-21",
+   "kind": "bor",
+   "year": 1920,
+   "title": "Gurie Grosu este ales arhiepiscop al Chișinăului",
+   "paragraphs": [
+    "La 21 februarie 1920, arhiereul Gurie Grosu a fost ales arhiepiscop titular al Chișinăului și Hotinului, după ce de la 1 ianuarie al aceluiași an conducea eparhia ca locțiitor. Înscăunarea lui a avut loc în 1921.",
+    "Născut în 1877 la Nimoreni, el învățase la Seminarul teologic din Chișinău și la Academia Teologică din Kiev. A pregătit pentru popor cărți de învățătură, între care un abecedar și o istorie sfântă a Vechiului și Noului Testament. Din 28 aprilie 1928 a fost mitropolit al Basarabiei și a păstorit până la 11 noiembrie 1936. A trecut la Domnul în 1943."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Gurie Grosu",
+     "url": "https://ro.wikipedia.org/wiki/Gurie_Grosu",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "GURIE (Grosu) 21.02.1920 – 11.11.1936",
+     "url": "https://mitropolia.md/en/gurie-grosu-21-02-1920-11-11-1936/",
+     "kind": "church"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 21 February 1920 Gurie Grosu was elected titular Archbishop of Chișinău and Hotin",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "From 1 January 1920 he had led the archdiocese as acting archbishop, and he was enthroned in 1921",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He was born on 1 January 1877 in Nimoreni",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He studied at the Theological Seminary in Chișinău and at the Theological Academy in Kiev",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He published a primer and a Sacred History of the Old and New Testament",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "From 28 April 1928 he was Metropolitan of Bessarabia, until his retirement on 11 November 1936",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He died in 1943",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "02-22",
+   "kind": "bor",
+   "year": 1708,
+   "oldStyle": true,
+   "title": "Antim Ivireanul ajunge mitropolit al Țării Românești",
+   "paragraphs": [
+    "La 22 februarie 1708, după calendarul de atunci, episcopul Antim al Râmnicului a fost ales mitropolit al Ungrovlahiei, în locul mitropolitului Teodosie, care se mutase la cele veșnice. Venit din Georgia, Antim slujea de ani buni în Țara Românească, în vremea domnitorului Constantin Brâncoveanu.",
+    "Om învățat, tipograf și predicator, el a condus tiparnița domnească din București și a lucrat și la Snagov, unde a fost egumen. A ajutat mult ca limba română să intre în slujbele Bisericii, iar predicile sale au fost adunate în „Didahii”, scrise într-o limbă română vie și frumoasă. La București a ridicat Mănăstirea Tuturor Sfinților, care îi poartă azi numele."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Romanian Museums and Collections Database – Antim Ivireanul",
+     "url": "https://ghidulmuzeelor.cimec.ro/idEN.asp?k=1",
+     "kind": "museum"
+    },
+    {
+     "id": "s2",
+     "title": "22 februarie",
+     "url": "https://ro.wikipedia.org/wiki/22_februarie",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "Anthimus of Iberia",
+     "url": "https://www.britannica.com/biography/Anthimus-of-Iberia",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s4",
+     "title": "Anthim the Iberian",
+     "url": "https://en.wikipedia.org/wiki/Anthim_the_Iberian",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 22 February 1708 Antim, bishop of Râmnic, became metropolitan of Ungro-Wallachia, succeeding Metropolitan Teodosie",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "Antim was of Georgian origin and had been bishop of Râmnic before becoming metropolitan",
+     "sources": [
+      "s3",
+      "s4",
+      "s1"
+     ]
+    },
+    {
+     "claim": "He served in Wallachia under Prince Constantin Brâncoveanu",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He headed the princely printing press in Bucharest and was abbot (egumen) of Snagov Monastery, where he set up a press",
+     "sources": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "claim": "He helped introduce the Romanian language into the services of the Church",
+     "sources": [
+      "s1",
+      "s4"
+     ]
+    },
+    {
+     "claim": "His sermons were collected in the Didahii",
+     "sources": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "claim": "He built the All Saints Monastery in Bucharest, later named the Antim Monastery",
+     "sources": [
+      "s3",
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "02-23",
+   "kind": "ro",
+   "year": 1919,
+   "title": "Se stinge George Pop de Băsești",
+   "paragraphs": [
+    "La 23 februarie 1919 a trecut la cele veșnice, în satul său natal, Băsești, George Pop de Băsești, unul dintre fruntașii românilor din Transilvania. Se născuse acolo la 1 august 1835. În 1872 fusese ales deputat în parlamentul de la Budapesta, iar din decembrie 1902 a condus Partidul Național Român.",
+    "La 1 decembrie 1918, la Alba Iulia, el a fost președintele Marii Adunări Naționale care a hotărât unirea Transilvaniei cu România. S-a stins la puțin timp după acea zi mare, la o vârstă înaintată, după o viață întreagă pusă în slujba neamului său. Oamenii din Ardeal îl numeau cu drag „badea Gheorghe”."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Gheorghe Pop de Băsești",
+     "url": "https://ro.wikipedia.org/wiki/Gheorghe_Pop_de_B%C4%83se%C8%99ti",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Gh. Pop de Băsești",
+     "url": "https://sites.google.com/gheorghepopdebasesti.ro/gheorghepopdebasestiro/home/gh-pop-de-b%C4%83se%C8%99ti",
+     "kind": "school"
+    },
+    {
+     "id": "s3",
+     "title": "Romanian Museums and Collections Database – George Pop de Băsești Memorial House",
+     "url": "https://ghidulmuzeelor.cimec.ro/idEN.asp?k=420",
+     "kind": "museum"
+    },
+    {
+     "id": "s4",
+     "title": "Gheorghe Pop de Băsești",
+     "url": "https://en.wikipedia.org/wiki/Gheorghe_Pop_de_B%C4%83se%C8%99ti",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "George Pop de Băsești died on 23 February 1919 at Băsești",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He was born on 1 August 1835",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "In 1872 he was elected deputy in the Budapest parliament",
+     "sources": [
+      "s2",
+      "s1"
+     ]
+    },
+    {
+     "claim": "From December 1902 he was president of the Romanian National Party",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "On 1 December 1918 he presided over the Great National Assembly of Alba Iulia",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He was affectionately called badea Gheorghe",
+     "sources": [
+      "s2",
+      "s4"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "02-24",
+   "kind": "ro",
+   "year": 1821,
+   "oldStyle": true,
+   "title": "Alexandru Ipsilanti dă la Iași proclamația revoluției grecești",
+   "paragraphs": [
+    "La 24 februarie 1821, după calendarul de atunci, Alexandru Ipsilanti, conducătorul Eteriei, a dat la Iași proclamația „Luptați pentru credință și patrie”, socotită actul oficial de început al revoluției grecești împotriva stăpânirii otomane. Cu puțin timp înainte trecuse Prutul și intrase în Moldova, căutând acolo sprijin pentru mișcarea sa.",
+    "Pentru câteva luni, Principatele Române au devenit astfel locul de pornire al luptei pentru libertatea Greciei. În același an, în Țara Românească, Tudor Vladimirescu își conducea propria mișcare, iar în acele săptămâni atât el, cât și Ipsilanti se îndreptau spre București. Proclamația de la Iași rămâne un moment în care istoria celor două popoare ortodoxe s-a împletit strâns."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Trei Ierarhi Monastery",
+     "url": "https://en.wikipedia.org/wiki/Trei_Ierarhi_Monastery",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "[1821-1833] The outbreak of the Revolution",
+     "url": "https://www.fhw.gr/chronos/12/en/1821_1833/enarxi/03.html",
+     "kind": "history foundation"
+    },
+    {
+     "id": "s3",
+     "title": "22 februarie",
+     "url": "https://ro.wikipedia.org/wiki/22_februarie",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s4",
+     "title": "23 februarie",
+     "url": "https://ro.wikipedia.org/wiki/23_februarie",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 24 February 1821 Alexander Ypsilantis issued in Iași the proclamation that began the Greek Revolution",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The proclamation was titled Fight for Faith and Country and is considered the official proclamation of the Greek Revolution",
+     "sources": [
+      "s2",
+      "s1"
+     ]
+    },
+    {
+     "claim": "Ypsilantis, leader of the Eteria, crossed the Prut into Moldavia shortly before",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "In 1821 Tudor Vladimirescu led a movement in Wallachia and was also heading to Bucharest at the same time as Ypsilantis",
+     "sources": [
+      "s2",
+      "s4"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "02-25",
+   "kind": "ro",
+   "year": 1856,
+   "title": "Se deschide Congresul de pace de la Paris",
+   "paragraphs": [
+    "La 25 februarie 1856 s-a deschis la Paris congresul de pace care avea să încheie Războiul Crimeii. La masa tratativelor au stat reprezentanții Franței, Marii Britanii, Rusiei, Austriei, Imperiului Otoman și ai Regatului Sardiniei, iar lucrările au durat până la 30 martie 1856, când s-a semnat tratatul.",
+    "Hotărârile de la Paris au contat mult pentru Moldova și Țara Românească. Protectoratul rusesc a fost înlăturat, iar cele două principate au fost puse sub ocrotirea marilor puteri europene. S-a hotărât totodată ca în fiecare dintre ele să se adune câte o adunare ad-hoc, care să arate ce organizare dorește țara. Din dezbaterile acestor adunări a crescut, pas cu pas, dorința de unire a celor două țări surori."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Congress of Paris (1856)",
+     "url": "https://en.wikipedia.org/wiki/Congress_of_Paris_(1856)",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Cronologia della Letteratura Rumena – 1856",
+     "url": "https://www.clrm.unifi.it/CMpro-v-p-713.html",
+     "kind": "university"
+    },
+    {
+     "id": "s3",
+     "title": "Paris, Congress and Treaty of 1856",
+     "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/paris-congress-and-treaty-1856",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s4",
+     "title": "Ad hoc Divan",
+     "url": "https://en.wikipedia.org/wiki/Ad_hoc_Divan",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "The Congress of Paris opened on 25 February 1856",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "It negotiated the end of the Crimean War",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "France, Great Britain, Russia, Austria, the Ottoman Empire and Piedmont-Sardinia were represented",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The Congress ended with the treaty signed on 30 March 1856",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The Russian protectorate over the Romanian Principalities was abolished",
+     "sources": [
+      "s2",
+      "s4"
+     ]
+    },
+    {
+     "claim": "Moldavia and Wallachia were placed under the guarantee and protection of the European powers",
+     "sources": [
+      "s2",
+      "s1"
+     ]
+    },
+    {
+     "claim": "Ad-hoc assemblies were established in each principality under the Treaty of Paris to express their wishes on their future organization",
+     "sources": [
+      "s2",
+      "s4"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "02-26",
+   "kind": "ro",
+   "year": 1891,
+   "oldStyle": true,
+   "title": "Se înființează Societatea Arhitecților Români",
+   "paragraphs": [
+    "La 26 februarie 1891, după calendarul de atunci, 24 de arhitecți s-au adunat și au hotărât întemeierea Societății Arhitecților Români. Era primul pas spre o breaslă unită a celor care proiectau clădirile țării, într-o vreme în care orașele românești își schimbau repede înfățișarea.",
+    "Printre întemeietori s-au aflat unii dintre cei mai cunoscuți arhitecți ai acelor ani, oameni care au dat Bucureștiului și altor orașe clădiri pe care le admirăm și astăzi. Tradiția acelei societăți este dusă mai departe în zilele noastre de Uniunea Arhitecților din România, care poartă grija moștenirii lăsate de înaintași."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Society of Romanian Architects and the Architect Profession",
+     "url": "https://arhitectura-1906.ro/en/2016/12/society-of-romanian-architects-and-the-architect-profession/",
+     "kind": "journal"
+    },
+    {
+     "id": "s2",
+     "title": "26 februarie",
+     "url": "https://ro.wikipedia.org/wiki/26_februarie",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "Union of Architects in Romania",
+     "url": "https://artsandculture.google.com/partner/union-of-architects-in-romania",
+     "kind": "institution"
+    },
+    {
+     "id": "s4",
+     "title": "Alexandru Săvulescu (architect)",
+     "url": "https://en.wikipedia.org/wiki/Alexandru_S%C4%83vulescu_(architect)",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 26 February 1891 the Society of Romanian Architects was founded",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The Society was set up by a group of 24 architects",
+     "sources": [
+      "s1",
+      "s4"
+     ]
+    },
+    {
+     "claim": "Its founders included prominent architects of the time",
+     "sources": [
+      "s4",
+      "s1"
+     ]
+    },
+    {
+     "claim": "The Union of Architects in Romania continues the traditions of the Society of Romanian Architects founded in 1891",
+     "sources": [
+      "s3",
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "02-27",
+   "kind": "bor",
+   "year": 1948,
+   "title": "Trece la Domnul Patriarhul Nicodim",
+   "paragraphs": [
+    "La 27 februarie 1948 a trecut la Domnul, la București, Patriarhul Nicodim Munteanu, cel de-al doilea patriarh pe care l-a avut Biserica noastră. Fusese întâistătător al Bisericii din 1939, prin anii grei ai războiului și ai începutului stăpânirii comuniste. Trupul său odihnește în Catedrala Patriarhală din București.",
+    "Venit pe lume în 1864, la Pipirig, el studiase teologia la Academia din Kiev și intrase în monahism la Mănăstirea Neamț în 1894. Om de carte, a lăsat o operă bogată de scrieri și traduceri, iar Academia Română l-a primit printre membrii săi de onoare."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Patriarch Nicodim of Romania",
+     "url": "https://en.wikipedia.org/wiki/Patriarch_Nicodim_of_Romania",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Patriarch Nicodim Munteanu",
+     "url": "https://patriarhia.ro/en/history-of-the-romanian-orthodox-church/patriarchs-of-romania/patriarch-nicodim-munteanu/",
+     "kind": "church"
+    },
+    {
+     "id": "s3",
+     "title": "Nicodim Munteanu",
+     "url": "https://ro.wikipedia.org/wiki/Nicodim_Munteanu",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s4",
+     "title": "NICODIM (Munteanu) (November 1936 – June 1937)",
+     "url": "https://mitropolia.md/en/nicodim-munteanu-november-1936-june-1937/",
+     "kind": "church"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Patriarch Nicodim Munteanu died on 27 February 1948 in Bucharest",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He was the second patriarch of the Romanian Orthodox Church",
+     "sources": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "claim": "He led the Romanian Orthodox Church as patriarch from 1939 until his death in 1948",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He was buried in the Patriarchal Cathedral in Bucharest",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He was born in 1864 in Pipirig",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He studied at the Kiev Theological Academy and became a monk at Neamț Monastery in 1894",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He was a translator and left a large body of writings and translations",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He was an honorary member of the Romanian Academy",
+     "sources": [
+      "s3",
+      "s4"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "02-28",
+   "kind": "ro",
+   "year": 1785,
+   "title": "Sfârșitul lui Horea și Cloșca la Alba Iulia",
+   "paragraphs": [
+    "La 28 februarie 1785, la Alba Iulia, Horea și Cloșca, conducătorii răscoalei țăranilor români din Transilvania, au fost executați în fața a câteva mii de țărani aduși să fie martori. Crișan, al treilea conducător, își luase viața în închisoare, înainte de ziua sentinței.",
+    "Răscoala izbucnise în toamna lui 1784 și se întinsese repede în mai multe comitate, din pricina greutăților îndurate de iobagi. Horea fusese de mai multe ori la curtea din Viena, ca să ducă plângerile oamenilor la împăratul Iosif al II-lea. Chiar în 1785, împăratul a desființat legarea iobagilor de pământ în Transilvania. Numele celor trei au rămas în amintirea românilor ca semn al dorului de dreptate."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Vasile Ursu Nicola",
+     "url": "https://en.wikipedia.org/wiki/Vasile_Ursu_Nicola",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Horea – Biographisches Lexikon zur Geschichte Südosteuropas",
+     "url": "https://www.biolex.ios-regensburg.de/BioLexViewview.php?ID=974",
+     "kind": "academic encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "Revolt of Horea, Cloșca, and Crișan",
+     "url": "https://en.wikipedia.org/wiki/Revolt_of_Horea,_Clo%C8%99ca,_and_Cri%C8%99an",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 28 February 1785 Horea and Cloșca were executed at Alba Iulia (Karlsburg)",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "Several thousand peasants were brought to witness the execution",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "Crișan had taken his own life in prison before the execution",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The revolt broke out in late 1784 and spread quickly over several counties of Transylvania",
+     "sources": [
+      "s3",
+      "s2"
+     ]
+    },
+    {
+     "claim": "Horea went several times to the imperial court in Vienna with delegations presenting the peasants grievances to Emperor Joseph II",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "In 1785 Joseph II abolished the serfs attachment to the soil in Transylvania",
+     "sources": [
+      "s3",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "02-29",
+   "kind": "bor",
+   "year": 2024,
+   "title": "Se înființează episcopii ortodoxe românești pentru Marea Britanie și Irlanda",
+   "paragraphs": [
+    "La 29 februarie 2024, Sfântul Sinod al Bisericii Ortodoxe Române, întrunit în ședință de lucru, a aprobat înființarea Episcopiei Ortodoxe Române a Irlandei și Islandei, cu sediul la Dublin, și a unei episcopii pentru românii din Marea Britanie, cu sediul la Londra. Amândouă țin de mitropolia românească a Europei Occidentale și Meridionale.",
+    "Hotărârea a venit în ajutorul celor mulți români care trăiesc, muncesc și învață în aceste țări, departe de casă. La 25 octombrie 2024, Sfântul Sinod l-a ales pe Preasfințitul Nectarie ca prim ierarh al Episcopiei Irlandei și Islandei. Astfel, parohiile românești de acolo au căpătat o rânduială bisericească mai apropiată de credincioșii lor."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Patriarch Daniel: Enthronement of first bishop of Romanian Orthodox Diocese of Ireland and Iceland",
+     "url": "https://agerpres.ro/economic/2025/01/15/x--1411865",
+     "kind": "news agency"
+    },
+    {
+     "id": "s2",
+     "title": "Historic Enthronement of the first Romanian Orthodox Bishop of Ireland and Iceland",
+     "url": "https://orthodoxtimes.com/historic-enthronement-of-the-first-romanian-orthodox-bishop-of-ireland-and-iceland/",
+     "kind": "church news"
+    },
+    {
+     "id": "s3",
+     "title": "Romanian Orthodox Church establishes dioceses for Romanians in UK and Ireland",
+     "url": "https://orthodoxtimes.com/romanian-orthodox-church-establishes-dioceses-for-romanians-in-uk-and-ireland/",
+     "kind": "church news"
+    },
+    {
+     "id": "s4",
+     "title": "Romanian Orthodox Archdiocese of Great Britain and Northern Ireland",
+     "url": "https://en.wikipedia.org/wiki/Romanian_Orthodox_Archdiocese_of_Great_Britain_and_Northern_Ireland",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "In its working session on 29 February 2024 the Holy Synod of the Romanian Orthodox Church approved the establishment of the Romanian Orthodox Diocese of Ireland and Iceland",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The Diocese of Ireland and Iceland has its headquarters in Dublin and is suffragan of the Romanian Orthodox Metropolis of Western and Southern Europe",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "In 2024 the Holy Synod also decided to establish a Romanian Orthodox diocese for Great Britain, based in London",
+     "sources": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "claim": "Both new dioceses belong to the Romanian Orthodox Metropolis of Western and Southern Europe",
+     "sources": [
+      "s3",
+      "s4",
+      "s1"
+     ]
+    },
+    {
+     "claim": "On 25 October 2024 the Holy Synod elected Bishop Nectarie as hierarch of the Diocese of Ireland and Iceland",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The new dioceses were created for the large Romanian diaspora living in these countries",
+     "sources": [
+      "s3",
+      "s4"
+     ]
+    }
+   ]
+  }
+ ]
+}

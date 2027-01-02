@@ -1,0 +1,265 @@
+{
+ "month": 12,
+ "events": [
+  {
+   "day": "12-01",
+   "kind": "ro",
+   "year": 1918,
+   "title": "Marea Unire de la Alba Iulia",
+   "paragraphs": [
+    "La 1 decembrie 1918, la Alba Iulia, delegații românilor din Transilvania, strânși în Marea Adunare Națională, au hotărât unirea acestor ținuturi cu Regatul României. Se împlinea astfel un dor purtat în rugăciune și în muncă de multe generații.",
+    "Pe tronul țării se aflau atunci Regele Ferdinand I și Regina Maria. După anii grei ai războiului, vestea a fost primită cu lacrimi de bucurie în sate și în orașe. Mulți dintre cei care au venit la adunare au făcut drumul cu greu, pe jos sau cu căruța, ca să fie de față la ceasul acela.",
+    "De atunci, ziua aceasta a rămas în inima românilor drept ziua Marii Uniri, iar astăzi este Ziua Națională a României. Este un prilej bun să-i pomenim în rugăciune pe toți cei care au trudit și s-au jertfit pentru ea."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "1 decembrie",
+     "url": "https://ro.wikipedia.org/wiki/1_decembrie",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Alba Iulia",
+     "url": "https://www.britannica.com/place/Alba-Iulia",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "The National Assembly in Alba Iulia on December 1st, 1918",
+     "url": "https://www.rri.ro/en/features-and-reports/rri-encyclopaedia/the-national-assembly-in-alba-iulia-on-december-1st-1918-id169434.html",
+     "kind": "institution"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 1 December 1918 the union of Transylvania with Romania was proclaimed at Alba Iulia",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The union was proclaimed by the Great National Assembly of the Romanians of Transylvania held at Alba Iulia",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "At that time Ferdinand I was King of Romania and Marie was Queen",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "12-07",
+   "kind": "bor",
+   "year": 2026,
+   "title": "Se târnosește noua Catedrală Episcopală din Giurgiu",
+   "paragraphs": [
+    "Luni, 7 decembrie 2026, a fost târnosită noua Catedrală Episcopală din Giurgiu, închinată Sfântului Mare Mucenic Gheorghe, Purtătorul de biruință. Sfințirea a avut loc în ziua în care Biserica îl cinstește pe Sfântul Ierarh Ambrozie al Mediolanului.",
+    "Episcopia Giurgiului este una dintre eparhiile tinere ale Bisericii noastre. Ea a luat ființă în anul 2000, iar din 2006 o păstorește Preasfințitul Părinte Ambrozie, primul ei episcop întronizat. Până acum, scaunul eparhiei s-a aflat în vechea biserică cu hramul Adormirea Maicii Domnului din oraș.",
+    "Noul locaș le dă credincioșilor din Giurgiu o casă de rugăciune mai încăpătoare și rămâne o mărturie a dăruirii tuturor celor care au ajutat, cu osteneala și cu banul lor, la ridicarea lui."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Episcopia Giurgiului (pagina principală)",
+     "url": "https://www.episcopiagiurgiului.ro/",
+     "kind": "church",
+     "readOnly": true
+    },
+    {
+     "id": "s2",
+     "title": "Dioceses Archives",
+     "url": "https://basilica.ro/en/category/dioceses/",
+     "kind": "church",
+     "readOnly": true
+    },
+    {
+     "id": "s3",
+     "title": "Ambrozie, Episcopul Giurgiului",
+     "url": "https://patriarhia.ro/sfantul-sinod/ambrozie-episcopul-giurgiului/",
+     "kind": "church",
+     "readOnly": true
+    },
+    {
+     "id": "s4",
+     "title": "Diocese of Giurgiu",
+     "url": "https://en.wikipedia.org/wiki/Diocese_of_Giurgiu",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "The new episcopal cathedral in Giurgiu was consecrated on Monday, 7 December 2026",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The new cathedral is dedicated to the Great Martyr George the Trophy-bearer",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The Diocese of Giurgiu was established in 2000 and Ambrozie became its first bishop in 2006",
+     "sources": [
+      "s4",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Until then the see of the diocese was the Dormition of the Theotokos Cathedral in Giurgiu",
+     "sources": [
+      "s4",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "12-13",
+   "kind": "bor",
+   "year": 2001,
+   "title": "Strasbourgul apără dreptul Mitropoliei Basarabiei de a sluji liber",
+   "paragraphs": [
+    "La 13 decembrie 2001, la Strasbourg, Curtea Europeană a Drepturilor Omului a pronunțat o hotărâre pe care o așteptau mulți credincioși: refuzul autorităților din Republica Moldova de a recunoaște Mitropolia Basarabiei, eparhie aflată în legătură cu Patriarhia Română, încălca libertatea religioasă și dreptul de a cere ocrotirea legii.",
+    "Mitropolia fusese reactivată în 1992, dar ani la rând nu a avut o existență legală. Preoții ei nu puteau sluji în liniște, iar credincioșii care țineau de ea au fost nu o dată supuși unor presiuni și intimidări, fără să poată cere sprijinul autorităților.",
+    "După această hotărâre, Mitropolia Basarabiei a primit până la urmă recunoașterea oficială și și-a putut continua slujirea în parohiile și mănăstirile ei. Pentru credincioși, ziua aceasta a rămas un semn că răbdarea și statornicia în credință nu rămân fără roadă."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Metropolitan Church of Bessarabia and Others v. Moldova, No. 45701/99, ECtHR (First Section), 13 December 2001",
+     "url": "https://www.lawpluralism.unimib.it/en/oggetti/351-metropolitan-church-of-bessarabia-and-others-v-moldova-no-45701-99-e-ct-hr-first-section-13-december-2001",
+     "kind": "university"
+    },
+    {
+     "id": "s2",
+     "title": "Protection for religious freedom after church banned from existence",
+     "url": "https://www.coe.int/en/web/impact-convention-human-rights/-/protection-for-religious-freedom-after-church-banned-from-existence",
+     "kind": "institution"
+    },
+    {
+     "id": "s3",
+     "title": "Metropolis of Bessarabia",
+     "url": "https://en.wikipedia.org/wiki/Metropolis_of_Bessarabia",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s4",
+     "title": "East European Constitutional Review, Constitution Watch: Moldova (Winter/Spring 2002)",
+     "url": "https://web.archive.org/web/20071113224009/http:/www.law.nyu.edu/eecr/vol11num1_2/constitutionwatch/moldova.html",
+     "kind": "university"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 13 December 2001 the European Court of Human Rights delivered its judgment in the case of the Metropolitan Church of Bessarabia against Moldova",
+     "sources": [
+      "s1",
+      "s4"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The Court found that the refusal to recognise the Metropolitan Church of Bessarabia violated freedom of religion and the right to an effective remedy",
+     "sources": [
+      "s1",
+      "s4",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The Metropolitan Church of Bessarabia is linked to the Romanian Patriarchate of Bucharest",
+     "sources": [
+      "s1",
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "claim": "The Metropolis of Bessarabia was reactivated in 1992",
+     "sources": [
+      "s3",
+      "s2"
+     ]
+    },
+    {
+     "claim": "Without recognition its priests could not hold services and its members were subjected to intimidation without protection from the authorities",
+     "sources": [
+      "s2",
+      "s4"
+     ]
+    },
+    {
+     "claim": "After the judgment the Metropolis of Bessarabia obtained official registration in Moldova",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "12-14",
+   "kind": "ro",
+   "year": 1955,
+   "title": "România devine membră a Organizației Națiunilor Unite",
+   "paragraphs": [
+    "La 14 decembrie 1955, România a fost primită în Organizația Națiunilor Unite. În aceeași zi au intrat în organizație și alte state europene, între care vecinele noastre Bulgaria și Ungaria, precum și Austria, Finlanda, Irlanda și Italia.",
+    "Tot atunci și-au ocupat locul printre membri și câteva țări din Asia și din nordul Africii, cum ar fi Cambodgia, Iordania, Laosul, Libia și Nepalul.",
+    "De atunci, țara noastră are glas în Adunarea Generală, alături de celelalte națiuni ale lumii, acolo unde se discută despre pace, despre sănătate, despre școală și despre ajutorul dat celor aflați în necaz."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "14 decembrie",
+     "url": "https://ro.wikipedia.org/wiki/14_decembrie",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Member States",
+     "url": "https://www.un.org/en/about-us/member-states",
+     "kind": "institution"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Romania was admitted to the United Nations on 14 December 1955",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "Austria, Bulgaria, Finland, Hungary, Ireland and Italy were admitted to the United Nations on the same day",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "Cambodia, Jordan, Laos, Libya and Nepal were also admitted to the United Nations on that day",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  }
+ ]
+}
