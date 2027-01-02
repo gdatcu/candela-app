@@ -1,0 +1,1191 @@
+{
+ "month": 1,
+ "events": [
+  {
+   "day": "01-16",
+   "kind": "ro",
+   "year": 1920,
+   "title": "Prima întrunire a Consiliului Societății Națiunilor",
+   "paragraphs": [
+    "La 16 ianuarie 1920, la Paris, Consiliul Societății Națiunilor s-a adunat pentru întâia oară. Organizația se născuse după Primul Război Mondial, cu nădejdea ca statele să-și rezolve de acum neînțelegerile prin dialog, nu prin arme. Pactul care o întemeia fusese așezat chiar la începutul Tratatului de la Versailles, semnat la 28 iunie 1919.",
+    "Pentru români, numele cel mai strâns legat de această instituție este al diplomatului Nicolae Titulescu, care a fost vreme îndelungată reprezentantul permanent al țării pe lângă Societate. Delegații celorlalte state l-au ales de două ori, în 1930 și în 1931, președinte al Adunării Generale, semn al prețuirii de care se bucura glasul lui în lume."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Liga Națiunilor",
+     "url": "https://ro.wikipedia.org/wiki/Liga_Na%C8%9Biunilor",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Foreign Relations of the United States, 1920, vol. I, document 16",
+     "url": "https://history.state.gov/historicaldocuments/frus1920v01/d16",
+     "kind": "archive"
+    },
+    {
+     "id": "s3",
+     "title": "Nicolae Titulescu",
+     "url": "https://en.wikipedia.org/wiki/Nicolae_Titulescu",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s4",
+     "title": "Nicolae Titulescu (Encyclopedia of World Biography)",
+     "url": "https://www.encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/nicolae-titulescu",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "The Council of the League of Nations held its first meeting in Paris on 16 January 1920",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The League of Nations was created after the First World War with the aim of keeping peace among nations",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The Covenant of the League was part of the Treaty of Versailles, signed on 28 June 1919",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "Nicolae Titulescu was Romania's permanent representative to the League of Nations",
+     "sources": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "claim": "Titulescu was twice elected president of the League's General Assembly, in 1930 and 1931",
+     "sources": [
+      "s3",
+      "s4"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "01-17",
+   "kind": "ro",
+   "year": 1936,
+   "title": "Se stinge din viață scriitorul Mateiu I. Caragiale",
+   "paragraphs": [
+    "La 17 ianuarie 1936 a murit la București scriitorul Mateiu I. Caragiale, primul fiu al marelui dramaturg Ion Luca Caragiale. Se născuse tot în București, în 1885, iar în anii tinereții a călătorit prin mai multe țări ale Europei apusene, unde și-a format un gust artistic ales.",
+    "Opera sa cea mai cunoscută este romanul „Craii de Curtea-Veche”, tipărit în 1929. Într-o limbă lucrată cu migală și cu o melancolie gravă, cartea înfățișează lumea unor urmași ai vechilor familii boierești, oameni care își trăiau zilele în petreceri și în amintirea strămoșilor. Criticii l-au prețuit pe autor ca pe un stilist desăvârșit al prozei românești."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Mateiu Caragiale",
+     "url": "https://ro.wikipedia.org/wiki/Mateiu_Caragiale",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Mateiu Caragiale",
+     "url": "https://en.wikipedia.org/wiki/Mateiu_Caragiale",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "CARAGIALE, Matei I. (Enciclopedia Italiana)",
+     "url": "https://www.treccani.it/enciclopedia/matei-i-caragiale_(Enciclopedia-Italiana)/",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Mateiu I. Caragiale died in Bucharest on 17 January 1936",
+     "sources": [
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He was the first son of the playwright Ion Luca Caragiale",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He was born in Bucharest in 1885",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "In his youth he travelled in Western Europe",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "His best-known work is the novel Craii de Curtea-Veche, published in 1929",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The novel portrays idle, pleasure-seeking descendants of old boyar families",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Critics regard him as a consummate stylist of Romanian prose",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "01-19",
+   "kind": "bor",
+   "year": 1629,
+   "oldStyle": true,
+   "title": "Trece la Domnul mitropolitul Anastasie Crimca",
+   "paragraphs": [
+    "La 19 ianuarie 1629 (data se socotește după calendarul de atunci) s-a săvârșit din viață Anastasie Crimca, mitropolitul Moldovei. Fiu al unui negustor din Suceava, el ajunsese în scaunul mitropolitan în 1608 și a păstorit până la moarte, cu o scurtă întrerupere între 1617 și 1619.",
+    "Numele lui rămâne legat de Mănăstirea Dragomirna, pe care a ctitorit-o în 1609. Om cu dar de artist, a scris el însuși și a împodobit cu miniaturi cărți de slujbă, iar în unele dintre ele și-a zugrăvit chiar chipul. Tot el a ridicat la Suceava un spital, cel dintâi așezământ de acest fel atestat într-un oraș al Moldovei. Trupul său se odihnește la Dragomirna, în biserica pe care a înălțat-o."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Anastasie Crimca",
+     "url": "https://ro.wikipedia.org/wiki/Anastasie_Crimca",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Anastasie Crimca (OrthodoxWiki)",
+     "url": "https://ro.orthodoxwiki.org/Anastasie_Crimca",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "Archbishop of Suceava reveals intention to canonise local saints",
+     "url": "https://orthodoxtimes.com/archbishop-of-suceava-reveals-intention-to-canonise-local-saints/",
+     "kind": "news"
+    },
+    {
+     "id": "s4",
+     "title": "The Bell of Anastasie Crimca (Princeton University, Mapping Eastern Europe)",
+     "url": "https://mappingeasterneurope.princeton.edu/item/the-bell-of-anastasie-crimca.html",
+     "kind": "university"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Metropolitan Anastasie Crimca of Moldavia died on 19 January 1629",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He was the son of a merchant from Suceava",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He became metropolitan of Moldavia in 1608 and served until 1629, with an interruption between 1617 and 1619",
+     "sources": [
+      "s1",
+      "s4"
+     ]
+    },
+    {
+     "claim": "He founded Dragomirna Monastery in 1609",
+     "sources": [
+      "s4",
+      "s1"
+     ]
+    },
+    {
+     "claim": "He himself copied and illuminated liturgical manuscripts, some of which include his own portrait",
+     "sources": [
+      "s4",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He founded a hospital in Suceava, the first such institution attested in a town of Moldavia",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He is buried at Dragomirna Monastery",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "01-20",
+   "kind": "bor",
+   "year": 1818,
+   "title": "Trece la Domnul preotul cărturar Dimitrie Țichindeal",
+   "paragraphs": [
+    "La 20 ianuarie 1818 s-a stins, într-un spital din Timișoara, preotul Dimitrie Țichindeal, cărturar al Banatului. Era fiu de preot și se născuse pe la 1775 în satul Becicherecu Mic; a slujit el însuși ca preot, fiind în același timp și învățător.",
+    "Când s-a deschis la Arad, în 1812, Preparandia, cea dintâi școală românească pentru pregătirea învățătorilor, Țichindeal a fost chemat să predea acolo, iar numele lui a rămas legat de începuturile acestei școli. În 1817, grav bolnav, a fost adus la un spital din Timișoara, unde s-a stins la numai 43 de ani."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Dimitrie Țichindeal",
+     "url": "https://ro.wikipedia.org/wiki/Dimitrie_%C8%9Aichindeal",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Journal Plus Education, Aurel Vlaicu University of Arad (article on Dimitrie Țichindeal and the Preparandia)",
+     "url": "https://uav.ro/jour/index.php/jpe/article/download/910/971",
+     "kind": "university"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "The priest Dimitrie Țichindeal died in a hospital in Timișoara on 20 January 1818",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He was the son of a priest and was born around 1775 in Becicherecu Mic",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He served as a priest and also as a teacher",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "In 1812 he became a teacher at the Preparandia in Arad, the first Romanian school for training teachers",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He fell seriously ill in 1817, was taken to hospital in Timișoara and died there aged 43",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "01-21",
+   "kind": "bor",
+   "year": 1991,
+   "title": "Trece la Domnul Maica Alexandra, fosta principesă Ileana",
+   "paragraphs": [
+    "La 21 ianuarie 1991 a trecut la Domnul, în Statele Unite, Maica Alexandra, pe care românii o cunoscuseră ca principesa Ileana. Născută la București în 1909, era fiica cea mică a regelui Ferdinand și a reginei Maria. În anii Primului Război Mondial își însoțise mama prin spitale, la căpătâiul soldaților răniți.",
+    "În 1967 a primit tunderea în monahism, cu numele Alexandra, și a întemeiat la Ellwood City, în Pennsylvania, Mănăstirea Schimbarea la Față, gândită ca un loc de rugăciune pentru femeile ortodoxe din America, de orice neam. A apucat să revadă România în 1990. Pe piatra ei de mormânt, din cimitirul mănăstirii, stau scrise cuvintele Apostolului: „Nimeni dintre noi nu trăiește pentru sine și nimeni nu moare pentru sine.”"
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Ileana a României",
+     "url": "https://ro.wikipedia.org/wiki/Ileana_a_Rom%C3%A2niei",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Remembering Mother Alexandra (Orthodox Church in America)",
+     "url": "https://www.oca.org/news/headline-news/remembering-mother-alexandra",
+     "kind": "church"
+    },
+    {
+     "id": "s3",
+     "title": "Our Foundress (Orthodox Monastery of the Transfiguration)",
+     "url": "https://www.orthodoxmonasteryellwoodcity.org/about/foundress",
+     "kind": "church"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Mother Alexandra, the former Princess Ileana of Romania, died on 21 January 1991",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "She was born in Bucharest in 1909, the youngest daughter of King Ferdinand and Queen Marie",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "During the First World War she visited wounded soldiers in hospitals together with her mother",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "In 1967 she was tonsured a nun with the name Alexandra and established the Orthodox Monastery of the Transfiguration in Ellwood City, Pennsylvania",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The monastery was meant for American Orthodox women of all ethnic backgrounds",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "She visited Romania again in 1990",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "She is buried in the monastery cemetery, and her gravestone bears the verse \"None of us lives to himself and none of us dies to himself\"",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "01-22",
+   "kind": "ro",
+   "year": 1862,
+   "oldStyle": true,
+   "title": "Primul guvern comun al Principatelor Unite",
+   "paragraphs": [
+    "La 22 ianuarie 1862, zi socotită după calendarul de atunci, Barbu Catargiu a devenit prim-ministru, în fruntea celui dintâi guvern comun al Moldovei și al Țării Românești. Cele două principate aveau același domnitor, pe Alexandru Ioan Cuza, încă din 1859, iar acum pășeau împreună și în cârmuirea de fiecare zi.",
+    "Catargiu a condus guvernul până la 8 iunie 1862. Pentru istoria țării, ziua rămâne începutul unei administrații unice, urmarea firească a dublei alegeri de la 1859, când Cuza fusese ales domn mai întâi în Moldova și apoi în Țara Românească."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Barbu Catargiu cabinet",
+     "url": "https://en.wikipedia.org/wiki/Barbu_Catargiu_cabinet",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Prime Ministers in history (Government of Romania)",
+     "url": "https://gov.ro/en/prime-ministers-in-history",
+     "kind": "government"
+    },
+    {
+     "id": "s3",
+     "title": "Alexandru Ioan Cuza (Britannica)",
+     "url": "https://www.britannica.com/biography/Alexandru-Ioan-Cuza",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s4",
+     "title": "United Principalities of Moldavia and Wallachia",
+     "url": "https://en.wikipedia.org/wiki/United_Principalities_of_Moldavia_and_Wallachia",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 22 January 1862 (old style) Barbu Catargiu became prime minister, heading the first government of the united principalities of Moldavia and Wallachia",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "In 1859 Alexandru Ioan Cuza was elected prince first of Moldavia and then of Wallachia, becoming ruler of both principalities",
+     "sources": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "claim": "Barbu Catargiu led the government until 8 June 1862",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "01-23",
+   "kind": "bor",
+   "year": 1873,
+   "title": "Se înființează Mitropolia Bucovinei",
+   "paragraphs": [
+    "La 23 ianuarie 1873, printr-un decret al Curții de la Viena, Episcopia ortodoxă a Cernăuților a fost ridicată la rangul de arhiepiscopie și mitropolie, sub numele de Mitropolia Bucovinei și Dalmației. Bucovina trecuse sub stăpânire habsburgică în secolul al XVIII-lea, iar scaunul episcopilor ei fusese mutat de la Rădăuți la Cernăuți încă de pe la 1781.",
+    "Primul mitropolit a fost Eugenie Hacman, vechiul episcop al Bucovinei, care însă a trecut la cele veșnice chiar în martie 1873. Pentru noua mitropolie s-a înălțat la Cernăuți, între 1864 și 1882, o reședință impunătoare, după planurile arhitectului ceh Josef Hlávka. Clădirile ei adăpostesc astăzi universitatea din Cernăuți."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Mitropolia Bucovinei",
+     "url": "https://ro.wikipedia.org/wiki/Mitropolia_Bucovinei",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "The Residence of Bukovyna and Dalmatia Metropolitans in Chernivtsi (UNESCO nomination file)",
+     "url": "https://whc.unesco.org/uploads/nominations/1330.pdf",
+     "kind": "heritage"
+    },
+    {
+     "id": "s3",
+     "title": "L. N. Leuștean, Eastern Orthodoxy and national indifference in Habsburg Bukovina, 1774–1873 (Aston University)",
+     "url": "https://publications.aston.ac.uk/id/eprint/32953/1/Leustean_2017_Nations_and_Nationalism.pdf",
+     "kind": "university"
+    },
+    {
+     "id": "s4",
+     "title": "Residence of Bukovinian and Dalmatian Metropolitans",
+     "url": "https://en.wikipedia.org/wiki/Residence_of_Bukovinian_and_Dalmatian_Metropolitans",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "The Metropolis of Bukovina and Dalmatia was established by decision of the Viennese court on 23 January 1873",
+     "sources": [
+      "s2",
+      "s3",
+      "s1"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The Orthodox bishopric of Chernivtsi was raised to the rank of archbishopric and metropolis",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "Bukovina came under Habsburg rule in the 18th century",
+     "sources": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "claim": "The seat of the bishops had been moved from Rădăuți to Chernivtsi around 1781",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The first metropolitan was the former bishop Eugenie Hacman, who died in March 1873",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The metropolitan residence in Chernivtsi was built between 1864 and 1882 to the designs of the Czech architect Josef Hlávka",
+     "sources": [
+      "s4",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The residence now houses Chernivtsi University",
+     "sources": [
+      "s4",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "01-24",
+   "kind": "ro",
+   "year": 1859,
+   "oldStyle": true,
+   "title": "Unirea Principatelor Române",
+   "paragraphs": [
+    "La 24 ianuarie 1859, după calendarul de atunci, Adunarea electivă a Țării Românești l-a ales domn pe Alexandru Ioan Cuza, pe care Moldova îl alesese deja în aceeași lună. Astfel, cele două țări surori au ajuns sub un singur domnitor, iar unirea lor a devenit un fapt împlinit.",
+    "Ședința s-a ținut la București, pe Dealul Mitropoliei, într-o clădire a Mitropoliei. Dubla alegere a fost cel dintâi pas spre statul român unitar, iar oamenii din ambele țări au primit-o cu mare bucurie. Trei ani mai târziu, cele două principate s-au contopit într-un singur stat, care a primit numele de România."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Unirea Principatelor Române",
+     "url": "https://ro.wikipedia.org/wiki/Unirea_Principatelor_Rom%C3%A2ne",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Patriarch Daniel prays for Romania’s national unity (Pravmir)",
+     "url": "https://www.pravmir.com/patriarch-daniel-prays-for-romania-s-national-unity-peaceful-coexistence-and-dignified-cooperation-with-other-peoples/",
+     "kind": "news"
+    },
+    {
+     "id": "s3",
+     "title": "Alexandru Ioan Cuza (Britannica)",
+     "url": "https://www.britannica.com/biography/Alexandru-Ioan-Cuza",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s4",
+     "title": "Dealul Mitropoliei",
+     "url": "https://en.wikipedia.org/wiki/Dealul_Mitropoliei",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 24 January 1859 the Elective Assembly of Wallachia elected Alexandru Ioan Cuza, already prince of Moldavia, as its prince",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "Cuza had been elected prince of Moldavia earlier in January 1859",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The double election united the two principalities under one prince",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The assembly met in Bucharest on Metropolitan Hill, in a building of the Metropolis",
+     "sources": [
+      "s2",
+      "s4"
+     ]
+    },
+    {
+     "claim": "The union of 1859 was the first step towards the unified Romanian state",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The election of Cuza was greeted with great joy and acclaim by the people of both principalities",
+     "sources": [
+      "s2",
+      "s4"
+     ]
+    },
+    {
+     "claim": "In 1862 the two principalities were united into one state, officially called Romania",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "01-25",
+   "kind": "ro",
+   "year": 1902,
+   "oldStyle": true,
+   "title": "Manuscrisele lui Eminescu ajung la Academia Română",
+   "paragraphs": [
+    "La 25 ianuarie 1902, după calendarul de atunci, criticul Titu Maiorescu a dăruit Academiei Române manuscrisele lui Mihai Eminescu: 46 de volume, cu aproape 14.000 de pagini scrise de mâna poetului. Eminescu se stinsese din viață la București în 1889, dar lucrarea lui trăia mai departe în aceste caiete.",
+    "Maiorescu îl cunoscuse pe poet din anii societății Junimea de la Iași, pe care o conducea alături de alți cărturari și în a cărei revistă, „Convorbiri literare”, Eminescu și-a publicat multe dintre poezii. Prin darul de atunci, foile în care poetul își scria și își îndrepta versurile au ajuns în grija Academiei. Astfel a fost păstrată mărturia muncii celui socotit cel mai însemnat poet modern al românilor."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Mihai Eminescu",
+     "url": "https://en.wikipedia.org/wiki/Mihai_Eminescu",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Mihai Eminescu's manuscripts (Romanian Academy Library)",
+     "url": "https://old.biblacad.ro/eng_Eminescu.html",
+     "kind": "library"
+    },
+    {
+     "id": "s3",
+     "title": "Mihail Eminescu (Britannica)",
+     "url": "https://www.britannica.com/biography/Mihail-Eminescu",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s4",
+     "title": "Mihai Eminescu (Radio Romania International, RRI Encyclopaedia)",
+     "url": "https://www.rri.ro/en/features-and-reports/rri-encyclopaedia/mihai-eminescu-id168786.html",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 25 January 1902 Titu Maiorescu gave Mihai Eminescu's manuscripts to the Romanian Academy",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The manuscripts comprise 46 volumes with about 14,000 pages",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "Eminescu died in Bucharest in 1889",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Titu Maiorescu was one of the leaders of the Junimea society of Iași",
+     "sources": [
+      "s1",
+      "s4"
+     ]
+    },
+    {
+     "claim": "Many of Eminescu's poems were published in Convorbiri literare, the journal of the Junimea society",
+     "sources": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "claim": "Eminescu is regarded as the foremost modern Romanian poet",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "01-26",
+   "kind": "ro",
+   "year": 1699,
+   "title": "Se încheie Pacea de la Karlowitz",
+   "paragraphs": [
+    "La 26 ianuarie 1699, la Karlowitz (astăzi Sremski Karlovci, în Serbia), Imperiul Otoman a semnat pacea cu statele Ligii Sfinte: Austria, Polonia, Veneția și Rusia. Se încheia astfel lungul război purtat între 1683 și 1699, în care Poarta pierduse multe dintre stăpânirile ei europene.",
+    "Pentru români, tratatul a avut urmări adânci. Transilvania a trecut de sub suzeranitatea Porții sub stăpânirea Casei de Austria, în vreme ce Banatul Timișoarei a mai rămas, pentru o vreme, în mâinile turcilor. Pacea a micșorat mult puterea otomană în centrul și în răsăritul Europei, iar Austria a devenit de atunci puterea cea mai însemnată din această parte a continentului."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Treaty of Karlowitz",
+     "url": "https://en.wikipedia.org/wiki/Treaty_of_Karlowitz",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Treaty of Carlowitz (Britannica)",
+     "url": "https://www.britannica.com/event/Treaty-of-Carlowitz",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "The Treaty of Karlowitz was signed on 26 January 1699",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "It was signed at Karlowitz, today Sremski Karlovci in Serbia",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "It ended the war of 1683–1699 between the Ottoman Empire and the Holy League of Austria, Poland, Venice and Russia",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "Transylvania passed from Ottoman suzerainty to Austrian rule",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The Ottomans kept the Banat of Temesvár (Timișoara)",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The treaty greatly reduced Ottoman power in central and east-central Europe",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "After the treaty Austria became the dominant power in east-central Europe",
+     "sources": [
+      "s2",
+      "s1"
+     ]
+    },
+    {
+     "claim": "In this war the Ottomans suffered major territorial losses in Europe",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "01-27",
+   "kind": "bor",
+   "year": 1708,
+   "oldStyle": true,
+   "title": "Trece la Domnul mitropolitul Teodosie al Țării Românești",
+   "paragraphs": [
+    "Pe 27 ianuarie 1708 (după calendarul de atunci) a adormit întru Domnul mitropolitul Teodosie al Țării Românești. El păstorise Biserica acestei țări în două rânduri: între 1668 și 1672 și apoi din 1679 până la sfârșitul vieții, aproape trei decenii fără întrerupere.",
+    "Sub cârmuirea lui a sporit mult tipărirea cărților bisericești, iar lucrarea cea mai de seamă a acestei strădanii a fost Biblia de la București, apărută în 1688. A sprijinit folosirea limbii române în viața Bisericii. La o zi după moartea lui, pe 28 ianuarie 1708, soborul ierarhilor și al boierilor l-a ales urmaș pe episcopul Antim al Râmnicului, viitorul Sfânt Ierarh Mucenic Antim Ivireanul."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Teodosie, Mitropolit al Ungrovlahiei",
+     "url": "https://ro.wikipedia.org/wiki/Teodosie,_Mitropolit_al_Ungrovlahiei",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Teodosie al Țării Românești (OrthodoxWiki)",
+     "url": "https://ro.orthodoxwiki.org/Teodosie_al_%C8%9A%C4%83rii_Rom%C3%A2ne%C8%99ti",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "Antim Ivireanul (OrthodoxWiki)",
+     "url": "https://ro.orthodoxwiki.org/Antim_Ivireanul",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s4",
+     "title": "Antim Ivireanul",
+     "url": "https://ro.wikipedia.org/wiki/Antim_Ivireanul",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Metropolitan Teodosie of Wallachia died on 27 January 1708 (old style)",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He was metropolitan of Wallachia twice, in 1668–1672 and from 1679 until his death in 1708",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "Under his leadership church printing flourished, culminating in the Bucharest Bible of 1688",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He supported the use of the Romanian language in church life",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "On 28 January 1708 the assembly of hierarchs and boyars elected Bishop Antim of Râmnic as his successor",
+     "sources": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "claim": "Antim Ivireanul is venerated as a saint by the Romanian Orthodox Church",
+     "sources": [
+      "s3",
+      "s4"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "01-28",
+   "kind": "bor",
+   "year": 1973,
+   "title": "Teoctist Arăpașu este ales mitropolit al Olteniei",
+   "paragraphs": [
+    "La 28 ianuarie 1973, episcopul Teoctist al Aradului a primit votul pentru scaunul de arhiepiscop al Craiovei și de mitropolit al Olteniei. A fost înscăunat la Craiova pe 25 februarie același an, în catedrala mitropolitană, de patriarhul Justinian Marina.",
+    "Viitorul patriarh se născuse la 7 februarie 1915 în satul Tocileni, din județul Botoșani, într-o familie credincioasă cu mulți copii. Tânăr fiind, a îmbrăcat haina monahală la Mănăstirea Bistrița, în 1935. După anii petrecuți în Oltenia, a fost ales în 1977 mitropolit al Moldovei, iar în 1986 patriarh al Bisericii Ortodoxe Române, slujire pe care a purtat-o până la trecerea sa la Domnul, în 2007."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Patriarch Teoctist Arăpașu (Romanian Patriarchate)",
+     "url": "https://patriarhia.ro/en/history-of-the-romanian-orthodox-church/patriarchs-of-romania/patriarch-teoctist-arapasu/",
+     "kind": "church"
+    },
+    {
+     "id": "s2",
+     "title": "Teoctist Arăpașu",
+     "url": "https://ro.wikipedia.org/wiki/Teoctist_Ar%C4%83pa%C8%99u",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "Teoctist Arăpașu (OrthodoxWiki)",
+     "url": "https://ro.orthodoxwiki.org/Teoctist_Ar%C4%83pa%C8%99u",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 28 January 1973 Bishop Teoctist of Arad was elected Archbishop of Craiova and Metropolitan of Oltenia",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He was enthroned at Craiova on 25 February 1973 by Patriarch Justinian Marina",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He was born on 7 February 1915 in Tocileni, Botoșani County, into a pious family with many children",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He became a monk at Bistrița Monastery in 1935",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "In 1977 he was elected Metropolitan of Moldavia",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "In 1986 he was elected Patriarch of the Romanian Orthodox Church and served until his death in 2007",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "01-29",
+   "kind": "ro",
+   "year": 1854,
+   "title": "Se naște inventatorul Alexandru Ciurcu",
+   "paragraphs": [
+    "La 29 ianuarie 1854 s-a născut la Șercaia Alexandru Ciurcu, ziarist și inventator. A studiat dreptul la Universitatea din Viena, dar, în paralel, a urmat și cursuri tehnice, căci mecanica și invențiile îl atrăgeau deopotrivă.",
+    "Stabilit la Paris, a lucrat împreună cu ziaristul francez Just Buisson la un motor cu reacție. La 13 august 1886, o barcă pusă în mișcare de acest motor a înaintat pe Sena, împotriva curentului, fiind printre cele dintâi ambarcațiuni purtate astfel. Încercările au fost însă primejdioase: în decembrie 1886, un al doilea motor a explodat, iar Buisson și-a pierdut viața. Ciurcu a scăpat cu viață și s-a stins la București, în 1922."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Alexandru Ciurcu",
+     "url": "https://ro.wikipedia.org/wiki/Alexandru_Ciurcu",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Alexandru Ciurcu",
+     "url": "https://en.wikipedia.org/wiki/Alexandru_Ciurcu",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "Alexandru N. Ciurcu (Early Aviators)",
+     "url": "https://www.earlyaviators.com/eciurcu.htm",
+     "kind": "history"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Alexandru Ciurcu was born on 29 January 1854 in Șercaia",
+     "sources": [
+      "s1",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He was a journalist and inventor",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He studied law at the University of Vienna and also took technical courses",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "In Paris he built a reaction engine together with the French journalist Just Buisson",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "On 13 August 1886 their engine powered a boat on the Seine, against the current",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "In December 1886 a second engine exploded during a test, killing Just Buisson; Ciurcu survived",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Ciurcu died in Bucharest in 1922",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Their boat was among the first to be driven by a reaction engine",
+     "sources": [
+      "s3",
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "01-30",
+   "kind": "ro",
+   "year": 1920,
+   "title": "Încep relațiile diplomatice dintre România și Cehoslovacia",
+   "paragraphs": [
+    "La 30 ianuarie 1920, Bohumil Čermák, primul trimis al Cehoslovaciei la București, și-a prezentat scrisorile de acreditare. Partea română socotește această zi drept începutul relațiilor diplomatice dintre cele două țări.",
+    "Legăturile dintre ele au fost întărite curând: la 23 aprilie 1921, miniștrii de externe Take Ionescu și Edvard Beneš au semnat la București un tratat de alianță, care prevedea ajutor reciproc. Împreună cu Regatul sârbilor, croaților și slovenilor, cele două state au alcătuit apoi Mica Înțelegere, alianța lor din perioada dintre cele două războaie mondiale."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "History of Czech-Romanian relations (Embassy of the Czech Republic in Bucharest)",
+     "url": "https://mzv.gov.cz/bucharest/en/bilateral_relations/history_of_czech_romanian_relations.html",
+     "kind": "government"
+    },
+    {
+     "id": "s2",
+     "title": "Romania–Slovakia relations",
+     "url": "https://en.wikipedia.org/wiki/Romania%E2%80%93Slovakia_relations",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "Little Entente",
+     "url": "https://en.wikipedia.org/wiki/Little_Entente",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 30 January 1920 Bohumil Čermák, the first Czechoslovak envoy to Bucharest, presented his credentials; Romania regards this day as the start of diplomatic relations between the two countries",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "On 23 April 1921 the foreign ministers Take Ionescu and Edvard Beneš signed in Bucharest a Czechoslovak-Romanian alliance treaty providing for mutual assistance",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Together with the Kingdom of Serbs, Croats and Slovenes, Romania and Czechoslovakia formed the Little Entente in the interwar period",
+     "sources": [
+      "s2",
+      "s1"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "01-31",
+   "kind": "bor",
+   "year": 2011,
+   "title": "Trece la Domnul mitropolitul Bartolomeu Anania",
+   "paragraphs": [
+    "La 31 ianuarie 2011 a trecut la cele veșnice, la Cluj-Napoca, mitropolitul Bartolomeu Anania, arhipăstorul Clujului. Născut la 18 martie 1921 în satul Glăvile, din județul Vâlcea, Valeriu Anania a fost deopotrivă slujitor al Bisericii, scriitor și poet.",
+    "Sfântul Sinod l-a ales la 21 ianuarie 1993 arhiepiscop al Vadului, Feleacului și Clujului, iar el a păstorit această eparhie până la sfârșitul vieții. Lucrarea sa cea mai cunoscută este o nouă tălmăcire a Sfintei Scripturi, făcută după Septuaginta și însoțită de bogate note, tipărită în 2001 cu binecuvântarea Sfântului Sinod, ca ediție jubiliară. Academia Română l-a primit, pentru opera sa, între membrii ei de onoare."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Metropolitan Bartolomeu (Anania) (Canadian Orthodox History Project)",
+     "url": "https://orthodoxcanada.ca/Metropolitan_Bartolomeu_(Anania)",
+     "kind": "church"
+    },
+    {
+     "id": "s2",
+     "title": "Bartolomeu Anania",
+     "url": "https://en.wikipedia.org/wiki/Bartolomeu_Anania",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "Bartolomeu Anania",
+     "url": "https://ro.wikipedia.org/wiki/Bartolomeu_Anania",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s4",
+     "title": "Bartolomeu Anania (OrthodoxWiki)",
+     "url": "https://ro.orthodoxwiki.org/Bartolomeu_Anania",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Metropolitan Bartolomeu Anania died in Cluj-Napoca on 31 January 2011",
+     "sources": [
+      "s1",
+      "s2",
+      "s4"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He was born Valeriu Anania on 18 March 1921 in Glăvile, Vâlcea County",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He was also a writer and poet",
+     "sources": [
+      "s2",
+      "s4"
+     ]
+    },
+    {
+     "claim": "On 21 January 1993 the Holy Synod elected him Archbishop of Vad, Feleac and Cluj",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He led the Archdiocese of Vad, Feleac and Cluj from 1993 until his death in 2011",
+     "sources": [
+      "s3",
+      "s4"
+     ]
+    },
+    {
+     "claim": "His annotated translation of the Bible, based on the Septuagint, was printed in 2001 as the jubilee edition of the Holy Synod",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He was an honorary member of the Romanian Academy",
+     "sources": [
+      "s3",
+      "s4"
+     ]
+    }
+   ]
+  }
+ ]
+}

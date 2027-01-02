@@ -169,5 +169,9 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 ## v2.6.48 — Lives always revalidated
 - [x] `Cache-Control: no-cache` for `data/lives/MM.json`, so corrections reach every browser at once; clearer underline for the „În această pagină” links
 
+## v2.6.49 — „Pe această zi”
+- [x] A card on Azi with one event of the day from the history of the Church or of Romania, with sources, offline after one visit: 195 of 366 days
+- [ ] The other 171 days (all of September), balanced 40-60% per month
+
 ## Audio outside git (29–30 Dec 2026)
 - [x] The MP3s are served from the site only, listed with size and SHA-256 in `src/data/audio-manifest.json` and checked live before and after every deploy; since 30 Dec they are also gone from the git history

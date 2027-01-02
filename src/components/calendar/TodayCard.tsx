@@ -22,6 +22,7 @@ import { getUpcomingRedCrossFeast } from '../../services/liturgicalTools';
 import { shareOrDownloadQuoteCard } from '../../services/shareCard';
 import type { CalendarDay, FastingType, OnomasticaEntry } from '../../types/orthodox';
 import { CrossBadge } from './CrossBadge';
+import { HistoryOfDay } from './HistoryOfDay';
 
 interface TodayCardProps {
   day: CalendarDay;
@@ -322,6 +323,9 @@ export function TodayCard({
           </button>
         </div>
       </section>
+
+      {/* Pe această zi (2.6.49): one event from the history of the Church or of Romania */}
+      <HistoryOfDay monthDayKey={day.monthDayKey} />
 
       {/* Daily Patristic Quote */}
       <aside className="rounded-2xl border border-pergament-gold/35 bg-pergament-surface/60 p-5 dark:border-nocturn-gold/25 dark:bg-nocturn-card">

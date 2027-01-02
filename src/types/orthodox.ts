@@ -114,6 +114,29 @@ export interface SaintLivesMonth {
   lives: SaintLife[];
 }
 
+/**
+ * „Pe această zi” (2.6.49): one event that happened on this day and month, from the history of the Romanian
+ * Orthodox Church ("bor") or of Romania ("ro"), in public/data/history/MM.json.
+ */
+export interface HistoryEvent {
+  /** MM-DD */
+  day: string;
+  kind: 'bor' | 'ro';
+  year: number;
+  /** The date is the one remembered in Romania, in the Julian calendar of the time (before 1919). */
+  oldStyle?: boolean;
+  title: string;
+  paragraphs: string[];
+  sources: SaintLifeSource[];
+  /** Exactly one fact has date: true (the event happened on this day and month of that year). */
+  facts: (SaintLifeFact & { date?: boolean })[];
+}
+
+export interface HistoryMonth {
+  month: number;
+  events: HistoryEvent[];
+}
+
 export interface Prayer {
   id: string;
   title: string;

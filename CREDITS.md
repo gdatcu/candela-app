@@ -32,6 +32,11 @@ Traditional prayers of the Orthodox Church: morning and evening prayers, the pra
 - **Checks:** `tests/security/livesDataIntegrity.test.ts` checks every life (name and day against `calendar-fixed.json`, length, sections, ș/ț, 3+ sources on 3+ sites, 2 sites per fact, every number in the text backed by a fact, plausible years). Before a month is added, its text is compared with every page read while writing it: no run of 8 or more words may be shared with any of them (this check reads the saved pages, which are not kept in the repository).
 - **Corrections:** *Semnalează o greșeală* under each life opens a prefilled issue at <https://github.com/gdatcu/candela-app/issues>, so readers, priests included, can correct a life with a source.
 
+## „Pe această zi” (`public/data/history/`)
+
+- **Text:** one event for each day (since 2.6.49: 195 of the 366 days), from the history of the Romanian Orthodox Church or of Romania, written for Candela in today's Romanian and in its own words; no sentence is copied or closely rephrased.
+- **Sources:** each event lists its sources in the app and in the file (`sources[]`), and each checkable claim with the sources that support it (`facts[]`), on at least two different websites; 548 source links on 143 websites, most often en.wikipedia.org, ro.wikipedia.org, britannica.com, orthodoxtimes.com, patriarhia.ro and rri.ro. doxologia.ro, basilica.ro, crestinortodox.ro and ziarullumina.ro are read for facts only (`readOnly`).
+
 ## Patristic quotes (`src/data/patristic-quotes.json`)
 
 Short sayings of the Holy Fathers in Romanian, each shown with the name of its author. The repository does not record the book or the translation each quote comes from, and some may be shortened or paraphrased forms that are widely quoted rather than exact quotations.

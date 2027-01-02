@@ -1,0 +1,1274 @@
+{
+ "month": 4,
+ "events": [
+  {
+   "day": "04-01",
+   "kind": "ro",
+   "year": 1866,
+   "oldStyle": true,
+   "title": "Se întemeiază Societatea Literară Română, viitoarea Academie Română",
+   "paragraphs": [
+    "La 1 aprilie 1866, după calendarul de atunci (13 aprilie pe stil nou), lua ființă Societatea Literară Română, instituția din care avea să se nască Academia Română. Era gândită ca un loc de întâlnire pentru cei mai de seamă cărturari ai românilor.",
+    "Cei 21 de membri fondatori nu veneau doar din Muntenia și Moldova, ci din toate ținuturile locuite de români: Transilvania, Banat, Maramureș, Bucovina, Basarabia și Macedonia. Printre primele sarcini ale noii societăți s-a aflat alcătuirea unui dicționar al limbii române, lucrare de lungă răbdare.",
+    "În 1867 a primit numele de Societatea Academică Română, iar din 1879 se numește Academia Română. De atunci cuprinde în lucrările ei literele, științele și artele."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "1 aprilie",
+     "url": "https://ro.wikipedia.org/wiki/1_aprilie",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Academia Română (Institutul de Cercetări pentru Inteligență Artificială al Academiei Române)",
+     "url": "https://www.racai.ro/en/about-us/romanian-academy/",
+     "kind": "institution"
+    },
+    {
+     "id": "s3",
+     "title": "Romanian Academy (InterAcademy Partnership)",
+     "url": "https://www.interacademies.org/organization/romanian-academy",
+     "kind": "institution"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "The Romanian Literary Society, the forerunner of the Romanian Academy, was founded on 1 April 1866 (13 April 1866 new style)",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The society had 21 founding members from Wallachia, Moldavia, Transylvania, Banat, Maramures, Bukovina, Bessarabia and Macedonia (the Balkan Peninsula)",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "One of the first tasks of the society was to produce a dictionary of the Romanian language",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "It became the Romanian Academic Society in 1867 and took the name Romanian Academy in 1879",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The Academy covers letters, sciences and the arts",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "04-05",
+   "kind": "bor",
+   "year": 1996,
+   "title": "Trece la Domnul episcopul Emilian Birdaș",
+   "paragraphs": [
+    "La 5 aprilie 1996 a trecut la Domnul episcopul Emilian Birdaș, unul dintre ierarhii care au așezat din nou rânduiala bisericească în două eparhii, la Alba Iulia și la Caransebeș.",
+    "Se născuse în 1921 în satul Rohia și a intrat de tânăr în mănăstirea de acolo, unde a primit la călugărie numele Emilian. A slujit apoi ca preot la Catedrala Patriarhală din București și ca paroh al Catedralei Reîntregirii din Alba Iulia. La 11 iunie 1973 a fost ales episcop-vicar al Arhiepiscopiei Sibiului.",
+    "După reînființarea Episcopiei de Alba Iulia a devenit primul ei episcop și a păstorit-o până în 1990. În 1994 a fost ales episcop al Caransebeșului, unde și-a închinat ultimii ani refacerii vieții eparhiei."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "5 aprilie",
+     "url": "https://ro.wikipedia.org/wiki/5_aprilie",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Emilian Birdaș",
+     "url": "https://ro.wikipedia.org/wiki/Emilian_Birda%C8%99",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "Colecția muzeală „Episcop Elie Miron Cristea” a Episcopiei Caransebeșului, p. 25",
+     "url": "https://www.episcopiacaransebesului.ro/carte_colectie_muzeala/files/basic-html/page25.html",
+     "kind": "diocese"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Bishop Emilian Birdaș died on 5 April 1996",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He was born in 1921 in the village of Rohia and became a monk at Rohia Monastery, receiving the name Emilian",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He served as a priest at the Patriarchal Cathedral in Bucharest and later as parish priest of the Reunification Cathedral in Alba Iulia",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "On 11 June 1973 he was elected vicar bishop of the Archdiocese of Sibiu",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He was the first bishop of the re-established Diocese of Alba Iulia and led it until 1990",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "In 1994 he became bishop of the Diocese of Caransebeș, which he led until his death",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "04-08",
+   "kind": "ro",
+   "year": 1829,
+   "oldStyle": true,
+   "title": "Apare „Curierul Românesc”, primul periodic din Țara Românească",
+   "paragraphs": [
+    "La 8 aprilie 1829, după calendarul de atunci, a ieșit de sub tipar la București primul număr al gazetei „Curierul Românesc”. Era cea dintâi publicație periodică din Țara Românească și deschidea drumul presei în limba română.",
+    "Foaia a fost pornită de Ion Heliade Rădulescu, unul dintre marii cărturari ai vremii, care a voit ca românii să poată citi, în limba lor, vești din țară și de peste hotare. Pentru cititorii acelor ani, o gazetă care apărea la vreme hotărâtă era un lucru cu totul nou.",
+    "Din acest început s-a dezvoltat, în deceniile care au urmat, întreaga presă românească."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "8 aprilie",
+     "url": "https://ro.wikipedia.org/wiki/8_aprilie",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Stories of Bucharest: Ion Heliade Rădulescu printed the first Romanian newspaper, „Curierul românesc”, in the Capital, in 1829",
+     "url": "https://www.bucharest.ro/articles/stories-of-bucharest-ion-heliade-radulescu-printed-the-first-romanian-newspaper-curierul-romanesc-in-the-capital-in-1829-1116",
+     "kind": "city"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "The first issue of Curierul Românesc appeared in Bucharest on 8 April 1829",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The newspaper was started and edited by Ion Heliade Rădulescu",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "It was the first periodical published in Wallachia and marks the beginning of the Romanian-language press",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "04-16",
+   "kind": "bor",
+   "year": 1879,
+   "oldStyle": true,
+   "title": "Se naște preotul și scriitorul Gala Galaction",
+   "paragraphs": [
+    "La 16 aprilie 1879, după calendarul de atunci, în satul Didești din județul Teleorman s-a născut Grigore Pișculescu, pe care cititorii l-au cunoscut sub numele de Gala Galaction. Prozator cu o bogată viață lăuntrică, el a scris mult despre frământările conștiinței, despre ispite și despre îndoielile și căutările credinței.",
+    "A primit harul preoției și a predat teologia la Chișinău. Împreună cu preotul Vasile Radu a lucrat la o nouă traducere a Sfintei Scripturi în limba română, tipărită în 1938. Dintre cărțile lui se numără volumul de povestiri „Bisericuța din Răzoare”, din 1914. Părintele Gala Galaction a trecut la Domnul în 1961, la București."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Gala Galaction",
+     "url": "https://en.wikipedia.org/wiki/Gala_Galaction",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Galaction, Gala (Enciclopedia Treccani)",
+     "url": "https://www.treccani.it/enciclopedia/gala-galaction/",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Gala Galaction, the pen name of Grigore Pișculescu, was born on 16 April 1879 in Didești, Teleorman County",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "His stories and novels deal with problems of conscience, temptation and doubts of faith",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He was an Orthodox priest and a professor of theology at Chișinău",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "Together with the priest Vasile Radu he made a new translation of the Bible into Romanian, published in 1938",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "His works include the volume of stories Bisericuța din Răzoare, published in 1914",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He died in Bucharest in 1961",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "04-17",
+   "kind": "bor",
+   "year": 1998,
+   "title": "Începe să emită Radio Trinitas",
+   "paragraphs": [
+    "La 17 aprilie 1998, la Iași, a început să emită Radio Trinitas, primul post de radio ortodox din România. Astăzi el este postul de radio al Patriarhiei Române și se aude aproape în toată țara.",
+    "De la un singur oraș, emisia s-a întins treptat, iar postul are acum studiouri regionale, între care cele de la Iași și Sibiu. În programul lui își găsesc loc slujbele Bisericii, emisiuni religioase și culturale, cuvinte de învățătură și muzică bisericească. Pentru mulți bătrâni și bolnavi care nu mai pot ajunge la biserică, glasul rugăciunii intră astfel în casă, ca o mângâiere de fiecare zi."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Radio Trinitas",
+     "url": "https://ro.wikipedia.org/wiki/Radio_Trinitas",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "The Patriarch of Romania celebrated the silver jubilee of the Romanian Patriarchate’s Radio station",
+     "url": "https://orthodoxtimes.com/the-patriarch-of-romania-celebrated-the-silver-jubilee-of-the-romanian-patriarchates-radio-station/",
+     "kind": "church news"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Radio Trinitas began broadcasting in Iași on 17 April 1998",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "It was the first Orthodox Christian radio station in Romania",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "It is the radio station of the Romanian Patriarchate",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "It now covers most of the territory of Romania",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "It has regional studios, among them in Iași and Sibiu",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "Its programmes include religious and cultural broadcasts",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "04-18",
+   "kind": "bor",
+   "year": 1848,
+   "oldStyle": true,
+   "title": "Andrei Șaguna este hirotonit episcop",
+   "paragraphs": [
+    "La 18 aprilie 1848, după calendarul de atunci, în Duminica Tomii, arhimandritul Andrei Șaguna a fost hirotonit episcop la Carloviț, centrul Mitropoliei sârbe de care ținea pe atunci Biserica ortodocșilor din Transilvania. Fusese ales episcop cu câteva luni înainte, la 2 decembrie 1847.",
+    "Cu el a început o păstorire de un sfert de veac, care a înnoit viața Bisericii din Ardeal. A deschis la Sibiu o tipografie eparhială, a scos în 1853 ziarul „Telegraful Român”, a tipărit cărți pentru biserică și pentru școală și a sprijinit înființarea a sute de școli românești. În 1864 a fost reînființată Mitropolia Ardealului, iar el i-a devenit arhiepiscop și mitropolit. În 2011, Sfântul Sinod l-a trecut în rândul sfinților."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Andrei Șaguna",
+     "url": "https://ro.wikipedia.org/wiki/Andrei_%C8%98aguna",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Andrei Șaguna – Metropolit von Siebenbürgen (Orthpedia)",
+     "url": "https://orthpedia.de/index.php/Andrei_Saguna,_Metropolit_von_Siebenb%C3%BCrgen",
+     "kind": "orthodox encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "Şaguna, Andreiu (Österreichisches Biographisches Lexikon)",
+     "url": "https://biographien.ac.at/oebl/oebl_S/Saguna_Andreiu_1809_1873.xml",
+     "kind": "academic reference"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Andrei Șaguna was consecrated bishop at Karlowitz on 18 April (Old Style) 1848, on Thomas Sunday",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He had been elected bishop on 2 December 1847",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "Before 1864 the Orthodox Romanians of Transylvania depended on the Serbian Metropolis of Karlowitz",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He led the Orthodox of Transylvania from 1848 until his death in 1873",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He opened a diocesan printing press in Sibiu and had church and school books printed",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He founded the newspaper Telegraful Român in 1853",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He supported the founding of hundreds of Romanian confessional schools; in 1864 the Metropolis of Transylvania was restored and he became its archbishop and metropolitan",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He was canonized by the Holy Synod of the Romanian Orthodox Church in 2011",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "04-19",
+   "kind": "ro",
+   "year": 1854,
+   "oldStyle": true,
+   "title": "Se naște inginerul Anghel Saligny",
+   "paragraphs": [
+    "La 19 aprilie 1854, după calendarul de atunci, venea pe lume la Șerbănești, în județul Galați de astăzi, Anghel Saligny, socotit de mulți cel mai mare inginer român. A învățat în Germania, la școala tehnică din Charlottenburg, iar întors în țară a lucrat la construirea căilor ferate și a podurilor.",
+    "Lucrarea care i-a dus numele mai departe este podul peste Dunăre de la Cernavodă, ridicat între 1890 și 1895, pe atunci cel mai lung pod din Europa. Tot el a construit la Constanța, Brăila și Galați silozuri pentru grâne, printre primele din lume făcute din beton armat. A fost membru al Academiei Române și președinte al ei între 1907 și 1910. A trecut la cele veșnice în 1925."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Anghel Saligny",
+     "url": "https://en.wikipedia.org/wiki/Anghel_Saligny",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Anghel Saligny, the greatest Romanian engineer, the father of the Cernavodă Bridge (Bucharest City Hall portal)",
+     "url": "https://www.bucharest.ro/articles/anghel-saligny-the-greatest-romanian-engineer-the-father-of-the-cernavoda-bridge-has-a-street-bearing-his-name-in-the-center-of-bucharest-1110",
+     "kind": "official"
+    },
+    {
+     "id": "s3",
+     "title": "Biography – Anghel Saligny (European Route of Industrial Heritage)",
+     "url": "https://www.erih.net/how-it-started/stories-about-people-biographies/biography/saligny",
+     "kind": "heritage reference"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Anghel Saligny was born on 19 April 1854 in Șerbănești, in today's Galați County",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He is considered one of the greatest Romanian engineers",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He studied engineering in Germany at the Technische Hochschule in Charlottenburg and then worked on railways and bridges in Romania",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He built the bridge over the Danube at Cernavodă between 1890 and 1895, at that time the longest bridge in Europe",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He built grain silos at Constanța, Brăila and Galați, among the first made of reinforced concrete",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He was a member of the Romanian Academy and its president from 1907 to 1910",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He died in 1925",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "04-20",
+   "kind": "ro",
+   "year": 1839,
+   "title": "Se naște Carol I, primul rege al României",
+   "paragraphs": [
+    "La 20 aprilie 1839 s-a născut la Sigmaringen, în sudul Germaniei, principele Karl de Hohenzollern-Sigmaringen, cel care avea să domnească peste români sub numele de Carol I. Tânărul prinț a slujit ca ofițer în armata prusacă, iar în 1866 a fost ales domnitor al Principatelor Unite.",
+    "În războiul din 1877–1878 a condus oștile române la Plevna, iar țara și-a câștigat independența deplină. În 1881 a fost încoronat ca primul rege al României. În cei aproape patruzeci și opt de ani de domnie, statul român s-a modernizat și s-a întărit. În 1869 se căsătorise cu principesa Elisabeta de Wied. Regele Carol I a trecut la cele veșnice în 1914, la Sinaia."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Carol I of Romania",
+     "url": "https://en.wikipedia.org/wiki/Carol_I_of_Romania",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Carol I (Britannica)",
+     "url": "https://www.britannica.com/biography/Carol-I",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Carol I was born on 20 April 1839 at Sigmaringen",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He served as an officer in the Prussian army",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "In 1866 he was elected ruling prince of the Romanian United Principalities",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He led the Romanian troops at Plevna in the Russo-Turkish War of 1877–1878, after which Romania gained full independence",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He was crowned king of Romania in 1881",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "His long reign brought the military and economic development of the country",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "In 1869 he married Princess Elisabeth of Wied",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He died in 1914 at Sinaia",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "04-21",
+   "kind": "ro",
+   "year": 1992,
+   "title": "Se adoptă la București Convenția pentru ocrotirea Mării Negre",
+   "paragraphs": [
+    "La 21 aprilie 1992, la București, a fost adoptată Convenția pentru protecția Mării Negre împotriva poluării, cunoscută de atunci sub numele de Convenția de la București. Textul a fost întocmit de o conferință diplomatică a țărilor de la țărmurile acestei mări.",
+    "Statele semnatare s-au îndatorat să prevină, să micșoreze și să țină sub control poluarea, fie că vine de pe uscat, de la nave sau din aruncarea deșeurilor în apă, și să ocrotească viețuitoarele și bogăția de specii a Mării Negre. Convenția a intrat în vigoare la 15 ianuarie 1994, iar aplicarea ei este urmărită de o comisie pentru protecția Mării Negre. A fost un pas însemnat în grija pentru această mare, de care depinde viața multor oameni."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Bucharest Convention (Black Sea Environmental Programme archive, IW:LEARN)",
+     "url": "https://archive.iwlearn.org/bsepr.org/Text/BlackSea/BSBucharest.htm",
+     "kind": "international programme archive"
+    },
+    {
+     "id": "s2",
+     "title": "Black Sea Convention (Coastal Wiki, Flanders Marine Institute)",
+     "url": "https://www.coastalwiki.org/wiki/Black_Sea_Convention",
+     "kind": "scientific reference"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "The Convention on the Protection of the Black Sea against Pollution was adopted in Bucharest on 21 April 1992",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "It is known as the Bucharest Convention",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "It was adopted by a diplomatic conference of the Black Sea countries",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The parties must prevent, reduce and control pollution, including pollution from land-based sources, from vessels and by dumping",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "It aims to protect the marine living resources and the biodiversity of the Black Sea",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "It entered into force on 15 January 1994",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "Its implementation is overseen by the Commission for the Protection of the Black Sea",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "04-22",
+   "kind": "ro",
+   "year": 1867,
+   "oldStyle": true,
+   "title": "Leul devine moneda națională",
+   "paragraphs": [
+    "La 22 aprilie 1867, după calendarul de atunci, leul a devenit moneda națională a țării noastre, prin legea care întemeia un nou sistem bănesc. Moneda se sprijinea deopotrivă pe aur și pe argint, iar valoarea ei era hotărâtă prin lege în grame din fiecare dintre cele două metale.",
+    "Cu câțiva ani mai înainte, domnitorul Alexandru Ioan Cuza încercase să facă o monedă proprie, numită „romanat”, dar planul nu a putut fi dus la capăt. Numele noii monede vine de la talerul olandez cu chip de leu, care circulase multă vreme și pe pământul românesc. De atunci, cu multe încercări și schimbări de-a lungul vremii, leul a rămas moneda românilor."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Romanian leu",
+     "url": "https://en.wikipedia.org/wiki/Romanian_leu",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Romania: from 1880 to 1947 (National Bank of Romania authors, SEEMHN data volume, National Bank of Serbia)",
+     "url": "https://www.nbs.rs/export/sites/NBS_site/documents-eng/publikacije/konferencije/seemhn_dctf/download/pdf/VI._ROMANIA.pdf",
+     "kind": "central bank publication"
+    },
+    {
+     "id": "s3",
+     "title": "Romania's Monetary Evolution from its Creation until the Great Union (Ovidius University Annals)",
+     "url": "https://stec.univ-ovidius.ro/html/anale/RO/wp-content/uploads/2020/02/Section%20V/6.pdf",
+     "kind": "academic"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 22 April 1867 the leu became Romania's national currency under a new monetary law",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The leu was based on a bimetallic gold and silver standard, its value fixed by law in grams of each metal",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Earlier, around 1860, Prince Alexandru Ioan Cuza had tried to create a national coin called the romanat, but the project failed",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The name leu comes from the Dutch lion thaler, which had circulated in the Romanian lands",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "04-23",
+   "kind": "bor",
+   "year": 1887,
+   "oldStyle": true,
+   "title": "Se sfințește Catedrala Mitropolitană din Iași",
+   "paragraphs": [
+    "La 23 aprilie 1887, după calendarul de atunci, a fost sfințită Catedrala Mitropolitană din Iași. Zidirea ei începuse în 1833, prin grija mitropolitului Veniamin Costachi, dar în zidurile mari au apărut crăpături, iar vreme de câteva decenii biserica a rămas neterminată.",
+    "În 1880, la stăruința mitropolitului Iosif Naniescu, lucrările au fost reluate după planurile arhitectului Alexandru Orăscu, iar pictura a fost lucrată de Gheorghe Tattarescu. Regele Carol I și regina Elisabeta au sprijinit cu daruri bogate ridicarea catedralei. În 1889 au fost aduse aici, de la Mănăstirea Trei Ierarhi, moaștele Sfintei Cuvioase Parascheva, iar de atunci mulțime de pelerini vin să se închine la racla ei."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Metropolitan Cathedral, Iași",
+     "url": "https://en.wikipedia.org/wiki/Metropolitan_Cathedral,_Ia%C8%99i",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "The Metropolitan Cathedral of Iasi – short history (Ansamblul Mitropolitan Iași)",
+     "url": "https://ansamblulmitropolitaniasi.ro/en/metropolitan-cathedral-iasi-short-history",
+     "kind": "church"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "The Metropolitan Cathedral of Iași was consecrated on 23 April 1887",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "Construction began in 1833 under Metropolitan Veniamin Costache",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "Cracks appeared in the walls and the building remained unfinished for decades",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "In 1880, at the urging of Metropolitan Iosif Naniescu, work was resumed with new plans by the architect Alexandru Orăscu",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The church was painted by Gheorghe Tattarescu",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "King Carol I and Queen Elisabeth supported the cathedral with large gifts",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "In 1889 the relics of Saint Parascheva were brought to the cathedral from the Trei Ierarhi Monastery, and crowds of pilgrims come to venerate them",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "04-24",
+   "kind": "ro",
+   "year": 1918,
+   "oldStyle": true,
+   "title": "Se semnează Pacea de la București",
+   "paragraphs": [
+    "La 24 aprilie 1918, după calendarul de atunci, la București, aflat sub ocupație, a fost semnat tratatul de pace pe care Puterile Centrale l-au impus României în anii grei ai Primului Război Mondial. Armata română, rămasă în Moldova liberă, a trebuit să fie în cea mai mare parte lăsată la vatră.",
+    "Condițiile au fost foarte aspre: Dobrogea de sud era dată Bulgariei, trecătorile din Carpați treceau sub controlul Austro-Ungariei, iar sondele de petrol erau arendate Germaniei pe 90 de ani. Muntenia, Oltenia și Dobrogea rămâneau ocupate. Pacea nu a ținut însă: la 10 noiembrie 1918, România a reintrat în război, iar după prăbușirea Puterilor Centrale tratatul a fost anulat."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Treaty of Bucharest (1918)",
+     "url": "https://en.wikipedia.org/wiki/Treaty_of_Bucharest_(1918)",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "The Situation of the Army at Romania's Re-Entry into War on 28 October/10 November 1918 (Romanian Military Thinking, Ministry of National Defence)",
+     "url": "https://en-gmr.mapn.ro/webroot/fileslib/upload/files/arhiva%20reviste/RMT/2020/2%202020%20rmt/niculae.pdf",
+     "kind": "official journal"
+    },
+    {
+     "id": "s3",
+     "title": "Treaty of Bucharest (Britannica)",
+     "url": "https://www.britannica.com/event/Treaty-of-Bucharest-1918",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "The Peace Treaty of Bucharest was signed on 24 April (Old Style) / 7 May 1918",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The treaty was forced upon Romania by the Central Powers during World War I",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Bucharest was under occupation, while the Romanian army stood in the unoccupied territory of Moldavia",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The treaty imposed the demobilisation of most of the Romanian army",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "Southern Dobruja went to Bulgaria, Austria-Hungary received control of the Carpathian passes and Romania's oil wells were leased to Germany for 90 years",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Muntenia, Oltenia and Dobruja remained occupied",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "Romania re-entered the war on 10 November 1918",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "After the collapse of the Central Powers in November 1918 the treaty was nullified",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "04-25",
+   "kind": "bor",
+   "year": 1885,
+   "oldStyle": true,
+   "title": "Patriarhia Ecumenică recunoaște autocefalia Bisericii Ortodoxe Române",
+   "paragraphs": [
+    "La 25 aprilie 1885, după calendarul de atunci, Patriarhul Ecumenic Ioachim al IV-lea a semnat Tomosul prin care Biserica Ortodoxă Română a fost recunoscută ca Biserică autocefală, adică de sine stătătoare, cu dreptul de a-și rândui singură viața. Recunoașterea a încheiat un drum lung, început pe vremea domnitorului Alexandru Ioan Cuza, când, în 1865, Biserica din Principate se declarase neatârnată de Patriarhia de la Constantinopol.",
+    "Prin acest act, Biserica noastră și-a luat locul cu cinste între Bisericile Ortodoxe surori, păstrând aceeași credință cu ele și fiind liberă în cârmuirea ei. Patruzeci de ani mai târziu, în 1925, ea avea să primească și demnitatea de Patriarhie."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Romanian Orthodox Church",
+     "url": "https://en.wikipedia.org/wiki/Romanian_Orthodox_Church",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "141 ans depuis la reconnaissance de l’autocéphalie de l’Église orthodoxe roumaine (Orthodoxie.com)",
+     "url": "https://orthodoxie.com/141-ans-depuis-la-reconnaissance-de-lautocephalie-de-leglise-orthodoxe-roumaine",
+     "kind": "church news"
+    },
+    {
+     "id": "s3",
+     "title": "Review of Un secol de slujire patriarhală în Biserica Ortodoxă Română (Teologia, Faculty of Orthodox Theology of Arad)",
+     "url": "https://revistateologia.ro/downloads/Teologia/1_2026/BR_3_Nojea.pdf",
+     "kind": "academic"
+    },
+    {
+     "id": "s4",
+     "title": "Romanian Orthodox Church (Britannica)",
+     "url": "https://www.britannica.com/topic/Romanian-Orthodox-Church",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 25 April 1885 Ecumenical Patriarch Joachim IV issued the Tomos recognizing the Romanian Orthodox Church as autocephalous",
+     "sources": [
+      "s1",
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The Tomos recognized the Romanian Church as autocephalous and self-governing, in unity of faith with the other Orthodox Churches",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The road to autocephaly began under Prince Alexandru Ioan Cuza, whose ecclesiastical laws were discussed with the Ecumenical Patriarchate",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "In 1865 the Church in the Romanian principalities was proclaimed independent of the Patriarchate of Constantinople",
+     "sources": [
+      "s1",
+      "s4"
+     ]
+    },
+    {
+     "claim": "The Romanian Orthodox Church was raised to the rank of Patriarchate in 1925",
+     "sources": [
+      "s1",
+      "s3",
+      "s4"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "04-26",
+   "kind": "ro",
+   "year": 1920,
+   "title": "Se înființează la Cluj primul institut de speologie din lume",
+   "paragraphs": [
+    "La 26 aprilie 1920 a luat ființă la Cluj Institutul de Speologie, primul institut din lume închinat cercetării peșterilor. În fruntea lui a stat biologul Emil Racoviță, care venise în 1919 la Cluj pentru a sluji noii universități românești de acolo.",
+    "Racoviță fusese în copilărie elevul lui Ion Creangă. Între 1897 și 1899 luase parte, ca biolog, la expediția navei „Belgica” în Antarctica, iar apoi, împreună cu francezul René Jeannel, a pus temeliile biospeologiei, știința care cercetează viețuitoarele din peșteri. A fost președinte al Academiei Române între 1926 și 1929 și a trecut la cele veșnice la Cluj, în 1947. Institutul întemeiat de el lucrează și astăzi."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Emil Racoviță",
+     "url": "https://en.wikipedia.org/wiki/Emil_Racovi%C8%9B%C4%83",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Emil Gheorghe Racoviță – biography (Emil G. Racoviță Foundation)",
+     "url": "https://racovita-foundation.org/en/EmilRacovita_bio.html",
+     "kind": "foundation"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "The Speleological Institute in Cluj, the first of its kind in the world, was founded on 26 April 1920",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "It was led by the biologist Emil Racoviță, who came to the University of Cluj in 1919",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "As a child Racoviță was a pupil of Ion Creangă",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He took part as biologist in the Belgica Antarctic expedition of 1897–1899",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "Together with René Jeannel he founded biospeleology, the study of life in caves",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He was President of the Romanian Academy from 1926 to 1929 and died in Cluj in 1947",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "04-28",
+   "kind": "ro",
+   "year": 1908,
+   "oldStyle": true,
+   "title": "Se întemeiază Societatea Scriitorilor Români",
+   "paragraphs": [
+    "La 28 aprilie 1908, după calendarul de atunci, un grup de poeți și prozatori s-au adunat la București și au pus temeliile Societății Scriitorilor Români. Președinte a fost ales poetul Cincinat Pavelescu.",
+    "Scriitorii doreau de mult o asociație a lor, care să le apere drepturile în fața editorilor și a librarilor și să-i sprijine pe cei aflați la nevoie. În anul următor, societatea a fost reorganizată, iar Mihail Sadoveanu i-a devenit președinte. De-a lungul anilor, în rândurile ei s-au aflat cei mai de seamă scriitori ai vremii, care au găsit aici un loc de întâlnire, de sfat și de ajutor frățesc."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Romanian Writers' Society",
+     "url": "https://en.wikipedia.org/wiki/Romanian_Writers'_Society",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Società degli Scrittori Rumeni (Cronologia della Letteratura Rumena Moderna, Università di Firenze)",
+     "url": "https://www.clrm.unifi.it/vp-1065-societa-degli-scrittori-rumeni.html",
+     "kind": "academic"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "The Romanian Writers' Society was founded at a meeting of poets and prose writers on 28 April 1908",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "Its first president was the poet Cincinat Pavelescu",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "It was a professional association meant to defend the interests of Romanian writers before editors and bookstores and to aid them",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "In 1909 the society was reorganized at a general assembly in Bucharest and Mihail Sadoveanu became its president",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The most important writers of the time were among its members",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "04-29",
+   "kind": "ro",
+   "year": 1880,
+   "title": "Se înființează Banca Națională a României",
+   "paragraphs": [
+    "La 29 aprilie 1880, adică 17 aprilie după calendarul de atunci, a fost publicată în „Monitorul Oficial” legea prin care lua ființă Banca Națională a României. Noua bancă avea un capital de 30 de milioane de lei și primea dreptul exclusiv de a emite bancnote.",
+    "Întemeietorul ei a fost Eugeniu Carada, care a condus-o vreme îndelungată din umbră, fără să primească vreodată funcția de guvernator. Primul guvernator a fost Ion I. Câmpineanu. În 1890, serviciile băncii s-au mutat în palatul ridicat pentru ea pe strada Lipscani din București. De atunci, Banca Națională a însoțit, la bine și la greu, drumul țării și al monedei ei."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Alocuțiune în deschiderea simpozionului „Banca Națională a României în istoria modernă a României” (BNR, 30 aprilie 2010)",
+     "url": "https://www2.bnr.ro/Alocutiune-in-deschiderea-simpozionului-%E2%80%9EBanca-Nationala-a-Romaniei-in-istoria-moderna-a-Romaniei%E2%80%9D-5552.aspx",
+     "kind": "official"
+    },
+    {
+     "id": "s2",
+     "title": "National Bank of Romania",
+     "url": "https://en.wikipedia.org/wiki/National_Bank_of_Romania",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "Romania: from 1880 to 1947 (National Bank of Romania authors, SEEMHN data volume, National Bank of Serbia)",
+     "url": "https://www.nbs.rs/export/sites/NBS_site/documents-eng/publikacije/konferencije/seemhn_dctf/download/pdf/VI._ROMANIA.pdf",
+     "kind": "central bank publication"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 29 April 1880 the law establishing the National Bank of Romania was published in the Official Gazette",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "In the Old Style calendar then used in Romania the law was dated 17 April 1880",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The bank had an initial capital of 30 million lei and the exclusive privilege of issuing banknotes",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Eugeniu Carada was the founder of the bank but never became its governor",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The first governor was Ion Câmpineanu",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "In 1890 the bank moved into its palace on Lipscani Street in Bucharest",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "04-30",
+   "kind": "bor",
+   "year": 1906,
+   "oldStyle": true,
+   "title": "Se sfințește Catedrala Mitropolitană din Sibiu",
+   "paragraphs": [
+    "La 30 aprilie 1906, după calendarul de atunci, mitropolitul Ioan Mețianu a sfințit noua catedrală ortodoxă din Sibiu, scaunul Mitropoliei Ardealului. Alături de el au slujit episcopul Ioan Papp al Aradului și un sobor de preoți și diaconi, iar printre cei de față s-a aflat și istoricul Nicolae Iorga.",
+    "Gândul zidirii acestei catedrale îi aparținuse Sfântului Andrei Șaguna, care în 1857 i-a chemat pe preoți și pe credincioși să dăruiască pentru ea. Lucrările au început abia în 1902, după planul ales dintre cele trimise de 31 de arhitecți. Clădirea amintește de Sfânta Sofia din Constantinopol, iar cupola și catapeteasma au fost pictate de Octavian Smigelschi."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "Holy Trinity Cathedral, Sibiu",
+     "url": "https://en.wikipedia.org/wiki/Holy_Trinity_Cathedral,_Sibiu",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Catedrala Ortodoxă (Primăria Sibiu, patrimoniu)",
+     "url": "https://patrimoniu.sibiu.ro/biserici/biserica/57",
+     "kind": "official"
+    },
+    {
+     "id": "s3",
+     "title": "The Orthodox Cathedral (Sibiu City Hall, heritage)",
+     "url": "https://patrimoniu.sibiu.ro/biserici_en/biserica/57",
+     "kind": "official"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 30 April 1906 Metropolitan Ioan Mețianu, together with Bishop Ioan Papp of Arad and a synod of priests and deacons, consecrated the Orthodox cathedral of Sibiu",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The cathedral is the seat of the Orthodox Metropolis of Transylvania",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The historian Nicolae Iorga was present at the consecration",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The idea of the cathedral belonged to Andrei Șaguna, who in 1857 called on priests and faithful to donate for it",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "Construction began in 1902, after a design competition in which 31 architects took part",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The building was inspired by Hagia Sophia in Constantinople",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The dome and the iconostasis were painted by Octavian Smigelschi",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  }
+ ]
+}

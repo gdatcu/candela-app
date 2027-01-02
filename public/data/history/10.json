@@ -1,0 +1,567 @@
+{
+ "month": 10,
+ "events": [
+  {
+   "day": "10-16",
+   "kind": "ro",
+   "year": 1935,
+   "title": "Se stinge marele actor Constantin I. Nottara",
+   "paragraphs": [
+    "La 16 octombrie 1935 s-a stins la București Constantin I. Nottara, unul dintre cei mai mari actori ai scenei românești. Era bucureștean de naștere, venit pe lume la 5 iunie 1859. A învățat la Conservatorul din capitală, iar din 1877 a fost primit, ca tânăr elev, în trupa Teatrului Național.",
+    "A jucat alături de Grigore Manolescu și a fost prețuit nu doar ca actor, ci și ca regizor și profesor, care a pregătit pentru scenă mulți tineri. Casa lui din București, terminată în 1931, a devenit în 1956 muzeu memorial, păstrând amintirea unei vieți închinate teatrului."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "16 octombrie",
+     "url": "https://ro.wikipedia.org/wiki/16_octombrie",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "PORTRET: C. I. Nottara – 165 de ani de la nașterea fondatorului teatrului românesc modern",
+     "url": "https://www.rador.ro/2024/06/05/portret-c-i-nottara-165-de-ani-de-la-nasterea-fondatorului-teatrului-romanesc/",
+     "kind": "news"
+    },
+    {
+     "id": "s3",
+     "title": "Constantin Nottara",
+     "url": "https://en.wikipedia.org/wiki/Constantin_Nottara",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Constantin I. Nottara died in Bucharest on 16 October 1935",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "Nottara was born in Bucharest on 5 June 1859",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He studied at the Bucharest Conservatory and from 1877 was taken on as a pupil at the National Theatre in Bucharest",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He acted alongside Grigore Manolescu",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Besides acting he was a stage director and a drama professor who trained young actors",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "His Bucharest house, completed or bought in 1931, became a memorial museum in 1956",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "10-19",
+   "kind": "ro",
+   "year": 1926,
+   "title": "Se stinge savantul Victor Babeș",
+   "paragraphs": [
+    "La 19 octombrie 1926 a murit la București Victor Babeș, unul dintre medicii și cercetătorii de seamă ai vremii sale. Se născuse în 1854 la Viena, unde a învățat medicina, și a lucrat o vreme la Budapesta, înainte de a-și așeza viața și munca în România.",
+    "La București a întemeiat un institut de patologie și bacteriologie, care îi poartă și astăzi numele. Și-a închinat anii cercetării unor boli grele, precum turbarea, lepra și tuberculoza, despre care a scris numeroase lucrări, aducând lumină într-un domeniu al medicinei aflat atunci la început de drum."
+   ],
+   "sources": [
+    {
+     "id": "s2",
+     "title": "Victor Babeș",
+     "url": "https://en.wikipedia.org/wiki/Victor_Babe%C8%99",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "Babes, Victor (Enciclopedia Italiana, 1930)",
+     "url": "https://www.treccani.it/enciclopedia/victor-babes_(Enciclopedia-Italiana)/",
+     "kind": "encyclopedia"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Victor Babeș died in Bucharest on 19 October 1926",
+     "sources": [
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He was born in Vienna in 1854, studied medicine in Vienna and worked in Budapest before settling in Romania",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "In Bucharest he founded an institute of pathology and bacteriology that bears his name",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He researched rabies, leprosy and tuberculosis and published many studies on them",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "10-21",
+   "kind": "ro",
+   "year": 1921,
+   "title": "Moare folcloristul Tudor Pamfile",
+   "paragraphs": [
+    "La 21 octombrie 1921 s-a stins la Chișinău Tudor Pamfile, unul dintre cei mai harnici culegători ai tradițiilor populare românești. Se născuse la 11 iunie 1883, în satul Țepu, a învățat la Tecuci și apoi a urmat Școala Militară din București, unde l-a cunoscut pe cărturarul Ioan Bianu.",
+    "A adunat cu multă răbdare jocuri de copii, credințe, obiceiuri și povești de la oamenii satelor, pe care le-a publicat în numeroase volume, între care „Jocuri de copii”. A colaborat la multe reviste ale vremii și a fost printre întemeietorii Academiei Bârlădene, lăsând urmașilor o bogată mărturie despre viața și credința țăranilor români."
+   ],
+   "sources": [
+    {
+     "id": "s2",
+     "title": "Tudor Pamfile",
+     "url": "https://en.wikipedia.org/wiki/Tudor_Pamfile",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "Pamfile Tudor (Centro Interuniversitario di Studi Romeni, Firenze)",
+     "url": "https://www.clrm.unifi.it/vp-957-x.html",
+     "kind": "academic"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Tudor Pamfile died in Chișinău on 21 October 1921",
+     "sources": [
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He was born on 11 June 1883 in the village of Țepu",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "After school in Tecuci he attended the Military School in Bucharest, where he met Ioan Bianu",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He collected Romanian folklore and published many volumes, including Jocuri de copii",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He contributed to many magazines and was one of the founders of the Academia Bârlădeană",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "10-22",
+   "kind": "ro",
+   "year": 1932,
+   "title": "Se deschide la București a treia Conferință balcanică",
+   "paragraphs": [
+    "La 22 octombrie 1932 s-a deschis la București a treia Conferință balcanică. Au venit în capitala României reprezentanți ai mai multor țări din sud-estul Europei, între care Grecia, Iugoslavia, Turcia și Albania, cu dorința de a găsi împreună căi de bună înțelegere între popoarele din Balcani.",
+    "Pe masa discuțiilor s-a aflat ideea unui pact balcanic, prin care statele vecine să renunțe la război și să-și rezolve neînțelegerile pe cale pașnică. Astfel de întâlniri au fost un pas important spre încredere și bună vecinătate între popoarele din această parte a Europei, care cunoscuseră atâtea războaie."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "22 octombrie",
+     "url": "https://ro.wikipedia.org/wiki/22_octombrie",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Ioan Scurtu, Ionuț Cojocaru, The Balkan Conferences (Annals of the Academy of Romanian Scientists)",
+     "url": "https://aos.ro/wp-content/anale/IVol4Nr4Art.6.pdf",
+     "kind": "academic"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "The third Balkan Conference opened in Bucharest on 22 October 1932",
+     "sources": [
+      "s1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "Representatives of Balkan countries, including Greece, Yugoslavia, Turkey and Albania, took part, seeking mutual understanding between the Balkan peoples",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "The agenda included a Balkan pact based on renouncing war and settling disputes peacefully",
+     "sources": [
+      "s1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "10-24",
+   "kind": "bor",
+   "year": 1894,
+   "title": "Trece la cele veșnice pictorul de biserici Gheorghe Tattarescu",
+   "paragraphs": [
+    "La 24 octombrie 1894 a murit la București Gheorghe Tattarescu, unul dintre cei mai însemnați pictori de biserici ai veacului al XIX-lea în România. Și-a început ucenicia lângă unchiul său, Nicolae Teodorescu, zugrav de biserici, și a învățat apoi la școala de pictură de la Buzău.",
+    "Cu sprijinul episcopului Chesarie al Buzăului a primit o bursă pentru Roma, unde a studiat la Academia San Luca. Întors în țară, a împodobit cu pictură în stil neoclasic numeroase biserici, iar sfinții zugrăviți de mâna lui îi privesc și astăzi pe credincioșii care intră în aceste lăcașuri."
+   ],
+   "sources": [
+    {
+     "id": "s2",
+     "title": "Gheorghe Tattarescu",
+     "url": "https://en.wikipedia.org/wiki/Gheorghe_Tattarescu",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "PORTRET: Gheorghe Tattarescu, pionier al neoclasicismului în pictura românească",
+     "url": "https://www.rador.ro/2024/10/24/portret-gheorghe-tattarescu-pionier-al-neoclasicismului-in-pictura-romaneasca/",
+     "kind": "news"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "Gheorghe Tattarescu died in Bucharest on 24 October 1894",
+     "sources": [
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "He was one of the leading religious painters of nineteenth-century Romania",
+     "sources": [
+      "s3",
+      "s2"
+     ]
+    },
+    {
+     "claim": "He began as an apprentice of his uncle Nicolae Teodorescu, a church painter, and studied at the painting school in Buzău",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "With the support of Bishop Chesarie of Buzău he received a scholarship to study in Rome at the Accademia di San Luca",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "He painted many churches in a neoclassical manner",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "10-25",
+   "kind": "ro",
+   "year": 1944,
+   "title": "Luptele de la Carei și Ziua Armatei Române",
+   "paragraphs": [
+    "La 25 octombrie 1944, în Al Doilea Război Mondial, trupele române, alături de cele sovietice, au intrat în orașele Carei și Satu Mare. Cu aceasta se încheiau luptele pentru eliberarea teritoriului de astăzi al României.",
+    "În amintirea acestor lupte, ziua de 25 octombrie a fost rânduită ca Ziua Armatei Române și este cinstită în fiecare an. Cu acest prilej sunt pomeniți cu recunoștință ostașii români care și-au dat viața pe câmpurile de luptă pentru țara lor."
+   ],
+   "sources": [
+    {
+     "id": "x1",
+     "title": "Bătălia de la Carei",
+     "url": "https://ro.wikipedia.org/wiki/B%C4%83t%C4%83lia_de_la_Carei",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "25 Octombrie 1944 – Ziua Armatei Române. Eliberarea Careiului",
+     "url": "https://www.rador.ro/2024/10/25/25-octombrie-1944-ziua-armatei-romane/",
+     "kind": "news"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On 25 October 1944 Romanian troops, together with Soviet troops, took the towns of Carei and Satu Mare",
+     "sources": [
+      "x1",
+      "s2"
+     ],
+     "date": true
+    },
+    {
+     "claim": "This completed the liberation of the present territory of Romania in the Second World War",
+     "sources": [
+      "x1",
+      "s2"
+     ]
+    },
+    {
+     "claim": "25 October is observed every year as Romanian Army Day",
+     "sources": [
+      "x1",
+      "s2"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "10-26",
+   "kind": "bor",
+   "year": 2025,
+   "title": "Se sfințesc mozaicurile Catedralei Naționale",
+   "paragraphs": [
+    "Duminică, 26 octombrie 2025, Sanctitatea Sa Bartolomeu, Patriarhul Ecumenic, și Preafericitul Părinte Daniel, Patriarhul României, au sfințit mozaicurile Catedralei Naționale din București. La slujbă au luat parte ierarhii Sfântului Sinod și un mare număr de preoți și diaconi.",
+    "Sfințirea a încheiat lucrările la cea mai mare biserică ortodoxă din lume, care de atunci și-a deschis porțile pentru rugăciunea obișnuită a credincioșilor. Evenimentul a marcat, totodată, centenarul Patriarhiei Române și împlinirea a 140 de ani de la recunoașterea autocefaliei Bisericii Ortodoxe Române."
+   ],
+   "sources": [
+    {
+     "id": "s2",
+     "title": "The painting consecration document of Romania's National Cathedral",
+     "url": "https://basilica.ro/en/romania-national-cathedral-painting-consecration-document/",
+     "kind": "church",
+     "readOnly": true
+    },
+    {
+     "id": "s3",
+     "title": "National Cathedral of Romania",
+     "url": "https://en.wikipedia.org/wiki/National_Cathedral_of_Romania",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s4",
+     "title": "Consecration of the Romanian National Cathedral",
+     "url": "https://archons.org/consecration-romanian-cathedral/",
+     "kind": "church"
+    },
+    {
+     "id": "s5",
+     "title": "National Cathedral consecration event, October 2025",
+     "url": "https://www.romania-insider.com/national-cathedral-consecration-event-october-2025",
+     "kind": "news"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "On Sunday 26 October 2025 Ecumenical Patriarch Bartholomew and Patriarch Daniel of Romania consecrated the mosaic iconography of the National Cathedral in Bucharest",
+     "sources": [
+      "s3",
+      "s4"
+     ],
+     "date": true
+    },
+    {
+     "claim": "Members of the Holy Synod and many priests and deacons took part in the service",
+     "sources": [
+      "s4",
+      "s5"
+     ]
+    },
+    {
+     "claim": "The consecration completed the cathedral, which then opened permanently for worship",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "It is the largest Orthodox church in the world",
+     "sources": [
+      "s3",
+      "s5"
+     ]
+    },
+    {
+     "claim": "The event marked the centenary of the Romanian Patriarchate and 140 years since the autocephaly of the Romanian Orthodox Church",
+     "sources": [
+      "s4",
+      "s5"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "10-28",
+   "kind": "ro",
+   "year": 1920,
+   "title": "Se semnează la Paris tratatul privind Basarabia",
+   "paragraphs": [
+    "La 28 octombrie 1920 a fost semnat la Paris tratatul prin care Marea Britanie, Franța, Italia și Japonia recunoșteau unirea Basarabiei cu România. Unirea fusese hotărâtă în 1918 de Sfatul Țării, adunarea reprezentanților Basarabiei de la Chișinău.",
+    "Tratatul a fost ratificat de România, Franța, Marea Britanie și Italia, însă Japonia nu l-a ratificat, astfel că documentul nu a intrat niciodată pe deplin în vigoare. A rămas totuși una dintre cele mai însemnate mărturii ale recunoașterii internaționale pe care unirea o dobândise după Primul Război Mondial."
+   ],
+   "sources": [
+    {
+     "id": "s2",
+     "title": "Treaty of Paris (1920)",
+     "url": "https://en.wikipedia.org/wiki/Treaty_of_Paris_(1920)",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "The Treaty on the Union of Bessarabia with Romania (Paris, October 28, 1920)",
+     "url": "https://www.aosr.ro/the-treaty-on-the-union-of-bessarabia-with-romania-paris-october-28-1920/",
+     "kind": "academic"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "The treaty recognising the union of Bessarabia with Romania was signed in Paris on 28 October 1920",
+     "sources": [
+      "s2",
+      "s3"
+     ],
+     "date": true
+    },
+    {
+     "claim": "The other signatories were the United Kingdom, France, Italy and Japan",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The union had been decided in 1918 by the Country Council (Sfatul Țării) in Chișinău",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Japan did not ratify the treaty, so it never fully came into force",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The treaty was an important international recognition of the union after the First World War",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    }
+   ]
+  },
+  {
+   "day": "10-31",
+   "kind": "ro",
+   "year": 1869,
+   "title": "Se inaugurează prima cale ferată din România",
+   "paragraphs": [
+    "La 31 octombrie 1869 a fost inaugurată linia ferată București – Giurgiu, prima din Principatele Unite. După calendarul folosit atunci în țară, era ziua de 19 octombrie. Din Gara Filaret, cea dintâi gară a Bucureștilor, au plecat în acea zi două trenuri de sărbătoare, iar pe primul l-a condus chiar constructorul John Trevor Barkley.",
+    "Linia avea 67 de kilometri și lega capitala de portul Giurgiu, deschizând o cale directă spre Dunăre. Cu aceste prime trenuri a început istoria căilor ferate din Vechiul Regat."
+   ],
+   "sources": [
+    {
+     "id": "s1",
+     "title": "31 octombrie",
+     "url": "https://ro.wikipedia.org/wiki/31_octombrie",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s2",
+     "title": "Filaret railway station",
+     "url": "https://en.wikipedia.org/wiki/Filaret_railway_station",
+     "kind": "encyclopedia"
+    },
+    {
+     "id": "s3",
+     "title": "The railway connection of the Capital with the East and the West, in the beginning (CFR Călători)",
+     "url": "https://www.cfrcalatori.ro/en/the-railway-connection-of-the-capital-with-the-east-and-the-west-in-the-beginning/",
+     "kind": "institution"
+    },
+    {
+     "id": "s4",
+     "title": "The first railway in the Romanian Principalities (RRI)",
+     "url": "https://www.rri.ro/en/features-and-reports/rri-encyclopaedia/the-first-railway-in-the-romanian-principalities-id168842.html",
+     "kind": "news"
+    }
+   ],
+   "facts": [
+    {
+     "claim": "The Bucharest–Giurgiu railway was inaugurated on 31 October 1869, which was 19 October in the Julian calendar then used in Romania",
+     "sources": [
+      "s2",
+      "s3",
+      "s4"
+     ],
+     "date": true
+    },
+    {
+     "claim": "It was the first railway line in the United Principalities and the Old Kingdom",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Filaret was the first railway station of Bucharest",
+     "sources": [
+      "s2",
+      "s3"
+     ]
+    },
+    {
+     "claim": "Two festive trains left Filaret that day, the first driven by the builder John Trevor Barkley",
+     "sources": [
+      "s1",
+      "s3"
+     ]
+    },
+    {
+     "claim": "The line was 67 km long and linked Bucharest with the Danube port of Giurgiu",
+     "sources": [
+      "s3",
+      "s4"
+     ]
+    }
+   ]
+  }
+ ]
+}

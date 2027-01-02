@@ -57,7 +57,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,json,woff2}'],
-        globIgnores: ['data/bible/**', 'data/lives/**', 'audio/**', 'splash.png'],
+        globIgnores: ['data/bible/**', 'data/lives/**', 'data/history/**', 'audio/**', 'splash.png'],
         runtimeCaching: [
           {
             urlPattern: /\/audio\/.*\.mp3$/i,
@@ -94,6 +94,21 @@ export default defineConfig({
             handler: 'StaleWhileRevalidate',
             options: {
               cacheName: 'candela-lives-v1',
+              expiration: {
+                maxEntries: 12,
+                maxAgeSeconds: 60 * 60 * 24 * 365,
+              },
+              cacheableResponse: {
+                statuses: [0, 200],
+              },
+            },
+          },
+          {
+            // „Pe această zi” (2.6.49), one file per month: same rule as the lives
+            urlPattern: /\/data\/history\/.*\.json$/i,
+            handler: 'StaleWhileRevalidate',
+            options: {
+              cacheName: 'candela-history-v1',
               expiration: {
                 maxEntries: 12,
                 maxAgeSeconds: 60 * 60 * 24 * 365,
