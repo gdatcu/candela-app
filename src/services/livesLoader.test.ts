@@ -43,8 +43,8 @@ describe('livesLoader service', () => {
     delete (navigator as { onLine?: boolean }).onLine;
   });
 
-  it('has January to June and knows which days have a life', () => {
-    expect(LIVES_MONTHS).toEqual([1, 2, 3, 4, 5, 6]);
+  it('has January to July and knows which days have a life', () => {
+    expect(LIVES_MONTHS).toEqual([1, 2, 3, 4, 5, 6, 7]);
     expect(hasSaintLife('01-17')).toBe(true);
     expect(hasSaintLife('02-29')).toBe(true);
     expect(hasSaintLife('03-01')).toBe(true);
@@ -55,7 +55,9 @@ describe('livesLoader service', () => {
     expect(hasSaintLife('05-31')).toBe(true);
     expect(hasSaintLife('06-01')).toBe(true);
     expect(hasSaintLife('06-30')).toBe(true);
-    expect(hasSaintLife('07-01')).toBe(false);
+    expect(hasSaintLife('07-01')).toBe(true);
+    expect(hasSaintLife('07-31')).toBe(true);
+    expect(hasSaintLife('08-01')).toBe(false);
     expect(hasSaintLife('12-31')).toBe(false);
     expect(hasSaintLife('1-17')).toBe(false);
     expect(getLivesMonthUrl(1)).toBe('/data/lives/01.json');
@@ -64,6 +66,7 @@ describe('livesLoader service', () => {
     expect(getLivesMonthUrl(4)).toBe('/data/lives/04.json');
     expect(getLivesMonthUrl(5)).toBe('/data/lives/05.json');
     expect(getLivesMonthUrl(6)).toBe('/data/lives/06.json');
+    expect(getLivesMonthUrl(7)).toBe('/data/lives/07.json');
   });
 
   it('labels the Azi button by what the day tells, on every day of the calendar', () => {
@@ -81,6 +84,12 @@ describe('livesLoader service', () => {
     expect(janToJun.filter((day) => lifeButtonLabel(day) === 'Citește istoria zilei')).toEqual([
       '01-16', '01-27', '01-29', '02-22', '02-24', '03-13', '05-02', '05-25', '06-08', '06-28',
     ]);
+    // July: the Synaxis of the Archangel Gabriel and the forefeast of the Cross are feasts, 23 July tells the translation of relics
+    const july = days.filter((day) => day.startsWith('07-'));
+    expect(july).toHaveLength(31);
+    expect(july.filter((day) => lifeButtonLabel(day) === 'Citește despre praznic')).toEqual(['07-13', '07-31']);
+    expect(july.filter((day) => lifeButtonLabel(day) === 'Citește istoria zilei')).toEqual(['07-23']);
+    expect(july.filter((day) => lifeButtonLabel(day) === 'Citește viețile sfinților')).toEqual(['07-10', '07-12', '07-15', '07-21', '07-28', '07-30']);
     expect(lifeButtonLabel('01-17')).toBe('Citește viața întreagă');
     expect(lifeButtonLabel('04-23')).toBe('Citește viața întreagă');
     expect(lifeButtonLabel('01-30')).toBe('Citește viețile sfinților');
@@ -105,9 +114,9 @@ describe('livesLoader service', () => {
   });
 
   // Item 29: in these months every calendar line of each day is told, so the reader's „Tot în această zi” line never
-  // shows there (from July it shows wherever a month leaves a line out)
-  const ALL_LINES_TOLD_MONTHS = [1, 2, 3, 4, 5, 6];
-  it('tells every calendar line of each day of January to June', () => {
+  // shows there (July tells every line from the start; a later month that leaves a line out still names it)
+  const ALL_LINES_TOLD_MONTHS = [1, 2, 3, 4, 5, 6, 7];
+  it('tells every calendar line of each day of January to July', () => {
     for (const month of ALL_LINES_TOLD_MONTHS) {
       const file = path.resolve(process.cwd(), 'public/data/lives', `${String(month).padStart(2, '0')}.json`);
       const data = JSON.parse(fs.readFileSync(file, 'utf8')) as SaintLivesMonth;
