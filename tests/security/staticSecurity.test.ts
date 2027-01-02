@@ -68,6 +68,19 @@ describe('Layer 4 — Static Security & Privacy Policy Checks', () => {
     expect(htaccess).not.toMatch(/Access-Control-Allow-Origin\s+["']?\*/);
   });
 
+  it('always revalidates the saints\u2019 lives, so a corrected month reaches every browser at once', () => {
+    const htaccess = fs.readFileSync(path.join(ROOT_DIR, 'public/.htaccess'), 'utf8');
+    const rule = htaccess.match(/<FilesMatch "([^"]+)">\s*\n\s*Header always set Cache-Control "no-cache"\s*\n\s*<\/FilesMatch>/);
+    expect(rule, 'no-cache rule for data/lives/MM.json').not.toBeNull();
+    const pattern = new RegExp(rule![1]);
+    const lives = fs.readdirSync(path.join(ROOT_DIR, 'public/data/lives'));
+    expect(lives.length).toBeGreaterThan(0);
+    for (const file of lives) expect(pattern.test(file), file).toBe(true);
+    for (const other of ['version.json', 'index.html', 'sw.js', 'manifest.webmanifest', 'audio-manifest.json', '13.json']) {
+      expect(pattern.test(other), other).toBe(false);
+    }
+  });
+
   it('the CI artifact keeps dist/.htaccess so the headers really reach the server', () => {
     const workflow = fs.readFileSync(path.join(ROOT_DIR, '.github/workflows/release-pipeline.yml'), 'utf8');
     const steps = workflow.split(/\n\s*- name:/);

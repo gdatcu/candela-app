@@ -166,5 +166,8 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 ## v2.6.47 — „În această pagină”
 - [x] A page that tells several calendar lines names them under the title, each linked to its part (`saintStarts` in the month files); the Azi button says „Citește viețile sfinților” on those days
 
+## v2.6.48 — Lives always revalidated
+- [x] `Cache-Control: no-cache` for `data/lives/MM.json`, so corrections reach every browser at once; clearer underline for the „În această pagină” links
+
 ## Audio outside git (29–30 Dec 2026)
 - [x] The MP3s are served from the site only, listed with size and SHA-256 in `src/data/audio-manifest.json` and checked live before and after every deploy; since 30 Dec they are also gone from the git history

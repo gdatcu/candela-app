@@ -2,6 +2,11 @@
 
 All notable changes to Candela. Versions follow `version` in `package.json`, which also drives the in-app update prompt. Dates are when the change reached `main`. Each version also has a short Romanian note in `src/data/release-notes.json`, which the update prompt shows; the section below becomes the text of the version's GitHub Release.
 
+## 2.6.48 (2 Jan 2027)
+### The saints' lives are always revalidated; a clearer underline in „În această pagină”
+- CA-18: `public/.htaccess` sent no `Cache-Control` for `data/lives/MM.json`, so browsers guessed a freshness from `Last-Modified` and kept an old month file; the Service Worker's StaleWhileRevalidate then refreshed its own cache with that same old copy. On 2 Jan, five minutes after 2.6.47 went live, a tab still had the morning's 01.json without `saintStarts`, so „În această pagină” showed plain names instead of links. A `FilesMatch "^(0[1-9]|1[0-2])\.json$"` block (the month files are the only `MM.json` files on the site) now sends `Cache-Control: no-cache`: the browser revalidates every time (304 when unchanged), so a corrected or extended month reaches every browser at once, and the lives still work offline from the Service Worker's cache. Pinned in `staticSecurity.test.ts` (the pattern matches every file in `public/data/lives/` and not `version.json`, `index.html`, `sw.js`, the manifests or `13.json`).
+- CA-17 (PR #50 review nit): the links under „În această pagină” are underlined in the muted text colour (`decoration-pergament-muted/60`, `dark:decoration-nocturn-muted/60`) instead of the border colour, so elderly readers see at once that the names can be tapped.
+
 ## 2.6.47 (2 Jan 2027)
 ### „În această pagină”: the day's saints named under the title, each linked to its part
 - George, 2 Jan 2027: on 2 January the page seemed to tell only St Sylvester, although St Seraphim of Sarov has two sections at its end (the Azi card shows the first saint in bold, the button said „viața întreagă” and the reader's title names only him). Now a page that tells more than one calendar line says so under the title: „În această pagină:” followed by every calendar line it tells, each a link (44 px) to the section where that saint's part begins (`SaintLifeView.tsx`, a `nav` „Sfinții din această pagină”).
