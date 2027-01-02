@@ -7,6 +7,10 @@
     "Sfântul Mucenic Trifon",
     "Sfânta Muceniță Perpetua"
    ],
+   "saintStarts": [
+    0,
+    5
+   ],
    "title": "Sfântul Mucenic Trifon",
    "sections": [
     {
@@ -924,6 +928,10 @@
     "Sfântul și Dreptul Simeon",
     "Sfânta Prorociță Ana"
    ],
+   "saintStarts": [
+    0,
+    4
+   ],
    "title": "Sfântul și Dreptul Simeon și Sfânta Proorociță Ana",
    "sections": [
     {
@@ -1262,6 +1270,10 @@
    "saints": [
     "Sfântul Cuvios Isidor Pelusiotul",
     "Sfântul Sfințit Mucenic Avramie"
+   ],
+   "saintStarts": [
+    0,
+    6
    ],
    "title": "Sfântul Cuvios Isidor Pelusiotul",
    "sections": [
@@ -1889,6 +1901,10 @@
     "Sfânta Muceniță Agata",
     "Sfântul Mucenic Teodul"
    ],
+   "saintStarts": [
+    0,
+    6
+   ],
    "title": "Sfânta Muceniță Agata",
    "sections": [
     {
@@ -2451,6 +2467,10 @@
    "saints": [
     "Sfântul Ierarh Fotie, Patriarhul Constantinopolului",
     "Sfinții Cuvioși Varsanufie și Ioan"
+   ],
+   "saintStarts": [
+    0,
+    6
    ],
    "title": "Sfântul Ierarh Fotie cel Mare, Patriarhul Constantinopolului",
    "sections": [
@@ -3139,6 +3159,10 @@
     "Sfântul Ierarh Partenie, Episcopul Lampsacului",
     "Sfântul Cuvios Luca din Elada"
    ],
+   "saintStarts": [
+    0,
+    3
+   ],
    "title": "Sfântul Ierarh Partenie, Episcopul Lampsacului",
    "sections": [
     {
@@ -3615,6 +3639,10 @@
    "saints": [
     "Sfântul Mare Mucenic Teodor Stratilat",
     "Sfântul Proroc Zaharia"
+   ],
+   "saintStarts": [
+    0,
+    6
    ],
    "title": "Sfântul Mare Mucenic Teodor Stratilat",
    "years": {
@@ -4230,6 +4258,10 @@
    "saints": [
     "Sfântul Mucenic Nichifor",
     "Sfinții Mucenici Marcel și Pangratie"
+   ],
+   "saintStarts": [
+    0,
+    6
    ],
    "title": "Sfântul Mucenic Nichifor",
    "sections": [
@@ -5141,6 +5173,10 @@
     "Sfântul Sfințit Mucenic Vlasie, Episcopul Sevastiei",
     "Sfânta Împărăteasă Teodora"
    ],
+   "saintStarts": [
+    0,
+    4
+   ],
    "title": "Sfântul Sfințit Mucenic Vlasie, Episcopul Sevastiei",
    "years": {
     "died": 316
@@ -5518,6 +5554,10 @@
    "saints": [
     "Sfântul Ierarh Meletie, Arhiepiscopul Antiohiei",
     "Sfântul Mucenic Hristea"
+   ],
+   "saintStarts": [
+    0,
+    6
    ],
    "title": "Sfântul Ierarh Meletie, Arhiepiscopul Antiohiei",
    "years": {
@@ -6105,6 +6145,10 @@
    "saints": [
     "Sfântul Cuvios Martinian",
     "Sfinții Apostoli Acvila și Priscila"
+   ],
+   "saintStarts": [
+    0,
+    6
    ],
    "title": "Sfântul Cuvios Martinian",
    "sections": [
@@ -6703,6 +6747,10 @@
    "saints": [
     "Sfântul Cuvios Auxențiu",
     "Sfântul Cuvios Maron"
+   ],
+   "saintStarts": [
+    0,
+    7
    ],
    "title": "Sfântul Cuvios Auxențiu",
    "sections": [
@@ -7372,6 +7420,10 @@
     "Sfântul Apostol Onisim",
     "Sfântul Cuvios Eusebiu"
    ],
+   "saintStarts": [
+    0,
+    6
+   ],
    "title": "Sfântul Apostol Onisim",
    "sections": [
     {
@@ -7924,6 +7976,10 @@
    "saints": [
     "Sfinții Mucenici Pamfil și Valentin",
     "Sfântul Ierarh Flavian"
+   ],
+   "saintStarts": [
+    0,
+    6
    ],
    "title": "Sfinții Mucenici Pamfil și Valentin",
    "sections": [
@@ -8509,6 +8565,10 @@
     "Sfântul Mare Mucenic Teodor Tiron",
     "Sfânta Mariamna"
    ],
+   "saintStarts": [
+    0,
+    6
+   ],
    "title": "Sfântul Mare Mucenic Teodor Tiron",
    "sections": [
     {
@@ -9090,6 +9150,10 @@
    "saints": [
     "Sfântul Ierarh Leon, Episcopul Romei",
     "Sfântul Agapit Mărturisitorul"
+   ],
+   "saintStarts": [
+    0,
+    6
    ],
    "title": "Sfântul Ierarh Leon, Episcopul Romei",
    "years": {
@@ -10083,6 +10147,10 @@
     "Sfântul Ierarh Leon, Episcopul Cataniei",
     "Sfântul Cuvios Visarion"
    ],
+   "saintStarts": [
+    0,
+    6
+   ],
    "title": "Sfântul Ierarh Leon, Episcopul Cataniei",
    "sections": [
     {
@@ -10700,6 +10768,10 @@
    "saints": [
     "Sfântul Cuvios Timotei",
     "Sfântul Ierarh Eustațiu al Antiohiei"
+   ],
+   "saintStarts": [
+    0,
+    2
    ],
    "title": "Sfântul Cuvios Timotei și Sfântul Ierarh Eustațiu al Antiohiei",
    "sections": [
@@ -12693,6 +12765,10 @@
     "Sfântul Ierarh Porfirie, Episcopul Gazei",
     "Sfânta Muceniță Fotini"
    ],
+   "saintStarts": [
+    0,
+    7
+   ],
    "title": "Sfântul Ierarh Porfirie, Episcopul Gazei",
    "years": {
     "died": 420
@@ -13284,6 +13360,10 @@
     "Sfântul Cuvios Procopie Decapolitul",
     "Sfântul Cuvios Talaleu"
    ],
+   "saintStarts": [
+    0,
+    2
+   ],
    "title": "Sfântul Cuvios Procopie Decapolitul",
    "sections": [
     {
@@ -13663,6 +13743,10 @@
    "saints": [
     "Sfinții Cuvioși Ioan Casian și Gherman din Dobrogea",
     "Sfântul Cuvios Vasile Mărturisitorul"
+   ],
+   "saintStarts": [
+    0,
+    2
    ],
    "title": "Sfinții Cuvioși Ioan Casian și Gherman din Dobrogea",
    "sections": [
@@ -14059,6 +14143,10 @@
    "saints": [
     "Sfântul Cuvios Ioan Casian Romanul",
     "Sfântul Cuvios Gherman din Dobrogea"
+   ],
+   "saintStarts": [
+    0,
+    4
    ],
    "title": "Sfinții Cuvioși Ioan Casian și Gherman din Dobrogea",
    "years": {

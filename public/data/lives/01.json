@@ -8,6 +8,11 @@
     "Sfântul Ierarh Vasile cel Mare, Arhiepiscopul Cezareei Capadociei",
     "Sfânta Emilia (mama Sfântului Vasile cel Mare)"
    ],
+   "saintStarts": [
+    0,
+    2,
+    7
+   ],
    "title": "Tăierea-împrejur cea după trup a Domnului și Sfântul Ierarh Vasile cel Mare",
    "years": {
     "born": 330,
@@ -731,6 +736,10 @@
     "Sfântul Ierarh Silvestru, Episcopul Romei",
     "Sfântul Cuvios Serafim de Sarov"
    ],
+   "saintStarts": [
+    0,
+    6
+   ],
    "title": "Sfântul Ierarh Silvestru, Episcopul Romei",
    "years": {
     "died": 335
@@ -1377,6 +1386,10 @@
    "saints": [
     "Sfântul Proroc Maleahi",
     "Sfântul Mucenic Gordie"
+   ],
+   "saintStarts": [
+    0,
+    6
    ],
    "title": "Sfântul Proroc Maleahi",
    "sections": [
@@ -2062,6 +2075,10 @@
     "Soborul Sfinților 70 de Apostoli",
     "Sfântul Cuvios Teoctist"
    ],
+   "saintStarts": [
+    0,
+    6
+   ],
    "title": "Soborul Sfinților 70 de Apostoli",
    "sections": [
     {
@@ -2647,6 +2664,11 @@
     "Ajunul Bobotezei",
     "Sfântul Mucenic Teopempt și Sfântul Teona",
     "Sfânta Cuvioasă Sinclitichia"
+   ],
+   "saintStarts": [
+    0,
+    2,
+    5
    ],
    "title": "Ajunul Bobotezei",
    "sections": [
@@ -4050,6 +4072,10 @@
     "Sfântul Cuvios Gheorghe Hozevitul",
     "Sfânta Cuvioasă Domnica"
    ],
+   "saintStarts": [
+    0,
+    7
+   ],
    "title": "Sfântul Cuvios Gheorghe Hozevitul",
    "sections": [
     {
@@ -4689,6 +4715,10 @@
     "Sfântul Mucenic Polieuct",
     "Sfântul Cuvios Eustratie"
    ],
+   "saintStarts": [
+    0,
+    6
+   ],
    "title": "Sfântul Mucenic Polieuct",
    "sections": [
     {
@@ -5313,6 +5343,10 @@
    "saints": [
     "Sfântul Ierarh Grigorie, Episcopul Nyssei",
     "Sfântul Cuvios Antipa de la Calapodești"
+   ],
+   "saintStarts": [
+    0,
+    7
    ],
    "title": "Sfântul Ierarh Grigorie, Episcopul Nyssei",
    "sections": [
@@ -6395,6 +6429,10 @@
     "Sfânta Muceniță Tatiana",
     "Sfânta Muceniță Eutasia"
    ],
+   "saintStarts": [
+    0,
+    6
+   ],
    "title": "Sfânta Muceniță Tatiana",
    "sections": [
     {
@@ -6803,6 +6841,10 @@
    "saints": [
     "Sfinții Mucenici Ermil și Stratonic",
     "Sfântul Iacob din Nisibe"
+   ],
+   "saintStarts": [
+    0,
+    6
    ],
    "title": "Sfinții Mucenici Ermil și Stratonic",
    "sections": [
@@ -7369,6 +7411,10 @@
    "saints": [
     "Sfinții Cuvioși Părinți uciși în Sinai și Rait",
     "Sfânta Nina"
+   ],
+   "saintStarts": [
+    0,
+    6
    ],
    "title": "Sfinții Cuvioși Părinți uciși în Sinai și Rait",
    "sections": [
@@ -8003,6 +8049,10 @@
     "Sfântul Cuvios Pavel Tebeul",
     "Sfântul Cuvios Ioan Colibașul"
    ],
+   "saintStarts": [
+    0,
+    7
+   ],
    "title": "Sfântul Cuvios Pavel Tebeul",
    "years": {
     "died": 341
@@ -8612,6 +8662,10 @@
    "saints": [
     "Cinstirea lanțului Sfântului Apostol Petru",
     "Sfinții Mucenici Pevsipp, Elasipp și Mesipp"
+   ],
+   "saintStarts": [
+    0,
+    6
    ],
    "title": "Cinstirea lanțului Sfântului Apostol Petru",
    "sections": [
@@ -9256,6 +9310,10 @@
    "saints": [
     "Sfântul Cuvios Antonie cel Mare",
     "Sfântul Cuvios Antonie cel Nou din Veria"
+   ],
+   "saintStarts": [
+    0,
+    7
    ],
    "title": "Sfântul Cuvios Antonie cel Mare",
    "years": {
@@ -10324,6 +10382,10 @@
     "Sfântul Cuvios Macarie cel Mare",
     "Sfântul Ierarh Marcu Eugenicul"
    ],
+   "saintStarts": [
+    0,
+    6
+   ],
    "title": "Sfântul Cuvios Macarie cel Mare",
    "sections": [
     {
@@ -10931,6 +10993,10 @@
    "saints": [
     "Sfântul Cuvios Eftimie cel Mare",
     "Sfinții Mucenici In, Pin și Rim"
+   ],
+   "saintStarts": [
+    0,
+    7
    ],
    "title": "Sfântul Cuvios Eftimie cel Mare",
    "years": {
@@ -11606,6 +11672,10 @@
     "Sfântul Cuvios Maxim Mărturisitorul",
     "Sfântul Mucenic Neofit"
    ],
+   "saintStarts": [
+    0,
+    6
+   ],
    "title": "Sfântul Cuvios Maxim Mărturisitorul",
    "years": {
     "died": 662
@@ -12205,6 +12275,10 @@
    "saints": [
     "Sfântul Apostol Timotei",
     "Sfântul Cuvios Mucenic Anastasie Persul"
+   ],
+   "saintStarts": [
+    0,
+    6
    ],
    "title": "Sfântul Apostol Timotei",
    "sections": [
@@ -12839,6 +12913,10 @@
     "Sfântul Sfințit Mucenic Clement, Episcopul Ancirei",
     "Sfântul Mucenic Agatanghel"
    ],
+   "saintStarts": [
+    0,
+    6
+   ],
    "title": "Sfântul Sfințit Mucenic Clement, Episcopul Ancirei",
    "years": {
     "born": 258
@@ -13412,6 +13490,10 @@
    "saints": [
     "Sfânta Cuvioasă Xenia",
     "Sfântul Mucenic Vavila"
+   ],
+   "saintStarts": [
+    0,
+    6
    ],
    "title": "Sfânta Cuvioasă Xenia",
    "years": {
@@ -14011,6 +14093,10 @@
    "saints": [
     "Sfântul Ierarh Grigorie Teologul, Arhiepiscopul Constantinopolului",
     "Sfântul Ierarh Bretanion, Episcopul Tomisului"
+   ],
+   "saintStarts": [
+    0,
+    6
    ],
    "title": "Sfântul Ierarh Grigorie Teologul, Arhiepiscopul Constantinopolului",
    "years": {
@@ -14618,6 +14704,10 @@
     "Sfântul Cuvios Xenofont, soția sa Maria și fiii lor Arcadie și Ioan",
     "Sfântul Ierarh Iosif cel Milostiv, Mitropolitul Moldovei"
    ],
+   "saintStarts": [
+    0,
+    6
+   ],
    "title": "Sfântul Cuvios Xenofont, soția sa Maria și fiii lor Arcadie și Ioan",
    "sections": [
     {
@@ -15185,6 +15275,10 @@
    "saints": [
     "Aducerea moaștelor Sfântului Ierarh Ioan Gură de Aur",
     "Sfânta Marciana împărăteasa"
+   ],
+   "saintStarts": [
+    0,
+    6
    ],
    "title": "Aducerea moaștelor Sfântului Ierarh Ioan Gură de Aur",
    "years": {
@@ -15789,6 +15883,11 @@
     "Sfântul Cuvios Efrem Sirul",
     "Sfântul Cuvios Isaac Sirul",
     "Sfântul Cuvios Paladie"
+   ],
+   "saintStarts": [
+    0,
+    6,
+    7
    ],
    "title": "Sfântul Cuvios Efrem Sirul",
    "years": {

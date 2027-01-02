@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, ExternalLink, Flag } from 'lucide-react';
-import { lifeKind, lifeReportUrl, loadSaintLife, uncoveredSaints } from '../../services/livesLoader';
+import { lifeContents, lifeKind, lifeReportUrl, loadSaintLife, uncoveredSaints } from '../../services/livesLoader';
 import type { PrayerSection, SaintLife, UserPreferences } from '../../types/orthodox';
 import { TextReader } from '../reader/TextReader';
 
@@ -89,6 +89,7 @@ export function SaintLifeView({
     paragraphs: section.paragraphs,
   }));
   const others = uncoveredSaints(life);
+  const contents = lifeContents(life);
   const isFeast = lifeKind(life.saints[0] ?? '') === 'feast';
 
   return (
@@ -96,11 +97,39 @@ export function SaintLifeView({
       title={life.title}
       subtitle={`${isFeast ? 'Praznic' : 'Pomenire'} în calendar: ${formatLifeDay(life.day)}`}
       headerExtra={
-        others.length > 0 ? (
-          <p className="mt-2 text-sm text-pergament-muted dark:text-nocturn-muted">
-            Tot în această zi, calendarul mai pomenește: {others.join('; ')}. Candela va adăuga și aceste
-            pomeniri.
-          </p>
+        contents.length > 1 || others.length > 0 ? (
+          <>
+            {contents.length > 1 && (
+              // A page that tells several calendar lines says so under the title, with a link to each one's part
+              <nav aria-label="Sfinții din această pagină" className="mt-3">
+                <p className="text-sm font-semibold text-pergament-text dark:text-nocturn-text">În această pagină:</p>
+                <ul className="mt-1">
+                  {contents.map(({ saint, section }) => (
+                    <li key={saint}>
+                      {section === null ? (
+                        <span className="inline-flex min-h-[44px] items-center py-1 text-sm text-pergament-text dark:text-nocturn-text">
+                          {saint}
+                        </span>
+                      ) : (
+                        <a
+                          href={`#reader-sec-${section}`}
+                          className="inline-flex min-h-[44px] items-center py-1 text-sm text-pergament-text underline decoration-pergament-border underline-offset-2 hover:text-pergament-accent dark:text-nocturn-text dark:decoration-nocturn-border dark:hover:text-nocturn-gold"
+                        >
+                          {saint}
+                        </a>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+            {others.length > 0 && (
+              <p className="mt-2 text-sm text-pergament-muted dark:text-nocturn-muted">
+                Tot în această zi, calendarul mai pomenește: {others.join('; ')}. Candela va adăuga și aceste
+                pomeniri.
+              </p>
+            )}
+          </>
         ) : undefined
       }
       sections={sections}

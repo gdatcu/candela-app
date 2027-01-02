@@ -18,8 +18,13 @@ test.describe('Layer 3 — Saints\u2019 lives', () => {
     await page.reload();
 
     await expect(page.getByText('Sfântul Cuvios Antonie cel Mare').first()).toBeVisible();
-    await page.getByRole('button', { name: 'Citește viața întreagă' }).click();
+    await page.getByRole('button', { name: 'Citește viețile sfinților' }).click();
     await expect(page.getByRole('heading', { level: 2, name: /Antonie cel Mare/ })).toBeVisible();
+    // 17 January tells two calendar lines: both are named under the title, each linked to its part
+    const contents = page.getByRole('navigation', { name: 'Sfinții din această pagină' });
+    await expect(contents.getByRole('link')).toHaveCount(2);
+    await contents.getByRole('link', { name: 'Sfântul Cuvios Antonie cel Nou din Veria' }).click();
+    await expect(page.getByRole('heading', { level: 3, name: /Antonie cel Nou din Veria/ }).first()).toBeInViewport();
     await expect(page.getByRole('link', { name: 'Semnalează o greșeală' })).toHaveAttribute(
       'href',
       /^https:\/\/github\.com\/gdatcu\/candela-app\/issues\/new\?/
@@ -37,11 +42,11 @@ test.describe('Layer 3 — Saints\u2019 lives', () => {
     expect(small).toEqual([]);
 
     await page.getByRole('button', { name: 'Înapoi la listă' }).click();
-    await expect(page.getByRole('button', { name: 'Citește viața întreagă' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Citește viețile sfinților' })).toBeVisible();
 
     await context.setOffline(true);
     await page.reload();
-    await page.getByRole('button', { name: 'Citește viața întreagă' }).click();
+    await page.getByRole('button', { name: 'Citește viețile sfinților' }).click();
     await expect(page.getByRole('heading', { level: 2, name: /Antonie cel Mare/ })).toBeVisible();
     await context.setOffline(false);
   });

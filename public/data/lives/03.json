@@ -336,6 +336,10 @@
     "Sfântul Sfințit Mucenic Teodot",
     "Sfântul Mucenic Isihie"
    ],
+   "saintStarts": [
+    0,
+    4
+   ],
    "title": "Sfântul Sfințit Mucenic Teodot, Episcopul Chirineei, și Sfântul Mucenic Isihie",
    "sections": [
     {
@@ -1120,6 +1124,10 @@
     "Sfântul Cuvios Gherasim de la Iordan",
     "Sfinții Mucenici Pavel și Iuliana"
    ],
+   "saintStarts": [
+    0,
+    6
+   ],
    "title": "Sfântul Cuvios Gherasim de la Iordan",
    "years": {
     "died": 475
@@ -1803,6 +1811,10 @@
     "Sfântul Mucenic Conon din Isauria",
     "Sfânta Muceniță Iraida"
    ],
+   "saintStarts": [
+    0,
+    6
+   ],
    "title": "Sfântul Mucenic Conon din Isauria",
    "sections": [
     {
@@ -2371,6 +2383,10 @@
    "saints": [
     "Sfinții 42 de Mucenici din Amoreea",
     "Aflarea Sfintei Cruci"
+   ],
+   "saintStarts": [
+    0,
+    6
    ],
    "title": "Sfinții 42 de Mucenici din Amoreea",
    "years": {
@@ -5022,6 +5038,11 @@
     "Sfântul Ierarh Grigorie Dialogul",
     "Sfântul Simeon Noul Teolog"
    ],
+   "saintStarts": [
+    0,
+    6,
+    7
+   ],
    "title": "Sfântul Cuvios Teofan Mărturisitorul",
    "sections": [
     {
@@ -6933,6 +6954,10 @@
    "saints": [
     "Sfântul Mucenic Sabin Egipteanul",
     "Sfântul Cuvios Hristodul"
+   ],
+   "saintStarts": [
+    0,
+    2
    ],
    "title": "Sfântul Mucenic Sabin Egipteanul",
    "sections": [
@@ -9052,6 +9077,10 @@
     "Sfântul Ierarh Iacob Mărturisitorul",
     "Sfântul Ierarh Toma, Patriarhul Constantinopolului"
    ],
+   "saintStarts": [
+    0,
+    3
+   ],
    "title": "Sfântul Ierarh Iacob Mărturisitorul",
    "sections": [
     {
@@ -9452,6 +9481,10 @@
    "saints": [
     "Sfântul Sfințit Mucenic Vasile, preotul din Ancira",
     "Sfânta Drosida"
+   ],
+   "saintStarts": [
+    0,
+    6
    ],
    "title": "Sfântul Sfințit Mucenic Vasile, preotul din Ancira",
    "years": {
@@ -10447,6 +10480,11 @@
     "Sfântul Cuvios Zaharia",
     "Sfântul Ierarh Artemon"
    ],
+   "saintStarts": [
+    0,
+    3,
+    2
+   ],
    "title": "Înainteprăznuirea Bunei Vestiri",
    "sections": [
     {
@@ -11197,6 +11235,10 @@
     "Soborul Sfântului Arhanghel Gavriil",
     "Sfântul Mucenic Montanus preotul și soția sa Maxima"
    ],
+   "saintStarts": [
+    0,
+    3
+   ],
    "title": "Soborul Sfântului Arhanghel Gavriil",
    "sections": [
     {
@@ -11593,6 +11635,10 @@
    "saints": [
     "Sfânta Muceniță Matroana din Tesalonic",
     "Sfântul Proroc Anania"
+   ],
+   "saintStarts": [
+    0,
+    4
    ],
    "title": "Sfânta Muceniță Matroana din Tesalonic",
    "sections": [
@@ -12005,6 +12051,10 @@
    "saints": [
     "Sfântul Cuvios Ilarion cel Nou",
     "Sfântul Cuvios Ștefan Mărturisitorul"
+   ],
+   "saintStarts": [
+    0,
+    4
    ],
    "title": "Sfântul Cuvios Ilarion cel Nou",
    "sections": [
@@ -12449,6 +12499,10 @@
     "Sfântul Sfințit Mucenic Marcu, Episcopul Aretuselor",
     "Sfântul Mucenic Chiril diaconul"
    ],
+   "saintStarts": [
+    0,
+    4
+   ],
    "title": "Sfântul Sfințit Mucenic Marcu, Episcopul Aretuselor",
    "sections": [
     {
@@ -12851,6 +12905,10 @@
    "saints": [
     "Sfântul Cuvios Ioan Scărarul",
     "Sfântul Proroc Ioad"
+   ],
+   "saintStarts": [
+    0,
+    6
    ],
    "title": "Sfântul Cuvios Ioan Scărarul",
    "sections": [
@@ -13470,6 +13528,10 @@
    "saints": [
     "Sfântul Sfințit Mucenic Ipatie, Episcopul Gangrei",
     "Sfântul Ierarh Inochentie al Moscovei"
+   ],
+   "saintStarts": [
+    0,
+    3
    ],
    "title": "Sfântul Sfințit Mucenic Ipatie, Episcopul Gangrei",
    "sections": [

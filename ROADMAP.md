@@ -163,5 +163,8 @@ Every milestone is gated by an automated 5-layer quality pyramid:
 - [x] July's 31 pages tell every calendar line of the day from the start (56 lines), written and checked by the same rules as January to June; 23 July's second line corrected to Sts Apollinaris, Vitalis and Valeria
 - [ ] August to December, one month per PR, each telling every calendar line from the start, then the movable feasts (Triod, Easter, Penticostar)
 
+## v2.6.47 — „În această pagină”
+- [x] A page that tells several calendar lines names them under the title, each linked to its part (`saintStarts` in the month files); the Azi button says „Citește viețile sfinților” on those days
+
 ## Audio outside git (29–30 Dec 2026)
 - [x] The MP3s are served from the site only, listed with size and SHA-256 in `src/data/audio-manifest.json` and checked live before and after every deploy; since 30 Dec they are also gone from the git history

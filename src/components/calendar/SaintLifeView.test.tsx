@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import App from '../../App';
@@ -101,6 +101,42 @@ describe('Saint life reader', () => {
     expect(screen.getByRole('button', { name: 'Mărește textul' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Înapoi la listă' }));
     expect(onBack).toHaveBeenCalledTimes(1);
+  });
+
+  it('names the saints of the page under the title, each linked to the start of its part', async () => {
+    serveLives();
+    const life = lifeOf('01-02');
+    const { unmount } = render(
+      <SaintLifeView
+        monthDayKey="01-02"
+        preferences={loadPreferences()}
+        onBack={vi.fn()}
+        onChangeFontSize={vi.fn()}
+        onToggleReadingFont={vi.fn()}
+      />
+    );
+    expect(await screen.findByRole('heading', { level: 2, name: life.title })).toBeInTheDocument();
+    const nav = screen.getByRole('navigation', { name: 'Sfinții din această pagină' });
+    expect(within(nav).getByText('În această pagină:')).toBeInTheDocument();
+    const links = within(nav).getAllByRole('link');
+    expect(links.map((a) => a.textContent)).toEqual(life.saints);
+    expect(links.map((a) => a.getAttribute('href'))).toEqual(life.saintStarts!.map((i) => `#reader-sec-${i}`));
+    // Serafim of Sarov's part starts at his own section, which names him
+    expect(document.getElementById(`reader-sec-${life.saintStarts![1]}`)).toHaveTextContent(/Serafim/);
+    unmount();
+
+    // A page with a single calendar line has no such list
+    render(
+      <SaintLifeView
+        monthDayKey="02-10"
+        preferences={loadPreferences()}
+        onBack={vi.fn()}
+        onChangeFontSize={vi.fn()}
+        onToggleReadingFont={vi.fn()}
+      />
+    );
+    expect(await screen.findByRole('heading', { level: 2, name: lifeOf('02-10').title })).toBeInTheDocument();
+    expect(screen.queryByRole('navigation', { name: 'Sfinții din această pagină' })).not.toBeInTheDocument();
   });
 
   it('says how to read it offline when the month cannot be loaded', async () => {
@@ -293,9 +329,9 @@ describe('Saint life reader', () => {
     const logo = () => screen.getByRole('button', { name: /mergi la ziua de azi/ });
     expect(screen.getByRole('heading', { level: 1 })).toContainElement(logo());
 
-    // Another day (8 January, St George the Chozebite) -> today (7 January, a feast)
+    // Another day (8 January, St George the Chozebite and St Domnica: two lives) -> today (7 January, a feast)
     await user.click(screen.getByRole('button', { name: 'Ziua următoare' }));
-    expect(screen.getByRole('button', { name: 'Citește viața întreagă' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Citește viețile sfinților' })).toBeInTheDocument();
     await user.click(logo());
     expect(screen.getByRole('button', { name: 'Citește despre praznic' })).toBeInTheDocument();
 

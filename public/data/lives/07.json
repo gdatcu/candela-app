@@ -7,6 +7,10 @@
     "Sfântul Ierarh Leontie de la Rădăuți",
     "Sfinții Mucenici și doctori fără de arginți Cosma și Damian din Roma"
    ],
+   "saintStarts": [
+    0,
+    6
+   ],
    "title": "Sfântul Ierarh Leontie de la Rădăuți",
    "sections": [
     {
@@ -481,6 +485,10 @@
    "saints": [
     "Sfântul Voievod Ștefan cel Mare",
     "Așezarea veșmântului Maicii Domnului în Vlaherne"
+   ],
+   "saintStarts": [
+    0,
+    5
    ],
    "title": "Sfântul Voievod Ștefan cel Mare",
    "years": {
@@ -1006,6 +1014,10 @@
     "Sfântul Mucenic Iachint",
     "Sfântul Ierarh Anatolie, Patriarhul Constantinopolului"
    ],
+   "saintStarts": [
+    0,
+    6
+   ],
    "title": "Sfântul Mucenic Iachint",
    "years": {
     "died": 108
@@ -1465,6 +1477,10 @@
    "saints": [
     "Sfântul Ierarh Andrei, Arhiepiscopul Cretei",
     "Sfânta Cuvioasă Marta"
+   ],
+   "saintStarts": [
+    0,
+    6
    ],
    "title": "Sfântul Ierarh Andrei, Arhiepiscopul Cretei",
    "sections": [
@@ -1989,6 +2005,10 @@
     "Sfântul Cuvios Atanasie Athonitul",
     "Sfântul Cuvios Lampadie"
    ],
+   "saintStarts": [
+    0,
+    6
+   ],
    "title": "Sfântul Cuvios Atanasie Athonitul",
    "sections": [
     {
@@ -2432,6 +2452,10 @@
     "Sfântul Cuvios Sisoe cel Mare",
     "Sfânta Muceniță Lucia"
    ],
+   "saintStarts": [
+    0,
+    6
+   ],
    "title": "Sfântul Cuvios Sisoe cel Mare",
    "years": {
     "died": 429
@@ -2839,6 +2863,10 @@
    "saints": [
     "Sfânta Mare Muceniță Chiriachi",
     "Sfântul Cuvios Toma din Maleon"
+   ],
+   "saintStarts": [
+    0,
+    5
    ],
    "title": "Sfânta Mare Muceniță Chiriachi",
    "sections": [
@@ -3294,6 +3322,10 @@
    "saints": [
     "Sfântul Mare Mucenic Procopie",
     "Sfinții Mucenici Epictet și Astion"
+   ],
+   "saintStarts": [
+    0,
+    6
    ],
    "title": "Sfântul Mare Mucenic Procopie",
    "years": {
@@ -3777,6 +3809,10 @@
     "Sfântul Sfințit Mucenic Pangratie",
     "Sfinții Mucenici Chiril, Andrei și Prov"
    ],
+   "saintStarts": [
+    0,
+    5
+   ],
    "title": "Sfântul Sfințit Mucenic Pangratie",
    "sections": [
     {
@@ -4203,6 +4239,10 @@
    "saints": [
     "Sfinții 45 de Mucenici din Nicopolea Armeniei",
     "Sfântul Cuvios Antonie de la Lavra Peșterilor"
+   ],
+   "saintStarts": [
+    0,
+    6
    ],
    "title": "Sfinții 45 de Mucenici din Nicopolea Armeniei",
    "sections": [
@@ -4703,6 +4743,10 @@
     "Sfânta Mare Muceniță Eufimia",
     "Sfânta Olga, Împărăteasa Rusiei"
    ],
+   "saintStarts": [
+    0,
+    5
+   ],
    "title": "Sfânta Mare Muceniță Eufimia",
    "sections": [
     {
@@ -5149,6 +5193,11 @@
     "Sfinții Mucenici Proclu și Ilarie",
     "Sfântul Cuvios Paisie Aghioritul",
     "Cinstirea Sfintei Icoane Prodromița"
+   ],
+   "saintStarts": [
+    0,
+    6,
+    8
    ],
    "title": "Sfinții Mucenici Proclu și Ilarie",
    "sections": [
@@ -5619,6 +5668,10 @@
     "Soborul Sfântului Arhanghel Gavriil",
     "Sfântul Cuvios Ștefan Savaitul"
    ],
+   "saintStarts": [
+    0,
+    6
+   ],
    "title": "Soborul Sfântului Arhanghel Gavriil",
    "sections": [
     {
@@ -6050,6 +6103,10 @@
    "saints": [
     "Sfântul Apostol Acvila",
     "Sfântul Cuvios Nicodim Aghioritul"
+   ],
+   "saintStarts": [
+    0,
+    6
    ],
    "title": "Sfântul Apostol Acvila",
    "sections": [
@@ -6511,6 +6568,10 @@
    "saints": [
     "Sfinții Mucenici Chiric și Iulita",
     "Sfântul Vladimir, luminătorul Rusiei"
+   ],
+   "saintStarts": [
+    0,
+    6
    ],
    "title": "Sfinții Mucenici Chiric și Iulita",
    "sections": [
@@ -7223,6 +7284,10 @@
     "Sfânta Mare Muceniță Marina",
     "Sfântul Ierarh Eufrasie"
    ],
+   "saintStarts": [
+    0,
+    6
+   ],
    "title": "Sfânta Mare Muceniță Marina",
    "sections": [
     {
@@ -7685,6 +7750,10 @@
     "Sfântul Mucenic Emilian de la Durostor",
     "Sfântul Cuvios Pamvo"
    ],
+   "saintStarts": [
+    0,
+    6
+   ],
    "title": "Sfântul Mucenic Emilian de la Durostor",
    "years": {
     "died": 362
@@ -8138,6 +8207,10 @@
    "saints": [
     "Sfânta Cuvioasă Macrina",
     "Sfântul Cuvios Die"
+   ],
+   "saintStarts": [
+    0,
+    6
    ],
    "title": "Sfânta Cuvioasă Macrina",
    "sections": [
@@ -8962,6 +9035,10 @@
     "Sfinții Cuvioși Simeon și Ioan",
     "Sfântul Proroc Iezechiel"
    ],
+   "saintStarts": [
+    0,
+    6
+   ],
    "title": "Sfinții Cuvioși Simeon și Ioan",
    "sections": [
     {
@@ -9523,7 +9600,7 @@
      "heading": "Ce povestește tradiția",
      "paragraphs": [
       "După Înălțarea Domnului, Scriptura nu mai spune nimic despre ea, iar unele sinaxare recunosc deschis că nu se știe nimic sigur. Tradiția Bisericii spune că a continuat să-L propovăduiască pe Hristos și că a ajuns până la Roma.",
-      "Cea mai cunoscută povestire este cea a oului roșu. Se spune că Maria a fost primită la un ospăț de împăratul Tiberiu, i-a vestit Învierea și ținea în mână un ou. Împăratul ar fi râs, zicând că un mort nu poate învia, după cum nici oul acela nu se poate face roșu, iar oul s-ar fi înroșit pe loc. Povestirea, transmisă de tradiție, este legată de obiceiul ouălelor roșii de Paști, iar unele icoane o înfățișează pe sfântă cu un ou roșu în mână.",
+      "Cea mai cunoscută povestire este cea a oului roșu. Se spune că Maria a fost primită la un ospăț de împăratul Tiberiu, i-a vestit Învierea și ținea în mână un ou. Împăratul ar fi râs, zicând că un mort nu poate învia, după cum nici oul acela nu se poate face roșu, iar oul s-ar fi înroșit pe loc. Povestirea, transmisă de tradiție, este legată de obiceiul ouălor roșii de Paști, iar unele icoane o înfățișează pe sfântă cu un ou roșu în mână.",
       "Tot după tradiție, la bătrânețe s-a mutat la Efes, unde propovăduia Sfântul Apostol Ioan. L-a ajutat în lucrarea lui, s-a mutat acolo la Domnul și a fost îngropată în acel oraș."
      ]
     },
@@ -9825,6 +9902,10 @@
    "saints": [
     "Aducerea moaștelor Sfântului Sfințit Mucenic Foca",
     "Sfinții Mucenici Apolinarie, Vitalie și Valeria"
+   ],
+   "saintStarts": [
+    0,
+    5
    ],
    "title": "Aducerea moaștelor Sfântului Sfințit Mucenic Foca",
    "sections": [
@@ -10780,6 +10861,10 @@
     "Adormirea Sfintei Ana, mama Preasfintei Născătoare de Dumnezeu",
     "Sfânta Cuvioasă Olimpiada"
    ],
+   "saintStarts": [
+    0,
+    6
+   ],
    "title": "Adormirea Sfintei Ana, mama Preasfintei Născătoare de Dumnezeu",
    "sections": [
     {
@@ -11253,6 +11338,10 @@
    "saints": [
     "Sfântul Sfințit Mucenic Ermolae",
     "Sfânta Cuvioasă Muceniță Paraschevi din Roma"
+   ],
+   "saintStarts": [
+    0,
+    6
    ],
    "title": "Sfântul Sfințit Mucenic Ermolae",
    "sections": [
@@ -12478,6 +12567,10 @@
     "Sfântul Mucenic Calinic",
     "Sfânta Muceniță Teodota"
    ],
+   "saintStarts": [
+    0,
+    6
+   ],
    "title": "Sfântul Mucenic Calinic",
    "sections": [
     {
@@ -13293,6 +13386,10 @@
    "saints": [
     "Înainteprăznuirea scoaterii Sfintei Cruci",
     "Sfântul și Dreptul Evdochim"
+   ],
+   "saintStarts": [
+    0,
+    5
    ],
    "title": "Înainteprăznuirea scoaterii Sfintei Cruci",
    "sections": [

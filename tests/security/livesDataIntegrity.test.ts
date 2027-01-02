@@ -53,6 +53,24 @@ describe('Saints\u2019 lives (public/data/lives/) integrity', () => {
         }
       });
 
+      it('a page that tells several calendar lines says where each one begins (saintStarts, for „În această pagină”)', () => {
+        for (const life of data.lives) {
+          if (life.saints.length < 2) {
+            expect(life.saintStarts, `${life.day}: saintStarts on a one-line page`).toBeUndefined();
+            continue;
+          }
+          const starts = life.saintStarts ?? [];
+          expect(starts.length, `${life.day}: one start per calendar line`).toBe(life.saints.length);
+          expect(starts[0], `${life.day}: the first line starts the page`).toBe(0);
+          expect(new Set(starts).size, `${life.day}: two lines start at the same section`).toBe(starts.length);
+          for (const start of starts) {
+            expect(Number.isInteger(start), `${life.day}: start ${start}`).toBe(true);
+            expect(start, `${life.day}: start ${start}`).toBeGreaterThanOrEqual(0);
+            expect(start, `${life.day}: start ${start}`).toBeLessThan(life.sections.length);
+          }
+        }
+      });
+
       it('each life is 3,000-6,000 characters in 4-7 headed sections (more for each other calendar line it tells), plain Romanian with comma-below ș and ț', () => {
         for (const life of data.lives) {
           const otherLines = life.saints.length - 1;
