@@ -113,7 +113,7 @@ export function SaintLifeView({
                       ) : (
                         <a
                           href={`#reader-sec-${section}`}
-                          className="inline-flex min-h-[44px] items-center py-1 text-sm text-pergament-text underline decoration-pergament-border underline-offset-2 hover:text-pergament-accent dark:text-nocturn-text dark:decoration-nocturn-border dark:hover:text-nocturn-gold"
+                          className="inline-flex min-h-[44px] items-center py-1 text-sm text-pergament-text underline decoration-pergament-muted/60 underline-offset-2 hover:text-pergament-accent dark:text-nocturn-text dark:decoration-nocturn-muted/60 dark:hover:text-nocturn-gold"
                         >
                           {saint}
                         </a>

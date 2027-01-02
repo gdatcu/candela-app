@@ -24,4 +24,10 @@
   <FilesMatch "(\.(mp3|m4a|ogg)|^version\.json)$">
     Header always set Access-Control-Allow-Origin "https://localhost"
   </FilesMatch>
+  # The saints' lives (data/lives/MM.json, the only MM.json files on the site) are always revalidated: the browser asks
+  # with If-Modified-Since and gets 304 or the new file, so a corrected or extended month reaches every browser and the
+  # Service Worker's cache at once. Without it the browser guessed a freshness from Last-Modified and kept an old copy.
+  <FilesMatch "^(0[1-9]|1[0-2])\.json$">
+    Header always set Cache-Control "no-cache"
+  </FilesMatch>
 </IfModule>
