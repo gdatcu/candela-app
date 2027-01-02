@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ExternalLink, Landmark } from 'lucide-react';
+import { ChevronDown, ExternalLink, Landmark } from 'lucide-react';
 import { historyKindLabel, loadHistoryEvent } from '../../services/historyLoader';
 import type { HistoryEvent } from '../../types/orthodox';
 
@@ -72,9 +72,11 @@ export function HistoryOfDay({ monthDayKey }: { monthDayKey: string }) {
           <p key={index}>{paragraph}</p>
         ))}
       </div>
-      <details className="mt-3 text-sm text-pergament-muted dark:text-nocturn-muted">
-        <summary className="flex min-h-[44px] cursor-pointer select-none items-center text-xs font-semibold uppercase tracking-wider text-pergament-accent dark:text-nocturn-gold">
-          Surse ({event.sources.length})
+      <details className="group mt-3 text-sm text-pergament-muted dark:text-nocturn-muted">
+        {/* A flex summary hides the browser's disclosure triangle: the chevron shows it opens (PR #52 review) */}
+        <summary className="flex min-h-[44px] cursor-pointer select-none items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-pergament-accent dark:text-nocturn-gold">
+          <span>Surse ({event.sources.length})</span>
+          <ChevronDown className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
         </summary>
         <ul className="space-y-0.5">
           {event.sources.map((source) => (
