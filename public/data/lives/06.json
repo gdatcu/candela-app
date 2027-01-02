@@ -354,6 +354,10 @@
     "Sfântul Mare Mucenic Ioan cel Nou de la Suceava",
     "Sfântul Ierarh Nichifor Mărturisitorul"
    ],
+   "saintStarts": [
+    0,
+    6
+   ],
    "title": "Sfântul Mare Mucenic Ioan cel Nou de la Suceava",
    "sections": [
     {
@@ -1624,6 +1628,10 @@
     "Sfântul Sfințit Mucenic Dorotei, Episcopul Tirului",
     "Sfântul Mucenic Marcian"
    ],
+   "saintStarts": [
+    0,
+    4
+   ],
    "title": "Sfântul Sfințit Mucenic Dorotei, Episcopul Tirului",
    "sections": [
     {
@@ -2000,6 +2008,10 @@
    "saints": [
     "Sfântul Cuvios Visarion",
     "Sfântul Cuvios Ilarion cel Nou"
+   ],
+   "saintStarts": [
+    0,
+    6
    ],
    "title": "Sfântul Cuvios Visarion",
    "sections": [
@@ -3021,6 +3033,10 @@
     "Aducerea moaștelor Sfântului Mare Mucenic Teodor Stratilat",
     "Sfinții Mucenici Nicandru și Marcian"
    ],
+   "saintStarts": [
+    0,
+    4
+   ],
    "title": "Aducerea moaștelor Sfântului Mare Mucenic Teodor Stratilat",
    "sections": [
     {
@@ -3760,6 +3776,10 @@
     "Sfântul Sfințit Mucenic Timotei, Episcopul Prusei",
     "Sfinții Mucenici Alexandru și Antonina"
    ],
+   "saintStarts": [
+    0,
+    4
+   ],
    "title": "Sfântul Sfințit Mucenic Timotei, Episcopul Prusei",
    "sections": [
     {
@@ -4157,6 +4177,10 @@
     "Sfinții Apostoli Bartolomeu și Barnaba",
     "Sfântul Ierarh Luca al Crimeii"
    ],
+   "saintStarts": [
+    0,
+    5
+   ],
    "title": "Sfinții Apostoli Bartolomeu și Barnaba",
    "sections": [
     {
@@ -4551,6 +4575,10 @@
     "Sfântul Cuvios Onufrie cel Mare",
     "Sfântul Cuvios Petru Athonitul"
    ],
+   "saintStarts": [
+    0,
+    4
+   ],
    "title": "Sfântul Cuvios Onufrie cel Mare",
    "sections": [
     {
@@ -4893,6 +4921,10 @@
    "saints": [
     "Sfânta Muceniță Achilina",
     "Sfântul Ierarh Trifilie"
+   ],
+   "saintStarts": [
+    0,
+    4
    ],
    "title": "Sfânta Muceniță Achilina",
    "sections": [
@@ -5271,6 +5303,10 @@
    "saints": [
     "Sfântul Proroc Elisei",
     "Sfântul Ierarh Metodie, Patriarhul Constantinopolului"
+   ],
+   "saintStarts": [
+    0,
+    6
    ],
    "title": "Sfântul Proroc Elisei",
    "sections": [
@@ -5876,6 +5912,11 @@
     "Sfântul Proroc Amos",
     "Fericitul Augustin",
     "Fericitul Ieronim"
+   ],
+   "saintStarts": [
+    0,
+    6,
+    7
    ],
    "title": "Sfântul Proroc Amos",
    "sections": [
@@ -7600,6 +7641,10 @@
     "Sfântul Apostol Iuda, ruda Domnului",
     "Sfântul Cuvios Paisie cel Mare"
    ],
+   "saintStarts": [
+    0,
+    6
+   ],
    "title": "Sfântul Apostol Iuda, ruda Domnului",
    "sections": [
     {
@@ -8196,6 +8241,10 @@
     "Sfântul Sfințit Mucenic Metodie, Episcopul Patarelor",
     "Sfântul Cuvios Calist"
    ],
+   "saintStarts": [
+    0,
+    6
+   ],
    "title": "Sfântul Sfințit Mucenic Metodie, Episcopul Patarelor",
    "sections": [
     {
@@ -8745,6 +8794,10 @@
     "Sfântul Mucenic Iulian din Tars",
     "Sfântul Mucenic Afrodisie"
    ],
+   "saintStarts": [
+    0,
+    6
+   ],
    "title": "Sfântul Mucenic Iulian din Tars",
    "sections": [
     {
@@ -9246,6 +9299,10 @@
    "saints": [
     "Sfântul Ierarh Grigorie Dascălul, Mitropolitul Țării Românești",
     "Sfântul Sfințit Mucenic Eusebiu"
+   ],
+   "saintStarts": [
+    0,
+    5
    ],
    "title": "Sfântul Ierarh Grigorie Dascălul, Mitropolitul Țării Românești",
    "years": {
@@ -10061,6 +10118,10 @@
     "Nașterea Sfântului Proroc Ioan Botezătorul (Sânzienele)",
     "Sfântul Ierarh Niceta de Remesiana"
    ],
+   "saintStarts": [
+    0,
+    5
+   ],
    "title": "Nașterea Sfântului Proroc Ioan Botezătorul",
    "sections": [
     {
@@ -10408,6 +10469,10 @@
    "saints": [
     "Sfânta Mare Muceniță Fevronia",
     "Sfântul Cuvios Dionisie"
+   ],
+   "saintStarts": [
+    0,
+    7
    ],
    "title": "Sfânta Mare Muceniță Fevronia",
    "sections": [
@@ -11009,6 +11074,10 @@
     "Sfântul Cuvios David din Tesalonic",
     "Sfântul Ierarh Ioan, Episcopul Goției"
    ],
+   "saintStarts": [
+    0,
+    4
+   ],
    "title": "Sfântul Cuvios David din Tesalonic",
    "sections": [
     {
@@ -11480,6 +11549,10 @@
    "saints": [
     "Sfântul Cuvios Samson, primitorul de străini",
     "Sfânta Ioana Mironosița"
+   ],
+   "saintStarts": [
+    0,
+    4
    ],
    "title": "Sfântul Cuvios Samson, primitorul de străini",
    "sections": [
@@ -12598,6 +12671,10 @@
    "saints": [
     "Soborul Sfinților 12 Apostoli",
     "Sfântul Ierarh Ghelasie de la Râmeț"
+   ],
+   "saintStarts": [
+    0,
+    4
    ],
    "title": "Soborul Sfinților 12 Apostoli",
    "sections": [

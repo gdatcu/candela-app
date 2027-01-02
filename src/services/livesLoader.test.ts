@@ -9,6 +9,7 @@ import {
   getLivesMonthUrl,
   hasSaintLife,
   lifeButtonLabel,
+  lifeContents,
   lifeKind,
   lifeReportUrl,
   LIVES_MONTHS,
@@ -89,8 +90,16 @@ describe('livesLoader service', () => {
     expect(july).toHaveLength(31);
     expect(july.filter((day) => lifeButtonLabel(day) === 'Citește despre praznic')).toEqual(['07-13', '07-31']);
     expect(july.filter((day) => lifeButtonLabel(day) === 'Citește istoria zilei')).toEqual(['07-23']);
-    expect(july.filter((day) => lifeButtonLabel(day) === 'Citește viețile sfinților')).toEqual(['07-10', '07-12', '07-15', '07-21', '07-28', '07-30']);
-    expect(lifeButtonLabel('01-17')).toBe('Citește viața întreagă');
+    expect(july.filter((day) => lifeButtonLabel(day) === 'Citește viața întreagă')).toEqual(['07-16', '07-20', '07-22', '07-24', '07-27']);
+    // A saint's day whose page tells more than one calendar line says „viețile sfinților” (2.6.47), on every day
+    for (const day of days) {
+      const lines = (calendarFixed as Record<string, { saints: string[] }>)[day].saints;
+      if (lifeKind(lines[0]) !== 'saint') continue;
+      const several = lines.length > 1 || /^(Sfinții|Sfintele)\b/.test(lines[0]);
+      expect(lifeButtonLabel(day), day).toBe(several ? 'Citește viețile sfinților' : 'Citește viața întreagă');
+    }
+    expect(lifeButtonLabel('01-17')).toBe('Citește viețile sfinților');
+    expect(lifeButtonLabel('01-02')).toBe('Citește viețile sfinților');
     expect(lifeButtonLabel('04-23')).toBe('Citește viața întreagă');
     expect(lifeButtonLabel('01-30')).toBe('Citește viețile sfinților');
     expect(lifeButtonLabel('05-21')).toBe('Citește viețile sfinților');
@@ -111,6 +120,20 @@ describe('livesLoader service', () => {
     ).toEqual(['Sfânta Emilia (mama Sfântului Vasile cel Mare)']);
     expect(uncoveredSaints({ day: '06-29', saints: ['Sfinții Apostoli Petru și Pavel'] })).toEqual([]);
     expect(uncoveredSaints({ day: '13-01', saints: [] })).toEqual([]);
+  });
+
+  it('lists the calendar lines a page tells with the section where each begins', () => {
+    const s = { heading: 'H', paragraphs: ['P'] };
+    expect(lifeContents({ saints: ['A', 'B'], saintStarts: [0, 2], sections: [s, s, s] })).toEqual([
+      { saint: 'A', section: 0 },
+      { saint: 'B', section: 2 },
+    ]);
+    // An older cached file without saintStarts (or a start past the last section) still names the lines, without a link
+    expect(lifeContents({ saints: ['A', 'B'], sections: [s] })).toEqual([
+      { saint: 'A', section: null },
+      { saint: 'B', section: null },
+    ]);
+    expect(lifeContents({ saints: ['A', 'B'], saintStarts: [0, 5], sections: [s, s] })[1].section).toBeNull();
   });
 
   // Item 29: in these months every calendar line of each day is told, so the reader's „Tot în această zi” line never

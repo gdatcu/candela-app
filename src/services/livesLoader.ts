@@ -39,7 +39,10 @@ export function firstCalendarLine(monthDayKey: string): string {
   return calendarFixed[monthDayKey]?.saints?.[0] ?? '';
 }
 
-/** The label of the Azi button: a feast is not a „viață”. */
+/**
+ * The label of the Azi button: a feast is not a „viață”, and a day whose page tells more than one calendar line
+ * says so („viețile sfinților”).
+ */
 export function lifeButtonLabel(monthDayKey: string): string {
   const line = firstCalendarLine(monthDayKey);
   if (!line) return 'Citește viața întreagă';
@@ -49,13 +52,32 @@ export function lifeButtonLabel(monthDayKey: string): string {
     case 'commemoration':
       return 'Citește istoria zilei';
     default:
-      return SAINTS_LINE.test(line) ? 'Citește viețile sfinților' : 'Citește viața întreagă';
+      return SAINTS_LINE.test(line) || (calendarFixed[monthDayKey]?.saints?.length ?? 0) > 1
+        ? 'Citește viețile sfinților'
+        : 'Citește viața întreagă';
   }
 }
 
 /** The day's calendar lines that the page does not tell yet (shown in the reader, so nothing seems told that is not). */
 export function uncoveredSaints(life: Pick<SaintLife, 'day' | 'saints'>): string[] {
   return (calendarFixed[life.day]?.saints ?? []).filter((line) => !life.saints.includes(line));
+}
+
+/**
+ * The calendar lines a page tells, each with the section where its part begins (`section` is null when the file has
+ * no valid start for it, e.g. an older cached copy): the reader lists them under the title as „În această pagină”.
+ */
+export function lifeContents(
+  life: Pick<SaintLife, 'saints' | 'saintStarts' | 'sections'>
+): { saint: string; section: number | null }[] {
+  return life.saints.map((saint, i) => {
+    const start = life.saintStarts?.[i];
+    return {
+      saint,
+      section:
+        typeof start === 'number' && Number.isInteger(start) && start >= 0 && start < life.sections.length ? start : null,
+    };
+  });
 }
 
 const memoryCache = new Map<number, SaintLivesMonth>();

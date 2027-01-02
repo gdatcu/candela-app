@@ -96,6 +96,11 @@ export interface SaintLife {
   day: string;
   /** The calendar lines the life covers, exactly as in calendar-fixed.json (the first is the day's first line). */
   saints: string[];
+  /**
+   * When the page tells more than one calendar line: for each line in `saints`, the index of the section where its
+   * part begins (the first is 0). Read by the reader's „În această pagină” links; an older cached file may lack it.
+   */
+  saintStarts?: number[];
   title: string;
   /** Only years that two sources agree on; negative = before Christ. */
   years?: { born?: number; died?: number };

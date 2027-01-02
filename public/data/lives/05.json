@@ -7,6 +7,10 @@
     "Sfântul Proroc Ieremia",
     "Sfânta Cuvioasă Isidora"
    ],
+   "saintStarts": [
+    0,
+    6
+   ],
    "title": "Sfântul Proroc Ieremia",
    "sections": [
     {
@@ -513,6 +517,10 @@
    "saints": [
     "Aducerea moaștelor Sfântului Ierarh Atanasie cel Mare",
     "Sfântul Ierarh Atanasie al III-lea Patelarie, Patriarhul Constantinopolului"
+   ],
+   "saintStarts": [
+    0,
+    6
    ],
    "title": "Aducerea moaștelor Sfântului Ierarh Atanasie cel Mare",
    "years": {
@@ -1086,6 +1094,10 @@
    "saints": [
     "Sfinții Mucenici Timotei și Mavra",
     "Sfântul Cuvios Irodion de la Lainici"
+   ],
+   "saintStarts": [
+    0,
+    4
    ],
    "title": "Sfinții Mucenici Timotei și Mavra",
    "sections": [
@@ -2635,6 +2647,10 @@
     "Arătarea semnului Sfintei Cruci pe cer la Ierusalim",
     "Sfântul Mucenic Acachie"
    ],
+   "saintStarts": [
+    0,
+    4
+   ],
    "title": "Arătarea semnului Sfintei Cruci pe cer la Ierusalim",
    "sections": [
     {
@@ -3003,6 +3019,10 @@
     "Sfântul Apostol și Evanghelist Ioan",
     "Sfântul Cuvios Arsenie cel Mare"
    ],
+   "saintStarts": [
+    0,
+    5
+   ],
    "title": "Sfântul Apostol și Evanghelist Ioan",
    "sections": [
     {
@@ -3369,6 +3389,11 @@
     "Sfântul Proroc Isaia",
     "Sfântul Mucenic Hristofor",
     "Aducerea moaștelor Sfântului Ierarh Nicolae la Bari"
+   ],
+   "saintStarts": [
+    0,
+    6,
+    3
    ],
    "title": "Sfântul Proroc Isaia",
    "sections": [
@@ -4064,6 +4089,10 @@
     "Sfântul Apostol Simon Zilotul",
     "Sfânta Cuvioasă Isidora"
    ],
+   "saintStarts": [
+    0,
+    4
+   ],
    "title": "Sfântul Apostol Simon Zilotul",
    "sections": [
     {
@@ -4494,6 +4523,10 @@
    "saints": [
     "Sfântul Sfințit Mucenic Mochie",
     "Sfinții Metodie și Chiril, luminătorii slavilor"
+   ],
+   "saintStarts": [
+    0,
+    2
    ],
    "title": "Sfântul Sfințit Mucenic Mochie; Sfinții Metodie și Chiril, luminătorii slavilor",
    "sections": [
@@ -4933,6 +4966,10 @@
     "Sfântul Mucenic Ioan Valahul",
     "Sfinții Ierarhi Epifanie al Ciprului și Gherman al Constantinopolului"
    ],
+   "saintStarts": [
+    0,
+    4
+   ],
    "title": "Sfântul Mucenic Ioan Valahul",
    "years": {
     "died": 1662
@@ -5294,6 +5331,10 @@
    "saints": [
     "Sfânta Muceniță Glicheria",
     "Sfântul Cuvios Serghie Mărturisitorul"
+   ],
+   "saintStarts": [
+    0,
+    4
    ],
    "title": "Sfânta Muceniță Glicheria",
    "sections": [
@@ -5727,6 +5768,10 @@
     "Sfântul Mucenic Isidor din Hios",
     "Sfântul Cuvios Serapion"
    ],
+   "saintStarts": [
+    0,
+    4
+   ],
    "title": "Sfântul Mucenic Isidor din Hios",
    "years": {
     "died": 251
@@ -6105,6 +6150,10 @@
    "saints": [
     "Sfântul Cuvios Pahomie cel Mare",
     "Sfântul Ierarh Iacob Putneanul, Mitropolitul Moldovei"
+   ],
+   "saintStarts": [
+    0,
+    5
    ],
    "title": "Sfântul Cuvios Pahomie cel Mare",
    "sections": [
@@ -6586,6 +6635,10 @@
    "saints": [
     "Sfântul Cuvios Teodor cel Sfințit",
     "Sfinții Cuvioși Sila, Paisie și Natan de la Sihăstria Putnei"
+   ],
+   "saintStarts": [
+    0,
+    3
    ],
    "title": "Sfântul Cuvios Teodor cel Sfințit; Sfinții Cuvioși Sila, Paisie și Natan de la Sihăstria Putnei",
    "sections": [
@@ -7714,6 +7767,10 @@
     "Sfântul Sfințit Mucenic Patrichie, Episcopul Prusei",
     "Sfântul Cuvios Memnon"
    ],
+   "saintStarts": [
+    0,
+    4
+   ],
    "title": "Sfântul Sfințit Mucenic Patrichie, Episcopul Prusei",
    "sections": [
     {
@@ -8054,6 +8111,10 @@
    "saints": [
     "Sfântul Mucenic Talaleu",
     "Sfânta Lidia"
+   ],
+   "saintStarts": [
+    0,
+    3
    ],
    "title": "Sfântul Mucenic Talaleu",
    "years": {
@@ -8826,6 +8887,10 @@
    "saints": [
     "Sfântul Mucenic Vasilisc",
     "Sfântul Mucenic Marcel"
+   ],
+   "saintStarts": [
+    0,
+    5
    ],
    "title": "Sfântul Mucenic Vasilisc",
    "sections": [
@@ -10397,6 +10462,10 @@
     "Sfinții Apostoli Carp și Alfeu",
     "Sfântul Mucenic Averchie"
    ],
+   "saintStarts": [
+    0,
+    4
+   ],
    "title": "Sfinții Apostoli Carp și Alfeu",
    "sections": [
     {
@@ -10755,6 +10824,10 @@
    "saints": [
     "Sfântul Ioan Rusul, mărturisitorul",
     "Sfântul Sfințit Mucenic Terapont"
+   ],
+   "saintStarts": [
+    0,
+    4
    ],
    "title": "Sfântul Ioan Rusul, mărturisitorul",
    "years": {
@@ -11817,6 +11890,10 @@
     "Sfântul Cuvios Isaachie Mărturisitorul",
     "Sfântul Cuvios Varlaam"
    ],
+   "saintStarts": [
+    0,
+    6
+   ],
    "title": "Sfântul Cuvios Isaachie Mărturisitorul",
    "sections": [
     {
@@ -12301,6 +12378,10 @@
    "saints": [
     "Sfântul Apostol Ermie",
     "Sfântul Mucenic Ermei"
+   ],
+   "saintStarts": [
+    0,
+    3
    ],
    "title": "Sfântul Apostol Ermie",
    "sections": [

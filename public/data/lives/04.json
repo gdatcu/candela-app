@@ -7,6 +7,10 @@
     "Sfânta Cuvioasă Maria Egipteanca",
     "Sfântul Mucenic Gherontie"
    ],
+   "saintStarts": [
+    0,
+    7
+   ],
    "title": "Sfânta Cuvioasă Maria Egipteanca",
    "sections": [
     {
@@ -519,6 +523,10 @@
     "Sfântul Cuvios Tit, făcătorul de minuni",
     "Sfinții Mucenici Amfian și Edesie"
    ],
+   "saintStarts": [
+    0,
+    3
+   ],
    "title": "Sfântul Cuvios Tit, făcătorul de minuni",
    "sections": [
     {
@@ -878,6 +886,10 @@
    "saints": [
     "Sfântul Cuvios Nichita Mărturisitorul",
     "Sfântul Cuvios Ilie"
+   ],
+   "saintStarts": [
+    0,
+    6
    ],
    "title": "Sfântul Cuvios Nichita Mărturisitorul",
    "years": {
@@ -1402,6 +1414,10 @@
    "saints": [
     "Sfântul Cuvios Iosif Imnograful",
     "Sfântul Cuvios Gheorghe de la Maleon"
+   ],
+   "saintStarts": [
+    0,
+    6
    ],
    "title": "Sfântul Cuvios Iosif Imnograful",
    "sections": [
@@ -1947,6 +1963,10 @@
     "Sfinții Mucenici Teodul și Agatopod",
     "Sfânta Cuvioasă Teodora din Tesalonic"
    ],
+   "saintStarts": [
+    0,
+    4
+   ],
    "title": "Sfinții Mucenici Teodul și Agatopod",
    "sections": [
     {
@@ -2326,6 +2346,10 @@
    "saints": [
     "Sfântul Ierarh Eutihie, Patriarhul Constantinopolului",
     "Sfânta Cuvioasă Platonida"
+   ],
+   "saintStarts": [
+    0,
+    7
    ],
    "title": "Sfântul Ierarh Eutihie, Patriarhul Constantinopolului",
    "years": {
@@ -2950,6 +2974,10 @@
    "saints": [
     "Sfântul Ierarh Gheorghe Mărturisitorul, Episcopul Mitilenei",
     "Sfântul Mucenic Caliopie"
+   ],
+   "saintStarts": [
+    0,
+    4
    ],
    "title": "Sfântul Ierarh Gheorghe Mărturisitorul, Episcopul Mitilenei",
    "sections": [
@@ -3709,6 +3737,10 @@
    "saints": [
     "Sfântul Mucenic Eupsihie din Cezareea Capadociei",
     "Sfântul Cuvios Vadim"
+   ],
+   "saintStarts": [
+    0,
+    4
    ],
    "title": "Sfântul Mucenic Eupsihie din Cezareea Capadociei",
    "sections": [
@@ -4493,6 +4525,10 @@
     "Sfântul Ierarh Calinic de la Cernica, Episcopul Râmnicului",
     "Sfântul Sfințit Mucenic Antipa, Episcopul Pergamului"
    ],
+   "saintStarts": [
+    0,
+    4
+   ],
    "title": "Sfântul Ierarh Calinic de la Cernica",
    "years": {
     "born": 1787,
@@ -5005,6 +5041,10 @@
    "saints": [
     "Sfântul Mucenic Sava de la Buzău",
     "Sfântul Cuvios Vasile Mărturisitorul"
+   ],
+   "saintStarts": [
+    0,
+    6
    ],
    "title": "Sfântul Mucenic Sava de la Buzău",
    "years": {
@@ -5582,6 +5622,10 @@
     "Sfântul Sfințit Mucenic Artemon",
     "Sfânta Muceniță Tomaida"
    ],
+   "saintStarts": [
+    0,
+    3
+   ],
    "title": "Sfântul Sfințit Mucenic Artemon",
    "sections": [
     {
@@ -6010,6 +6054,10 @@
    "saints": [
     "Sfântul Ierarh Pahomie de la Gledin",
     "Sfântul Cuvios Martin Mărturisitorul"
+   ],
+   "saintStarts": [
+    0,
+    2
    ],
    "title": "Sfântul Ierarh Pahomie de la Gledin",
    "years": {
@@ -6485,6 +6533,10 @@
    "saints": [
     "Sfinții Apostoli Aristarh, Pud și Trofim",
     "Sfântul Mucenic Crescent"
+   ],
+   "saintStarts": [
+    0,
+    5
    ],
    "title": "Sfinții Apostoli Aristarh, Pud și Trofim",
    "sections": [
@@ -7315,6 +7367,10 @@
    "saints": [
     "Sfântul Sfințit Mucenic Simeon, Episcopul Persiei",
     "Sfântul Cuvios Acachie"
+   ],
+   "saintStarts": [
+    0,
+    7
    ],
    "title": "Sfântul Sfințit Mucenic Simeon, Episcopul Persiei",
    "sections": [
@@ -8302,6 +8358,10 @@
     "Sfântul Cuvios Ioan de la Lavra Veche",
     "Sfântul Sfințit Mucenic Pafnutie"
    ],
+   "saintStarts": [
+    0,
+    2
+   ],
    "title": "Sfântul Cuvios Ioan de la Lavra Veche",
    "sections": [
     {
@@ -8718,6 +8778,10 @@
     "Sfântul Cuvios Teodor Trihina",
     "Sfântul Ierarh Teotim, Episcopul Tomisului"
    ],
+   "saintStarts": [
+    0,
+    3
+   ],
    "title": "Sfântul Cuvios Teodor Trihina și Sfântul Ierarh Teotim, Episcopul Tomisului",
    "sections": [
     {
@@ -9123,6 +9187,10 @@
     "Sfântul Sfințit Mucenic Ianuarie",
     "Sfântul Mucenic Teodor din Perga"
    ],
+   "saintStarts": [
+    0,
+    3
+   ],
    "title": "Sfântul Sfințit Mucenic Ianuarie",
    "sections": [
     {
@@ -9495,6 +9563,10 @@
    "saints": [
     "Sfântul Cuvios Teodor Sicheotul",
     "Sfântul Apostol Natanael"
+   ],
+   "saintStarts": [
+    0,
+    4
    ],
    "title": "Sfântul Cuvios Teodor Sicheotul",
    "years": {
@@ -10381,6 +10453,10 @@
     "Sfinții Ierarhi Mărturisitori Ilie Iorest, Sava Brancovici și Iosif din Maramureș",
     "Sfântul Mucenic Sava Stratilat"
    ],
+   "saintStarts": [
+    0,
+    6
+   ],
    "title": "Sfinții Ierarhi Mărturisitori Ilie Iorest, Sava Brancovici și Iosif din Maramureș",
    "sections": [
     {
@@ -10997,6 +11073,10 @@
     "Sfântul Apostol și Evanghelist Marcu",
     "Sfântul Cuvios Vasile de la Poiana Mărului"
    ],
+   "saintStarts": [
+    0,
+    4
+   ],
    "title": "Sfântul Apostol și Evanghelist Marcu",
    "sections": [
     {
@@ -11391,6 +11471,10 @@
    "saints": [
     "Sfântul Sfințit Mucenic Vasile, Episcopul Amasiei",
     "Sfânta Glafira"
+   ],
+   "saintStarts": [
+    0,
+    3
    ],
    "title": "Sfântul Sfințit Mucenic Vasile, Episcopul Amasiei, și Sfânta Glafira",
    "sections": [
@@ -12130,6 +12214,10 @@
     "Sfinții Apostoli Iason și Sosipatru",
     "Sfinții Mucenici Maxim, Dada și Cvintilian din Ozovia"
    ],
+   "saintStarts": [
+    0,
+    3
+   ],
    "title": "Sfinții Apostoli Iason și Sosipatru",
    "sections": [
     {
@@ -12553,6 +12641,10 @@
    "saints": [
     "Sfinții Nouă Mucenici din Cizic",
     "Sfântul Cuvios Memnon"
+   ],
+   "saintStarts": [
+    0,
+    4
    ],
    "title": "Sfinții Nouă Mucenici din Cizic și Sfântul Cuvios Memnon",
    "sections": [
